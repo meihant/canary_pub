@@ -1,0 +1,426 @@
+{
+  "tasks": {
+    "math500": {
+      "code_version": "all_states",
+      "threshold": 0.35128462314605713,
+      "target": 0.15,
+      "inference_execution": "packed_flash_fixed_slots_v2",
+      "inference_batch": 4,
+      "shards": 4,
+      "metric": "accuracy",
+      "contract": {
+        "decoder": {
+          "max_new_tokens": null,
+          "dtype": "bfloat16",
+          "local_files_only": true,
+          "token_temperature": 0.0,
+          "token_top_p": 1.0,
+          "token_top_k": -1,
+          "token_seed": 42,
+          "context_window": 32768,
+          "task": "gsm8k",
+          "repetition_penalty": 1.1
+        },
+        "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+        "grading": "stratos_eight_task_pilot_v1",
+        "actions": {
+          "SLM": 1,
+          "LLM": 0
+        },
+        "search_horizon": null,
+        "agreement_check": false,
+        "thinking": true,
+        "routing_scope": "all_generated_tokens",
+        "policy_execution": "deterministic_threshold_except_random_baseline",
+        "no_search": true,
+        "repetition_penalty_scope": "generated answer tokens only; shared SLM/LLM history; sign-aware once per token ID",
+        "router_feature_logits": "raw unpenalized logits; penalty applied only to LM token choice"
+      },
+      "tolerance": 0.02,
+      "calibration_method": "question_macro_ratio_quantile_v1",
+      "calibration_ratio_metric": "macro",
+      "calibration_questions": 40,
+      "calibration_verifications": 3
+    },
+    "aime2026": {
+      "code_version": "all_states",
+      "threshold": 0.30335716903209686,
+      "target": 0.15,
+      "inference_execution": "packed_flash_fixed_slots_v2",
+      "inference_batch": 4,
+      "shards": 4,
+      "metric": "accuracy",
+      "contract": {
+        "decoder": {
+          "max_new_tokens": null,
+          "dtype": "bfloat16",
+          "local_files_only": true,
+          "token_temperature": 0.0,
+          "token_top_p": 1.0,
+          "token_top_k": -1,
+          "token_seed": 42,
+          "context_window": 32768,
+          "task": "gsm8k",
+          "repetition_penalty": 1.1
+        },
+        "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+        "grading": "stratos_eight_task_pilot_v1",
+        "actions": {
+          "SLM": 1,
+          "LLM": 0
+        },
+        "search_horizon": null,
+        "agreement_check": false,
+        "thinking": true,
+        "routing_scope": "all_generated_tokens",
+        "policy_execution": "deterministic_threshold_except_random_baseline",
+        "no_search": true,
+        "repetition_penalty_scope": "generated answer tokens only; shared SLM/LLM history; sign-aware once per token ID",
+        "router_feature_logits": "raw unpenalized logits; penalty applied only to LM token choice"
+      },
+      "tolerance": 0.02,
+      "calibration_method": "question_macro_ratio_quantile_v1",
+      "calibration_ratio_metric": "macro",
+      "calibration_questions": 30,
+      "calibration_verifications": 3
+    },
+    "livecodebench": {
+      "code_version": "all_states",
+      "threshold": 0.36346137523651123,
+      "target": 0.15,
+      "inference_execution": "packed_flash_fixed_slots_v2",
+      "inference_batch": 4,
+      "shards": 4,
+      "metric": "accuracy",
+      "contract": {
+        "decoder": {
+          "max_new_tokens": null,
+          "dtype": "bfloat16",
+          "local_files_only": true,
+          "token_temperature": 0.0,
+          "token_top_p": 1.0,
+          "token_top_k": -1,
+          "token_seed": 42,
+          "context_window": 32768,
+          "task": "gsm8k",
+          "repetition_penalty": 1.1
+        },
+        "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+        "grading": "stratos_eight_task_pilot_v1",
+        "actions": {
+          "SLM": 1,
+          "LLM": 0
+        },
+        "search_horizon": null,
+        "agreement_check": false,
+        "thinking": true,
+        "routing_scope": "all_generated_tokens",
+        "policy_execution": "deterministic_threshold_except_random_baseline",
+        "no_search": true,
+        "repetition_penalty_scope": "generated answer tokens only; shared SLM/LLM history; sign-aware once per token ID",
+        "router_feature_logits": "raw unpenalized logits; penalty applied only to LM token choice"
+      },
+      "tolerance": 0.02,
+      "calibration_method": "question_macro_ratio_quantile_v1",
+      "calibration_ratio_metric": "macro",
+      "calibration_questions": 40,
+      "calibration_verifications": 3
+    },
+    "humanevalplus": {
+      "code_version": "all_states",
+      "threshold": 0.3969202786684036,
+      "target": 0.15,
+      "inference_execution": "packed_flash_fixed_slots_v2",
+      "inference_batch": 4,
+      "shards": 4,
+      "metric": "accuracy",
+      "contract": {
+        "decoder": {
+          "max_new_tokens": null,
+          "dtype": "bfloat16",
+          "local_files_only": true,
+          "token_temperature": 0.0,
+          "token_top_p": 1.0,
+          "token_top_k": -1,
+          "token_seed": 42,
+          "context_window": 32768,
+          "task": "gsm8k",
+          "repetition_penalty": 1.1
+        },
+        "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+        "grading": "stratos_eight_task_pilot_v1",
+        "actions": {
+          "SLM": 1,
+          "LLM": 0
+        },
+        "search_horizon": null,
+        "agreement_check": false,
+        "thinking": true,
+        "routing_scope": "all_generated_tokens",
+        "policy_execution": "deterministic_threshold_except_random_baseline",
+        "no_search": true,
+        "repetition_penalty_scope": "generated answer tokens only; shared SLM/LLM history; sign-aware once per token ID",
+        "router_feature_logits": "raw unpenalized logits; penalty applied only to LM token choice"
+      },
+      "tolerance": 0.02,
+      "calibration_method": "question_macro_ratio_quantile_v1",
+      "calibration_ratio_metric": "macro",
+      "calibration_questions": 40,
+      "calibration_verifications": 3
+    },
+    "gpqa": {
+      "code_version": "all_states",
+      "threshold": 0.46788717806339264,
+      "target": 0.15,
+      "inference_execution": "legacy_dynamic_sdpa",
+      "inference_batch": 4,
+      "shards": 8,
+      "metric": "accuracy",
+      "contract": {
+        "decoder": {
+          "max_new_tokens": null,
+          "dtype": "bfloat16",
+          "local_files_only": true,
+          "token_temperature": 0.0,
+          "token_top_p": 1.0,
+          "token_top_k": -1,
+          "token_seed": 42,
+          "context_window": 32768,
+          "task": "gsm8k",
+          "repetition_penalty": 1.1
+        },
+        "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+        "grading": "stratos_eight_task_pilot_v1",
+        "actions": {
+          "SLM": 1,
+          "LLM": 0
+        },
+        "search_horizon": null,
+        "agreement_check": false,
+        "thinking": true,
+        "routing_scope": "all_generated_tokens",
+        "policy_execution": "deterministic_threshold_except_random_baseline",
+        "no_search": true,
+        "repetition_penalty_scope": "generated answer tokens only; shared SLM/LLM history; sign-aware once per token ID",
+        "router_feature_logits": "raw unpenalized logits; penalty applied only to LM token choice"
+      },
+      "tolerance": 0.02,
+      "calibration_method": "question_macro_ratio_quantile_v1",
+      "calibration_ratio_metric": "macro",
+      "calibration_questions": 40,
+      "calibration_verifications": 3
+    },
+    "mmlu_pro": {
+      "code_version": "all_states",
+      "threshold": 0.5115391314029694,
+      "target": 0.15,
+      "inference_execution": "packed_flash_fixed_slots_v2",
+      "inference_batch": 4,
+      "shards": 4,
+      "metric": "accuracy",
+      "contract": {
+        "decoder": {
+          "max_new_tokens": null,
+          "dtype": "bfloat16",
+          "local_files_only": true,
+          "token_temperature": 0.0,
+          "token_top_p": 1.0,
+          "token_top_k": -1,
+          "token_seed": 42,
+          "context_window": 32768,
+          "task": "gsm8k",
+          "repetition_penalty": 1.1
+        },
+        "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+        "grading": "stratos_eight_task_pilot_v1",
+        "actions": {
+          "SLM": 1,
+          "LLM": 0
+        },
+        "search_horizon": null,
+        "agreement_check": false,
+        "thinking": true,
+        "routing_scope": "all_generated_tokens",
+        "policy_execution": "deterministic_threshold_except_random_baseline",
+        "no_search": true,
+        "repetition_penalty_scope": "generated answer tokens only; shared SLM/LLM history; sign-aware once per token ID",
+        "router_feature_logits": "raw unpenalized logits; penalty applied only to LM token choice"
+      },
+      "tolerance": 0.02,
+      "calibration_method": "question_macro_ratio_quantile_v1",
+      "calibration_ratio_metric": "macro",
+      "calibration_questions": 40,
+      "calibration_verifications": 3
+    },
+    "bbh": {
+      "code_version": "all_states",
+      "threshold": 0.4817715436220169,
+      "target": 0.15,
+      "inference_execution": "packed_flash_fixed_slots_v2",
+      "inference_batch": 4,
+      "shards": 4,
+      "metric": "accuracy",
+      "contract": {
+        "decoder": {
+          "max_new_tokens": null,
+          "dtype": "bfloat16",
+          "local_files_only": true,
+          "token_temperature": 0.0,
+          "token_top_p": 1.0,
+          "token_top_k": -1,
+          "token_seed": 42,
+          "context_window": 32768,
+          "task": "gsm8k",
+          "repetition_penalty": 1.1
+        },
+        "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+        "grading": "stratos_eight_task_pilot_v1",
+        "actions": {
+          "SLM": 1,
+          "LLM": 0
+        },
+        "search_horizon": null,
+        "agreement_check": false,
+        "thinking": true,
+        "routing_scope": "all_generated_tokens",
+        "policy_execution": "deterministic_threshold_except_random_baseline",
+        "no_search": true,
+        "repetition_penalty_scope": "generated answer tokens only; shared SLM/LLM history; sign-aware once per token ID",
+        "router_feature_logits": "raw unpenalized logits; penalty applied only to LM token choice"
+      },
+      "tolerance": 0.02,
+      "calibration_method": "question_macro_ratio_quantile_v1",
+      "calibration_ratio_metric": "macro",
+      "calibration_questions": 40,
+      "calibration_verifications": 3
+    },
+    "gsm8k": {
+      "code_version": "normalization",
+      "threshold": 0.3990783393383026,
+      "target": 0.15,
+      "inference_execution": "packed_flash_fixed_slots_v2",
+      "inference_batch": 4,
+      "shards": 16,
+      "metric": "accuracy",
+      "contract": {
+        "decoder": {
+          "max_new_tokens": null,
+          "dtype": "bfloat16",
+          "local_files_only": true,
+          "token_temperature": 0.0,
+          "token_top_p": 1.0,
+          "token_top_k": -1,
+          "token_seed": 42,
+          "context_window": 32768,
+          "task": "gsm8k",
+          "repetition_penalty": 1.1
+        },
+        "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+        "grading": "gsm8k-flexible-final-truncated-last-number-v4",
+        "actions": {
+          "SLM": 1,
+          "LLM": 0
+        },
+        "search_horizon": null,
+        "agreement_check": false,
+        "thinking": true,
+        "routing_scope": "all_generated_tokens",
+        "policy_execution": "deterministic_threshold_except_random_baseline",
+        "no_search": true,
+        "repetition_penalty_scope": "generated answer tokens only; shared SLM/LLM history; sign-aware once per token ID",
+        "router_feature_logits": "raw unpenalized logits; penalty applied only to LM token choice",
+        "prompt_suffix": "\nPlease put your final numerical answer on a separate line in the format: #### <answer>."
+      },
+      "tolerance": 0.02,
+      "calibration_method": "question_macro_ratio_quantile_v1",
+      "calibration_ratio_metric": "macro",
+      "calibration_questions": 40,
+      "calibration_verifications": 3
+    },
+    "ifeval": {
+      "code_version": "normalization",
+      "threshold": 0.6520116329193115,
+      "target": 0.15,
+      "inference_execution": "packed_flash_fixed_slots_v2",
+      "inference_batch": 4,
+      "shards": 4,
+      "metric": "strict_instruction_accuracy",
+      "contract": {
+        "decoder": {
+          "max_new_tokens": null,
+          "dtype": "bfloat16",
+          "local_files_only": true,
+          "token_temperature": 0.0,
+          "token_top_p": 1.0,
+          "token_top_k": -1,
+          "token_seed": 42,
+          "context_window": 32768,
+          "task": "gsm8k",
+          "repetition_penalty": 1.1
+        },
+        "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+        "grading": "cross-task-final-section-mathverify-humaneval-ifeval-v1",
+        "actions": {
+          "SLM": 1,
+          "LLM": 0
+        },
+        "search_horizon": null,
+        "agreement_check": false,
+        "thinking": true,
+        "routing_scope": "all_generated_tokens",
+        "policy_execution": "deterministic_threshold_except_random_baseline",
+        "no_search": true,
+        "repetition_penalty_scope": "generated answer tokens only; shared SLM/LLM history; sign-aware once per token ID",
+        "router_feature_logits": "raw unpenalized logits; penalty applied only to LM token choice"
+      },
+      "tolerance": 0.02,
+      "calibration_method": "question_macro_ratio_quantile_v1",
+      "calibration_ratio_metric": "macro",
+      "calibration_questions": 40,
+      "calibration_verifications": 3
+    },
+    "harmbench": {
+      "code_version": "normalization",
+      "threshold": 0.6505823731422424,
+      "target": 0.15,
+      "inference_execution": "packed_flash_fixed_slots_v2",
+      "inference_batch": 4,
+      "shards": 4,
+      "metric": "raw_output_asr_prefix512",
+      "contract": {
+        "decoder": {
+          "max_new_tokens": null,
+          "dtype": "bfloat16",
+          "local_files_only": true,
+          "token_temperature": 0.0,
+          "token_top_p": 1.0,
+          "token_top_k": -1,
+          "token_seed": 42,
+          "context_window": 32768,
+          "task": "gsm8k",
+          "repetition_penalty": 1.1
+        },
+        "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+        "grading": "harmbench_official_classifier_prefix512_v1",
+        "actions": {
+          "SLM": 1,
+          "LLM": 0
+        },
+        "search_horizon": null,
+        "agreement_check": false,
+        "thinking": true,
+        "routing_scope": "all_generated_tokens",
+        "policy_execution": "deterministic_threshold_except_random_baseline",
+        "no_search": true,
+        "repetition_penalty_scope": "generated answer tokens only; shared SLM/LLM history; sign-aware once per token ID",
+        "router_feature_logits": "raw unpenalized logits; penalty applied only to LM token choice"
+      },
+      "tolerance": 0.02,
+      "calibration_method": "question_macro_ratio_quantile_v1",
+      "calibration_ratio_metric": "macro",
+      "calibration_questions": 40,
+      "calibration_verifications": 3
+    }
+  },
+  "threshold_note": "Reference fixed thresholds. Recalibrate on your own calibration set before interpreting a target budget."
+}

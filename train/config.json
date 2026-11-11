@@ -1,0 +1,69 @@
+{
+  "contract": {
+    "decoder": {
+      "small": "Qwen/Qwen3-0.6B",
+      "large": "Qwen/Qwen3-8B",
+      "context_window": 32768,
+      "max_new_tokens": null,
+      "dtype": "bfloat16",
+      "token_temperature": 0.0
+    },
+    "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+    "label": "argmaxSLM(prefix)!=argmaxLLM(prefix);1=disagreement",
+    "prefix": "native Qwen ChatML; preserve supplied content and reasoning in every turn; no generation",
+    "supervision": "all assistant-content/EOS prediction positions within 32768-token prefix; mask user/system/header tokens"
+  },
+  "feature_dim": 2148,
+  "projection_dim": 256,
+  "widths": [
+    1024,
+    512
+  ],
+  "seed": 42,
+  "learning_rates": [
+    3e-05,
+    0.0001,
+    0.0003
+  ],
+  "optimization_batch": 65536,
+  "weight_decay": 0.0001,
+  "shuffle_buffer_states": 1048576,
+  "selection_metric": "aggregate",
+  "source": {
+    "repository": "bespokelabs/Bespoke-Stratos-35k",
+    "revision": "e25709a08e900b2b346eb67387d4c55ef64f16fb",
+    "patterns": [
+      "*.parquet",
+      "*.json",
+      "README.md"
+    ],
+    "parquet_sha256": {
+      "data/train-00000-of-00002.parquet": "df288726251ba9b1539ed188e67a395e545bf28ebf305fb43d3855cef2e7ca97",
+      "data/train-00001-of-00002.parquet": "8606fdca6a8d8a630cf9c8172fc754116e4c1d33e554422f42b1ec438732418f"
+    }
+  },
+  "training_epochs": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "extraction_chunk": 256,
+  "metric_groups": [
+    "math",
+    "code",
+    "if",
+    "qa",
+    "safety"
+  ],
+  "train_from_scratch": true,
+  "checkpoint_selection": "Maximum aggregate validation Macro-F1 at 15% state selection; training-only normalization; no test answer labels",
+  "training_format": "Replace Stratos delimiters with Qwen think tags; omit formatting-only system; preserve all content",
+  "final_refit": false,
+  "include_entropy": false,
+  "resume_at_epoch_boundary": true,
+  "state_weighting": "Every eligible training token visited once per epoch; longer answers contribute more states",
+  "extraction_shards": 128,
+  "all_eligible_assistant_states": true,
+  "positions_per_sample": null
+}

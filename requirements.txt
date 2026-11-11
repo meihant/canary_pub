@@ -1,0 +1,4 @@
+# Python 3.11. Install a CUDA-compatible PyTorch build before these packages.
+-r train/requirements.txt
+-r hf_eval/requirements.txt
+
