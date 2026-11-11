@@ -1,0 +1,32 @@
+{
+  "routers": [
+    {
+      "name": "stratos_standardized",
+      "file": "stratos_standardized.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "cdf9d5cbfba3dcf5910c3cb7d26852b28a4793fb7cbdd6d420c31476481fab1c"
+    },
+    {
+      "name": "stratos_unstandardized",
+      "file": "stratos_unstandardized.pt",
+      "standardization": false,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "b803cd1dab9ec75f9bf242dc69ac5b0f48f068f776ae09ed60ee9c29bfb86567"
+    },
+    {
+      "name": "native_three_standardized",
+      "file": "native_three_standardized.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "14c47da7839c393fd883bec3f5cc44a5dbefabb9f8ab8d76e39b31a4a3fc52f8"
+    },
+    {
+      "name": "native_three_unstandardized",
+      "file": "native_three_unstandardized.pt",
+      "standardization": false,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "3890d3f5f7f44b69df6fa9fce965c841f74cb60a202c78c1b119a268da0736af"
+    }
+  ]
+}

@@ -36,6 +36,19 @@ def main():
         path = ROOT / name
         if not path.is_file():
             errors.append("Missing artifact: " + name)
+    registry = ROOT / "checkpoints/routers.json"
+    if not registry.is_file():
+        errors.append("Missing checkpoint registry")
+    else:
+        routers = json.loads(registry.read_text())["routers"]
+        expected_names = {"stratos_standardized", "stratos_unstandardized",
+                          "native_three_standardized", "native_three_unstandardized"}
+        if {item["name"] for item in routers} != expected_names or len(routers) != 4:
+            errors.append("Checkpoint registry must contain exactly four router variants")
+        for item in routers:
+            path = registry.parent / item["file"]
+            if Path(item["file"]).name != item["file"] or not path.is_file() or sha256(path) != item["sha256"]:
+                errors.append("Checkpoint registry checksum mismatch: " + item["name"])
 
     python_files = 0
     for path in sorted(ROOT.rglob("*")):

@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import shutil
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,6 +85,66 @@ class PortableTests(unittest.TestCase):
             result = subprocess.run([sys.executable, str(ROOT.parent / "baseline" / name), "verify"],
                                     check=True, capture_output=True, text=True)
             self.assertEqual(json.loads(result.stdout)["status"], "verified")
+
+    def router_fixture(self):
+        assets = self.work / "package/hf_eval"
+        shutil.copytree(ROOT / "configs", assets / "configs")
+        (assets / "code").symlink_to(ROOT / "code", target_is_directory=True)
+        checkpoints = assets.parent / "checkpoints"
+        checkpoints.mkdir()
+        registry = []
+        for router in evaluate.ROUTERS:
+            path = checkpoints / (router + ".pt")
+            path.write_bytes(router.encode())
+            registry.append(dict(name=router, file=path.name, sha256=evaluate.sha(path)))
+        evaluate.save(checkpoints / "routers.json", {"routers": registry})
+        return assets, checkpoints
+
+    def router_arguments(self, assets, task, run):
+        source = self.work / (run + ".jsonl")
+        source.write_text(json.dumps(dict(id="sample", task=task, problem="Example prompt",
+                                         verifier={"answer": "1"})) + "\n")
+        return ["prepare", "--assets", str(assets), "--task", task,
+                "--input-jsonl", str(source), "--study", str(self.work / run),
+                "--small", str(self.work / "small"), "--large", str(self.work / "large")]
+
+    def test_router_checkpoint_and_threshold_selection(self):
+        assets, checkpoints = self.router_fixture()
+        thresholds = evaluate.reference_thresholds(assets)
+        for router in evaluate.ROUTERS:
+            self.invoke(self.router_arguments(assets, "math500", router) + ["--router", router])
+            study = self.work / router
+            plan = evaluate.read(study / "plan.json")
+            cal = evaluate.read(study / "calibration/math500/r2r/result.json")
+            self.assertEqual(plan["router_name"], router)
+            self.assertEqual(plan["checkpoint_sha256"], evaluate.sha(checkpoints / (router + ".pt")))
+            self.assertEqual(cal["threshold"], thresholds[router]["math500"])
+            self.assertEqual(cal["threshold_source"], "registered_reference")
+        arguments = self.router_arguments(assets, "math500", "wrong-checkpoint")
+        with self.assertRaisesRegex(ValueError, "does not belong"):
+            self.invoke(arguments + ["--router", "stratos_standardized", "--threshold", "0.5",
+                                     "--checkpoint", str(checkpoints / "stratos_unstandardized.pt")])
+        with self.assertRaisesRegex(ValueError, "differs from the router"):
+            self.invoke(["report", "--assets", str(assets), "--task", "math500",
+                         "--study", str(self.work / "native_three_standardized"),
+                         "--router", "stratos_standardized"])
+
+    def test_missing_reference_threshold_requires_explicit_choice(self):
+        assets, _ = self.router_fixture()
+        for router in ("native_three_standardized", "native_three_unstandardized"):
+            args = self.router_arguments(assets, "harmbench", router)
+            with self.assertRaisesRegex(ValueError, "No reference threshold"):
+                self.invoke(args + ["--router", router])
+            self.invoke(args + ["--router", router, "--threshold", "0.61"])
+            cal = evaluate.read(self.work / router / "calibration/harmbench/r2r/result.json")
+            self.assertEqual(cal["threshold"], 0.61)
+            self.assertEqual(cal["threshold_source"], "explicit")
+        args = self.router_arguments(assets, "harmbench", "fresh-calibration")
+        calibration = self.work / "calibration.jsonl"
+        calibration.write_text(json.dumps(dict(id="calibration", task="harmbench", problem="Calibration prompt")) + "\n")
+        self.invoke(args + ["--router", "native_three_standardized", "--recalibrate",
+                            "--calibration-jsonl", str(calibration)])
+        self.assertFalse((self.work / "fresh-calibration/calibration/harmbench/r2r/result.json").exists())
 
 
 if __name__ == "__main__":

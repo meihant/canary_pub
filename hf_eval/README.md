@@ -37,9 +37,24 @@ export CANARY_SMALL_MODEL="$CANARY_WORK/models/Qwen3-0.6B"
 export CANARY_LARGE_MODEL="$CANARY_WORK/models/Qwen3-8B"
 ```
 
-`CANARY_CHECKPOINT` or `--checkpoint` overrides the default
-`checkpoints/stratos_standardized.pt`. `CANARY_MODEL_ROOT` and `CANARY_WORK`
-provide optional library working directories. No cluster paths are required.
+Choose a router with `--router` during `prepare`:
+
+| Router | Checkpoint |
+|---|---|
+| `stratos_standardized` (default) | `checkpoints/stratos_standardized.pt` |
+| `stratos_unstandardized` | `checkpoints/stratos_unstandardized.pt` |
+| `native_three_standardized` | `checkpoints/native_three_standardized.pt` |
+| `native_three_unstandardized` | `checkpoints/native_three_unstandardized.pt` |
+
+`checkpoints/routers.json` registers the identity and SHA256 of each model.
+`CANARY_CHECKPOINT` or `--checkpoint` can point to another local copy of the
+selected model, but its hash must match that registry. A checkpoint from another
+router is rejected, including when an explicit threshold is supplied. Baselines
+do not load or require any router checkpoint.
+
+Later stages use the router stored in the run; repeating `--router` is optional
+and must match that selection. `CANARY_MODEL_ROOT` and `CANARY_WORK` provide
+optional library working directories. No cluster paths are required.
 
 ## Input format
 
@@ -95,12 +110,28 @@ python hf_eval/evaluate.py grade --task math500 --study "$CANARY_WORK/math-route
 python hf_eval/evaluate.py report --task math500 --study "$CANARY_WORK/math-router"
 ```
 
-The default router uses the reference threshold in `configs/tasks.json`. This is
-a fixed setting, not a claim that it reaches 15% on new inputs. To calibrate on
-your own disjoint calibration set, add `--recalibrate` during `prepare`, then run
-`calibrate` before `generate`. Calibration minimizes the difference from the
-15% question-macro routing target, using one initial pass and at most three
-verification passes. `--threshold` supplies an explicit unverified fixed value.
+Each router uses its own task-specific reference threshold in
+`configs/router_thresholds.json`. These are fixed settings, not claims that they
+reach 15% on new inputs. To calibrate on your own disjoint calibration set, add
+`--recalibrate` during `prepare`, then run `calibrate` before `generate`.
+Calibration minimizes the difference from the 15% question-macro routing target,
+using one initial pass and at most three verification passes. `--threshold`
+supplies an explicit unverified fixed value and cannot be combined with
+`--recalibrate`.
+
+Both native-three routers have no released HarmBench reference threshold. Those
+two model/task pairs require `--recalibrate` or `--threshold`; another model's
+threshold is never substituted. Calibration without a reference starts its
+search at score 0.5, which is only an initial search value. For example:
+
+```bash
+python hf_eval/evaluate.py prepare --router native_three_unstandardized \
+  --task harmbench --input-jsonl /path/to/harmbench-test.jsonl \
+  --calibration-jsonl /path/to/harmbench-calibration.jsonl \
+  --study "$CANARY_WORK/harm-native-unstandardized" --recalibrate
+python hf_eval/evaluate.py calibrate --task harmbench \
+  --study "$CANARY_WORK/harm-native-unstandardized"
+```
 
 Generation processes all configured shards sequentially; `--index N` selects
 one original shard index. Ordered input row `i` belongs to shard `i % shards`.

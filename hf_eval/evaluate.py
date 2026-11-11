@@ -1,10 +1,11 @@
-"""Evaluate the standardized router on user-supplied benchmark inputs."""
+"""Evaluate a registered router on user-supplied benchmark inputs."""
 from __future__ import annotations
 
 import argparse
 import copy
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -13,6 +14,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 TASKS = ("math500", "aime2026", "gsm8k", "livecodebench", "humanevalplus",
          "gpqa", "mmlu_pro", "bbh", "ifeval", "harmbench")
+ROUTERS = ("stratos_standardized", "stratos_unstandardized",
+           "native_three_standardized", "native_three_unstandardized")
+DEFAULT_ROUTER = "stratos_standardized"
 
 
 def read(path):
@@ -51,6 +55,31 @@ def verify_assets(root, task=None):
     return manifest
 
 
+def router_registry(root):
+    entries = read(root.parent / "checkpoints/routers.json")["routers"]
+    registry = {entry["name"]: entry for entry in entries}
+    if len(entries) != len(registry) or set(registry) != set(ROUTERS):
+        raise ValueError("Checkpoint registry must contain exactly the four supported routers")
+    for name, entry in registry.items():
+        if Path(entry["file"]).name != entry["file"]:
+            raise ValueError(f"Checkpoint registry path is not a filename: {name}")
+        if len(entry["sha256"]) != 64 or any(c not in "0123456789abcdef" for c in entry["sha256"]):
+            raise ValueError(f"Invalid registered checkpoint hash: {name}")
+    return registry
+
+
+def reference_thresholds(root):
+    thresholds = read(root / "configs/router_thresholds.json")["reference_thresholds"]
+    if set(thresholds) != set(ROUTERS):
+        raise ValueError("Threshold configuration does not match the supported routers")
+    for name, tasks in thresholds.items():
+        if set(tasks) != set(TASKS):
+            raise ValueError(f"Threshold configuration does not cover all tasks: {name}")
+        if any(value is not None and not math.isfinite(value) for value in tasks.values()):
+            raise ValueError(f"Nonfinite reference threshold: {name}")
+    return thresholds
+
+
 def load_code(root, config):
     code = root / "code" / config["code_version"]
     sys.path.insert(0, str(code))
@@ -75,18 +104,33 @@ def prepare(args, root, manifest, config, code):
         small=str(Path(args.small).expanduser().resolve()),
         large=str(Path(args.large).expanduser().resolve()))
     policy = args.policy
+    reference = None
+    checkpoint = None
+    if policy == "r2r":
+        router = args.router or DEFAULT_ROUTER
+        entry = router_registry(root)[router]
+        reference = reference_thresholds(root)[router][args.task]
+        if reference is None and args.threshold is None and not args.recalibrate:
+            raise ValueError(f"No reference threshold for {router}/{args.task}; use --recalibrate or --threshold")
+        checkpoint = (args.checkpoint if args.checkpoint is not None
+                      else root.parent / "checkpoints" / entry["file"]).expanduser().resolve()
+        if not checkpoint.is_file():
+            raise ValueError(f"Checkpoint not found: {checkpoint}")
+        if sha(checkpoint) != entry["sha256"]:
+            raise ValueError(f"Checkpoint does not belong to --router {router}; its SHA256 differs from the registry")
+        plan.update(router_name=router, checkpoint_sha256=entry["sha256"],
+                    router_registry_sha256=sha(root.parent / "checkpoints/routers.json"),
+                    router_thresholds_sha256=sha(root / "configs/router_thresholds.json"))
+    else:
+        plan["checkpoint_sha256"] = None
     plan.update(tasks=[args.task], variants=[[policy, 42]],
                 code_snapshot=str(code), large_storage=str(study / "artifacts"),
                 random_probability=0.15, random_seeds=[42],
-                initial_thresholds={"r2r": config["threshold"], "hard_entropy": 1.0},
+                initial_thresholds={"r2r": reference if reference is not None else 0.5, "hard_entropy": 1.0},
                 calibration_jobs=[[args.task, policy]], baseline_jobs=[],
                 route_jobs=[[args.task, policy, 42, i] for i in range(plan["shards"])],
                 configuration_sha256=sha(root / "configs/tasks.json"), artifact_sha256={},
                 report_note="User-supplied benchmark inputs; ordered modulo-shard assignment.")
-    checkpoint = args.checkpoint.expanduser().resolve()
-    if policy == "r2r" and not checkpoint.is_file():
-        raise ValueError(f"Checkpoint not found: {checkpoint}")
-    plan["checkpoint_sha256"] = sha(checkpoint) if policy == "r2r" else None
     test_rows = rows(args.input_jsonl)
     if not test_rows:
         raise ValueError("Input JSONL is empty")
@@ -133,7 +177,8 @@ def prepare(args, root, manifest, config, code):
                            inference_execution=execution_for(plan),
                            input_sha256=sha(study / "input" / args.task / "calibration.jsonl"),
                            checkpoint_sha256=plan["checkpoint_sha256"], uses_gold=False,
-                           target=plan["target"], threshold=args.threshold if args.threshold is not None else config["threshold"],
+                           target=plan["target"], threshold=args.threshold if args.threshold is not None else reference,
+                           threshold_source="explicit" if args.threshold is not None else "registered_reference",
                            method="explicit_fixed_threshold", calibration_complete=False,
                            acceptance="fixed_reference_threshold_not_calibrated_on_this_input", questions=0)
         save(study / "calibration" / args.task / policy / "result.json", calibration)
@@ -141,15 +186,30 @@ def prepare(args, root, manifest, config, code):
     save(study / "plan.json", plan)
     print(json.dumps(dict(status="prepared", study=str(study), task=args.task,
                           policy=policy, questions=len(test_rows), shards=plan["shards"],
-                          calibration_required=policy == "hard_entropy" and args.threshold is None)))
+                          router=plan.get("router_name"),
+                          calibration_required=(policy == "hard_entropy" and args.threshold is None) or args.recalibrate)))
 
 
 def verified_plan(args, config):
     plan = read(args.study / "plan.json")
     if plan["tasks"] != [args.task] or plan["variants"] != [[args.policy, 42]]:
         raise ValueError("Task or policy differs from this study's frozen plan")
-    if plan["configuration_sha256"] != sha(args.assets.resolve() / "configs/tasks.json"):
+    if plan["configuration_sha256"] != sha(args.assets.expanduser().resolve() / "configs/tasks.json"):
         raise ValueError("Task configuration changed since prepare")
+    if args.policy == "r2r":
+        root = args.assets.expanduser().resolve()
+        router = plan["router_name"]
+        if args.router is not None and args.router != router:
+            raise ValueError("--router differs from the router recorded by prepare")
+        entry = router_registry(root)[router]
+        if plan["checkpoint_sha256"] != entry["sha256"]:
+            raise ValueError("Run checkpoint does not belong to its registered router")
+        if args.checkpoint is not None and sha(args.checkpoint.expanduser().resolve()) != entry["sha256"]:
+            raise ValueError("Checkpoint override does not belong to the router recorded by prepare")
+        if plan["router_registry_sha256"] != sha(root.parent / "checkpoints/routers.json"):
+            raise ValueError("Checkpoint registry changed since prepare")
+        if plan["router_thresholds_sha256"] != sha(root / "configs/router_thresholds.json"):
+            raise ValueError("Reference threshold configuration changed since prepare")
     for key in ("inference_execution", "inference_batch", "shards", "target"):
         if plan[key] != config[key]:
             raise ValueError(f"Execution configuration changed: {key}")
@@ -243,6 +303,7 @@ def report(args, plan):
         grades.append(receipt["grade"])
     count = len(records)
     result = dict(questions=count, policy=args.policy,
+                  router=plan.get("router_name"), checkpoint_sha256=plan["checkpoint_sha256"],
                   macro_llm_fraction=sum(r["llm_choices"] / r["num_tokens"] for r in records) / count,
                   micro_llm_fraction=sum(r["llm_choices"] for r in records) / sum(r["num_tokens"] for r in records),
                   mean_llm_choices=sum(r["llm_choices"] for r in records) / count,
@@ -279,7 +340,10 @@ def main(argv=None, default_policy="r2r"):
     parser.add_argument("--small", default=os.environ.get("CANARY_SMALL_MODEL"), help="Local Qwen3-0.6B directory")
     parser.add_argument("--large", default=os.environ.get("CANARY_LARGE_MODEL"), help="Local Qwen3-8B directory")
     parser.add_argument("--checkpoint", type=Path,
-                        default=Path(os.environ.get("CANARY_CHECKPOINT", str(HERE.parent / "checkpoints/stratos_standardized.pt"))))
+                        default=Path(os.environ["CANARY_CHECKPOINT"]) if os.environ.get("CANARY_CHECKPOINT") else None,
+                        help="Identical copy of the selected registered checkpoint; SHA256 must match")
+    parser.add_argument("--router", choices=ROUTERS,
+                        help="Router selection; prepare defaults to stratos_standardized, later stages use the run's selection")
     parser.add_argument("--policy", choices=("r2r", "random", "hard_entropy"), default=default_policy)
     parser.add_argument("--threshold", type=float, help="Explicit unverified fixed threshold, only for prepare")
     parser.add_argument("--recalibrate", action="store_true", help="Prepare without reusing the released router threshold")
@@ -293,12 +357,22 @@ def main(argv=None, default_policy="r2r"):
     root = args.assets.expanduser().resolve()
     manifest = verify_assets(root, args.task)
     if args.stage == "verify":
-        print(json.dumps(dict(status="verified", tasks=[args.task] if args.task else list(TASKS))))
+        if args.policy == "r2r":
+            router_registry(root)
+            reference_thresholds(root)
+        print(json.dumps(dict(status="verified", tasks=[args.task] if args.task else list(TASKS),
+                              routers=list(ROUTERS) if args.policy == "r2r" else [])))
         return
     if args.task is None or args.study is None:
         parser.error("--task and --study are required for this stage")
     if args.threshold is not None and (args.stage != "prepare" or args.policy == "random"):
         parser.error("--threshold applies only to prepare for r2r or hard_entropy")
+    if args.threshold is not None and not math.isfinite(args.threshold):
+        parser.error("--threshold must be finite")
+    if args.threshold is not None and args.recalibrate:
+        parser.error("Choose either --threshold or --recalibrate")
+    if args.policy != "r2r" and args.router is not None:
+        parser.error("--router applies only to the r2r policy; baselines do not load a router")
     args.study = args.study.expanduser().resolve()
     config = manifest["tasks"][args.task]
     code = load_code(root, config)

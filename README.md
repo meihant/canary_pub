@@ -2,23 +2,24 @@
 
 ### Token-level routing between Qwen3-0.6B and Qwen3-8B
 
-[Checkpoint](checkpoints/) · [Training](train/) · [HF Evaluation](hf_eval/) · [Baselines](baseline/)
+[Checkpoints](checkpoints/) · [Training](train/) · [HF Evaluation](hf_eval/) · [Baselines](baseline/)
 
 Canary uses a lightweight classifier to choose which language model generates
 the next token. Its three feature groups follow [R2R](https://github.com/thu-nics/R2R):
 the small model's last hidden representation, its top-100 logits, and the
-embedding of its greedy candidate token. The released checkpoint is the
-**Stratos standardized** router, trained on all eligible assistant-token states
-from Bespoke-Stratos-35k. Both base language models remain frozen.
+embedding of its greedy candidate token. Four compatible checkpoints are included:
+Stratos with and without input standardization, and a three-source corpus with
+and without input standardization. **Stratos standardized** is the default.
+Both base language models remain frozen.
 
-This private repository contains the router checkpoint, training and evaluation
+This private repository contains the router checkpoints, training and evaluation
 code, configuration, and installation instructions. Download base models and
 benchmark datasets separately using the corresponding upstream access process.
 
 ## Repository layout
 
 ```text
-canary/
+canary_pub/
 ├── checkpoints/     # Router weights and normalization statistics
 ├── train/           # Preparation, feature extraction, training, and search
 ├── hf_eval/         # Calibration, HF generation, and task-specific grading
@@ -37,8 +38,8 @@ PyTorch/Flash Attention versions, code-test isolation, NLTK resources, and the
 HarmBench judge requirements.
 
 ```bash
-git clone https://github.com/meihant/canary.git
-cd canary
+git clone https://github.com/meihant/canary_pub.git
+cd canary_pub
 python3.12 -m venv --copies .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -47,7 +48,7 @@ python tools/verify_release.py
 ```
 
 Place model downloads, feature caches, and generated outputs on a data volume.
-The repository includes the router checkpoint; base models are separate.
+The repository includes the router checkpoints; base models are separate.
 
 ```bash
 export CANARY_WORK=/path/to/large-storage/canary
@@ -66,6 +67,7 @@ estimating a new routing threshold.
 ```bash
 python hf_eval/evaluate.py prepare \
   --task math500 --study "$CANARY_WORK/runs/math500" \
+  --router stratos_standardized \
   --input-jsonl /path/to/math500_test.jsonl \
   --calibration-jsonl /path/to/math_calibration.jsonl
 
@@ -74,12 +76,16 @@ python hf_eval/evaluate.py grade --task math500 --study "$CANARY_WORK/runs/math5
 python hf_eval/evaluate.py report --task math500 --study "$CANARY_WORK/runs/math500"
 ```
 
-Task configuration includes the released router thresholds. The evaluation guide
+The selected router determines its checkpoint and task-specific threshold.
+Later commands infer the selected router from the prepared run. Two model/task
+pairs have no reference threshold: A and B on HarmBench. For those pairs, supply
+`--recalibrate` with independent calibration inputs, or an explicit `--threshold`.
+The evaluation guide
 explains fresh calibration, per-shard execution, and task-specific prerequisites.
 Thresholds need recalibration after changing the model pair, prompt template,
 decoding policy, or deployment distribution.
 
-## Router and checkpoint
+## Router and checkpoints
 
 The router input concatenates three feature groups:
 
@@ -87,7 +93,8 @@ The router input concatenates three feature groups:
 2. Top-100 logits, sorted by value: 100 values.
 3. Input embedding of the small model's greedy candidate: 1,024 values.
 
-The 2,148 values are standardized using training-only statistics. Each group is
+For standardized variants, the 2,148 values use training-only mean and standard
+deviation. The other variants use identity input normalization. Each group is
 projected to 256 dimensions. The concatenated projection passes through LayerNorm
 and an MLP with hidden widths 1,024 and 512. Its sigmoid estimates next-token
 disagreement:
@@ -102,17 +109,29 @@ threshold; otherwise, the small model supplies the next token. The decision
 uses small-model features without querying the large model merely to compare
 candidate tokens. Routing applies throughout the generated reasoning and answer.
 
-| Small model | Large model | Router |
-|---|---|---|
-| Qwen3-0.6B | Qwen3-8B | [Stratos standardized](checkpoints/stratos_standardized.pt) |
+All four checkpoints use Qwen3-0.6B and Qwen3-8B and retain the post-projection
+LayerNorm. Disabling input standardization does not remove that layer.
 
-The checkpoint includes standardization buffers. The normalization artifact is
-also supplied. Training-history metadata and machine-specific paths are excluded
-from the release; the trained tensors are preserved.
+| Variant | `--router` key | Checkpoint |
+|---|---|---|
+| Stratos, standardized | `stratos_standardized` | [Weights](checkpoints/stratos_standardized.pt) |
+| Stratos, without input standardization | `stratos_unstandardized` | [Weights](checkpoints/stratos_unstandardized.pt) |
+| A: three-source, standardized | `native_three_standardized` | [Weights](checkpoints/native_three_standardized.pt) |
+| B: three-source, without input standardization | `native_three_unstandardized` | [Weights](checkpoints/native_three_unstandardized.pt) |
+
+Stratos uses Bespoke-Stratos-35k. The three-source corpus also includes NVIDIA
+Open Reasoning Balanced 100k and ODA-Mixture-500k. Dataset identifiers are listed
+in [checkpoints/README.md](checkpoints/README.md).
+
+Each checkpoint includes its own input-normalization buffers. The separate
+`normalization.pt` is for Stratos standardized only; do not mix statistics across
+models or normalize inputs twice. Checkpoint registry hashes prevent an accidental
+model/threshold mismatch. Training-history metadata and machine-specific paths
+are excluded from the release; the trained tensors are preserved.
 
 ## Train your own router
 
-Follow [train/README.md](train/README.md) to:
+Follow the all-state Stratos recipe in [train/README.md](train/README.md) to:
 
 1. Download and format the reasoning corpus.
 2. Extract features and next-token disagreement labels from frozen models on

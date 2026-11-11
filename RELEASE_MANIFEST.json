@@ -1,6 +1,6 @@
 {
   "format": "canary-release-manifest-v1",
-  "scope": "Checkpoint, source code, runtime configuration, licenses, and English installation documentation.",
+  "scope": "Four router checkpoints, source code, runtime configuration, licenses, and English installation documentation.",
   "files": [
     {
       "path": ".gitignore",
@@ -14,8 +14,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "b606e8b90f5391d83154e11598782607b8a8c224664479251fd52b88145cde61",
-      "bytes": 7692
+      "sha256": "4f979fa6bd1c751c9a44da9ebba7e2858e834848fcc33bc0f118348d0ee92e39",
+      "bytes": 9100
     },
     {
       "path": "baseline/README.md",
@@ -34,8 +34,18 @@
     },
     {
       "path": "checkpoints/README.md",
-      "sha256": "584d3ad220ff7fda48960426ce10b17eef9d1e6635b7ebc9897077522e7e074d",
-      "bytes": 730
+      "sha256": "70064a2b41b83370219d0780e023423f2ea299564aef4a216ddc1ea25d77a6ba",
+      "bytes": 1802
+    },
+    {
+      "path": "checkpoints/native_three_standardized.pt",
+      "sha256": "14c47da7839c393fd883bec3f5cc44a5dbefabb9f8ab8d76e39b31a4a3fc52f8",
+      "bytes": 7482739
+    },
+    {
+      "path": "checkpoints/native_three_unstandardized.pt",
+      "sha256": "3890d3f5f7f44b69df6fa9fce965c841f74cb60a202c78c1b119a268da0736af",
+      "bytes": 7482739
     },
     {
       "path": "checkpoints/normalization.pt",
@@ -43,14 +53,24 @@
       "bytes": 19029
     },
     {
+      "path": "checkpoints/routers.json",
+      "sha256": "e40920b7ae8cf14d8f01ca09dd34526176d9a8090b1573d21676efb3a6bbc355",
+      "bytes": 1208
+    },
+    {
       "path": "checkpoints/stratos_standardized.pt",
       "sha256": "cdf9d5cbfba3dcf5910c3cb7d26852b28a4793fb7cbdd6d420c31476481fab1c",
       "bytes": 7483473
     },
     {
+      "path": "checkpoints/stratos_unstandardized.pt",
+      "sha256": "b803cd1dab9ec75f9bf242dc69ac5b0f48f068f776ae09ed60ee9c29bfb86567",
+      "bytes": 7482739
+    },
+    {
       "path": "hf_eval/README.md",
-      "sha256": "0e6c44bcba2a07cbd7e80138f5f861419257340c457bafecae5594d141d315cd",
-      "bytes": 7843
+      "sha256": "5cdaaa3cce08b39661e4caa2f41edd7d7d08ebd25aea9ddc9ea7017567d99ecb",
+      "bytes": 9370
     },
     {
       "path": "hf_eval/THIRD_PARTY.md",
@@ -688,14 +708,19 @@
       "bytes": 14543
     },
     {
+      "path": "hf_eval/configs/router_thresholds.json",
+      "sha256": "fb70d116e2939b29ebd85b2e5ab6622d8e72beab9be2f9982ad24962a5230199",
+      "bytes": 1870
+    },
+    {
       "path": "hf_eval/configs/tasks.json",
-      "sha256": "657820851cbc0cc314bfcdaa3c02ed2c83f6453a9765218495e23c7d90146b4b",
-      "bytes": 15534
+      "sha256": "e0d87d89015239fbebc82a56940312724826ff29c2ac85dc4b2e680255ec03b9",
+      "bytes": 15186
     },
     {
       "path": "hf_eval/evaluate.py",
-      "sha256": "c0c1bc73b5a8bc0920551ee52a187a7545116bcdff82136bd7ef615f4301c68a",
-      "bytes": 17656
+      "sha256": "7f525362240bc58138ee159ed621efbec894c14ef40ca188733496623819339f",
+      "bytes": 22248
     },
     {
       "path": "hf_eval/portable_harm.py",
@@ -714,8 +739,8 @@
     },
     {
       "path": "hf_eval/tests/test_portable.py",
-      "sha256": "09da0e57f323a7decd07a04a7a780bf8904a8c0dabe1c871e0c8ce5c460db90e",
-      "bytes": 4511
+      "sha256": "842cd5466aaf3b2f2ee9232f7c0a75cb4a3ead46ddded5d548ed265ba7fb2ce3",
+      "bytes": 8343
     },
     {
       "path": "hf_eval/third_party/evalplus/LICENSE",
@@ -1094,8 +1119,8 @@
     },
     {
       "path": "tools/verify_release.py",
-      "sha256": "a4258c45ac6cd1c7d687592da5261c776bb58eb359223a79120b57a779ba69eb",
-      "bytes": 3719
+      "sha256": "eeb66eb15c4895ff7159e8dc87fe656c81ae5e10ecada53a94dbe6554d889100",
+      "bytes": 4542
     },
     {
       "path": "train/README.md",
