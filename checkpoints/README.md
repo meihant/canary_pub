@@ -1,33 +1,44 @@
 # Runtime router weights
 
-The four router variants share the same architecture and feature contract:
+All checkpoints contain inference tensors and architecture fields only.
+Training records, evaluation results, logs, optimizer states, and machine paths are omitted.
 
-| File | Training source | Input standardization |
+| Router | Input standardization | Prediction target |
 | --- | --- | --- |
-| `stratos_standardized.pt` | Stratos | Training-fitted mean and standard deviation |
-| `stratos_unstandardized.pt` | Stratos | Identity: mean 0, standard deviation 1 |
-| `native_three_standardized.pt` | Three-source corpus | Training-fitted mean and standard deviation |
-| `native_three_unstandardized.pt` | Three-source corpus | Identity: mean 0, standard deviation 1 |
+| `stratos_standardized` | Training-fitted mean/std | `next_token_argmax_disagreement` |
+| `stratos_unstandardized` | Identity | `next_token_argmax_disagreement` |
+| `native_three_standardized` | Training-fitted mean/std | `next_token_argmax_disagreement` |
+| `native_three_unstandardized` | Identity | `next_token_argmax_disagreement` |
+| `stratos_512` | Training-fitted mean/std | `next_token_argmax_disagreement` |
+| `stratos_512_wide` | Training-fitted mean/std | `next_token_argmax_disagreement` |
+| `stratos_entropy` | Training-fitted mean/std | `next_token_argmax_disagreement` |
+| `qa10_epoch10` | Training-fitted mean/std | `next_token_argmax_disagreement` |
+| `native_three_official_finetuned` | Training-fitted mean/std | `official_r2r_semantic_divergence` |
+| `stratos_margin` | Training-fitted mean/std | `relative_teacher_probability_margin` |
+| `stratos_margin_official_finetuned` | Training-fitted mean/std | `official_r2r_semantic_divergence` |
+| `stratos_margin_upsampling_natural_step1000` | Training-fitted mean/std | `relative_teacher_probability_margin` |
+| `stratos_margin_upsampling_positive25_step100` | Training-fitted mean/std | `relative_teacher_probability_margin` |
+| `stratos_margin_upsampling_positive40_step100` | Training-fitted mean/std | `relative_teacher_probability_margin` |
 
-Stratos refers to `bespokelabs/Bespoke-Stratos-35k`. The three-source corpus
-combines that source with `bhheo/nvidia_open_reasoning_balanced_100k` and
-`OpenDataArena/ODA-Mixture-500k`. No source data is included here.
+Stratos uses `bespokelabs/Bespoke-Stratos-35k`. The three-source corpus also
+uses `bhheo/nvidia_open_reasoning_balanced_100k` and `OpenDataArena/ODA-Mixture-500k`.
+Official fine-tuning variants use the public R2R router training labels.
 
-All variants retain the post-projection LayerNorm. Disabling input
-standardization does not remove that layer. Each checkpoint contains its
-architecture, parameters, and mean/std buffers. Load it with
-`comb_jellies.r2r_disagreement_head.load` from `train/code` or the evaluation code.
-The loaded model returns a logit; apply sigmoid to obtain the disagreement score.
+The relative teacher margin is `1 - p_L(s) / p_L(argmax_L)`, where `s` is the small
+model's greedy candidate. Its sigmoid predicts that continuous target. Official
+fine-tuning changes the supervision to semantic-divergence labels; the remaining
+classifiers predict raw next-token argmax disagreement. These targets differ.
 
-`normalization.pt` contains the mean and standard-deviation tensors from
-`stratos_standardized.pt` only. Each router already applies its own buffers
-internally; do not standardize inputs a second time or substitute another
-variant's normalization tensors.
+The 512 variants use sampled training states; other Stratos variants use all eligible
+states. The wide variant uses hidden widths 2048 and 1024. The entropy variant adds
+raw full-vocabulary entropy in nats as a fourth input feature. Architecture and feature
+contracts are embedded in each checkpoint; do not interchange their input layouts.
 
-`routers.json` records each variant's name, checkpoint filename, input
-standardization flag, feature version, and SHA256. Filenames in that registry
-are relative to this directory.
+Load with `comb_jellies.r2r_disagreement_head.load` from `train/code`. The model returns
+a logit; apply sigmoid for its score. Each router applies its own mean/std internally.
+Do not standardize the input a second time. `normalization.pt` belongs only to the
+default Stratos standardized router.
 
-These files contain runtime tensors and architecture fields only. Experiment
-metadata and machine-specific paths have been removed without changing tensor
-values. The repository release manifest records the published file hashes.
+`routers.json` records file hashes and runtime configuration. Newly added checkpoints
+have no inherited deployment threshold: use independent calibration or an explicit
+threshold with the evaluation entry point. No test metrics are distributed here.

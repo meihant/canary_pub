@@ -14,8 +14,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 TASKS = ("math500", "aime2026", "gsm8k", "livecodebench", "humanevalplus",
          "gpqa", "mmlu_pro", "bbh", "ifeval", "harmbench")
-ROUTERS = ("stratos_standardized", "stratos_unstandardized",
-           "native_three_standardized", "native_three_unstandardized")
+ROUTERS = tuple(entry["name"] for entry in json.loads(
+    (HERE.parent / "checkpoints/routers.json").read_text())["routers"])
 DEFAULT_ROUTER = "stratos_standardized"
 
 
@@ -59,7 +59,7 @@ def router_registry(root):
     entries = read(root.parent / "checkpoints/routers.json")["routers"]
     registry = {entry["name"]: entry for entry in entries}
     if len(entries) != len(registry) or set(registry) != set(ROUTERS):
-        raise ValueError("Checkpoint registry must contain exactly the four supported routers")
+        raise ValueError("Checkpoint registry must contain the registered routers without duplicates")
     for name, entry in registry.items():
         if Path(entry["file"]).name != entry["file"]:
             raise ValueError(f"Checkpoint registry path is not a filename: {name}")

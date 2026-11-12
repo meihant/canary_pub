@@ -27,6 +27,177 @@
       "standardization": false,
       "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
       "sha256": "3890d3f5f7f44b69df6fa9fce965c841f74cb60a202c78c1b119a268da0736af"
+    },
+    {
+      "name": "stratos_512",
+      "file": "stratos_512.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "75c63f7240bceffaea254387edb2b94384f6ecdf58f1c44766f798cb80c4ba30",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "next_token_argmax_disagreement"
+    },
+    {
+      "name": "stratos_512_wide",
+      "file": "stratos_512_wide.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "6c4948225fef4524491d99afae777f412f666ddfd14cb1db951b2d1a0083fb3f",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          2048,
+          1024
+        ]
+      },
+      "output_target": "next_token_argmax_disagreement"
+    },
+    {
+      "name": "stratos_entropy",
+      "file": "stratos_entropy.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_full_entropy_v1",
+      "sha256": "d70f4c86b39c7156f562175c6a680347ed9a001909450a0fda72464ab55978ac",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ],
+        "include_entropy": true
+      },
+      "output_target": "next_token_argmax_disagreement"
+    },
+    {
+      "name": "qa10_epoch10",
+      "file": "qa10_epoch10.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "d7dbcf8c6dcc8f17bb7c4daa58ee1304e84f398f8e196a2bd004f4b14f1a2174",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "next_token_argmax_disagreement"
+    },
+    {
+      "name": "native_three_official_finetuned",
+      "file": "native_three_official_finetuned.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "592f8604fffcc3cd0d5aefc6ec54d6b6b4a97a6f86cb5292fe7e17ba8dffb7eb",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "official_r2r_semantic_divergence"
+    },
+    {
+      "name": "stratos_margin",
+      "file": "stratos_margin.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "20e3225c1e512c47c61d575e7bcb20493f09686f10e8aee0ff2e6169a0eb854f",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "relative_teacher_probability_margin"
+    },
+    {
+      "name": "stratos_margin_official_finetuned",
+      "file": "stratos_margin_official_finetuned.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "01537060a79f140b74969992cb3ed03f3cc768027d363f7c9c7065ef2c88613d",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "official_r2r_semantic_divergence"
+    },
+    {
+      "name": "stratos_margin_upsampling_natural_step1000",
+      "file": "stratos_margin_upsampling_natural_step1000.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "97c83172cfab800b0bb0e1b15ff21f75e139b8647bd7228bc2d99c9fdf07ede1",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "relative_teacher_probability_margin"
+    },
+    {
+      "name": "stratos_margin_upsampling_positive25_step100",
+      "file": "stratos_margin_upsampling_positive25_step100.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "91658a241abc1c1177fa6d0141c30bc2e82104ae80b9350d32106d28d657dd5f",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "relative_teacher_probability_margin"
+    },
+    {
+      "name": "stratos_margin_upsampling_positive40_step100",
+      "file": "stratos_margin_upsampling_positive40_step100.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "1aead0d1e9abb005ef99f3645849a61ea95756793ed0e38924a3b0d39d0a36f4",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "relative_teacher_probability_margin"
     }
   ]
 }

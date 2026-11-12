@@ -112,14 +112,15 @@ class PortableTests(unittest.TestCase):
         assets, checkpoints = self.router_fixture()
         thresholds = evaluate.reference_thresholds(assets)
         for router in evaluate.ROUTERS:
-            self.invoke(self.router_arguments(assets, "math500", router) + ["--router", router])
+            extra = [] if thresholds[router]["math500"] is not None else ["--threshold", "0.5"]
+            self.invoke(self.router_arguments(assets, "math500", router) + ["--router", router] + extra)
             study = self.work / router
             plan = evaluate.read(study / "plan.json")
             cal = evaluate.read(study / "calibration/math500/r2r/result.json")
             self.assertEqual(plan["router_name"], router)
             self.assertEqual(plan["checkpoint_sha256"], evaluate.sha(checkpoints / (router + ".pt")))
-            self.assertEqual(cal["threshold"], thresholds[router]["math500"])
-            self.assertEqual(cal["threshold_source"], "registered_reference")
+            self.assertEqual(cal["threshold"], thresholds[router]["math500"] if not extra else 0.5)
+            self.assertEqual(cal["threshold_source"], "registered_reference" if not extra else "explicit")
         arguments = self.router_arguments(assets, "math500", "wrong-checkpoint")
         with self.assertRaisesRegex(ValueError, "does not belong"):
             self.invoke(arguments + ["--router", "stratos_standardized", "--threshold", "0.5",

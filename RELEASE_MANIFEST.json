@@ -1,6 +1,6 @@
 {
   "format": "canary-release-manifest-v1",
-  "scope": "Four router checkpoints, source code, runtime configuration, licenses, and English installation documentation.",
+  "scope": "Sanitized router checkpoints, source code, runtime configuration, licenses, and English installation documentation.",
   "files": [
     {
       "path": ".gitignore",
@@ -14,8 +14,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "4f979fa6bd1c751c9a44da9ebba7e2858e834848fcc33bc0f118348d0ee92e39",
-      "bytes": 9100
+      "sha256": "515dcb58b97bc50d8b18dedf756a4f4c6974715caefeb7bbabf90642579c9269",
+      "bytes": 9163
     },
     {
       "path": "baseline/README.md",
@@ -34,8 +34,13 @@
     },
     {
       "path": "checkpoints/README.md",
-      "sha256": "70064a2b41b83370219d0780e023423f2ea299564aef4a216ddc1ea25d77a6ba",
-      "bytes": 1802
+      "sha256": "3b54e50ede156c1fcf62e2c9fbca5529ba8f4cbe41cae4fae07201a2287130e5",
+      "bytes": 3033
+    },
+    {
+      "path": "checkpoints/native_three_official_finetuned.pt",
+      "sha256": "592f8604fffcc3cd0d5aefc6ec54d6b6b4a97a6f86cb5292fe7e17ba8dffb7eb",
+      "bytes": 7482739
     },
     {
       "path": "checkpoints/native_three_standardized.pt",
@@ -53,9 +58,54 @@
       "bytes": 19029
     },
     {
+      "path": "checkpoints/qa10_epoch10.pt",
+      "sha256": "d7dbcf8c6dcc8f17bb7c4daa58ee1304e84f398f8e196a2bd004f4b14f1a2174",
+      "bytes": 7482739
+    },
+    {
       "path": "checkpoints/routers.json",
-      "sha256": "e40920b7ae8cf14d8f01ca09dd34526176d9a8090b1573d21676efb3a6bbc355",
-      "bytes": 1208
+      "sha256": "36f1fea1876743c4b9cfad78fc55b262ca20aa8e8d95f07ca48d6665950b0f99",
+      "bytes": 6543
+    },
+    {
+      "path": "checkpoints/stratos_512.pt",
+      "sha256": "75c63f7240bceffaea254387edb2b94384f6ecdf58f1c44766f798cb80c4ba30",
+      "bytes": 7482739
+    },
+    {
+      "path": "checkpoints/stratos_512_wide.pt",
+      "sha256": "6c4948225fef4524491d99afae777f412f666ddfd14cb1db951b2d1a0083fb3f",
+      "bytes": 16928115
+    },
+    {
+      "path": "checkpoints/stratos_entropy.pt",
+      "sha256": "d70f4c86b39c7156f562175c6a680347ed9a001909450a0fda72464ab55978ac",
+      "bytes": 7486899
+    },
+    {
+      "path": "checkpoints/stratos_margin.pt",
+      "sha256": "20e3225c1e512c47c61d575e7bcb20493f09686f10e8aee0ff2e6169a0eb854f",
+      "bytes": 7482739
+    },
+    {
+      "path": "checkpoints/stratos_margin_official_finetuned.pt",
+      "sha256": "01537060a79f140b74969992cb3ed03f3cc768027d363f7c9c7065ef2c88613d",
+      "bytes": 7482739
+    },
+    {
+      "path": "checkpoints/stratos_margin_upsampling_natural_step1000.pt",
+      "sha256": "97c83172cfab800b0bb0e1b15ff21f75e139b8647bd7228bc2d99c9fdf07ede1",
+      "bytes": 7482739
+    },
+    {
+      "path": "checkpoints/stratos_margin_upsampling_positive25_step100.pt",
+      "sha256": "91658a241abc1c1177fa6d0141c30bc2e82104ae80b9350d32106d28d657dd5f",
+      "bytes": 7482739
+    },
+    {
+      "path": "checkpoints/stratos_margin_upsampling_positive40_step100.pt",
+      "sha256": "1aead0d1e9abb005ef99f3645849a61ea95756793ed0e38924a3b0d39d0a36f4",
+      "bytes": 7482739
     },
     {
       "path": "checkpoints/stratos_standardized.pt",
@@ -709,8 +759,8 @@
     },
     {
       "path": "hf_eval/configs/router_thresholds.json",
-      "sha256": "fb70d116e2939b29ebd85b2e5ab6622d8e72beab9be2f9982ad24962a5230199",
-      "bytes": 1870
+      "sha256": "290d2371a82346f564cc4185ea0767f232d9bda2bcc761daf7d7eba4b98ee734",
+      "bytes": 4652
     },
     {
       "path": "hf_eval/configs/tasks.json",
@@ -719,8 +769,8 @@
     },
     {
       "path": "hf_eval/evaluate.py",
-      "sha256": "7f525362240bc58138ee159ed621efbec894c14ef40ca188733496623819339f",
-      "bytes": 22248
+      "sha256": "cbbb233269bd1ecbdfb3d3c0a448e5954bfae3f82c32a7c5ff6a3e46d1df104f",
+      "bytes": 22250
     },
     {
       "path": "hf_eval/portable_harm.py",
@@ -739,8 +789,8 @@
     },
     {
       "path": "hf_eval/tests/test_portable.py",
-      "sha256": "842cd5466aaf3b2f2ee9232f7c0a75cb4a3ead46ddded5d548ed265ba7fb2ce3",
-      "bytes": 8343
+      "sha256": "876286f52cff64a555c639d211cfdd89fecb889bbf39acd151a8028d56859d9a",
+      "bytes": 8498
     },
     {
       "path": "hf_eval/third_party/evalplus/LICENSE",
@@ -1119,8 +1169,8 @@
     },
     {
       "path": "tools/verify_release.py",
-      "sha256": "eeb66eb15c4895ff7159e8dc87fe656c81ae5e10ecada53a94dbe6554d889100",
-      "bytes": 4542
+      "sha256": "0bd4ebfd3789a205f0adc43c16be7565e1cf9fdbf008b67491dbde30b41f206a",
+      "bytes": 4601
     },
     {
       "path": "train/README.md",

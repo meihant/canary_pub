@@ -7,9 +7,10 @@
 Canary uses a lightweight classifier to choose which language model generates
 the next token. Its three feature groups follow [R2R](https://github.com/thu-nics/R2R):
 the small model's last hidden representation, its top-100 logits, and the
-embedding of its greedy candidate token. Four compatible checkpoints are included:
-Stratos with and without input standardization, and a three-source corpus with
-and without input standardization. **Stratos standardized** is the default.
+embedding of its greedy candidate token. The checkpoint registry includes
+Stratos and three-source variants, sampled-state and wider-head variants,
+an additional entropy feature, relative-margin supervision, and official R2R
+training-label fine-tuning. **Stratos standardized** is the default.
 Both base language models remain frozen.
 
 This private repository contains the router checkpoints, training and evaluation
@@ -77,8 +78,8 @@ python hf_eval/evaluate.py report --task math500 --study "$CANARY_WORK/runs/math
 ```
 
 The selected router determines its checkpoint and task-specific threshold.
-Later commands infer the selected router from the prepared run. Two model/task
-pairs have no reference threshold: A and B on HarmBench. For those pairs, supply
+Later commands infer the selected router from the prepared run. Added variants
+and some original model/task pairs have no reference threshold. For those pairs, supply
 `--recalibrate` with independent calibration inputs, or an explicit `--threshold`.
 The evaluation guide
 explains fresh calibration, per-shard execution, and task-specific prerequisites.

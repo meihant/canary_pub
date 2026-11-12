@@ -43,8 +43,9 @@ def main():
         routers = json.loads(registry.read_text())["routers"]
         expected_names = {"stratos_standardized", "stratos_unstandardized",
                           "native_three_standardized", "native_three_unstandardized"}
-        if {item["name"] for item in routers} != expected_names or len(routers) != 4:
-            errors.append("Checkpoint registry must contain exactly four router variants")
+        names = {item["name"] for item in routers}
+        if not expected_names.issubset(names) or len(names) != len(routers):
+            errors.append("Checkpoint registry must include the original variants without duplicate names")
         for item in routers:
             path = registry.parent / item["file"]
             if Path(item["file"]).name != item["file"] or not path.is_file() or sha256(path) != item["sha256"]:
