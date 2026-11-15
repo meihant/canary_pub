@@ -1,0 +1,34 @@
+{
+  "phase": "small",
+  "total": 35028,
+  "counts": {
+    "correct": 8186,
+    "incorrect": 3001,
+    "unknown": 23841
+  },
+  "reasons": {
+    "no_reliable_supported_reference_match": 21389,
+    "generation_not_finished": 1939,
+    "scalar_parse_failed": 71,
+    "exact_scalar_equivalence": 11187,
+    "no_single_final_box": 434,
+    "missing_thinking_end": 1,
+    "conflicting_reference_evidence": 5,
+    "math_verifier_timeout": 2
+  },
+  "domains": {
+    "unknown:unknown": 22742,
+    "math:unknown": 1099,
+    "math:incorrect": 3001,
+    "math:correct": 8186
+  },
+  "retained": 3001,
+  "accuracy_over_verifiable": 0.7317422007687494,
+  "source_revision": "e25709a08e900b2b346eb67387d4c55ef64f16fb",
+  "full_population_accuracy_available": false,
+  "reference_coverage": {
+    "no_reliable_supported_reference_match": 22737,
+    "math": 12286,
+    "conflicting_reference_evidence": 5
+  }
+}
