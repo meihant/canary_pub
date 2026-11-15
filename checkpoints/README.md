@@ -19,6 +19,8 @@ Training records, evaluation results, logs, optimizer states, and machine paths 
 | `stratos_margin_upsampling_natural_step1000` | Training-fitted mean/std | `relative_teacher_probability_margin` |
 | `stratos_margin_upsampling_positive25_step100` | Training-fitted mean/std | `relative_teacher_probability_margin` |
 | `stratos_margin_upsampling_positive40_step100` | Training-fitted mean/std | `relative_teacher_probability_margin` |
+| `native_three_margin` | Training-fitted mean/std | `relative_teacher_probability_margin` |
+| `native_three_margin_official_finetuned` | Training-fitted mean/std | `official_r2r_semantic_divergence` |
 
 Stratos uses `bespokelabs/Bespoke-Stratos-35k`. The three-source corpus also
 uses `bhheo/nvidia_open_reasoning_balanced_100k` and `OpenDataArena/ODA-Mixture-500k`.

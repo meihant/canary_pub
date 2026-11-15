@@ -198,6 +198,40 @@
         ]
       },
       "output_target": "relative_teacher_probability_margin"
+    },
+    {
+      "name": "native_three_margin",
+      "file": "native_three_margin.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "919ec67e7b69f34d6b358b1b2cd0ce8e887892dffa73ea4631f0141ead5844cb",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "relative_teacher_probability_margin"
+    },
+    {
+      "name": "native_three_margin_official_finetuned",
+      "file": "native_three_margin_official_finetuned.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "ee26d9ee504c60bb81e2388c15b8b5bacb2c3c894786ab1f9dd07e58fdf045e3",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "official_r2r_semantic_divergence"
     }
   ]
 }
