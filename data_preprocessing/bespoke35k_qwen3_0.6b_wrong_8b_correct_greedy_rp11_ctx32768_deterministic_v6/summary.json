@@ -1,0 +1,65 @@
+{
+  "phase": "large",
+  "total": 8093,
+  "counts": {
+    "correct": 5892,
+    "incorrect": 1172,
+    "unknown": 1029
+  },
+  "reasons": {
+    "explicit_final_choice_comparison": 728,
+    "choice_answer_ambiguous": 201,
+    "exact_scalar_equivalence": 2465,
+    "symbolic_equivalence": 1343,
+    "no_single_final_box": 478,
+    "no_unambiguous_single_final_answer": 36,
+    "generation_not_finished": 208,
+    "decisive_symbolic_inequality": 259,
+    "proof_or_explanation_no_judge": 19,
+    "all_supplied_tests_passed": 1551,
+    "test_output_mismatch": 659,
+    "unclassified_nonzero_exit": 24,
+    "no_single_python_code_block": 38,
+    "candidate_exception_ZeroDivisionError": 1,
+    "candidate_exception_ValueError": 10,
+    "dependency_or_environment_error": 1,
+    "candidate_exception_OverflowError": 3,
+    "memory_or_recursion_limit": 11,
+    "scalar_parse_failed": 3,
+    "candidate_exception_IndexError": 38,
+    "equivalence_not_established": 7,
+    "candidate_exception_KeyError": 4,
+    "candidate_exception_NameError": 1,
+    "property_checker_failed": 2,
+    "multipart_alignment_no_judge": 2,
+    "rule_timeout_or_error": 1
+  },
+  "domains": {
+    "unknown:correct": 1998,
+    "unknown:unknown": 312,
+    "math:correct": 2343,
+    "math:unknown": 541,
+    "unknown:incorrect": 332,
+    "math:incorrect": 122,
+    "code:correct": 1551,
+    "code:incorrect": 718,
+    "code:unknown": 176
+  },
+  "retained": 5892,
+  "accuracy_over_verifiable": 0.834088335220838,
+  "source_revision": "e25709a08e900b2b346eb67387d4c55ef64f16fb",
+  "full_population_accuracy_available": false,
+  "reference_coverage": {
+    "matched_reference_counts": {
+      "no_reliable_supported_reference_match": 22737,
+      "math": 12286,
+      "conflicting_reference_evidence": 5
+    },
+    "source_test_coverage": {
+      "total_code": 5395,
+      "stdio_test_ready": 3802,
+      "pilot_adapters": "function/property adapters v5; prompt-bound",
+      "policy": "source tests only; unresolved adapters stay unknown"
+    }
+  }
+}
