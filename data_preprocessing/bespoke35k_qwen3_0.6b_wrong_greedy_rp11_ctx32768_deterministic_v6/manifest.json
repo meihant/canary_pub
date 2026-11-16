@@ -1,0 +1,27 @@
+{
+  "phase": "small",
+  "retained": 8093,
+  "source_manifest_sha256": "d2fc22832d1d49f32f1c3c8c4e65c4ee0beb8eb7c7a015a63c1d03aa70f86004",
+  "files": {
+    "README.md": {
+      "bytes": 670,
+      "sha256": "637a136a0e6e134521a5bd14351da60cf01a0098c102911ce068d7d5144a9d25",
+      "git_blob_sha1": "800503027821a2dae0adbd01359511d2fe0237f8"
+    },
+    "config.json": {
+      "bytes": 1564,
+      "sha256": "7db7e5b5b53e614bd0cf1957a41ffe888f6140515fd54bbbfc6ac790029bafe5",
+      "git_blob_sha1": "0e67508513d9a9b0fa8ff1f89da72cc4f3bbe1f9"
+    },
+    "index.jsonl": {
+      "bytes": 2577975,
+      "sha256": "22d917269a5c47f4e1e828d9e7c4e3598b30d73d913273c5a7fe5b9ee000438c",
+      "git_blob_sha1": "f32d5d7f887d27c87130d4c2e1d34e1cc017ff91"
+    },
+    "summary.json": {
+      "bytes": 3553,
+      "sha256": "db917200118563af8e2f898bce2c714e0a52831b1c9c2adab7fb63ed8e651564",
+      "git_blob_sha1": "a7d3ecd29fc2be639c5ecf0fa3d75e0959174089"
+    }
+  }
+}

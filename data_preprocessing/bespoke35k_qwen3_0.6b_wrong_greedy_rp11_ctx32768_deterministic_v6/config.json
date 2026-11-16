@@ -1,0 +1,49 @@
+{
+  "source": {
+    "repo": "bespokelabs/Bespoke-Stratos-35k",
+    "revision": "e25709a08e900b2b346eb67387d4c55ef64f16fb",
+    "split": "train"
+  },
+  "models": {
+    "small": "Qwen/Qwen3-0.6B",
+    "large": "Qwen/Qwen3-8B"
+  },
+  "decoder": {
+    "thinking": true,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "repetition_penalty": 1.1,
+    "repetition_penalty_scope": "generated_tokens_only",
+    "context_window": 32768,
+    "max_new_tokens": null,
+    "seed": 42,
+    "prompt": "original user prompt; omit source format-only system; Qwen thinking template"
+  },
+  "references": [
+    {
+      "repo": "BAAI/TACO",
+      "revision": "d593ed0a2becbbc952230bb89be09189bf1056dc"
+    },
+    {
+      "repo": "codeparrot/apps",
+      "revision": "21e74ddf8de1a21436da12e3e653065c5213e9d1"
+    },
+    {
+      "repo": "bespokelabs/Bespoke-Stratos-35k",
+      "revision": "e25709a08e900b2b346eb67387d4c55ef64f16fb"
+    },
+    {
+      "repo": "open-thoughts/OpenThoughts-114k",
+      "revision": "bd093c3994fd54d2390985b66988ddf282a55eb6"
+    },
+    {
+      "repo": "project-numina/NuminaMath-1.5",
+      "revision": "1b05109f9e5c1ad06c0663519502416c30b300f8"
+    }
+  ],
+  "grading": "deterministic-v6: matched scalar or source teacher answer comparison; source tests and audited adapters; exact answer-bound witnesses; no LLM judge; unsupported cases unknown",
+  "row_index": "zero-based within source_file",
+  "question_sha256": "SHA256 of original user prompt encoded as UTF-8",
+  "full_outputs": "retained locally; not included in this repository"
+}
