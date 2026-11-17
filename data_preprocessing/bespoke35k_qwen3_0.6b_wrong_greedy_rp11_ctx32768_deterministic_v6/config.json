@@ -45,5 +45,6 @@
   "grading": "deterministic-v6: matched scalar or source teacher answer comparison; source tests and audited adapters; exact answer-bound witnesses; no LLM judge; unsupported cases unknown",
   "row_index": "zero-based within source_file",
   "question_sha256": "SHA256 of original user prompt encoded as UTF-8",
-  "full_outputs": "retained locally; not included in this repository"
+  "full_outputs": "Included in responses/*.jsonl.gz: exact original output including thinking, token IDs, generation metadata and grading evidence.",
+  "responses_schema_version": 1
 }

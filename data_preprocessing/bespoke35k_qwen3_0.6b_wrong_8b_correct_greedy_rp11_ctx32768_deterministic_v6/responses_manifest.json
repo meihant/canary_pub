@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "phase": "large",
+  "rows": 5892,
+  "index_sha256": "0208d89edc298df1df39a472a60fef52ffd7c1b0b0f33712f3ff650478c7e594",
+  "original_source_manifest_sha256": "917346c59dc34f41643f94dcbcad3f1b42d0800a5557a2e9c5d3a17aafb00f43",
+  "includes_full_thinking": true,
+  "includes_token_ids": true,
+  "includes_slm": true,
+  "includes_llm": true,
+  "shards": [
+    {
+      "path": "responses/part-000.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-00160",
+      "last_id": "stratos-16161",
+      "bytes": 7208462,
+      "sha256": "ad577686d3bc37d2524abecf6201cf92c5ae235887617f44b65a20c60f3c801a",
+      "git_blob_sha1": "a414b00fd0bd230a9b6e3a08bfd294677350b691"
+    },
+    {
+      "path": "responses/part-001.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-16257",
+      "last_id": "stratos-29890",
+      "bytes": 7773695,
+      "sha256": "109907d2532def8da4bd30a8a2a8e893d3d51f1ab4159bc675064048e578028d",
+      "git_blob_sha1": "df1937a7ed2aa47567d262f6329d2a0a2aea3973"
+    },
+    {
+      "path": "responses/part-002.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-29922",
+      "last_id": "stratos-07300",
+      "bytes": 7335094,
+      "sha256": "24a811a5670e5ac52226019a9646e08cba68d7407d61790282abd74d4423b91d",
+      "git_blob_sha1": "2a34afaaa57aebf4817949cbc28b4b22a8973e3a"
+    },
+    {
+      "path": "responses/part-003.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-07332",
+      "last_id": "stratos-25605",
+      "bytes": 7022990,
+      "sha256": "2164afc9e562ea60622c1942744272ee1e940cef9d5d1a27f9a1227bb869231c",
+      "git_blob_sha1": "efa4d7e88562b97b0dc8a589009d9c8406e4e7b9"
+    },
+    {
+      "path": "responses/part-004.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-25637",
+      "last_id": "stratos-00711",
+      "bytes": 6985993,
+      "sha256": "1b4d46e7de18889a4f1e955af5661566071a6ec7f2ed12e8018c66f88f325c36",
+      "git_blob_sha1": "59af5c67dbf8f13bca253c7a6349d5080ccae5cb"
+    },
+    {
+      "path": "responses/part-005.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-00743",
+      "last_id": "stratos-14568",
+      "bytes": 6909543,
+      "sha256": "a2ed6e1c1c536260ee9f042bc7b3251ea055cdd893a63a661d013c9b50c4b014",
+      "git_blob_sha1": "e2833ffb1ee6ecdc0e362e8cbc6d1b88b55a028b"
+    },
+    {
+      "path": "responses/part-006.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-14792",
+      "last_id": "stratos-28489",
+      "bytes": 7176379,
+      "sha256": "e06aa14a340c8edf74d2c316cc75d9a7b7c76b3c0a2c890059a41511e3b02151",
+      "git_blob_sha1": "cd39273225d1a5c108d226e378e22924c79a7a37"
+    },
+    {
+      "path": "responses/part-007.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-28809",
+      "last_id": "stratos-03883",
+      "bytes": 7131422,
+      "sha256": "5fa735b1e7a6c3600ba2d22396b5c95712196ee66afd8528fe15b2c46e9a8b05",
+      "git_blob_sha1": "89f9eb704c2736f6028d37852027fc488bc98cf3"
+    },
+    {
+      "path": "responses/part-008.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-03979",
+      "last_id": "stratos-16748",
+      "bytes": 7046139,
+      "sha256": "54b87d2540c585b3f5278305b1ae728cba72e2f7cbbe4d037120f5086479beed",
+      "git_blob_sha1": "f0ad20188fa79aa9553e3ba98524d9e0a5fd0f74"
+    },
+    {
+      "path": "responses/part-009.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-17196",
+      "last_id": "stratos-27149",
+      "bytes": 7400031,
+      "sha256": "2a58d231619032d0a1507861f912b26fa4750fcee64aeb0690320fe719916a19",
+      "git_blob_sha1": "55fe9eff97852ece4f5513f374feab445da4f030"
+    },
+    {
+      "path": "responses/part-010.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-27437",
+      "last_id": "stratos-05711",
+      "bytes": 7115611,
+      "sha256": "4532b0e77ebc77201a73e3463324de971baac899292ec65b278b03d60e3dbb83",
+      "git_blob_sha1": "284b17047b050852369d1e065226916ee56f829f"
+    },
+    {
+      "path": "responses/part-011.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-05871",
+      "last_id": "stratos-16464",
+      "bytes": 7169019,
+      "sha256": "087979f1ceba6a0d7fbbfb5119c9d428d4fe1ffb31f581acad8bccd6e32dd562",
+      "git_blob_sha1": "b35b0c402f0186013ceba6a68bc8e9581f1b85ae"
+    },
+    {
+      "path": "responses/part-012.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-16752",
+      "last_id": "stratos-32305",
+      "bytes": 7029395,
+      "sha256": "c407dc00c9065d0f2ce0067e419c79dead776b87a0a651ebae4aad4ae0d226da",
+      "git_blob_sha1": "1e853e970f719ed484ffa3e59c6191a8984e2e32"
+    },
+    {
+      "path": "responses/part-013.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-32337",
+      "last_id": "stratos-09459",
+      "bytes": 7223461,
+      "sha256": "f41e0412593f70c85b019d419464611799882698d3fcef65effad02fc27df109",
+      "git_blob_sha1": "a7feb9606fe7b3c73ac951cec0595f087f90250f"
+    },
+    {
+      "path": "responses/part-014.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-09555",
+      "last_id": "stratos-23828",
+      "bytes": 6862288,
+      "sha256": "bc361c0285d1594f4efd7cd0768e3d4413633202872d8c7ac2b0ef7444dfe9b5",
+      "git_blob_sha1": "ad31243174b990ded8cf1b5780c71d3053a726cc"
+    },
+    {
+      "path": "responses/part-015.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-24084",
+      "last_id": "stratos-00758",
+      "bytes": 7288307,
+      "sha256": "45a921a670a0c5d5ce11340be5d0f37f2f5e11550c52a1268dce5c0244ff7186",
+      "git_blob_sha1": "13d2595592ef6793f860685c04172e4821afc77d"
+    },
+    {
+      "path": "responses/part-016.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-00854",
+      "last_id": "stratos-11959",
+      "bytes": 7294395,
+      "sha256": "028b5954f72b974e96c58dbb72db770a9bba87acb9811d72fb408068854e81e3",
+      "git_blob_sha1": "528dadc3c82e96daed265471010a3880c242a894"
+    },
+    {
+      "path": "responses/part-017.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-12407",
+      "last_id": "stratos-22648",
+      "bytes": 7397054,
+      "sha256": "6a0e022909ad0eebd786c6ac506f83b2435582c1ef5983505cae80f9031420b0",
+      "git_blob_sha1": "4b7da80a0b38f3ccc68e2e60c318d6568838148b"
+    },
+    {
+      "path": "responses/part-018.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-22808",
+      "last_id": "stratos-32985",
+      "bytes": 7074498,
+      "sha256": "d65b3a427c7ccfe8278e03bebf5b2526169b52ee4264e42b1139599cbdef537e",
+      "git_blob_sha1": "35630b41cc75da38c62f5955957d850b4cefc9b4"
+    },
+    {
+      "path": "responses/part-019.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-33081",
+      "last_id": "stratos-10171",
+      "bytes": 7056732,
+      "sha256": "3efbf9dfe346a6dd0298f678fbc09755da3b5ea8e057af3d0085ce15ba1f3107",
+      "git_blob_sha1": "fb3672127bcb6cbb4e608d0b54b6025051da6319"
+    },
+    {
+      "path": "responses/part-020.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-10331",
+      "last_id": "stratos-21564",
+      "bytes": 6549152,
+      "sha256": "7e1c5ec23134dc805ae1243991701368e7eda096eafd4f32c99f022a6254db2d",
+      "git_blob_sha1": "166521a48e61acd0247993bde63993eecd2d837a"
+    },
+    {
+      "path": "responses/part-021.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-21628",
+      "last_id": "stratos-29533",
+      "bytes": 7204119,
+      "sha256": "b3b7c35630d816ceba9b464314d84013f4b5d7da83fa8b5e2bc4c6ca35ccfbf5",
+      "git_blob_sha1": "599678ddfd3f8b721858827d46c7c8a4976ebd21"
+    },
+    {
+      "path": "responses/part-022.jsonl.gz",
+      "rows": 250,
+      "first_id": "stratos-29661",
+      "last_id": "stratos-06047",
+      "bytes": 7324365,
+      "sha256": "64ab2773c9a04a518da171bb80474a3caa52404a7bc924f74e7ae3d32d4a1697",
+      "git_blob_sha1": "e7509f4ac3b2f106f54ff2bd7d0c4c64d79adc61"
+    },
+    {
+      "path": "responses/part-023.jsonl.gz",
+      "rows": 142,
+      "first_id": "stratos-06207",
+      "last_id": "stratos-34911",
+      "bytes": 4301338,
+      "sha256": "4dc42c0b3d59d366db4b599648a59911c2f63a34d63657923c262896492604d9",
+      "git_blob_sha1": "3d49cccb5cbacccd2942585b4b6f80854560e66b"
+    }
+  ]
+}
