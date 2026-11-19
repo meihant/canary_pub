@@ -1,0 +1,401 @@
+﻿Domain,Question ID,Disagreement number,Token position (0-based),SLM token,LLM token,SLM rank in saved LLM top-5,Was the intervention useful?,Top-3 keeps this point,Top-5 keeps this point,Notes,Top-3 result,Top-5 result
+Math,stratos-03530,1,28,""".""",""":\n\n""",2,No,False,False,Changes the introduction and repeats an equation; no reasoning error is repaired.,TN,TN
+Math,stratos-03530,2,45,""" x""",""" $""",2,No,False,False,Adds math delimiters; the equation is unchanged.,TN,TN
+Math,stratos-03530,3,53,"""\n""","""  \n""",2,No,False,False,Whitespace only; the displayed equations are identical.,TN,TN
+Math,stratos-03530,4,62,""" wx""",""" w""",2,No,False,False,Different tokenization produces the identical equation.,TN,TN
+Math,stratos-03530,5,63,"""y""",""" y""",>5,No,True,True,Adds a space inside the same product wxy.,FP,FP
+Math,stratos-03530,6,88,""" all""",""" each""",5,No,True,False,Both describe the shared equation structure; no specific error is repaired.,FP,TN
+Math,stratos-03530,7,93,""" except""",""" in""",>5,No,True,True,Restates the same structural similarity.,FP,FP
+Math,stratos-03530,8,97,""" on""",""" they""",4,No,True,False,Wording changes without a mathematical correction.,FP,TN
+Math,stratos-03530,9,98,""" each""",""" the""",2,No,False,False,Makes the two sides explicit; no incorrect claim is repaired.,TN,TN
+Math,stratos-03530,10,101,""" Maybe""",""" Each""",2,No,False,False,"Replaces a symmetry question with a description, not a repair.",TN,TN
+Math,stratos-03530,11,110,""" think""",""" see""",4,No,True,False,Proposes a method without carrying out a correction.,FP,TN
+Math,stratos-03530,12,111,""".\n\n""",""" about""",2,No,False,False,Adds a plan to inspect substitutions or patterns.,TN,TN
+Math,stratos-03530,13,120,""" variables""",""" one""",3,No,False,False,Changes the proposed method; neither side performs a repair.,TN,TN
+Math,stratos-03530,14,124,""" symmetric""",""" patterns""",3,No,False,False,Changes the search plan from symmetric solutions to patterns.,TN,TN
+Math,stratos-03530,15,136,""" let""",""" would""",>5,No,True,True,Turns a valid trial assumption into a question.,FP,FP
+Math,stratos-03530,16,138,""" assume""",""" say""",4,No,True,False,Equivalent wording for the same trial x=y=z=w=k.,FP,TN
+Math,stratos-03530,17,152,""" each""",""" the""",3,No,False,False,Both simplifications are wrong; the equation should be k=2k+k^3.,TN,TN
+Math,stratos-03530,18,154,""":\n\n""",""" and""",4,No,True,False,Avoids the faulty calculation by proposing a future check; no repair is completed.,FP,TN
+Math,stratos-03530,19,155,"""Equ""","""Starting""",5,No,True,False,Adds the original equation but retains the false simplification k=3k^3.,FP,TN
+Math,stratos-03530,20,173,"""3""","""2""",2,No,False,False,Changing 3k^3 to 2k^3 does not fix the equation k=2k+k^3.,TN,TN
+Math,stratos-03530,21,175,"""^""",""" +""",3,No,False,False,"The new step k=3k+k^3 is still wrong, despite reaching the real root zero.",TN,TN
+Math,stratos-03530,22,177,""".""","""\n\n""",2,No,False,False,Only removes punctuation; k=3k^3 remains wrong.,TN,TN
+Math,stratos-03530,23,179,""" """,""" rearr""",2,No,False,False,Equivalent factorization of the same incorrect earlier equation.,TN,TN
+Math,stratos-03530,24,210,"""=""","""\u00b2""",2,No,False,False,Equivalent candidate roots from the same incorrect earlier equation.,TN,TN
+Math,stratos-03530,25,219,"""So""","""Wait""",2,No,False,False,Proposes checking zero; it does not finish a correction.,TN,TN
+Math,stratos-03530,26,222,""" us""",""" three""",2,No,False,False,"Fixes four versus three candidates, but the nonzero candidates remain invalid.",TN,TN
+Math,stratos-03530,27,223,""" four""",""" three""",>5,No,True,True,"Fixes the listed count, but still accepts invalid nonzero candidates.",FP,FP
+Math,stratos-03530,28,224,""" possibilities""",""" possible""",2,No,False,False,"Still says four while listing three tuples, including invalid roots.",TN,TN
+Math,stratos-03530,29,225,""":""",""" where""",4,No,True,False,Retains the incorrect count of equal-variable solutions.,FP,TN
+Math,stratos-03530,30,226,""" all""",""" (""",2,No,False,False,"Still says four while listing three tuples, including invalid roots.",TN,TN
+Math,stratos-03530,31,230,""" two""",""" three""",3,No,False,False,Invents a third nonzero value instead of correcting the solution claim.,TN,TN
+Math,stratos-03530,32,231,""" other""",""" with""",4,No,True,False,The incorrect count and invalid nonzero candidates remain.,FP,TN
+Math,stratos-03530,33,233,""".""",""" with""",3,No,False,False,Adds root-sign wording without fixing the false solution claim.,TN,TN
+Math,stratos-03530,34,234,""" But""",""" Wait""",2,No,False,False,Changes the next check; neither side completes a repair.,TN,TN
+Math,stratos-03530,35,237,""" let""",""" if""",2,No,False,False,Narrows a proposed check to zero without performing it.,TN,TN
+Math,stratos-03530,36,242,""" solutions""",""" satisfy""",5,No,True,False,Drops a noun; the proposed check is unchanged.,FP,TN
+Math,stratos-03530,37,247,""" Let""",""" If""",3,No,False,False,"Verifies zero earlier, but the SLM sentence contains no error to repair.",TN,TN
+Math,stratos-03530,38,248,"""'s""",""" me""",2,No,False,False,Equivalent wording for checking k=0.,TN,TN
+Math,stratos-03530,39,267,""" any""",""" equation""",4,No,True,False,Both correctly verify the all-zero solution.,FP,TN
+Math,stratos-03530,40,269,""" would""",""":\n\n""",5,No,True,False,Both correctly verify the all-zero solution.,FP,TN
+Math,stratos-03530,41,285,""" works""",""" is""",2,No,False,False,Both correctly state that the zero substitution works.,TN,TN
+Math,stratos-03530,42,287,""" Similarly""",""" So""",2,No,False,False,Both refer to the valid zero substitution.,TN,TN
+Math,stratos-03530,43,288,""" for""",""",""",2,No,False,False,Starts a new check without establishing whether the nonzero roots work.,TN,TN
+Math,stratos-03530,44,289,""" others""",""" k""",>5,No,True,True,Extends the validity implication to invalid nonzero candidates.,FP,FP
+Math,stratos-03530,45,292,""" that""",""" (""",2,No,False,False,Both correctly identify the all-zero solution.,TN,TN
+Math,stratos-03530,46,294,""" valid""",""" one""",>5,No,True,True,Both correctly identify the all-zero solution.,FP,FP
+Math,stratos-03530,47,299,"""=""",""" \u2260""",3,No,False,False,Changes which proposed nonzero root to check; no result is established.,TN,TN
+Math,stratos-03530,48,300,"""\u00b1""","""\u221a""",2,No,False,False,Narrows the proposed check to the positive candidate.,TN,TN
+Math,stratos-03530,49,310,""" if""",""" one""",3,No,False,False,"Changes the scope of the proposed check, not its outcome.",TN,TN
+Math,stratos-03530,50,313,""".""",""" in""",2,No,False,False,Adds an explicit reference to all equations; no repair is performed.,TN,TN
+Math,stratos-03530,51,317,""" each""",""" for""",>5,No,True,True,Changes the proposed check from nonzero k to positive k.,FP,FP
+Math,stratos-03530,52,320,""" k""",""" x""",2,No,False,False,Restates the equal-variable assumption before a calculation.,TN,TN
+Math,stratos-03530,53,321,"""\u2260""",""".\n\n""",>5,No,True,True,Removes the nonzero qualifier from a proposed calculation.,FP,FP
+Math,stratos-03530,54,329,""" x""",""" k""",3,No,False,False,Substitutes x=k consistently with the existing trial assumption.,TN,TN
+Math,stratos-03530,55,342,""" equal""",""" k""",2,No,False,False,Both correctly evaluate terms under x=y=z=w=k.,TN,TN
+Math,stratos-03530,56,344,""" z""",""" it""",>5,No,True,True,Introduces the false simplification 2k+k^3=3k^3.,FP,FP
+Math,stratos-03530,57,345,""" =""",""" +""",2,No,False,False,Both correctly evaluate terms under the equal-variable assumption.,TN,TN
+Math,stratos-03530,58,348,""" k""",""" x""",2,No,False,False,Restates the valid assumption without repairing an error.,TN,TN
+Math,stratos-03530,59,351,""" z""",""" RHS""",>5,No,True,True,Introduces the false simplification 2k+k^3=3k^3.,FP,FP
+Math,stratos-03530,60,352,"""wx""",""" +""",2,No,False,False,Changes the computed term; both zwx=k^3 and z+w=2k are correct.,TN,TN
+Math,stratos-03530,61,363,""" Therefore""",""" Then""",3,No,False,False,Both correctly substitute the equal-variable assumption.,TN,TN
+Math,stratos-03530,62,365,""" equation""",""" left""",2,No,False,False,Both correctly obtain k=2k+k^3.,TN,TN
+Math,stratos-03530,63,394,"""(k""","""(""",2,No,False,False,Reorders the same terms in k(k^2+1)=0.,TN,TN
+Math,stratos-03530,64,399,""")=""",""")""",2,No,False,False,Spacing only; the factorization is identical.,TN,TN
+Math,stratos-03530,65,402,""" Which""",""" Wait""",3,No,False,False,Recalls the contradictory earlier equation but does not resolve it.,TN,TN
+Math,stratos-03530,66,403,""" is""",""" implies""",4,Yes,True,False,Replaces a false validity claim with the correct alternatives k=0 or k^2=-1.,TP,FN
+Math,stratos-03530,67,404,""" true""",""" only""",5,Yes,True,False,Correctly restricts the real solutions of k(k^2+1)=0 to k=0.,TP,FN
+Math,stratos-03530,68,405,""" because""",""" only""",3,Yes,False,False,Correctly rejects nonzero real k; the product vanishes only at k=0.,FN,FN
+Math,stratos-03530,69,407,""" \u2260""","""\u00b2""",2,No,False,False,A nonzero factor does not make k(k^2+1)=0 true.,TN,TN
+Math,stratos-03530,70,410,""".""",""" but""",>5,No,True,True,Two nonzero real factors cannot have product zero.,FP,FP
+Math,stratos-03530,71,411,""" So""",""" Wait""",4,No,True,False,Notices an earlier conflicting equation without resolving the false conclusion.,FP,TN
+Math,stratos-03530,72,412,""" yes""",""" k""",>5,No,True,True,Still incorrectly accepts k=+/-sqrt(1/3).,FP,FP
+Math,stratos-03530,73,414,""" that""",""" but""",>5,No,True,True,Checks the wrong earlier equation rather than the original system.,FP,FP
+Math,stratos-03530,74,415,""" works""",""" implies""",2,No,False,False,Still incorrectly treats the nonzero candidates as solutions.,TN,TN
+Math,stratos-03530,75,416,""".""",""" only""",2,No,False,False,Still includes invalid nonzero candidates.,TN,TN
+Math,stratos-03530,76,417,""" Therefore""",""" Wait""",5,No,True,False,Interrupts the false claim but does not complete a correction.,FP,TN
+Math,stratos-03530,77,419,""" there""",""" k""",>5,No,True,True,Still incorrectly accepts the nonzero equal-variable candidates.,FP,FP
+Math,stratos-03530,78,421,""" at""",""" three""",>5,No,True,True,Changes the count while retaining two nonexistent nonzero equal-variable solutions.,FP,FP
+Math,stratos-03530,79,423,""" two""",""" three""",>5,No,True,True,Still counts invalid tuples as solutions; zero is the only real equal-variable solution.,FP,FP
+Math,stratos-03530,80,424,""" solutions""",""" non""",3,No,False,False,Still asserts nonexistent nonzero equal-variable solutions.,TN,TN
+Math,stratos-03530,81,425,""" when""",""" where""",3,No,False,False,Introduces an additional wrong count for the all-zero tuple.,TN,TN
+Math,stratos-03530,82,430,""".""",""":""",2,No,False,False,Expands the same false claim by listing invalid nonzero tuples.,TN,TN
+Math,stratos-03530,83,431,""" However""",""" Wait""",2,No,False,False,Recalls zero instead of exploring other solutions; no error is resolved.,TN,TN
+Math,stratos-03530,84,433,""" we""",""" note""",2,No,False,False,Restates an already verified solution without repairing the false nonzero claims.,TN,TN
+Math,stratos-03530,85,434,""" also""",""" had""",2,No,False,False,Introduces another incorrect count of equal-variable solutions.,TN,TN
+Math,stratos-03530,86,435,""" need""",""" had""",>5,No,True,True,Repeats the already verified zero solution.,FP,FP
+Math,stratos-03530,87,437,""" consider""",""" check""",2,No,False,False,Equivalent plan to search for additional solutions.,TN,TN
+Math,stratos-03530,88,438,""" whether""",""" k""",>5,No,True,True,"Repeats a case already checked, without correcting the earlier false claim.",FP,FP
+Math,stratos-03530,89,441,""" non""",""" solutions""",3,No,False,False,Equivalent search for solutions with unequal variables.,TN,TN
+Math,stratos-03530,90,445,""" where""",""".""",2,No,False,False,Shortens the same search plan.,TN,TN
+Math,stratos-03530,91,452,""" The""",""" \n\n""",5,No,True,False,Both ask whether additional solutions exist.,FP,TN
+Math,stratos-03530,92,458,""",\""""","""\"",""",2,No,False,False,Quotation punctuation only.,TN,TN
+Math,stratos-03530,93,467,""" jumping""",""" going""",3,No,False,False,Changes the next case to investigate; no calculation is completed.,TN,TN
+Math,stratos-03530,94,471,""" maybe""",""" let""",3,No,False,False,Restates the plan to inspect unequal-variable solutions.,TN,TN
+Math,stratos-03530,95,472,""" there""",""" I""",2,No,False,False,Proposes checking zero coordinates without solving that case.,TN,TN
+Math,stratos-03530,96,474,""" solutions""",""" other""",2,No,False,False,Equivalent wording for possible additional solutions.,TN,TN
+Math,stratos-03530,97,476,""" variables""",""" some""",3,No,False,False,Changes the proposed case to zero coordinates.,TN,TN
+Math,stratos-03530,98,478,""" not""",""" zero""",2,No,False,False,Changes the proposed case to zero coordinates.,TN,TN
+Math,stratos-03530,99,479,""" equal""",""" all""",2,No,False,False,Clarifies not all equal; no established error is repaired.,TN,TN
+Math,stratos-03530,100,480,""" but""",""".""",2,No,False,False,Shortens a speculative search sentence without a mathematical correction.,TN,TN
+Code,stratos-33269,1,6,""" try""",""" see""",3,No,False,False,Introductory wording only.,TN,TN
+Code,stratos-33269,2,21,""" find""",""" determine""",3,No,False,False,Restates the same task and the given inflow rate.,TN,TN
+Code,stratos-33269,3,23,""" in""",""" how""",5,No,True,False,Improves phrasing without changing the required quantity.,FP,TN
+Code,stratos-33269,4,35,""" after""",""",""",>5,No,True,True,Clarifies the given inflow rate; no algorithmic error is repaired.,FP,FP
+Code,stratos-33269,5,36,""" each""",""" starting""",>5,No,True,True,Restates the known tap position and objective.,FP,FP
+Code,stratos-33269,6,38,""".""",""" a""",>5,No,True,True,Rephrases the one-unit-per-minute condition.,FP,FP
+Code,stratos-33269,7,42,""" represented""",""" a""",2,No,False,False,Changes which correct input facts are restated.,TN,TN
+Code,stratos-33269,8,45,""" paralle""",""" """,3,No,False,False,Equivalent description as a three-dimensional grid.,TN,TN
+Code,stratos-33269,9,48,""" made""",""" with""",5,No,True,False,Adds dimensions already supplied in the prompt.,FP,TN
+Code,stratos-33269,10,49,""" up""",""" of""",2,No,False,False,Equivalent made up of versus made of wording.,TN,TN
+Code,stratos-33269,11,51,""" layers""",""" k""",2,No,False,False,"Adds the given layer dimensions, not an error correction.",TN,TN
+Code,stratos-33269,12,52,""",""",""".""",2,No,False,False,Ends a correct sentence earlier.,TN,TN
+Code,stratos-33269,13,54,""" there""",""" the""",5,No,True,False,Equivalent wording for the tap.,FP,TN
+Code,stratos-33269,14,55,"""'s""",""" are""",2,No,False,False,Switches between correct descriptions of the tap and cell types.,TN,TN
+Code,stratos-33269,15,58,""" at""",""" that""",2,No,False,False,Restates the tap being on the first layer.,TN,TN
+Code,stratos-33269,16,62,""".""",""" on""",4,No,True,False,Adds a correct detail without repairing a false claim.,FP,TN
+Code,stratos-33269,17,63,""" Each""",""" Water""",4,No,True,False,Switches between two correct problem facts.,FP,TN
+Code,stratos-33269,18,67,""" cubic""",""" unit""",2,No,False,False,Clarifies the inflow wording; no definite volume or algorithm error is established.,TN,TN
+Code,stratos-33269,19,71,""" falls""",""" is""",2,No,False,False,Equivalent description of adding one unit per minute.,TN,TN
+Code,stratos-33269,20,79,""" determine""",""" calculate""",2,No,False,False,Restates the same stopping-time objective.,TN,TN
+Code,stratos-33269,21,81,""" it""",""" the""",3,No,False,False,Restates the same full-plate stopping time.,TN,TN
+Code,stratos-33269,22,82,""" becomes""","""'s""",2,No,False,False,Restates the same full-plate stopping time.,TN,TN
+Code,stratos-33269,23,83,""" absolutely""",""" full""",>5,No,True,True,Adds again without support; it does not improve the correct objective.,FP,FP
+Code,stratos-33269,24,85,""" and""",""",""",4,No,True,False,All cubes is less precise because blocked and unreachable cells cannot fill.,FP,TN
+Code,stratos-33269,25,86,""" then""",""" can""",>5,No,True,True,Equivalent description of being full.,FP,FP
+Code,stratos-33269,26,87,""" turn""",""" over""",>5,No,True,True,Restates overflow after the required stopping moment.,FP,FP
+Code,stratos-33269,27,100,""".""",""" structure""",2,No,False,False,Adds structure to a planning sentence.,TN,TN
+Code,stratos-33269,28,101,""" Each""",""" Let""",4,No,True,False,Replaces a correct grid description with a plan.,FP,TN
+Code,stratos-33269,29,105,""" grid""",""" """,2,No,False,False,Both correctly describe each layer as a two-dimensional grid.,TN,TN
+Code,stratos-33269,30,113,""" The""",""" But""",2,No,False,False,Proposes careful parsing but does not repair an existing parsing step.,TN,TN
+Code,stratos-33269,31,116,""" given""",""" stacked""",2,No,False,False,Both correctly state the top-to-bottom layer order.,TN,TN
+Code,stratos-33269,32,117,""" in""",""" from""",2,No,False,False,Both correctly state the top-to-bottom layer order.,TN,TN
+Code,stratos-33269,33,123,""".""",""" (""",2,No,False,False,Adds the given number of layers.,TN,TN
+Code,stratos-33269,34,124,""" The""",""" Wait""",2,No,False,False,Mentions blank lines without correcting a parsing implementation.,TN,TN
+Code,stratos-33269,35,125,""" tap""",""" input""",2,No,False,False,Switches between two correct input facts.,TN,TN
+Code,stratos-33269,36,128,""" at""",""" on""",2,No,False,False,Equivalent description of the tap location.,TN,TN
+Code,stratos-33269,37,133,""" in""",""" on""",2,No,False,False,Preposition change only; the tap location is unchanged.,TN,TN
+Code,stratos-33269,38,138,""" The""",""" Wait""",4,No,True,False,Adds the blank-line fact but does not resolve the vague coordinates statement.,FP,TN
+Code,stratos-33269,39,139,""" input""",""" water""",4,No,True,False,Introduces the false claim that water can flow through obstacles.,FP,TN
+Code,stratos-33269,40,140,""" gives""",""" has""",2,No,False,False,Changes gives to has; the same vague description remains.,TN,TN
+Code,stratos-33269,41,142,""" layers""",""",""",2,Uncertain,False,False,Clarifies the grid input; own coordinates is too vague to establish an SLM error.,Excluded: Uncertain,Excluded: Uncertain
+Code,stratos-33269,42,145,""" with""",""" being""",2,Uncertain,False,False,Clarifies the layer format; the original coordinates wording is ambiguous.,Excluded: Uncertain,Excluded: Uncertain
+Code,stratos-33269,43,146,""" their""",""" n""",2,Uncertain,False,False,Specifies n rows of m characters; the original input claim is ambiguous.,Excluded: Uncertain,Excluded: Uncertain
+Code,stratos-33269,44,148,""" coordinates""",""" grid""",>5,Uncertain,True,True,"Grid is clearer than coordinates, but no definite parsing error is shown.",Excluded: Uncertain,Excluded: Uncertain
+Code,stratos-33269,45,150,""" Then""",""" Also""",>5,No,True,True,Equivalent description of the output time.,FP,FP
+Code,stratos-33269,46,152,""" the""",""" we""",2,No,False,False,Switches from the output requirement to a correct input fact.,TN,TN
+Code,stratos-33269,47,153,""" output""",""" water""",3,No,False,False,Introduces the false claim that water can flow through obstacles.,TN,TN
+Code,stratos-33269,48,156,""" number""",""" total""",2,No,False,False,Equivalent total-time wording.,TN,TN
+Code,stratos-33269,49,158,""" minutes""",""" units""",2,No,False,False,Water units and minutes coincide at one unit per minute.,TN,TN
+Code,stratos-33269,50,165,"""The""","""So""",2,No,False,False,Equivalent tentative plan to simulate filling.,TN,TN
+Code,stratos-33269,51,172,""" filling""",""" spread""",3,No,False,False,Rephrases filling as spreading; no algorithm is corrected.,TN,TN
+Code,stratos-33269,52,175,""" Since""",""" But""",2,No,False,False,Introduces an unsupported formula involving initial volume and added cubes.,TN,TN
+Code,stratos-33269,53,176,""" each""",""" the""",3,No,False,False,Proposes modeling six-direction flow without completing a volume correction.,TN,TN
+Code,stratos-33269,54,179,""" one""",""" exactly""",2,No,False,False,Proposes graph search but lists only four of the six required directions.,TN,TN
+Code,stratos-33269,55,180,""" cube""",""" unit""",2,No,False,False,Proposes queue-based search; no completed calculation or implementation is corrected.,TN,TN
+Code,stratos-33269,56,181,""",""",""" of""",2,No,False,False,Suggests a better search direction but does not complete the reachable-volume calculation.,TN,TN
+Code,stratos-33269,57,182,""" the""",""" we""",3,No,False,False,Proposes six-neighbor graph search without completing the counting step.,TN,TN
+Code,stratos-33269,58,185,""" needed""",""" is""",4,No,True,False,Introduces an unsupported volume formula and double-counting risk.,FP,TN
+Code,stratos-33269,59,186,""" depends""",""" is""",3,No,False,False,Still omits reachability and obstacles from the volume formula.,TN,TN
+Code,stratos-33269,60,188,""" the""",""" how""",2,Uncertain,False,False,"Available space is clearer, but neither sentence specifies reachable empty cells.",Excluded: Uncertain,Excluded: Uncertain
+Code,stratos-33269,61,189,""" volume""",""" number""",2,Uncertain,False,False,"The fillable-cube interpretation is plausible, but the original volume wording is vague.",Excluded: Uncertain,Excluded: Uncertain
+Code,stratos-33269,62,191,""" the""",""" all""",2,Uncertain,False,False,Narrows volume to fillable cubes; it is unclear whether the original already meant capacity.,Excluded: Uncertain,Excluded: Uncertain
+Code,stratos-33269,63,192,""" plate""",""" reachable""",4,Uncertain,True,False,Adds reachability explicitly; volume of the plate may already mean fillable capacity.,Excluded: Uncertain,Excluded: Uncertain
+Code,stratos-33269,64,193,""".""",""" that""",>5,Uncertain,True,True,"Adds a fillability qualifier, but the original volume claim is ambiguous.",Excluded: Uncertain,Excluded: Uncertain
+Code,stratos-33269,65,197,""" maybe""",""" no""",3,No,False,False,Adds a vague flow explanation rather than a completed correction.,TN,TN
+Code,stratos-33269,66,200,""" that""",""".""",>5,No,True,True,Equivalent hesitation wording.,FP,FP
+Code,stratos-33269,67,203,""" even""",""" some""",4,No,True,False,Introduces the false claim that water may pass through obstacles.,FP,TN
+Code,stratos-33269,68,206,""" plate""",""" entire""",2,No,False,False,Suggests an unsupported alternative without resolving the volume issue.,TN,TN
+Code,stratos-33269,69,207,""" is""",""" has""",4,No,True,False,"Raises obstacles as a consideration, but does not complete a corrected calculation.",FP,TN
+Code,stratos-33269,70,208,""" already""",""" filled""",>5,No,True,True,"Raises flow direction as a consideration, without completing a correction.",FP,FP
+Code,stratos-33269,71,209,""" full""",""" filled""",2,No,False,False,Equivalent statement about overflow from an already full plate.,TN,TN
+Code,stratos-33269,72,211,""" adding""",""" but""",2,No,False,False,Introduces an irrelevant case where the tap has not started.,TN,TN
+Code,stratos-33269,73,213,""" cubes""",""" would""",4,No,True,False,Makes the overflow wording more definite; the SLM statement is not false.,FP,TN
+Code,stratos-33269,74,214,""" might""",""" would""",5,No,True,False,Changes might to would without repairing a substantive reasoning error.,FP,TN
+Code,stratos-33269,75,218,""" However""",""" Wait""",2,No,False,False,Replaces the correct reachability fact with another tentative plan.,TN,TN
+Code,stratos-33269,76,220,""" according""",""" the""",2,No,False,False,Both correctly state that water fills reachable areas.,TN,TN
+Code,stratos-33269,77,223,""" note""",""" problem""",2,No,False,False,Both correctly state that water fills reachable areas.,TN,TN
+Code,stratos-33269,78,225,""" water""",""" we""",3,No,False,False,Introduces confused timing after overflow instead of the correct reachability fact.,TN,TN
+Code,stratos-33269,79,232,""" perhaps""",""" the""",3,No,False,False,Incorrectly makes the inflow rate depend on available space.,TN,TN
+Code,stratos-33269,80,236,""" calculate""",""" compute""",2,No,False,False,Changes the proposed formulation without repairing an incorrect capacity claim.,TN,TN
+Code,stratos-33269,81,238,""" maximum""",""" total""",2,No,False,False,Equivalent description of capacity before overflow.,TN,TN
+Code,stratos-33269,82,240,""" volume""",""" amount""",2,No,False,False,Equivalent amount-versus-volume wording.,TN,TN
+Code,stratos-33269,83,245,""" before""",""" by""",2,No,False,False,Adds directions to an already valid capacity formulation.,TN,TN
+Code,stratos-33269,84,249,""".\n\n""",""".""",2,No,False,False,The displayed sentences are identical.,TN,TN
+Code,stratos-33269,85,256,""" \""""",""" that""",3,No,False,False,Replaces a valid capacity question with the known inflow rate.,TN,TN
+Code,stratos-33269,86,266,""" is""",""" would""",3,No,False,False,Loses the fillability restriction and may count obstacles or unreachable cells.,TN,TN
+Code,stratos-33269,87,277,""" So""",""" That""",2,No,False,False,Restates the stopping condition without improving the valid capacity idea.,TN,TN
+Code,stratos-33269,88,278,""" maybe""",""" the""",>5,No,True,True,Restates the same maximum-capacity objective.,FP,FP
+Code,stratos-33269,89,282,""" simply""",""" the""",2,No,False,False,Introduces an unsupported subtraction and unspecified calculation.,TN,TN
+Code,stratos-33269,90,287,""" cubes""",""" empty""",>5,No,True,True,Counting every empty cell can include cells unreachable from the tap.,FP,FP
+Code,stratos-33269,91,292,""" without""",""" starting""",4,No,True,False,Makes the tap reference explicit; the context already states reachability.,FP,TN
+Code,stratos-33269,92,294,"""?""",""".""",3,No,False,False,Changes a question mark to a period; the proposed count is unchanged.,TN,TN
+Code,stratos-33269,93,295,""" Or""",""" Because""",2,No,False,False,"Replaces an open question with a known overflow fact, not a repair.",TN,TN
+Code,stratos-33269,94,296,""" does""",""" maybe""",>5,No,True,True,Changes one unresolved question into another.,FP,FP
+Code,stratos-33269,95,297,""" it""",""" the""",2,No,False,False,Expands an unresolved overflow question without answering it.,TN,TN
+Code,stratos-33269,96,300,""" some""",""" the""",3,No,False,False,Changes which possible factor to inspect.,TN,TN
+Code,stratos-33269,97,310,""" plate""",""" water""",4,No,True,False,Switches between two correct facts: initially empty and six-direction flow.,FP,TN
+Code,stratos-33269,98,311,""" starts""",""" has""",5,No,True,False,Switches between two correct facts: initially empty and k layers.,FP,TN
+Code,stratos-33269,99,314,""" Every""",""" Water""",2,No,False,False,Switches between two correct problem facts.,TN,TN
+Code,stratos-33269,100,318,""" cube""",""" unit""",2,No,False,False,Equivalent cube-versus-unit wording for the inflow.,TN,TN
+Science QA,stratos-31906,1,14,""" enzyme""",""" the""",2,No,False,False,Makes rate explicit in the task restatement; no scientific error is repaired.,TN,TN
+Science QA,stratos-31906,2,21,""" how""",""" then""",2,No,False,False,Changes the order of the planned explanation.,TN,TN
+Science QA,stratos-31906,3,23,""" like""",""",""",5,No,True,False,Equivalent wording for the two inhibitor types in the question.,FP,TN
+Science QA,stratos-31906,4,29,""" affect""",""" change""",5,No,True,False,Equivalent affect-versus-change wording.,FP,TN
+Science QA,stratos-31906,5,30,""" this""",""" that""",2,No,False,False,Pronoun change only.,TN,TN
+Science QA,stratos-31906,6,45,""" mechanisms""",""" kinetics""",4,No,True,False,"Kinetics is more specific, but this is only a recall plan.",FP,TN
+Science QA,stratos-31906,7,49,""" the""",""" enzymes""",2,No,False,False,Switches between two correct general enzyme facts.,TN,TN
+Science QA,stratos-31906,8,50,""" rate""",""" basic""",3,No,False,False,Switches between two correct general enzyme facts.,TN,TN
+Science QA,stratos-31906,9,59,""" depends""",""" usually""",5,No,True,False,Names one relevant factor without correcting a false statement.,FP,TN
+Science QA,stratos-31906,10,61,""" several""",""" the""",2,No,False,False,Names substrate concentration as a factor; the original statement is also true.,TN,TN
+Science QA,stratos-31906,11,63,""".""",""",""",2,No,False,False,Adds correct examples to an already correct general statement.,TN,TN
+Science QA,stratos-31906,12,64,""" The""",""" One""",2,No,False,False,Softens an unquantified importance ranking; no kinetic relation is corrected.,TN,TN
+Science QA,stratos-31906,13,65,""" most""",""" basic""",2,No,False,False,Replaces a general emphasis statement with a binding description.,TN,TN
+Science QA,stratos-31906,14,66,""" important""",""" basic""",>5,No,True,True,"Changes an unquantified importance adjective, not the kinetic reasoning.",FP,FP
+Science QA,stratos-31906,15,68,""" is""",""" here""",2,No,False,False,Clarifies the topic-specific emphasis without changing the kinetic claim.,TN,TN
+Science QA,stratos-31906,16,69,""" the""",""" probably""",3,No,False,False,"Adds uncertainty to an importance ranking, not a substantive repair.",TN,TN
+Science QA,stratos-31906,17,74,""" my""",""" what""",2,No,False,False,Drops the Km error but replaces it with an unresolved question.,TN,TN
+Science QA,stratos-31906,18,75,""" studies""",""" notes""",4,No,True,False,Retains the false identification of Km as the saturation limit.,FP,TN
+Science QA,stratos-31906,19,81,""" the""",""" you""",3,Yes,False,False,Replaces the false Km limit with a correct explanation of the initial rate increase.,FN,FN
+Science QA,stratos-31906,20,84,""" increases""",""" is""",2,Uncertain,False,False,"Removes the Km error, but the high-substrate claim remains unqualified.",Excluded: Uncertain,Excluded: Uncertain
+Science QA,stratos-31906,21,87,""" rate""",""" reaction""",3,No,False,False,Retains the false identification of Km as the saturation limit.,TN,TN
+Science QA,stratos-31906,22,92,""" up""",""" initially""",4,Yes,True,False,Replaces the false Km limit with a correct account of the initial rate increase.,TP,FN
+Science QA,stratos-31906,23,97,""",""",""".""",2,Yes,False,False,Removes the false Km identification while retaining the correct saturating-rate trend.,FN,FN
+Science QA,stratos-31906,24,98,""" called""",""" after""",>5,Yes,True,True,Replaces the false Km limit with a correct enzyme-saturation explanation.,TP,TP
+Science QA,stratos-31906,25,99,""" the""",""" V""",2,Yes,False,False,Corrects the limiting rate from Km to Vmax.,FN,FN
+Science QA,stratos-31906,26,100,""" Michael""",""" maximum""",4,Yes,True,False,Correctly names the maximum reaction rate Vmax rather than Km.,TP,FN
+Science QA,stratos-31906,27,105,""" constant""",""" kinetics""",>5,No,True,True,Michaelis-Menten kinetics is not the name of a saturation point.,FP,FP
+Science QA,stratos-31906,28,110,""" Beyond""",""" But""",3,No,False,False,Both describe saturation; the earlier Km misconception is not repaired.,TN,TN
+Science QA,stratos-31906,29,112,""",""",""" point""",2,No,False,False,Introduces the nonstandard Kmax label rather than fixing the earlier Km error.,TN,TN
+Science QA,stratos-31906,30,113,""" if""",""" the""",2,No,False,False,Restates saturation without correcting the earlier Km claim.,TN,TN
+Science QA,stratos-31906,31,114,""" the""",""" you""",4,No,True,False,Less precise wording about the same saturation effect.,FP,TN
+Science QA,stratos-31906,32,116,""" becomes""",""" concentration""",3,No,False,False,Introduces Kmax instead of the standard limiting-rate symbol Vmax.,TN,TN
+Science QA,stratos-31906,33,117,""" too""",""" saturated""",2,No,False,False,"Incorrectly describes the substrate, rather than the enzyme, as saturated.",TN,TN
+Science QA,stratos-31906,34,122,""" might""","""'s""",>5,No,True,True,Introduces an unsupported rate decrease under the assumed saturation model.,FP,FP
+Science QA,stratos-31906,35,123,""" become""",""" get""",3,No,False,False,Equivalent become-versus-get wording.,TN,TN
+Science QA,stratos-31906,36,125,""" with""",""",""",4,No,True,False,Shortens the same saturation statement.,FP,TN
+Science QA,stratos-31906,37,126,""" substrate""",""" substr""",2,No,False,False,Equivalent singular-versus-plural substrate wording.,TN,TN
+Science QA,stratos-31906,38,129,""" the""",""" all""",5,No,True,False,Explains active-site saturation; the SLM saturation statement is already correct.,FP,TN
+Science QA,stratos-31906,39,130,""" rate""",""" active""",4,No,True,False,Restates saturation less precisely; the original local statement is not wrong.,FP,TN
+Science QA,stratos-31906,40,131,""" doesn""",""" can""",3,No,False,False,Equivalent wording for the plateau.,TN,TN
+Science QA,stratos-31906,41,134,""" further""",""" anymore""",2,No,False,False,Equivalent further-versus-anymore wording.,TN,TN
+Science QA,stratos-31906,42,135,""".""",""" because""",2,No,False,False,Adds a saturation explanation to an already correct local statement.,TN,TN
+Science QA,stratos-31906,43,136,""" So""",""" That""",3,No,False,False,"Replaces the faulty Km summary with a vague backward reference, not an explicit repair.",TN,TN
+Science QA,stratos-31906,44,137,""",""",""" the""",4,Yes,True,False,Removes the false maximum-at-Km claim and states the correct plateau trend.,TP,FN
+Science QA,stratos-31906,45,138,""" increasing""",""" the""",>5,Yes,True,True,Removes the false maximum-at-Km claim and states the correct plateau trend.,TP,TP
+Science QA,stratos-31906,46,141,""" should""",""" initially""",3,No,False,False,Still treats Km as the threshold beyond which the rate is limited.,TN,TN
+Science QA,stratos-31906,47,142,""" lead""",""" initially""",2,Yes,False,False,Removes the false Km location while preserving the correct saturating-rate trend.,FN,FN
+Science QA,stratos-31906,48,144,""" higher""",""" a""",3,No,False,False,Retains the false maximum-at-Km claim.,TN,TN
+Science QA,stratos-31906,49,145,""" rates""",""" initial""",2,No,False,False,Retains the false maximum-at-Km claim.,TN,TN
+Science QA,stratos-31906,50,146,""" initially""",""" until""",2,Yes,False,False,Replaces the incorrect Km limit with enzyme saturation.,FN,FN
+Science QA,stratos-31906,51,149,""" reach""",""" plateau""",2,No,False,False,Changes a correct generic maximum into the incorrect claim of a plateau at Km.,TN,TN
+Science QA,stratos-31906,52,152,""" rate""",""" velocity""",2,Yes,False,False,Removes the incorrect at-Km qualifier from the maximum-rate statement.,FN,FN
+Science QA,stratos-31906,53,153,""" at""",""" (""",>5,Yes,True,True,Correctly identifies Vmax and ties the limiting rate to enzyme saturation.,TP,TP
+Science QA,stratos-31906,54,154,""" K""",""" V""",>5,Yes,True,True,Corrects the limiting-rate symbol from Km to Vmax.,TP,TP
+Science QA,stratos-31906,55,155,"""_m""","""max""",4,No,True,False,Kmax is not a correction to the standard Km/Vmax distinction.,FP,TN
+Science QA,stratos-31906,56,156,""".\n\n""","""?\n\n""",3,No,False,False,Questions the same incorrect claim without answering or repairing it.,TN,TN
+Science QA,stratos-31906,57,157,"""Now""","""Wait""",3,No,False,False,Changes the transition to discussing inhibitors.,TN,TN
+Science QA,stratos-31906,58,160,""" presence""",""" question""",2,No,False,False,Restates the question instead of correcting the kinetic reasoning.,TN,TN
+Science QA,stratos-31906,59,162,""" an""",""" inhibitors""",2,No,False,False,Equivalent transition to inhibitor effects.,TN,TN
+Science QA,stratos-31906,60,164,""" changes""",""" complic""",3,No,False,False,Equivalent changes-versus-complicates wording.,TN,TN
+Science QA,stratos-31906,61,165,""" this""",""" things""",2,No,False,False,Equivalent wording for inhibitor effects.,TN,TN
+Science QA,stratos-31906,62,166,""" dynamic""",""".""",3,No,False,False,Drops a noun without changing the claim.,TN,TN
+Science QA,stratos-31906,63,168,""" In""",""" There""",2,No,False,False,Both discuss the two requested classes; the intervention does not repair the kinetics.,TN,TN
+Science QA,stratos-31906,64,171,""" can""",""" are""",2,No,False,False,Replaces the requested classification with a generic inhibitor definition.,TN,TN
+Science QA,stratos-31906,65,173,""" either""",""" competitive""",2,No,False,False,Drops either without changing the statement.,TN,TN
+Science QA,stratos-31906,66,180,""" Let""",""" Competitive""",2,No,False,False,"Adds a correct mechanism, but the SLM planning sentence has no error to repair.",TN,TN
+Science QA,stratos-31906,67,182,""" break""",""" think""",4,No,True,False,Equivalent plan to discuss the inhibitor types.,FP,TN
+Science QA,stratos-31906,68,185,""".\n\n""",""".""",2,No,False,False,The displayed sentences are identical.,TN,TN
+Science QA,stratos-31906,69,186,"""A""","""Compet""",3,No,False,False,Equivalent singular-versus-plural description of active-site binding.,TN,TN
+Science QA,stratos-31906,70,189,""" works""",""" compet""",>5,No,True,True,Both correctly describe competitive active-site binding.,FP,FP
+Science QA,stratos-31906,71,199,""".""",""",""",2,No,False,False,Adds the consequence of active-site binding to an already correct statement.,TN,TN
+Science QA,stratos-31906,72,200,""" This""",""" Since""",2,No,False,False,Repeats the same ambiguous maximum-capacity claim without clarifying Vmax.,TN,TN
+Science QA,stratos-31906,73,201,""" usually""",""" means""",>5,No,True,True,Repeats the same ambiguous maximum-activity claim.,FP,FP
+Science QA,stratos-31906,74,202,""" blocks""",""" happens""",>5,No,True,True,Switches to a vague substrate-presence statement without resolving the kinetic claim.,FP,FP
+Science QA,stratos-31906,75,204,""" enzyme""",""" substrate""",5,Uncertain,True,False,Correct binding mechanism; maximum capacity may mean Vmax or the rate at fixed substrate.,Excluded: Uncertain,Excluded: Uncertain
+Science QA,stratos-31906,76,206,""" reaching""",""" interacting""",>5,Uncertain,True,True,"Correctly describes reduced binding, but the SLM maximum-activity wording is ambiguous.",Excluded: Uncertain,Excluded: Uncertain
+Science QA,stratos-31906,77,208,""" maximum""",""" substrate""",>5,Uncertain,True,True,"Avoids maximum capacity, but the original statement does not clearly specify Vmax.",Excluded: Uncertain,Excluded: Uncertain
+Science QA,stratos-31906,78,209,""" capacity""",""" velocity""",4,No,True,False,Questions a possible Vmax misconception without correcting it.,FP,TN
+Science QA,stratos-31906,79,210,""".""",""" because""",2,No,False,False,Incorrectly says the inhibitor competes for substrate rather than the binding site.,TN,TN
+Science QA,stratos-31906,80,217,""",""",""" present""",3,No,False,False,Recasts competition as reduced substrate concentration without resolving saturation behavior.,TN,TN
+Science QA,stratos-31906,81,218,""" even""",""" then""",2,No,False,False,"At finite substrate, competitive inhibition can still lower the rate; no clear repair.",TN,TN
+Science QA,stratos-31906,82,220,""" the""",""" you""",2,No,False,False,Rephrases reduced activity without clarifying recovery at high substrate.,TN,TN
+Science QA,stratos-31906,83,224,""" high""",""" increased""",2,No,False,False,Rephrases inhibition at increased substrate without correcting the limiting behavior.,TN,TN
+Science QA,stratos-31906,84,228,""" can""",""" might""",>5,No,True,True,Softens can to might; the finite-substrate inhibition claim is unchanged.,FP,FP
+Science QA,stratos-31906,85,230,""" reduce""",""" compete""",>5,No,True,True,Both are compatible with competition at finite substrate concentration.,FP,FP
+Science QA,stratos-31906,86,232,""" rate""",""" effective""",3,No,False,False,Changes binding competition into an imprecise effective-concentration claim.,TN,TN
+Science QA,stratos-31906,87,237,""" with""",""" for""",2,No,False,False,Equivalent active-site competition wording.,TN,TN
+Science QA,stratos-31906,88,245,""" For""",""" But""",>5,No,True,True,Raises the correct recovery question but does not answer or establish it.,FP,FP
+Science QA,stratos-31906,89,248,""" if""",""" in""",2,Uncertain,False,False,Changes the example; it is unclear whether the substrate-independent claim is repaired.,Excluded: Uncertain,Excluded: Uncertain
+Science QA,stratos-31906,90,251,""" a""",""" more""",2,Uncertain,False,False,Allows finite-substrate inhibition but does not clearly resolve recovery toward Vmax.,Excluded: Uncertain,Excluded: Uncertain
+Science QA,stratos-31906,91,252,""" substrate""",""" lot""",>5,No,True,True,Incorrectly implies complete substrate exclusion despite abundant substrate.,FP,FP
+Science QA,stratos-31906,92,253,""" that""",""" S""",5,Uncertain,True,False,"Gives a valid finite-substrate mechanism, but leaves the recovery issue unresolved.",Excluded: Uncertain,Excluded: Uncertain
+Science QA,stratos-31906,93,255,""" already""",""" not""",2,No,False,False,"The SLM statement allows inhibition at finite substrate; the alternative adds detail, not a clear repair.",TN,TN
+Science QA,stratos-31906,94,256,""" very""",""" at""",>5,No,True,True,Introduces the false claim that abundant substrate means the enzyme stops working.,FP,FP
+Science QA,stratos-31906,95,257,""" high""",""" concentrated""",2,No,False,False,Retains the same substrate-independent inhibition wording.,TN,TN
+Science QA,stratos-31906,96,259,""" the""",""" maybe""",3,Uncertain,False,False,Drops regardless of substrate levels without explicitly resolving the kinetic misconception.,Excluded: Uncertain,Excluded: Uncertain
+Science QA,stratos-31906,97,261,""" would""",""" might""",2,Uncertain,False,False,Softens the inhibition claim but does not distinguish finite-substrate rate from Vmax.,Excluded: Uncertain,Excluded: Uncertain
+Science QA,stratos-31906,98,262,""" block""",""" make""",>5,Uncertain,True,True,Shortens the claim without clearly resolving the high-substrate limit.,Excluded: Uncertain,Excluded: Uncertain
+Science QA,stratos-31906,99,263,""" the""",""" some""",3,Uncertain,False,False,"Partial active-site blocking is plausible, but recovery toward Vmax remains unspecified.",Excluded: Uncertain,Excluded: Uncertain
+Science QA,stratos-31906,100,264,""" enzyme""",""" active""",2,Uncertain,False,False,Describes active-site competition without resolving the ambiguous high-substrate claim.,Excluded: Uncertain,Excluded: Uncertain
+General reasoning,stratos-16964,1,10,""" the""",""" this""",2,No,False,False,Introductory wording only.,TN,TN
+General reasoning,stratos-16964,2,12,""" that""",""" given""",2,No,False,False,Equivalent statement of the task.,TN,TN
+General reasoning,stratos-16964,3,40,""" made""",""" either""",3,No,False,False,Switches between two facts explicitly supplied in the prompt.,TN,TN
+General reasoning,stratos-16964,4,45,""" numbers""",""" key""",3,No,False,False,Changes which correct prompt constraint is restated.,TN,TN
+General reasoning,stratos-16964,5,54,""" Let""",""" Each""",>5,No,True,True,Adds a given constraint instead of a planning sentence; no error is repaired.,FP,FP
+General reasoning,stratos-16964,6,58,""" writing""",""" listing""",2,No,False,False,Equivalent plan to list the given information.,TN,TN
+General reasoning,stratos-16964,7,63,""" so""",""".\n\n""",4,No,True,False,Shortens the same planning sentence.,FP,TN
+General reasoning,stratos-16964,8,66,""" analyze""",""" keep""",3,No,False,False,Changes the stated purpose of listing the statements.,TN,TN
+General reasoning,stratos-16964,9,68,""" step""",""".\n\n""",2,No,False,False,Drops step by step without changing the plan.,TN,TN
+General reasoning,stratos-16964,10,169,"""So""","""Each""",3,No,False,False,Restates per-boy truthfulness; the original sentence does not explicitly allow mixed truth values.,TN,TN
+General reasoning,stratos-16964,11,171,""" we""",""" each""",2,No,False,False,Replaces the consistency objective with a generic description of the statements.,TN,TN
+General reasoning,stratos-16964,12,175,""" six""",""" which""",3,No,False,False,Clarifies dependence on who is truthful without correcting an explicit contradiction.,TN,TN
+General reasoning,stratos-16964,13,178,""" (""",""" such""",>5,No,True,True,Makes per-boy consistency explicit; no contradictory SLM rule is stated.,FP,FP
+General reasoning,stratos-16964,14,179,"""which""","""let""",3,No,False,False,Introduces variable names and restates the same consistency goal.,TN,TN
+General reasoning,stratos-16964,15,183,""" starting""",""")""",2,No,False,False,Clarifies the truthfulness condition without repairing an explicit false claim.,TN,TN
+General reasoning,stratos-16964,16,191,""" combined""",""" each""",>5,No,True,True,Makes the per-boy truthfulness rule explicit; no definite SLM error is shown.,FP,FP
+General reasoning,stratos-16964,17,193,""" these""",""" the""",4,No,True,False,"Can misleadingly imply all assertions must hold, ignoring liars.",FP,TN
+General reasoning,stratos-16964,18,197,""" statement""",""" boy""",4,No,True,False,Makes per-boy grouping explicit; the SLM sentence does not explicitly contradict it.,FP,TN
+General reasoning,stratos-16964,19,199,""" consistent""",""" either""",2,No,False,False,Clarifies the existing truthfulness condition.,TN,TN
+General reasoning,stratos-16964,20,201,""" either""",""" whether""",4,No,True,False,Clarifies the existing truthfulness condition.,FP,TN
+General reasoning,stratos-16964,21,202,""" telling""",""" all""",>5,No,True,True,Adds ambiguous all wording without establishing the correct per-boy constraints.,FP,FP
+General reasoning,stratos-16964,22,207,""".\n\n""",""".""",5,No,True,False,The displayed sentences are identical.,FP,TN
+General reasoning,stratos-16964,23,208,"""Let""","""Since""",>5,No,True,True,Adds a correct statement count; the SLM planning sentence was not wrong.,FP,FP
+General reasoning,stratos-16964,24,210,""" think""",""" recall""",5,No,True,False,Weakens the liar condition to at least one false statement; both must be false.,FP,TN
+General reasoning,stratos-16964,25,212,""" each""",""" how""",5,No,True,False,Changes a planning sentence without a logical correction.,FP,TN
+General reasoning,stratos-16964,26,213,""" person""",""" boy""",2,No,False,False,Equivalent plan to inspect each boy's truthfulness.,TN,TN
+General reasoning,stratos-16964,27,216,""" truths""",""" truth""",3,No,False,False,Clarifies truthfulness wording without changing the reasoning.,TN,TN
+General reasoning,stratos-16964,28,217,""" first""",""" and""",>5,No,True,True,"Adds lies to a plan, not a completed inference.",FP,FP
+General reasoning,stratos-16964,29,218,""".""",""".\n\n""",2,No,False,False,The displayed sentences are identical.,TN,TN
+General reasoning,stratos-16964,30,220,""" there""",""" each""",2,No,False,False,Both correctly describe each boy as consistently truthful or lying.,TN,TN
+General reasoning,stratos-16964,31,228,""" either""",""" a""",2,No,False,False,Drops either without changing the logical alternatives.,TN,TN
+General reasoning,stratos-16964,32,237,""" But""",""" However""",2,No,False,False,Changes the consistency-search plan without correcting a false inference.,TN,TN
+General reasoning,stratos-16964,33,239,""" the""",""" they""",4,No,True,False,Both correctly propose checking consistency for the shared numbers.,FP,TN
+General reasoning,stratos-16964,34,244,""" which""",""" how""",2,No,False,False,Both correctly note that the truthfulness assignments are unspecified.,TN,TN
+General reasoning,stratos-16964,35,247,""" who""",""" which""",2,No,False,False,Equivalent who-versus-which wording.,TN,TN
+General reasoning,stratos-16964,36,249,""" maybe""",""" we""",3,No,False,False,Elaborates the valid consistency-checking plan.,TN,TN
+General reasoning,stratos-16964,37,251,""" need""",""" have""",2,No,False,False,Equivalent plan to consider assignments.,TN,TN
+General reasoning,stratos-16964,38,258,""" statements""",""" possibilities""",2,No,False,False,"Changes the planning wording, not a completed inference.",TN,TN
+General reasoning,stratos-16964,39,271,"""'s""",""" me""",2,No,False,False,Introduces an invalid requirement that individual numbers satisfy both conditions.,TN,TN
+General reasoning,stratos-16964,40,281,""" on""",""".\n\n""",2,No,False,False,Shortens the same plan to analyze constraints.,TN,TN
+General reasoning,stratos-16964,41,287,""" P""",""" K""",3,No,False,False,Changes which boy is analyzed first; both quoted statements are accurate.,TN,TN
+General reasoning,stratos-16964,42,297,""" The""",""" Six""",2,No,False,False,Shortens an accurate quotation of Petya's first statement.,TN,TN
+General reasoning,stratos-16964,43,305,""" So""",""" If""",2,No,False,False,Both correctly describe the conditional consecutive-number pattern.,TN,TN
+General reasoning,stratos-16964,44,307,""" they""",""" he""",>5,No,True,True,Both correctly describe the conditional consecutive-number pattern.,FP,FP
+General reasoning,stratos-16964,45,312,""" the""",""" they""",2,No,False,False,Equivalent arithmetic-sequence description.,TN,TN
+General reasoning,stratos-16964,46,323,""" ...,""",""" n""",2,No,False,False,Expands the same six-consecutive-number notation.,TN,TN
+General reasoning,stratos-16964,47,328,""" However""",""" Therefore""",>5,No,True,True,"Derives a correct conditional range, but the SLM truthfulness reminder is not wrong.",FP,FP
+General reasoning,stratos-16964,48,330,""" depending""",""" if""",4,No,True,False,Both correctly describe when the consecutive-number assertion is false.,FP,TN
+General reasoning,stratos-16964,49,337,""" a""",""" truthful""",4,No,True,False,Equivalent truth-teller-versus-truthful wording.,FP,TN
+General reasoning,stratos-16964,50,347,""" true""",""" or""",2,No,False,False,Equivalent wording for whether the statement holds.,TN,TN
+General reasoning,stratos-16964,51,365,""" telling""",""" truthful""",2,No,False,False,Equivalent truthful-versus-telling-the-truth wording.,TN,TN
+General reasoning,stratos-16964,52,370,""" the""",""" both""",2,No,False,False,Both are correct consequences of Petya being truthful.,TN,TN
+General reasoning,stratos-16964,53,371,""" total""",""" sum""",2,No,False,False,Drops total without changing the parity condition.,TN,TN
+General reasoning,stratos-16964,54,379,""" lies""","""'s""",3,No,False,False,Both correctly infer an odd sum if Petya lies.,TN,TN
+General reasoning,stratos-16964,55,387,"""Similarly""","""Now""",2,No,False,False,Equivalent quotation of Vasya's first statement.,TN,TN
+General reasoning,stratos-16964,56,388,""",""",""" for""",2,No,False,False,Replaces an accurate quotation with a general transition.,TN,TN
+General reasoning,stratos-16964,57,393,""" statements""",""" first""",2,No,False,False,Equivalent description of Vasya's first assertion.,TN,TN
+General reasoning,stratos-16964,58,403,""" those""",""" """,5,No,True,False,Drops those listed without changing the numbers.,FP,TN
+General reasoning,stratos-16964,59,424,""" Wait""",""" So""",>5,No,True,True,"States a valid conditional, but the SLM question does not assert a false conclusion.",FP,FP
+General reasoning,stratos-16964,60,427,""" the""",""" that""",>5,No,True,True,Changes a clarification question into a general observation.,FP,FP
+General reasoning,stratos-16964,61,431,"""these""","""six""",3,No,False,False,Raises another unsupported possibility without resolving who is truthful.,TN,TN
+General reasoning,stratos-16964,62,438,""" the""",""" that""",2,No,False,False,Rephrases an unresolved interpretation question.,TN,TN
+General reasoning,stratos-16964,63,439,""" numbers""",""" exact""",3,No,False,False,Equivalent question about which numbers were given.,TN,TN
+General reasoning,stratos-16964,64,440,""" given""",""" are""",2,No,False,False,Rephrases an unresolved interpretation question.,TN,TN
+General reasoning,stratos-16964,65,444,"""?""",""" are""",2,No,False,False,Expands the same interpretation question.,TN,TN
+General reasoning,stratos-16964,66,446,""" do""",""" is""",>5,No,True,True,Changes an unresolved question without a completed logical inference.,FP,FP
+General reasoning,stratos-16964,67,449,""" to""",""" some""",2,No,False,False,Asks about a different possibility without answering it.,TN,TN
+General reasoning,stratos-16964,68,451,""" six""",""" exactly""",>5,No,True,True,Equivalent unresolved question about matching the list.,FP,FP
+General reasoning,stratos-16964,69,453,""" that""",""" as""",3,No,False,False,Equivalent unresolved question about matching the list.,TN,TN
+General reasoning,stratos-16964,70,455,""" V""",""" exactly""",2,No,False,False,Drops the list reference without resolving the question.,TN,TN
+General reasoning,stratos-16964,71,460,"""?""","""?\n\n""",2,No,False,False,The displayed sentences are identical.,TN,TN
+General reasoning,stratos-16964,72,461,""" Hmm""",""" Well""",3,No,False,False,Introduces an unsupported suggestion that Vasya's list must be correct.,TN,TN
+General reasoning,stratos-16964,73,463,""" Wait""",""" So""",3,No,False,False,Replaces an accurate prompt quotation with an unsupported guess.,TN,TN
+General reasoning,stratos-16964,74,468,""" original""",""" problem""",>5,No,True,True,Equivalent quotation of the prompt.,FP,FP
+General reasoning,stratos-16964,75,469,""" problem""",""" question""",2,No,False,False,Changes problem to question in the same quotation.,TN,TN
+General reasoning,stratos-16964,76,471,""":""",""" \""""",3,No,False,False,Quotation formatting only.,TN,TN
+General reasoning,stratos-16964,77,479,""".\""""",""".""",2,No,False,False,Ends the quotation earlier; no logical error is repaired.,TN,TN
+General reasoning,stratos-16964,78,492,""" as""",""";""",>5,No,True,True,Both correctly describe a fixed shared set of numbers.,FP,FP
+General reasoning,stratos-16964,79,493,""" six""",""" some""",2,No,False,False,Adds some without changing the shared-set statement.,TN,TN
+General reasoning,stratos-16964,80,499,"""'s""",""" is""",5,No,True,False,Both correctly say the boys discuss the same six numbers.,FP,TN
+General reasoning,stratos-16964,81,501,""" are""",""" refer""",2,No,False,False,Equivalent about-versus-refer-to wording.,TN,TN
+General reasoning,stratos-16964,82,512,""" statement""",""" first""",2,No,False,False,Equivalent statement-1-versus-first-statement wording.,TN,TN
+General reasoning,stratos-16964,83,516,""" asserting""",""" claiming""",2,No,False,False,Equivalent asserting-versus-claiming wording.,TN,TN
+General reasoning,stratos-16964,84,521,""" exactly""",""" specifically""",2,No,False,False,Equivalent exactly-versus-specifically wording.,TN,TN
+General reasoning,stratos-16964,85,522,""" """,""" {""",2,No,False,False,Adds set braces without changing the listed numbers.,TN,TN
+General reasoning,stratos-16964,86,540,""" Similarly""",""" So""",2,No,False,False,Adds a valid truthfulness conditional; no erroneous SLM claim is repaired.,TN,TN
+General reasoning,stratos-16964,87,541,""" for""",""",""",2,No,False,False,Expands an accurate reference to another boy's statement.,TN,TN
+General reasoning,stratos-16964,88,546,""" the""",""" if""",>5,No,True,True,States another correct conditional; the original fixed-set statement is also correct.,FP,FP
+General reasoning,stratos-16964,89,547,""" numbers""",""" actual""",2,No,False,False,Still accepts an asserted list without accounting for possible liars.,TN,TN
+General reasoning,stratos-16964,90,548,""" in""",""" are""",4,No,True,False,Still treats the asserted list as established rather than conditional on truthfulness.,FP,TN
+General reasoning,stratos-16964,91,551,""" six""",""" some""",2,No,False,False,Equivalent description of the unknown shared six-number set.,TN,TN
+General reasoning,stratos-16964,92,558,"""'s""",""" is""",2,No,False,False,Equivalent wording for statements about the shared numbers.,TN,TN
+General reasoning,stratos-16964,93,565,""" Therefore""",""" Now""",4,No,True,False,Drops the truthfulness condition and risks requiring incompatible statements to be true.,FP,TN
+General reasoning,stratos-16964,94,576,""" his""",""" then""",4,No,True,False,Adds the liar case to an already correct conditional.,FP,TN
+General reasoning,stratos-16964,95,577,""" statement""",""" first""",2,No,False,False,Adds the liar case to an already correct conditional.,TN,TN
+General reasoning,stratos-16964,96,580,""" is""",""" must""",2,No,False,False,Changes is to must be within the same correct conditional.,TN,TN
+General reasoning,stratos-16964,97,584,""" those""",""" the""",3,No,False,False,Shortens the same correct conditional about Vasya's list.,TN,TN
+General reasoning,stratos-16964,98,612,""" his""",""" the""",>5,No,True,True,Both correctly state that a lying Vasya's list is not the actual set.,FP,FP
+General reasoning,stratos-16964,99,617,""" incorrect""",""" false""",3,No,False,False,Equivalent incorrect-versus-false wording.,TN,TN
+General reasoning,stratos-16964,100,619,""" so""",""" i""",3,No,False,False,Equivalent description of the list failing to match when Vasya lies.,TN,TN

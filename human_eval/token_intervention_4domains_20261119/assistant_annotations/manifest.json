@@ -1,0 +1,66 @@
+{
+  "rows": 400,
+  "questions": 4,
+  "language": "English",
+  "annotation_columns_filled": true,
+  "annotation_source": "Codex assistant, single reviewer; not independent human ground truth",
+  "labels": {
+    "No": 363,
+    "Yes": 16,
+    "Uncertain": 21
+  },
+  "files": {
+    "science_qa.csv": {
+      "bytes": 84545,
+      "sha256": "1304e8aca15a19fe39c94fd798efe4778369547a062d1834395c5d626afc73d0"
+    },
+    "all_domains.jsonl": {
+      "bytes": 647211,
+      "sha256": "6d25ecc618111e4b1739ae671ba3ebe4aa938b45aaff63be8174abecef7ad4e3"
+    },
+    "all_domains.csv": {
+      "bytes": 528498,
+      "sha256": "7a45b8c51d660278aff4d9ba1680d79df51e8b88b7a4741e40940eab2ce51efe"
+    },
+    "code.csv": {
+      "bytes": 275520,
+      "sha256": "0ba55ef6640f184125eaa9cb7f1bdacb8e35e5ce9de3f540feb78154307ad51b"
+    },
+    "README.md": {
+      "bytes": 5687,
+      "sha256": "a199651db53cc9cfb7117523d9165c37ac33a02c79ecf6f9c3ce7f56e635d3f9"
+    },
+    "uncertain_examples.csv": {
+      "bytes": 35751,
+      "sha256": "17bd3b6c15e7d49db206bd27ea0fbe3e573db9c3f10e0375a917c29744135f15"
+    },
+    "general_reasoning.csv": {
+      "bytes": 105922,
+      "sha256": "e427851ae73d30391abfe0da81e6d9e01318953916dcff4f18103c397125e93d"
+    },
+    "review.xlsx": {
+      "bytes": 53473,
+      "sha256": "18140b62a66cd1c432ae087b5a177f69f906196df544da44d1705c16202c9ae4"
+    },
+    "math.csv": {
+      "bytes": 63123,
+      "sha256": "1156fdb8c7452014664d4bc7b6caafd17f378c7bf725d7b5410c5c6979da4005"
+    },
+    "filter_decisions.jsonl": {
+      "bytes": 222958,
+      "sha256": "c190e05729d2c99b91b42a86c6230e2585ec4748ce79608340bcc176214fb64e"
+    },
+    "filter_comparison.csv": {
+      "bytes": 57134,
+      "sha256": "6a220097517cd4df32ea9f08558638cc1ace2c08330906e2a71487030697b8a1"
+    },
+    "useful_examples.csv": {
+      "bytes": 13969,
+      "sha256": "066c68edeaabe13eaea75a5299eb6a8d7dc8a55c5c274d5db5f18817e1e87805"
+    },
+    "metrics.json": {
+      "bytes": 22473,
+      "sha256": "90df455dd44e2df0b80b046e35606a8846ef95ac5e77e351f03e39cea5b65746"
+    }
+  }
+}

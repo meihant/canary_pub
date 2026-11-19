@@ -1,0 +1,871 @@
+{
+  "annotation_source": "Codex assistant, single reviewer; not independent human ground truth",
+  "target": "Completed, substantive local-step repair; not verified final-answer improvement",
+  "rows": 400,
+  "questions": 4,
+  "labels": {
+    "No": 363,
+    "Yes": 16,
+    "Uncertain": 21
+  },
+  "labels_by_domain": {
+    "math": {
+      "No": 97,
+      "Yes": 3
+    },
+    "code": {
+      "No": 91,
+      "Uncertain": 9
+    },
+    "science_qa": {
+      "No": 75,
+      "Yes": 13,
+      "Uncertain": 12
+    },
+    "general_reasoning": {
+      "No": 100
+    }
+  },
+  "prediction_rule": "Predict useful/keep when the original SLM token is NOT in the saved LLM top-k; otherwise discard.",
+  "unknown_policy": "Exclude Uncertain from primary precision, recall, and accuracy; also report assignment bounds.",
+  "formulas": {
+    "precision": "TP/(TP+FP)",
+    "recall": "TP/(TP+FN)",
+    "accuracy": "(TP+TN)/(TP+FP+FN+TN)"
+  },
+  "overall": {
+    "top3": {
+      "TP": 9,
+      "FP": 115,
+      "FN": 7,
+      "TN": 248,
+      "uncertain_kept": 8,
+      "uncertain_dropped": 13,
+      "rows": 400,
+      "retained_total": 132,
+      "evaluated_rows": 379,
+      "excluded_uncertain": 21,
+      "precision": 0.07258064516129033,
+      "recall": 0.5625,
+      "accuracy": 0.6781002638522428,
+      "f1": 0.12857142857142856,
+      "all_no_baseline_accuracy": 0.9577836411609498,
+      "all_rows_uncertainty_bounds": {
+        "precision": [
+          0.06818181818181818,
+          0.12878787878787878
+        ],
+        "recall": [
+          0.3103448275862069,
+          0.7083333333333334
+        ],
+        "accuracy": [
+          0.6425,
+          0.695
+        ]
+      }
+    },
+    "top5": {
+      "TP": 4,
+      "FP": 57,
+      "FN": 12,
+      "TN": 306,
+      "uncertain_kept": 5,
+      "uncertain_dropped": 16,
+      "rows": 400,
+      "retained_total": 66,
+      "evaluated_rows": 379,
+      "excluded_uncertain": 21,
+      "precision": 0.06557377049180328,
+      "recall": 0.25,
+      "accuracy": 0.8179419525065963,
+      "f1": 0.1038961038961039,
+      "all_no_baseline_accuracy": 0.9577836411609498,
+      "all_rows_uncertainty_bounds": {
+        "precision": [
+          0.06060606060606061,
+          0.13636363636363635
+        ],
+        "recall": [
+          0.125,
+          0.42857142857142855
+        ],
+        "accuracy": [
+          0.775,
+          0.8275
+        ]
+      }
+    }
+  },
+  "by_domain": {
+    "math": {
+      "top3": {
+        "TP": 2,
+        "FP": 32,
+        "FN": 1,
+        "TN": 65,
+        "uncertain_kept": 0,
+        "uncertain_dropped": 0,
+        "rows": 100,
+        "retained_total": 34,
+        "evaluated_rows": 100,
+        "excluded_uncertain": 0,
+        "precision": 0.058823529411764705,
+        "recall": 0.6666666666666666,
+        "accuracy": 0.67,
+        "f1": 0.10810810810810811,
+        "all_no_baseline_accuracy": 0.97,
+        "all_rows_uncertainty_bounds": {
+          "precision": [
+            0.058823529411764705,
+            0.058823529411764705
+          ],
+          "recall": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "accuracy": [
+            0.67,
+            0.67
+          ]
+        }
+      },
+      "top5": {
+        "TP": 0,
+        "FP": 18,
+        "FN": 3,
+        "TN": 79,
+        "uncertain_kept": 0,
+        "uncertain_dropped": 0,
+        "rows": 100,
+        "retained_total": 18,
+        "evaluated_rows": 100,
+        "excluded_uncertain": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "accuracy": 0.79,
+        "f1": 0.0,
+        "all_no_baseline_accuracy": 0.97,
+        "all_rows_uncertainty_bounds": {
+          "precision": [
+            0.0,
+            0.0
+          ],
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "accuracy": [
+            0.79,
+            0.79
+          ]
+        }
+      }
+    },
+    "code": {
+      "top3": {
+        "TP": 0,
+        "FP": 29,
+        "FN": 0,
+        "TN": 62,
+        "uncertain_kept": 3,
+        "uncertain_dropped": 6,
+        "rows": 100,
+        "retained_total": 32,
+        "evaluated_rows": 91,
+        "excluded_uncertain": 9,
+        "precision": 0.0,
+        "recall": null,
+        "accuracy": 0.6813186813186813,
+        "f1": 0.0,
+        "all_no_baseline_accuracy": 1.0,
+        "all_rows_uncertainty_bounds": {
+          "precision": [
+            0.0,
+            0.09375
+          ],
+          "recall": [
+            0.0,
+            1.0
+          ],
+          "accuracy": [
+            0.62,
+            0.71
+          ]
+        }
+      },
+      "top5": {
+        "TP": 0,
+        "FP": 12,
+        "FN": 0,
+        "TN": 79,
+        "uncertain_kept": 2,
+        "uncertain_dropped": 7,
+        "rows": 100,
+        "retained_total": 14,
+        "evaluated_rows": 91,
+        "excluded_uncertain": 9,
+        "precision": 0.0,
+        "recall": null,
+        "accuracy": 0.8681318681318682,
+        "f1": 0.0,
+        "all_no_baseline_accuracy": 1.0,
+        "all_rows_uncertainty_bounds": {
+          "precision": [
+            0.0,
+            0.14285714285714285
+          ],
+          "recall": [
+            0.0,
+            1.0
+          ],
+          "accuracy": [
+            0.79,
+            0.88
+          ]
+        }
+      }
+    },
+    "science_qa": {
+      "top3": {
+        "TP": 7,
+        "FP": 23,
+        "FN": 6,
+        "TN": 52,
+        "uncertain_kept": 5,
+        "uncertain_dropped": 7,
+        "rows": 100,
+        "retained_total": 35,
+        "evaluated_rows": 88,
+        "excluded_uncertain": 12,
+        "precision": 0.23333333333333334,
+        "recall": 0.5384615384615384,
+        "accuracy": 0.6704545454545454,
+        "f1": 0.32558139534883723,
+        "all_no_baseline_accuracy": 0.8522727272727273,
+        "all_rows_uncertainty_bounds": {
+          "precision": [
+            0.2,
+            0.34285714285714286
+          ],
+          "recall": [
+            0.35,
+            0.6666666666666666
+          ],
+          "accuracy": [
+            0.59,
+            0.71
+          ]
+        }
+      },
+      "top5": {
+        "TP": 4,
+        "FP": 11,
+        "FN": 9,
+        "TN": 64,
+        "uncertain_kept": 3,
+        "uncertain_dropped": 9,
+        "rows": 100,
+        "retained_total": 18,
+        "evaluated_rows": 88,
+        "excluded_uncertain": 12,
+        "precision": 0.26666666666666666,
+        "recall": 0.3076923076923077,
+        "accuracy": 0.7727272727272727,
+        "f1": 0.2857142857142857,
+        "all_no_baseline_accuracy": 0.8522727272727273,
+        "all_rows_uncertainty_bounds": {
+          "precision": [
+            0.2222222222222222,
+            0.3888888888888889
+          ],
+          "recall": [
+            0.18181818181818182,
+            0.4375
+          ],
+          "accuracy": [
+            0.68,
+            0.8
+          ]
+        }
+      }
+    },
+    "general_reasoning": {
+      "top3": {
+        "TP": 0,
+        "FP": 31,
+        "FN": 0,
+        "TN": 69,
+        "uncertain_kept": 0,
+        "uncertain_dropped": 0,
+        "rows": 100,
+        "retained_total": 31,
+        "evaluated_rows": 100,
+        "excluded_uncertain": 0,
+        "precision": 0.0,
+        "recall": null,
+        "accuracy": 0.69,
+        "f1": 0.0,
+        "all_no_baseline_accuracy": 1.0,
+        "all_rows_uncertainty_bounds": {
+          "precision": [
+            0.0,
+            0.0
+          ],
+          "recall": [
+            null,
+            null
+          ],
+          "accuracy": [
+            0.69,
+            0.69
+          ]
+        }
+      },
+      "top5": {
+        "TP": 0,
+        "FP": 16,
+        "FN": 0,
+        "TN": 84,
+        "uncertain_kept": 0,
+        "uncertain_dropped": 0,
+        "rows": 100,
+        "retained_total": 16,
+        "evaluated_rows": 100,
+        "excluded_uncertain": 0,
+        "precision": 0.0,
+        "recall": null,
+        "accuracy": 0.84,
+        "f1": 0.0,
+        "all_no_baseline_accuracy": 1.0,
+        "all_rows_uncertainty_bounds": {
+          "precision": [
+            0.0,
+            0.0
+          ],
+          "recall": [
+            null,
+            null
+          ],
+          "accuracy": [
+            0.84,
+            0.84
+          ]
+        }
+      }
+    }
+  },
+  "useful_points": [
+    {
+      "domain": "math",
+      "question_id": "stratos-03530",
+      "disagreement_number": 66,
+      "token_position": 403,
+      "label": "Yes",
+      "notes": "Replaces a false validity claim with the correct alternatives k=0 or k^2=-1.",
+      "slm_token_id": 374,
+      "llm_token_id": 23945,
+      "slm_token": " is",
+      "llm_token": " implies",
+      "slm_rank_in_saved_top5": 4,
+      "top5_token_ids": [
+        23945,
+        1172,
+        1035,
+        374,
+        702
+      ],
+      "top5_logprobs": [
+        -0.26053884625434875,
+        -2.0105388164520264,
+        -3.1469008922576904,
+        -3.2605388164520264,
+        -5.0105390548706055
+      ],
+      "top3_kept": true,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "math",
+      "question_id": "stratos-03530",
+      "disagreement_number": 67,
+      "token_position": 404,
+      "label": "Yes",
+      "notes": "Correctly restricts the real solutions of k(k^2+1)=0 to k=0.",
+      "slm_token_id": 830,
+      "llm_token_id": 1172,
+      "slm_token": " true",
+      "llm_token": " only",
+      "slm_rank_in_saved_top5": 5,
+      "top5_token_ids": [
+        1172,
+        7168,
+        537,
+        11997,
+        830
+      ],
+      "top5_logprobs": [
+        -0.0184364952147007,
+        -5.018436431884766,
+        -5.518436431884766,
+        -5.768436431884766,
+        -6.268436431884766
+      ],
+      "top3_kept": true,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "math",
+      "question_id": "stratos-03530",
+      "disagreement_number": 68,
+      "token_position": 405,
+      "label": "Yes",
+      "notes": "Correctly rejects nonzero real k; the product vanishes only at k=0.",
+      "slm_token_id": 1576,
+      "llm_token_id": 1172,
+      "slm_token": " because",
+      "llm_token": " only",
+      "slm_rank_in_saved_top5": 3,
+      "top5_token_ids": [
+        1172,
+        2474,
+        1576,
+        421,
+        30
+      ],
+      "top5_logprobs": [
+        -0.003709461074322462,
+        -6.503709316253662,
+        -6.878709316253662,
+        -7.208253383636475,
+        -8.458253860473633
+      ],
+      "top3_kept": false,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 19,
+      "token_position": 81,
+      "label": "Yes",
+      "notes": "Replaces the false Km limit with a correct explanation of the initial rate increase.",
+      "slm_token_id": 279,
+      "llm_token_id": 498,
+      "slm_token": " the",
+      "llm_token": " you",
+      "slm_rank_in_saved_top5": 3,
+      "top5_token_ids": [
+        498,
+        1052,
+        279,
+        52957,
+        264
+      ],
+      "top5_logprobs": [
+        -0.23545755445957184,
+        -1.8604575395584106,
+        -3.144547700881958,
+        -4.735457420349121,
+        -6.735457420349121
+      ],
+      "top3_kept": false,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 22,
+      "token_position": 92,
+      "label": "Yes",
+      "notes": "Replaces the false Km limit with a correct account of the initial rate increase.",
+      "slm_token_id": 705,
+      "llm_token_id": 15102,
+      "slm_token": " up",
+      "llm_token": " initially",
+      "slm_rank_in_saved_top5": 4,
+      "top5_token_ids": [
+        15102,
+        11,
+        3080,
+        705,
+        13
+      ],
+      "top5_logprobs": [
+        -0.9407444000244141,
+        -1.4066524505615234,
+        -1.940744400024414,
+        -2.065744400024414,
+        -3.224834442138672
+      ],
+      "top3_kept": true,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 23,
+      "token_position": 97,
+      "label": "Yes",
+      "notes": "Removes the false Km identification while retaining the correct saturating-rate trend.",
+      "slm_token_id": 11,
+      "llm_token_id": 13,
+      "slm_token": ",",
+      "llm_token": ".",
+      "slm_rank_in_saved_top5": 2,
+      "top5_token_ids": [
+        13,
+        11,
+        1283,
+        1380,
+        2598
+      ],
+      "top5_logprobs": [
+        -0.02406366355717182,
+        -3.887699604034424,
+        -6.239973545074463,
+        -7.364973545074463,
+        -7.739973545074463
+      ],
+      "top3_kept": false,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 24,
+      "token_position": 98,
+      "label": "Yes",
+      "notes": "Replaces the false Km limit with a correct enzyme-saturation explanation.",
+      "slm_token_id": 2598,
+      "llm_token_id": 1283,
+      "slm_token": " called",
+      "llm_token": " after",
+      "slm_rank_in_saved_top5": null,
+      "top5_token_ids": [
+        1283,
+        1290,
+        892,
+        714,
+        323
+      ],
+      "top5_logprobs": [
+        -0.3302827477455139,
+        -1.3302826881408691,
+        -4.955282688140869,
+        -5.705282688140869,
+        -5.875736713409424
+      ],
+      "top3_kept": true,
+      "top5_kept": true,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 25,
+      "token_position": 99,
+      "label": "Yes",
+      "notes": "Corrects the limiting rate from Km to Vmax.",
+      "slm_token_id": 279,
+      "llm_token_id": 647,
+      "slm_token": " the",
+      "llm_token": " V",
+      "slm_rank_in_saved_top5": 2,
+      "top5_token_ids": [
+        647,
+        279,
+        49743,
+        53,
+        400
+      ],
+      "top5_logprobs": [
+        -0.008752081543207169,
+        -4.75875186920166,
+        -9.00875186920166,
+        -12.25875186920166,
+        -12.88375186920166
+      ],
+      "top3_kept": false,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 26,
+      "token_position": 100,
+      "label": "Yes",
+      "notes": "Correctly names the maximum reaction rate Vmax rather than Km.",
+      "slm_token_id": 7937,
+      "llm_token_id": 7192,
+      "slm_token": " Michael",
+      "llm_token": " maximum",
+      "slm_rank_in_saved_top5": 4,
+      "top5_token_ids": [
+        7192,
+        647,
+        49743,
+        7937,
+        53129
+      ],
+      "top5_logprobs": [
+        -0.23021259903907776,
+        -1.6052125692367554,
+        -5.730212688446045,
+        -6.730212688446045,
+        -8.480212211608887
+      ],
+      "top3_kept": true,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 44,
+      "token_position": 137,
+      "label": "Yes",
+      "notes": "Removes the false maximum-at-Km claim and states the correct plateau trend.",
+      "slm_token_id": 11,
+      "llm_token_id": 279,
+      "slm_token": ",",
+      "llm_token": " the",
+      "slm_rank_in_saved_top5": 4,
+      "top5_token_ids": [
+        279,
+        7196,
+        1052,
+        11,
+        15102
+      ],
+      "top5_logprobs": [
+        -0.9317551255226135,
+        -1.272665023803711,
+        -2.022665023803711,
+        -2.1817550659179688,
+        -3.647665023803711
+      ],
+      "top3_kept": true,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 45,
+      "token_position": 138,
+      "label": "Yes",
+      "notes": "Removes the false maximum-at-Km claim and states the correct plateau trend.",
+      "slm_token_id": 7703,
+      "llm_token_id": 279,
+      "slm_token": " increasing",
+      "llm_token": " the",
+      "slm_rank_in_saved_top5": null,
+      "top5_token_ids": [
+        279,
+        1052,
+        7196,
+        15102,
+        518
+      ],
+      "top5_logprobs": [
+        -1.021612524986267,
+        -1.635250449180603,
+        -1.760250449180603,
+        -2.0102505683898926,
+        -3.0102505683898926
+      ],
+      "top3_kept": true,
+      "top5_kept": true,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 47,
+      "token_position": 142,
+      "label": "Yes",
+      "notes": "Removes the false Km location while preserving the correct saturating-rate trend.",
+      "slm_token_id": 2990,
+      "llm_token_id": 15102,
+      "slm_token": " lead",
+      "llm_token": " initially",
+      "slm_rank_in_saved_top5": 2,
+      "top5_token_ids": [
+        15102,
+        2990,
+        614,
+        9583,
+        1156
+      ],
+      "top5_logprobs": [
+        -0.659358024597168,
+        -1.409358024597168,
+        -2.534358024597168,
+        -3.284358024597168,
+        -3.284358024597168
+      ],
+      "top3_kept": false,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 50,
+      "token_position": 146,
+      "label": "Yes",
+      "notes": "Replaces the incorrect Km limit with enzyme saturation.",
+      "slm_token_id": 15102,
+      "llm_token_id": 3080,
+      "slm_token": " initially",
+      "llm_token": " until",
+      "slm_rank_in_saved_top5": 2,
+      "top5_token_ids": [
+        3080,
+        15102,
+        714,
+        11,
+        518
+      ],
+      "top5_logprobs": [
+        -0.18907806277275085,
+        -1.9390780925750732,
+        -4.314077854156494,
+        -4.7913498878479,
+        -5.439077854156494
+      ],
+      "top3_kept": false,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 52,
+      "token_position": 152,
+      "label": "Yes",
+      "notes": "Removes the incorrect at-Km qualifier from the maximum-rate statement.",
+      "slm_token_id": 4379,
+      "llm_token_id": 15435,
+      "slm_token": " rate",
+      "llm_token": " velocity",
+      "slm_rank_in_saved_top5": 2,
+      "top5_token_ids": [
+        15435,
+        4379,
+        11,
+        320,
+        1380
+      ],
+      "top5_logprobs": [
+        -0.29570281505584717,
+        -1.7616108655929565,
+        -3.9207029342651367,
+        -4.261610984802246,
+        -4.295702934265137
+      ],
+      "top3_kept": false,
+      "top5_kept": false,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 53,
+      "token_position": 153,
+      "label": "Yes",
+      "notes": "Correctly identifies Vmax and ties the limiting rate to enzyme saturation.",
+      "slm_token_id": 518,
+      "llm_token_id": 320,
+      "slm_token": " at",
+      "llm_token": " (",
+      "slm_rank_in_saved_top5": null,
+      "top5_token_ids": [
+        320,
+        11,
+        1380,
+        3881,
+        382
+      ],
+      "top5_logprobs": [
+        -0.4387041926383972,
+        -1.461430311203003,
+        -2.7455222606658936,
+        -3.9955222606658936,
+        -4.984158039093018
+      ],
+      "top3_kept": true,
+      "top5_kept": true,
+      "top3_boundary_logprob_tie": false
+    },
+    {
+      "domain": "science_qa",
+      "question_id": "stratos-31906",
+      "disagreement_number": 54,
+      "token_position": 154,
+      "label": "Yes",
+      "notes": "Corrects the limiting-rate symbol from Km to Vmax.",
+      "slm_token_id": 730,
+      "llm_token_id": 647,
+      "slm_token": " K",
+      "llm_token": " V",
+      "slm_rank_in_saved_top5": null,
+      "top5_token_ids": [
+        647,
+        892,
+        49743,
+        279,
+        264
+      ],
+      "top5_logprobs": [
+        -0.09070049971342087,
+        -2.965700387954712,
+        -3.715700387954712,
+        -5.3066086769104,
+        -6.329336643218994
+      ],
+      "top3_kept": true,
+      "top5_kept": true,
+      "top3_boundary_logprob_tie": false
+    }
+  ],
+  "ranking_caveat": "Uses the saved processed top-5 ordering. Equal-logprob ties are not re-ranked or regenerated; ranks above five are censored.",
+  "top3_boundary_ties": 14,
+  "source_hashes": {
+    "math": {
+      "csv_sha256": "009e7976fd6c8a7b3b16794c666d1bae4f88e3e9def63f9499ad84fd93b67985",
+      "annotation_sha256": "249ad3af6a132c05c85719c67830e026a9dc44aadd632501bd7bd6c6f8090095",
+      "disagreements_sha256": "f1ef644fc850669f3a22bee3ca910f1e46b36042ee5ab97c6ec9640959f2da05"
+    },
+    "code": {
+      "csv_sha256": "f0ae8f2b51105eb39e55892199186f1e6f290e5d5adac5c178a7c0c027d844b2",
+      "annotation_sha256": "266d6cfd3f104dc737ffcd95f473f3c94a6a27d92f09c077fb42fa09fe881202",
+      "disagreements_sha256": "418afb486f7e801a409559f85948f25ec16e3cc3f981a0cfea6dd4b41add0163"
+    },
+    "science_qa": {
+      "csv_sha256": "a84265789a5cdbcaf3837a3f371d330553ea7e1998ee14040cce9ca226da4124",
+      "annotation_sha256": "7783d83b197ace89d3552daf4514a96ad7fc657e74373cc59fff6e3fd31014db",
+      "disagreements_sha256": "0dd278b69d1d22112df3424e20dacff5c30fd3777ea56f15b9788cdc47b60a20"
+    },
+    "general_reasoning": {
+      "csv_sha256": "d4ac9729a3ab801f3a63192f548e9a788b93b9f266fe5213b02cde9fb6a7f3f5",
+      "annotation_sha256": "17cdfef0de0118a55df22fd7a2461d98e0d5b8ea196d94b6a59964dfac6e9887",
+      "disagreements_sha256": "38bd03bd4b17b7b7f3d168d2bb79ba35fe342355c1c2f14895180741a7bc9a1d"
+    }
+  },
+  "scope_limits": [
+    "Only four selected questions, with the first 100 disagreements per question.",
+    "Rows from the same sentence are correlated; these are point-level, not independent error-event metrics.",
+    "The reviewer labels are provisional and can be revised by human review.",
+    "No complete-to-final intervention rollouts were generated or rule-graded in this annotation task.",
+    "Science QA denotes the topic, not the ScienceQA benchmark."
+  ]
+}

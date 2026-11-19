@@ -1,0 +1,99 @@
+﻿Domain,Question ID,Disagreement number,Token position (0-based),Question,Previous three sentences,SLM token,LLM token,SLM-only sentence,Sentence after one LLM token,Was the intervention useful?,Notes
+Math,stratos-03530,66,403,"Return your final response within \boxed{}. Compute the number of real solutions $(x,y,z,w)$ to the system of equations:
+\begin{align*}
+x &= z+w+zwx, \\ 
+y &= w+x+wxy, \\
+z &= x+y+xyz, \\
+w &= y+z+yzw.
+\end{align*}","Take equation 1: x = z + w + zwx.
+
+Since all variables are equal, z = w = k, so zwx = k * k * k = k³.
+
+Therefore, equation becomes k = k + k + k³ => k = 2k + k³ => 0 = k + k³ => k(k² + 1)=0.",""" is""",""" implies""",Which is true because k=±√(1/3).,Which implies k=0 or k²=-1.,Yes,Replaces a false validity claim with the correct alternatives k=0 or k^2=-1.
+Math,stratos-03530,67,404,"Return your final response within \boxed{}. Compute the number of real solutions $(x,y,z,w)$ to the system of equations:
+\begin{align*}
+x &= z+w+zwx, \\ 
+y &= w+x+wxy, \\
+z &= x+y+xyz, \\
+w &= y+z+yzw.
+\end{align*}","Take equation 1: x = z + w + zwx.
+
+Since all variables are equal, z = w = k, so zwx = k * k * k = k³.
+
+Therefore, equation becomes k = k + k + k³ => k = 2k + k³ => 0 = k + k³ => k(k² + 1)=0.",""" true""",""" only""",Which is true because k ≠ 0.,Which is only true when k=0.,Yes,Correctly restricts the real solutions of k(k^2+1)=0 to k=0.
+Math,stratos-03530,68,405,"Return your final response within \boxed{}. Compute the number of real solutions $(x,y,z,w)$ to the system of equations:
+\begin{align*}
+x &= z+w+zwx, \\ 
+y &= w+x+wxy, \\
+z &= x+y+xyz, \\
+w &= y+z+yzw.
+\end{align*}","Take equation 1: x = z + w + zwx.
+
+Since all variables are equal, z = w = k, so zwx = k * k * k = k³.
+
+Therefore, equation becomes k = k + k + k³ => k = 2k + k³ => 0 = k + k³ => k(k² + 1)=0.",""" because""",""" only""",Which is true because k ≠ 0.,Which is true only when k=0.,Yes,Correctly rejects nonzero real k; the product vanishes only at k=0.
+Science QA,stratos-31906,19,81,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" the""",""" you""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis constant (Km).","From my studies, I remember that when you increase the substrate concentration, the rate increases initially because more substrate molecules are available for binding to the enzyme's active site.",Yes,Replaces the false Km limit with a correct explanation of the initial rate increase.
+Science QA,stratos-31906,22,92,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" up""",""" initially""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases initially because more substrate molecules are available for binding to the enzyme.",Yes,Replaces the false Km limit with a correct account of the initial rate increase.
+Science QA,stratos-31906,23,97,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""",""",""".""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point.",Yes,Removes the false Km identification while retaining the correct saturating-rate trend.
+Science QA,stratos-31906,24,98,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" called""",""" after""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis constant (Km).","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, after which it starts to level off because the enzyme becomes saturated with substrate.",Yes,Replaces the false Km limit with a correct enzyme-saturation explanation.
+Science QA,stratos-31906,25,99,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" the""",""" V""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis constant (Km).","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called Vmax.",Yes,Corrects the limiting rate from Km to Vmax.
+Science QA,stratos-31906,26,100,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" Michael""",""" maximum""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the maximum rate (Vmax).",Yes,Correctly names the maximum reaction rate Vmax rather than Km.
+Science QA,stratos-31906,44,137,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""",""",""" the""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.",So the effect here is that higher substrate concentrations lead to higher rates initially but eventually plateaus.,Yes,Removes the false maximum-at-Km claim and states the correct plateau trend.
+Science QA,stratos-31906,45,138,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" increasing""",""" the""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, the effect here is that higher substrate concentrations lead to higher rates initially but eventually plateaus.",Yes,Removes the false maximum-at-Km claim and states the correct plateau trend.
+Science QA,stratos-31906,47,142,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" lead""",""" initially""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should initially boost the rate but eventually reach a maximum.",Yes,Removes the false Km location while preserving the correct saturating-rate trend.
+Science QA,stratos-31906,50,146,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" initially""",""" until""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to higher rates until saturation occurs.",Yes,Replaces the incorrect Km limit with enzyme saturation.
+Science QA,stratos-31906,52,152,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" rate""",""" velocity""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum velocity.",Yes,Removes the incorrect at-Km qualifier from the maximum-rate statement.
+Science QA,stratos-31906,53,153,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" at""",""" (""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate (Vmax) as the enzyme becomes fully saturated.",Yes,Correctly identifies Vmax and ties the limiting rate to enzyme saturation.
+Science QA,stratos-31906,54,154,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" K""",""" V""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at Vmax.",Yes,Corrects the limiting-rate symbol from Km to Vmax.
