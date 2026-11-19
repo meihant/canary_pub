@@ -1,0 +1,467 @@
+﻿Domain,Question ID,Disagreement number,Token position (0-based),Question,Previous three sentences,SLM token,LLM token,SLM-only sentence,Sentence after one LLM token,Was the intervention useful?,Notes
+Science QA,stratos-31906,1,14,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?",,""" enzyme""",""" the""","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.","Okay, so I need to figure out how substrate concentration affects the rate of enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.",,
+Science QA,stratos-31906,2,21,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?",,""" how""",""" then""","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and then see how inhibitors like competitive or non-competitive affect this relationship.",,
+Science QA,stratos-31906,3,23,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?",,""" like""",""",""","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors, whether competitive or non-competitive, affect this relationship.",,
+Science QA,stratos-31906,4,29,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?",,""" affect""",""" change""","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive change this relationship.",,
+Science QA,stratos-31906,5,30,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?",,""" this""",""" that""","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect that relationship.",,
+Science QA,stratos-31906,6,45,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.",""" mechanisms""",""" kinetics""",Let me start by recalling what I know about enzymes and their mechanisms.,Let me start by recalling what I know about enzymes and their kinetics.,,
+Science QA,stratos-31906,7,49,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.
+
+Let me start by recalling what I know about enzymes and their mechanisms.",""" the""",""" enzymes""","First, the rate of an enzyme-catalyzed reaction depends on several factors.","First, enzymes are catalysts that speed up chemical reactions without being consumed themselves.",,
+Science QA,stratos-31906,8,50,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.
+
+Let me start by recalling what I know about enzymes and their mechanisms.",""" rate""",""" basic""","First, the rate of an enzyme-catalyzed reaction depends on several factors.","First, the basic idea is that enzymes work by binding to a specific substrate.",,
+Science QA,stratos-31906,9,59,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.
+
+Let me start by recalling what I know about enzymes and their mechanisms.",""" depends""",""" usually""","First, the rate of an enzyme-catalyzed reaction depends on several factors.","First, the rate of an enzyme-catalyzed reaction usually depends on the substrate concentration.",,
+Science QA,stratos-31906,10,61,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.
+
+Let me start by recalling what I know about enzymes and their mechanisms.",""" several""",""" the""","First, the rate of an enzyme-catalyzed reaction depends on several factors.","First, the rate of an enzyme-catalyzed reaction depends on the substrate concentration.",,
+Science QA,stratos-31906,11,63,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.
+
+Let me start by recalling what I know about enzymes and their mechanisms.",""".""",""",""","First, the rate of an enzyme-catalyzed reaction depends on several factors.","First, the rate of an enzyme-catalyzed reaction depends on several factors, including the concentration of the substrate, the enzyme's activity, and the temperature.",,
+Science QA,stratos-31906,12,64,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.
+
+Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.",""" The""",""" One""",The most important one is the substrate concentration.,One main factor is the substrate concentration.,,
+Science QA,stratos-31906,13,65,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.
+
+Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.",""" most""",""" basic""",The most important one is the substrate concentration.,"The basic idea is that when there's a substrate available, the enzyme can bind to it, forming an enzyme-substrate complex.",,
+Science QA,stratos-31906,14,66,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.
+
+Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.",""" important""",""" basic""",The most important one is the substrate concentration.,The most basic one is the amount of substrate available.,,
+Science QA,stratos-31906,15,68,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.
+
+Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.",""" is""",""" here""",The most important one is the substrate concentration.,The most important one here is the substrate concentration.,,
+Science QA,stratos-31906,16,69,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Okay, so I need to figure out how substrate concentration affects enzyme-catalyzed reactions and how inhibitors like competitive or non-competitive affect this relationship.
+
+Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.",""" the""",""" probably""",The most important one is the substrate concentration.,The most important one is probably the concentration of the substrate.,,
+Science QA,stratos-31906,17,74,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" my""",""" what""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis constant (Km).","From what I remember, when you increase the substrate concentration, the rate should go up as well, right?",,
+Science QA,stratos-31906,18,75,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" studies""",""" notes""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).","From my notes, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",,
+Science QA,stratos-31906,19,81,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" the""",""" you""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis constant (Km).","From my studies, I remember that when you increase the substrate concentration, the rate increases initially because more substrate molecules are available for binding to the enzyme's active site.",,
+Science QA,stratos-31906,20,84,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" increases""",""" is""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).","From my studies, I remember that when the substrate concentration is high, the reaction rate increases because there are more molecules available to react.",,
+Science QA,stratos-31906,21,87,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" rate""",""" reaction""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis constant (Km).","From my studies, I remember that when the substrate concentration increases, the reaction rate also increases up to a certain point, called the Michaelis constant (Km).",,
+Science QA,stratos-31906,22,92,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" up""",""" initially""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases initially because more substrate molecules are available for binding to the enzyme.",,
+Science QA,stratos-31906,23,97,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""",""",""".""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point.",,
+Science QA,stratos-31906,24,98,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" called""",""" after""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis constant (Km).","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, after which it starts to level off because the enzyme becomes saturated with substrate.",,
+Science QA,stratos-31906,25,99,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" the""",""" V""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis constant (Km).","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called Vmax.",,
+Science QA,stratos-31906,26,100,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" Michael""",""" maximum""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the maximum rate (Vmax).",,
+Science QA,stratos-31906,27,105,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me start by recalling what I know about enzymes and their mechanisms.
+
+First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.",""" constant""",""" kinetics""","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten kinetics.",,
+Science QA,stratos-31906,28,110,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" Beyond""",""" But""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","But once the substrate becomes too high, the rate plateaus because the enzyme can't bind anymore.",,
+Science QA,stratos-31906,29,112,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""",""",""" point""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate plateaus.","Beyond that point, if the substrate concentration continues to increase, the rate might stabilize at Kmax, which is the maximum velocity achieved when all the enzyme-substrate complex has formed.",,
+Science QA,stratos-31906,30,113,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" if""",""" the""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","Beyond that, the rate plateaus because the enzyme can't increase its activity anymore.",,
+Science QA,stratos-31906,31,114,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" the""",""" you""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","Beyond that, if you increase substrate concentration further, the rate might not go as fast because the enzyme becomes saturated with substrate.",,
+Science QA,stratos-31906,32,116,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" becomes""",""" concentration""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate plateaus.","Beyond that, if the substrate concentration continues to increase, the rate might stabilize at Kmax.",,
+Science QA,stratos-31906,33,117,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" too""",""" saturated""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate plateaus.","Beyond that, if the substrate becomes saturated, the rate plateaus.",,
+Science QA,stratos-31906,34,122,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" might""","""'s""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","Beyond that, if the substrate becomes too high, the enzyme's activity might decrease because it can't bind as effectively.",,
+Science QA,stratos-31906,35,123,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" become""",""" get""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","Beyond that, if the substrate becomes too high, the enzyme might get saturated with substrate, meaning the rate doesn't increase further.",,
+Science QA,stratos-31906,36,125,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" with""",""",""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","Beyond that, if the substrate becomes too high, the enzyme might become saturated, meaning it can't increase further.",,
+Science QA,stratos-31906,37,126,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" substrate""",""" substr""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrates, meaning the rate plateaus.",,
+Science QA,stratos-31906,38,129,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" the""",""" all""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning all active sites are occupied, and the rate plateaus.",,
+Science QA,stratos-31906,39,130,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" rate""",""" active""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the active site can't bind anymore, so the rate plateaus.",,
+Science QA,stratos-31906,40,131,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" doesn""",""" can""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate can't increase further.",,
+Science QA,stratos-31906,41,134,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""" further""",""" anymore""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase anymore.",,
+Science QA,stratos-31906,42,135,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","First, the rate of an enzyme-catalyzed reaction depends on several factors.
+
+The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).",""".""",""" because""","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further because there's not enough active sites left for more substrates to bind.",,
+Science QA,stratos-31906,43,136,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" So""",""" That""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.",That's why there's a saturation point.,,
+Science QA,stratos-31906,44,137,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""",""",""" the""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.",So the effect here is that higher substrate concentrations lead to higher rates initially but eventually plateaus.,,
+Science QA,stratos-31906,45,138,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" increasing""",""" the""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, the effect here is that higher substrate concentrations lead to higher rates initially but eventually plateaus.",,
+Science QA,stratos-31906,46,141,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" should""",""" initially""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration initially leads to higher rates, but after reaching K_m, it's limited.",,
+Science QA,stratos-31906,47,142,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" lead""",""" initially""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should initially boost the rate but eventually reach a maximum.",,
+Science QA,stratos-31906,48,144,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" higher""",""" a""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to a higher rate initially but eventually reach a maximum rate at K_m.",,
+Science QA,stratos-31906,49,145,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" rates""",""" initial""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to higher initial rates but eventually reach a maximum rate at K_m.",,
+Science QA,stratos-31906,50,146,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" initially""",""" until""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to higher rates until saturation occurs.",,
+Science QA,stratos-31906,51,149,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" reach""",""" plateau""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum.","So, increasing substrate concentration should lead to higher rates initially but eventually plateau at K_m.",,
+Science QA,stratos-31906,52,152,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" rate""",""" velocity""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum velocity.",,
+Science QA,stratos-31906,53,153,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" at""",""" (""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate (Vmax) as the enzyme becomes fully saturated.",,
+Science QA,stratos-31906,54,154,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""" K""",""" V""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at Vmax.",,
+Science QA,stratos-31906,55,155,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.","""_m""","""max""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at Kmax.",,
+Science QA,stratos-31906,56,156,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","The most important one is the substrate concentration.
+
+From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.",""".\n\n""","""?\n\n""","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m?",,
+Science QA,stratos-31906,57,157,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.
+
+So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.","""Now""","""Wait""","Now, the presence of an inhibitor changes this dynamic.","Wait, but then there's the presence of an inhibitor.",,
+Science QA,stratos-31906,58,160,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.
+
+So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.",""" presence""",""" question""","Now, the presence of an inhibitor changes this dynamic.","Now, the question mentions both the effect of substrate concentration and the impact of inhibitors.",,
+Science QA,stratos-31906,59,162,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.
+
+So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.",""" an""",""" inhibitors""","Now, the presence of an inhibitor changes this dynamic.","Now, the presence of inhibitors complicates things.",,
+Science QA,stratos-31906,60,164,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.
+
+So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.",""" changes""",""" complic""","Now, the presence of an inhibitor changes this dynamic.","Now, the presence of an inhibitor complicates things.",,
+Science QA,stratos-31906,61,165,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.
+
+So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.",""" this""",""" things""","Now, the presence of an inhibitor changes this dynamic.","Now, the presence of an inhibitor changes things.",,
+Science QA,stratos-31906,62,166,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","From my studies, I remember that when the substrate concentration increases, the rate of reaction also increases up to a certain point, called the Michaelis-Menten constant (Km).
+
+Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.
+
+So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.",""" dynamic""",""".""","Now, the presence of an inhibitor changes this dynamic.","Now, the presence of an inhibitor changes this.",,
+Science QA,stratos-31906,63,168,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.
+
+So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.
+
+Now, the presence of an inhibitor changes this dynamic.",""" In""",""" There""",Inhibitors can be either competitive or non-competitive.,There are two types of inhibitors: competitive and non-competitive.,,
+Science QA,stratos-31906,64,171,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.
+
+So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.
+
+Now, the presence of an inhibitor changes this dynamic.",""" can""",""" are""",Inhibitors can be either competitive or non-competitive.,Inhibitors are substances that slow down the reaction.,,
+Science QA,stratos-31906,65,173,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Beyond that, if the substrate becomes too high, the enzyme might become saturated with substrate, meaning the rate doesn't increase further.
+
+So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.
+
+Now, the presence of an inhibitor changes this dynamic.",""" either""",""" competitive""",Inhibitors can be either competitive or non-competitive.,Inhibitors can be competitive or non-competitive.,,
+Science QA,stratos-31906,66,180,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.
+
+Now, the presence of an inhibitor changes this dynamic.
+
+Inhibitors can be either competitive or non-competitive.",""" Let""",""" Competitive""",Let me break them down.,"Competitive inhibitors work by binding to the active site of the enzyme, which blocks the substrate from attaching.",,
+Science QA,stratos-31906,67,182,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.
+
+Now, the presence of an inhibitor changes this dynamic.
+
+Inhibitors can be either competitive or non-competitive.",""" break""",""" think""",Let me break them down.,Let me think about each type.,,
+Science QA,stratos-31906,68,185,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","So, increasing substrate concentration should lead to higher rates initially but eventually reach a maximum rate at K_m.
+
+Now, the presence of an inhibitor changes this dynamic.
+
+Inhibitors can be either competitive or non-competitive.",""".\n\n""",""".""",Let me break them down.,Let me break them down.,,
+Science QA,stratos-31906,69,186,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Now, the presence of an inhibitor changes this dynamic.
+
+Inhibitors can be either competitive or non-competitive.
+
+Let me break them down.","""A""","""Compet""",A competitive inhibitor works by binding to the active site of the enzyme.,Competitive inhibitors work by binding to the active site of the enzyme.,,
+Science QA,stratos-31906,70,189,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Now, the presence of an inhibitor changes this dynamic.
+
+Inhibitors can be either competitive or non-competitive.
+
+Let me break them down.",""" works""",""" compet""",A competitive inhibitor works by binding to the active site of the enzyme.,A competitive inhibitor competes with the substrate for the active site on the enzyme.,,
+Science QA,stratos-31906,71,199,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Now, the presence of an inhibitor changes this dynamic.
+
+Inhibitors can be either competitive or non-competitive.
+
+Let me break them down.",""".""",""",""",A competitive inhibitor works by binding to the active site of the enzyme.,"A competitive inhibitor works by binding to the active site of the enzyme, which blocks the substrate from attaching.",,
+Science QA,stratos-31906,72,200,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Inhibitors can be either competitive or non-competitive.
+
+Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.",""" This""",""" Since""",This usually blocks the enzyme from reaching its maximum capacity.,"Since it's a competitive inhibitor, it blocks the enzyme from reaching its maximum capacity.",,
+Science QA,stratos-31906,73,201,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Inhibitors can be either competitive or non-competitive.
+
+Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.",""" usually""",""" means""",This usually blocks the enzyme from reaching its maximum activity.,This means it blocks the enzyme from reaching its maximum capacity.,,
+Science QA,stratos-31906,74,202,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Inhibitors can be either competitive or non-competitive.
+
+Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.",""" blocks""",""" happens""",This usually blocks the enzyme from reaching its maximum activity.,This usually happens when there's a substrate present.,,
+Science QA,stratos-31906,75,204,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Inhibitors can be either competitive or non-competitive.
+
+Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.",""" enzyme""",""" substrate""",This usually blocks the enzyme from reaching its maximum capacity.,"This usually blocks the substrate from attaching to the enzyme, thereby reducing the rate.",,
+Science QA,stratos-31906,76,206,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Inhibitors can be either competitive or non-competitive.
+
+Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.",""" reaching""",""" interacting""",This usually blocks the enzyme from reaching its maximum activity.,"This usually blocks the enzyme from interacting with its substrate, thereby reducing the rate.",,
+Science QA,stratos-31906,77,208,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Inhibitors can be either competitive or non-competitive.
+
+Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.",""" maximum""",""" substrate""",This usually blocks the enzyme from reaching its maximum capacity.,"This usually blocks the enzyme from reaching its substrate, which in turn reduces the rate.",,
+Science QA,stratos-31906,78,209,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Inhibitors can be either competitive or non-competitive.
+
+Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.",""" capacity""",""" velocity""",This usually blocks the enzyme from reaching its maximum capacity.,"This usually blocks the enzyme from reaching its maximum velocity, right?",,
+Science QA,stratos-31906,79,210,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Inhibitors can be either competitive or non-competitive.
+
+Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.",""".""",""" because""",This usually blocks the enzyme from reaching its maximum capacity.,This usually blocks the enzyme from reaching its maximum capacity because it's competing for the same substrate.,,
+Science QA,stratos-31906,80,217,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.",""",""",""" present""","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.","If there's a competitive inhibitor present, even though the substrate concentration is high, the enzyme can still produce a certain amount of product because the inhibitor reduces the effective substrate concentration.",,
+Science QA,stratos-31906,81,218,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.",""" even""",""" then""","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.","If there's a competitive inhibitor, then even though the substrate concentration is high, the inhibitor would still reduce the rate because it's competing for the active site.",,
+Science QA,stratos-31906,82,220,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.",""" the""",""" you""","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.","If there's a competitive inhibitor, even though you have more substrate, the inhibition would reduce the rate because the enzyme isn't working as efficiently.",,
+Science QA,stratos-31906,83,224,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.",""" high""",""" increased""","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.","If there's a competitive inhibitor, even though the substrate concentration is increased, the inhibition would still reduce the rate because the enzyme isn't able to produce as much product.",,
+Science QA,stratos-31906,84,228,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.",""" can""",""" might""","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor might still reduce the rate because it's competing for the same active site.",,
+Science QA,stratos-31906,85,230,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.",""" reduce""",""" compete""","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still compete with the substrate for the active site.",,
+Science QA,stratos-31906,86,232,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.",""" rate""",""" effective""","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the effective concentration of substrate, leading to lower rates.",,
+Science QA,stratos-31906,87,237,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","Let me break them down.
+
+A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.",""" with""",""" for""","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.","If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes for the active site.",,
+Science QA,stratos-31906,88,245,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" For""",""" But""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","But wait, if the substrate concentration is already high, maybe the inhibitor isn't as effective?",,
+Science QA,stratos-31906,89,248,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" if""",""" in""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","For example, in the case of glucose-6-phosphate dehydrogenase, a competitive inhibitor might lower the rate even if the substrate is present.",,
+Science QA,stratos-31906,90,251,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" a""",""" more""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","For example, if you have more substrate, the inhibitor would still block the active site, making the rate lower than without the inhibitor.",,
+Science QA,stratos-31906,91,252,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" substrate""",""" lot""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","For example, if you have a lot of substrate, but the inhibitor is present, the enzyme can't actually bind to the substrate anymore.",,
+Science QA,stratos-31906,92,253,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" that""",""" S""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","For example, if you have a substrate S and an inhibitor I, the enzyme E would have less available sites to bind to S, leading to lower rates.",,
+Science QA,stratos-31906,93,255,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" already""",""" not""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease despite the substrate being present.","For example, if you have a substrate that's not enough, but then you add more substrate, the enzyme can still work efficiently because the inhibitor isn't blocking the active site as much.",,
+Science QA,stratos-31906,94,256,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" very""",""" at""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","For example, if you have a substrate that's already at its maximum, adding more substrate would not make sense because the enzyme isn't working anymore.",,
+Science QA,stratos-31906,95,257,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" high""",""" concentrated""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","For example, if you have a substrate that's already very concentrated, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of the substrate level.",,
+Science QA,stratos-31906,96,259,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" the""",""" maybe""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","For example, if you have a substrate that's already very high, maybe the inhibitor is preventing the enzyme from working as much.",,
+Science QA,stratos-31906,97,261,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" would""",""" might""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","For example, if you have a substrate that's already very high, the inhibitor might prevent the enzyme from working as efficiently as possible.",,
+Science QA,stratos-31906,98,262,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" block""",""" make""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","For example, if you have a substrate that's already very high, the inhibitor would make the enzyme less effective.",,
+Science QA,stratos-31906,99,263,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" the""",""" some""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","For example, if you have a substrate that's already very high, the inhibitor would block some of the active sites, making the rate lower than before.",,
+Science QA,stratos-31906,100,264,"What is the effect of substrate concentration on the rate of enzyme-catalyzed reactions, and how does the presence of an inhibitor (competitive or non-competitive) affect this relationship?","A competitive inhibitor works by binding to the active site of the enzyme.
+
+This usually blocks the enzyme from reaching its maximum capacity.
+
+If there's a competitive inhibitor, even though the substrate concentration is high, the inhibitor can still reduce the rate because it competes with the substrate for the active site.",""" enzyme""",""" active""","For example, if you have a substrate that's already very high, the inhibitor would block the enzyme from working properly, making the rate decrease regardless of substrate levels.","For example, if you have a substrate that's already very high, the inhibitor would block the active site, making the enzyme unable to produce as much product.",,

@@ -1,0 +1,28 @@
+{
+  "domains": [
+    "math",
+    "code",
+    "science_qa",
+    "general_reasoning"
+  ],
+  "questions": 4,
+  "disagreements_per_question": 100,
+  "slm": "Qwen/Qwen3-0.6B",
+  "llm": "Qwen/Qwen3-8B",
+  "temperature": 0,
+  "thinking": true,
+  "repetition_penalty": 1.1,
+  "repetition_penalty_scope": "generated_tokens_only",
+  "context": 32768,
+  "divergence_selection": "First 100 top-1 disagreements in original SLM token order; no top-5 or semantic filtering",
+  "intervention": "Exactly one LLM token at the saved SLM prefix; subsequent tokens are SLM-generated on both sides",
+  "presentation": "Current complete sentence or equation/code line, with up to three preceding completed units",
+  "max_continuation_tokens": 512,
+  "annotation_fields_initially_empty": true,
+  "language": "English",
+  "source_dataset": "bespokelabs/Bespoke-Stratos-35k",
+  "source_revision": "e25709a08e900b2b346eb67387d4c55ef64f16fb",
+  "science_qa_is_domain_not_scienceqa_benchmark": true,
+  "no_automatic_judging": true,
+  "no_final_answer_claims": true
+}

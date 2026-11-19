@@ -1,0 +1,53 @@
+{
+  "rows": 400,
+  "questions": 4,
+  "rows_per_domain": 100,
+  "annotation_columns_blank": true,
+  "language": "English",
+  "files": {
+    "provenance.jsonl.gz": {
+      "bytes": 89397,
+      "sha256": "14e0ab557ab585a87d31d3da9a7549ecd7e55f9b90169b763cea55a8b8776db8"
+    },
+    "science_qa.csv": {
+      "bytes": 77544,
+      "sha256": "a84265789a5cdbcaf3837a3f371d330553ea7e1998ee14040cce9ca226da4124"
+    },
+    "all_domains.jsonl": {
+      "bytes": 620397,
+      "sha256": "94fe66d64e4d91ec90e4bb743aee63d95614efd62ca6b6289559194079b2cd65"
+    },
+    "all_domains.csv": {
+      "bytes": 503214,
+      "sha256": "3a835543b9d81291174939ae0e4d429cbc5e14ad5f49acb82b36d1e00b636100"
+    },
+    "code.csv": {
+      "bytes": 269284,
+      "sha256": "f0ae8f2b51105eb39e55892199186f1e6f290e5d5adac5c178a7c0c027d844b2"
+    },
+    "README.md": {
+      "bytes": 4435,
+      "sha256": "024cb07d6c40b247aaadb949529850612d443d8fc588ae5c4536cab26b048021"
+    },
+    "general_reasoning.csv": {
+      "bytes": 99890,
+      "sha256": "d4ac9729a3ab801f3a63192f548e9a788b93b9f266fe5213b02cde9fb6a7f3f5"
+    },
+    "review.xlsx": {
+      "bytes": 43531,
+      "sha256": "5f2ed3272ab7931bccd6d81c2da840e42b64258e4bce5da9938beff1bfa34f7e"
+    },
+    "math.csv": {
+      "bytes": 57108,
+      "sha256": "009e7976fd6c8a7b3b16794c666d1bae4f88e3e9def63f9499ad84fd93b67985"
+    },
+    "sources.json": {
+      "bytes": 612139,
+      "sha256": "8d2b549aed2631b1c9fd20184f05a73fb53e8211dbf4002f716a4dbc03f7c04f"
+    },
+    "generation_config.json": {
+      "bytes": 1038,
+      "sha256": "1ac6cfb685c767f66a22b2342046e1b9815f9d03d01007b6a2fc9484d3355a00"
+    }
+  }
+}
