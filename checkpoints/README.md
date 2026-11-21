@@ -21,15 +21,27 @@ Training records, evaluation results, logs, optimizer states, and machine paths 
 | `stratos_margin_upsampling_positive40_step100` | Training-fitted mean/std | `relative_teacher_probability_margin` |
 | `native_three_margin` | Training-fitted mean/std | `relative_teacher_probability_margin` |
 | `native_three_margin_official_finetuned` | Training-fitted mean/std | `official_r2r_semantic_divergence` |
+| `bespoken-e2e` | Frozen parent mean/std | `one_token_intervention_end_to_end_correctness` |
 
 Stratos uses `bespokelabs/Bespoke-Stratos-35k`. The three-source corpus also
 uses `bhheo/nvidia_open_reasoning_balanced_100k` and `OpenDataArena/ODA-Mixture-500k`.
 Official fine-tuning variants use the public R2R router training labels.
 
+`bespoken-e2e` fine-tunes the Bespoke-Stratos router on the
+[60-question end-to-end annotations](../sft_data/bespoken-e2e-60/):
+84,513 disagreement states from 20 math, 20 code and 20 general-reasoning
+questions. A positive label means replacing one SLM token with the recorded
+LLM token made the SLM continuation deterministically correct; incorrect and
+context-limit outcomes are negative. The parent mean/std and base models stay
+frozen. The fixed epoch-5 head uses all 60 questions for training, with no
+test-based checkpoint or threshold selection.
+
 The relative teacher margin is `1 - p_L(s) / p_L(argmax_L)`, where `s` is the small
 model's greedy candidate. Its sigmoid predicts that continuous target. Official
 fine-tuning changes the supervision to semantic-divergence labels; the remaining
-classifiers predict raw next-token argmax disagreement. These targets differ.
+classifiers, except `bespoken-e2e`, predict raw next-token argmax disagreement.
+`bespoken-e2e` estimates final correctness after a one-token intervention.
+These targets differ.
 
 The 512 variants use sampled training states; other Stratos variants use all eligible
 states. The wide variant uses hidden widths 2048 and 1024. The entropy variant adds
@@ -44,3 +56,17 @@ default Stratos standardized router.
 `routers.json` records file hashes and runtime configuration. Newly added checkpoints
 have no inherited deployment threshold: use independent calibration or an explicit
 threshold with the evaluation entry point. No test metrics are distributed here.
+
+Select `--router bespoken-e2e` in the evaluation entry point. Its classification
+cutoff is logit 0 (sigmoid 0.5); an explicit `--threshold 0.5` uses that cutoff.
+No task-specific deployment threshold has been calibrated for this variant.
+The standard loader also works directly:
+
+```python
+from comb_jellies.r2r_disagreement_head import load  # train/code on PYTHONPATH
+
+head, metadata = load("checkpoints/bespoken-e2e.pt", device="cpu")
+# x: hidden state (1024), raw top-100 logits, raw candidate embedding (1024).
+logits = head(x)
+use_llm = logits >= 0
+```

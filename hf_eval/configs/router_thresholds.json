@@ -191,6 +191,18 @@
       "gsm8k": null,
       "ifeval": null,
       "harmbench": null
+    },
+    "bespoken-e2e": {
+      "math500": null,
+      "aime2026": null,
+      "livecodebench": null,
+      "humanevalplus": null,
+      "gpqa": null,
+      "mmlu_pro": null,
+      "bbh": null,
+      "gsm8k": null,
+      "ifeval": null,
+      "harmbench": null
     }
   },
   "note": "A null threshold is unavailable. Supply --recalibrate or an explicit --threshold for that router and task. Reference values are not calibration claims for user-supplied inputs."

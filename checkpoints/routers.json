@@ -232,6 +232,23 @@
         ]
       },
       "output_target": "official_r2r_semantic_divergence"
+    },
+    {
+      "name": "bespoken-e2e",
+      "file": "bespoken-e2e.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "07228e0f4fb547e51dd26a2edecea7843fad4fa1a9d15cdea2cf6f04b0ef1522",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "one_token_intervention_end_to_end_correctness"
     }
   ]
 }

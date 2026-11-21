@@ -10,7 +10,8 @@ the small model's last hidden representation, its top-100 logits, and the
 embedding of its greedy candidate token. The checkpoint registry includes
 Stratos and three-source variants, sampled-state and wider-head variants,
 an additional entropy feature, relative-margin supervision, and official R2R
-training-label fine-tuning. **Stratos standardized** is the default.
+training-label fine-tuning, and end-to-end intervention supervision.
+**Stratos standardized** is the default.
 Both base language models remain frozen.
 
 This private repository contains the router checkpoints, training and evaluation
@@ -98,8 +99,8 @@ The router input concatenates three feature groups:
 For standardized variants, the 2,148 values use training-only mean and standard
 deviation. The other variants use identity input normalization. Each group is
 projected to 256 dimensions. The concatenated projection passes through LayerNorm
-and an MLP with hidden widths 1,024 and 512. Its sigmoid estimates next-token
-disagreement:
+and an MLP with hidden widths 1,024 and 512. For the default router, its
+sigmoid estimates next-token disagreement:
 
 \[
 \widehat d_t = P\!\left(\arg\max p_S(\cdot\mid h_t)
@@ -111,7 +112,7 @@ threshold; otherwise, the small model supplies the next token. The decision
 uses small-model features without querying the large model merely to compare
 candidate tokens. Routing applies throughout the generated reasoning and answer.
 
-All four checkpoints use Qwen3-0.6B and Qwen3-8B and retain the post-projection
+All registered checkpoints use Qwen3-0.6B and Qwen3-8B and retain the post-projection
 LayerNorm. Disabling input standardization does not remove that layer.
 
 | Variant | `--router` key | Checkpoint |
@@ -120,10 +121,16 @@ LayerNorm. Disabling input standardization does not remove that layer.
 | Stratos, without input standardization | `stratos_unstandardized` | [Weights](checkpoints/stratos_unstandardized.pt) |
 | A: three-source, standardized | `native_three_standardized` | [Weights](checkpoints/native_three_standardized.pt) |
 | B: three-source, without input standardization | `native_three_unstandardized` | [Weights](checkpoints/native_three_unstandardized.pt) |
+| Bespoke, fine-tuned on 60 end-to-end annotated questions | `bespoken-e2e` | [Weights](checkpoints/bespoken-e2e.pt) |
 
 Stratos uses Bespoke-Stratos-35k. The three-source corpus also includes NVIDIA
 Open Reasoning Balanced 100k and ODA-Mixture-500k. Dataset identifiers are listed
 in [checkpoints/README.md](checkpoints/README.md).
+
+`bespoken-e2e` predicts verified final correctness after replacing one token with
+the LLM token and letting the SLM finish. Its training data is in
+[sft_data/bespoken-e2e-60](sft_data/bespoken-e2e-60/); its supervision differs from
+raw token disagreement and official R2R semantic divergence.
 
 Each checkpoint includes its own input-normalization buffers. The separate
 `normalization.pt` is for Stratos standardized only; do not mix statistics across
