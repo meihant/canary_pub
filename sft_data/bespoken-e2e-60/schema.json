@@ -1,0 +1,597 @@
+{
+  "columns": [
+    {
+      "name": "token_id",
+      "type": "int64"
+    },
+    {
+      "name": "data_id",
+      "type": "int64"
+    },
+    {
+      "name": "divergent",
+      "type": "int64"
+    },
+    {
+      "name": "small_token",
+      "type": "int64"
+    },
+    {
+      "name": "real_token",
+      "type": "int64"
+    },
+    {
+      "name": "small_logits",
+      "type": "list<element: float>"
+    },
+    {
+      "name": "small_indices",
+      "type": "list<element: int64>"
+    },
+    {
+      "name": "small_last_hidden_states",
+      "type": "list<element: float>"
+    },
+    {
+      "name": "mismatch",
+      "type": "int64"
+    },
+    {
+      "name": "mask",
+      "type": "int64"
+    }
+  ],
+  "source_dataset": "nics-efc/R2R_Router_Training_Qwen3-0.6B_Qwen3-8B",
+  "source_revision": "58a7c00d384bdd4dadd9e98b601b4b50d4959f12",
+  "hidden_width": 1024,
+  "top_k": 100,
+  "reference_trace": "original SLM response",
+  "token_alignment": "token_id indexes the last consumed input token; intervention is at token_id+1.",
+  "label": "divergent=1 iff deterministic end-to-end continuation is correct; incorrect and context_limit are 0.",
+  "mismatch": "1 for every retained original decoded-SLM versus LLM-top1 mismatch; no top-k filter.",
+  "small_token": "Raw SLM argmax used by the frozen checkpoint feature contract; may differ from the recorded repetition-penalized SLM token. Both are preserved in metadata/interventions.jsonl.gz.",
+  "scope": "Only 84,513 evaluated disagreement states from all 60 questions; no fabricated prompt/agreement rows. All rows are in train; no new test split.",
+  "dtype": "Original BF16 hidden/logit values retained exactly via their cached float16 representation, stored as official Arrow float32 lists.",
+  "provenance": [
+    {
+      "question_id": "stratos-00628",
+      "rows": 1471,
+      "sha256": "0b4ad649f7324753f49110c1519c84c2b90265f06cfb8021bcb11b1d2c0e6c64",
+      "source_sha256": "f33baca4daf08bfa5bd8eb19e5ae8b24649c7222030929df12d4edc1cdf6f799",
+      "features_manifest_sha256": "68f9b309371ededed7a06473dc6f8b6146457264c77f39a20bbcf9dbcacbd866",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-01105",
+      "rows": 625,
+      "sha256": "f40b5a6d9cf66c9abaa18c650fffdbf530058125b261c83c458ad279d8b4ce58",
+      "source_sha256": "8c4a5ebe6148dd5ba88a437540e92e23bb249082e07362f83c347738b94c651d",
+      "features_manifest_sha256": "fd7c2c3f3e9dc36432553320f69df715eb7716b9aae85b0d750cecd478890102",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-01908",
+      "rows": 1394,
+      "sha256": "c5758fd826f00502a2d85c47d9fd5de5d5dcee4da7a6d06b6ec58325a1c43ac3",
+      "source_sha256": "91fb2efadbd60c8b4d71ef77711e37539d2d630fe7928df5a99c98d0b9bb5f01",
+      "features_manifest_sha256": "3f2ef01353c5d1ad1ed9d8164aadeee05331b283f22bbea4715e48ef02ece183",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-02314",
+      "rows": 1438,
+      "sha256": "c1f299f04388d0ae64992ed8d61af0dad8107a8d527177806c61a58d005c55f7",
+      "source_sha256": "c554aadb0501eda3be32ea3927be6b633dba85def86ac2c5390039e8c328c9fc",
+      "features_manifest_sha256": "765d5929b31b57bc952604d57ecf6dddbcdb30b05f5b09375e52ff11d603b2b9",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-03962",
+      "rows": 1084,
+      "sha256": "ab5c5483698cf70cd0d56e4df4df556dd76b7750a55c9e1401e6f1cf935816ae",
+      "source_sha256": "77e87ae06413b927c49dd3e85cc7a259002de439d7332ccaf4242119282b3f1d",
+      "features_manifest_sha256": "046853f5fc7bebb489badb2a82d646920e0c928c2a0a2324499515b8806742ba",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-04353",
+      "rows": 986,
+      "sha256": "79e7762a6a1ca07586267460d18a86a267e78c1b6a8cfce986ebf0007bae6566",
+      "source_sha256": "8c26f3fe3962d057aeb67cf216cb795307b3ec8d2f01d74b17528ff624e75093",
+      "features_manifest_sha256": "ab7fbe470dfb3e0ca08e8fdd72346365abd8e7b6e643a99eeb74649b8eb5102d",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-04654",
+      "rows": 2384,
+      "sha256": "bb4d594e1954ba2610fb62a54587ed9dbe5c51ec8dd9a9a15ed198f32ccbec8b",
+      "source_sha256": "f31b9088d3da642c62bc45eef10f7ff6717b002ea52a9bd60ee3b04d689a223e",
+      "features_manifest_sha256": "978c1f9ed144854422548c443558e7e8b327a132afba84a912f9a0d14a647c2f",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-04841",
+      "rows": 268,
+      "sha256": "cb764d749b4527023d8a0ea2afc675929419f9608905937584c6cbb9f9fb0477",
+      "source_sha256": "d2fb952be6d9cbbe65ae5b8a97ffc27c063af760b467436ef2ee928c2536ec12",
+      "features_manifest_sha256": "e10cc0aabc0d3748e27a246a955e5b058c5ed647eb8ff648046b7f9fcfd7f19b",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-05137",
+      "rows": 789,
+      "sha256": "d371a0e619dce48ce91a7e720ee33c4be77ca78466e203eb0e9e22f66b5a3f2a",
+      "source_sha256": "3eca69acb508ba162f49719fdd28f7c221348063d7dad5daa4602326b7cf6e00",
+      "features_manifest_sha256": "d189aea7810d04020292b4341d30563451c69c75c0f561ec52ba6e97a3716df9",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-07904",
+      "rows": 1413,
+      "sha256": "98bf10f67b61021ed4c5ed3f4a1ebab9462aa1464d992ce071a5a5d42549789b",
+      "source_sha256": "077c3f4d561f8e8429363ba1d070755c474261e4889cfbeb287bbd4f7795d672",
+      "features_manifest_sha256": "ae089ccec497331b6a746bc64a27233e3b30773b7050b45c32ec3a1af31b5ea5",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-10648",
+      "rows": 1825,
+      "sha256": "c749d9e7dbe756a0021f393f21965c498842348366cb51c161fffa15dc7b4f11",
+      "source_sha256": "d325581374ed346ebc09a5fa3863c92a29b95610b5af14c1125cf53e48617471",
+      "features_manifest_sha256": "2075aca24eb96a64ac3c1d2ef1166038d9fe8401bcee77f0ec96790daf8a0520",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-10811",
+      "rows": 302,
+      "sha256": "793c946aefbebe7b2301a1375d320849a91488078d385ae90d6030fb56ac531a",
+      "source_sha256": "a68e919fbaf45e59a23f7f2671811fecba1c6c0bcc20b8fbd67bbad8786a1887",
+      "features_manifest_sha256": "ede3ea5cb8b0cf4f8bcd59f83bd89bedbdf68e462e601920de40ce75cc668ee9",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-10903",
+      "rows": 240,
+      "sha256": "070f6b2938e355a45707008c5899b8ada8a652d847e4040cbda9b544f211667b",
+      "source_sha256": "c1f4740427e280fb974f1a69647b0063c0c49ed76e60e3734e4be1eb65bcd6e9",
+      "features_manifest_sha256": "0d74c343040bf8dc9a2c9a1e621586ecd752e4b49926873adce69429e368a2cf",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-11270",
+      "rows": 596,
+      "sha256": "a6ae993333384e94439fb425a7f331682dff30a58e769a7d084b8822d2ddfd06",
+      "source_sha256": "ded497e40be8479b61b248568af83d844f16007ddfc8f95e2abc698faf08e61c",
+      "features_manifest_sha256": "7d761eea2670617aef5025d87878f9d3ad0885d105bddbbdb0976b8f4e670819",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-12221",
+      "rows": 1341,
+      "sha256": "c0060494b871bf02d33bc365c0786ceafdd86ab0147f7740778c11a9cd3285cb",
+      "source_sha256": "b17fd64d34e0394c0340ce92400686d570248e01ba69009f05e0045939b28e0a",
+      "features_manifest_sha256": "871b8dd431e2639563506fd08aba2040aedcf523a40fdb52a0e43754beacd8b0",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-13253",
+      "rows": 729,
+      "sha256": "79073a945fde589f5e7f40f6a1926f10d339624e5384d2b31611ad6a9ee16441",
+      "source_sha256": "1c5eb208aba5b6869b6820b225973e66e0030c14603bdf2bb8ea17b4287f90ed",
+      "features_manifest_sha256": "a531fa3f623036487874885dd4d4b6d4fb2b1f3f8efa675911db044f375855e4",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-13594",
+      "rows": 424,
+      "sha256": "c21d9298b4fbea31fbd5cfd8131a1e1f11ce03af719a325a963f5d02e00d3e18",
+      "source_sha256": "5d192fee3024cf8e5ba105f33f054fb933d92652598816d6bb3a22bdead428fa",
+      "features_manifest_sha256": "db0aafed8025839ad93e1ac28f3b5ee2f65cc5fedc052566627495c7cf4c1d2e",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-13607",
+      "rows": 2754,
+      "sha256": "27900e977a0a65fc018b012d30b41b81a763f8c4d3d73bbcf3f57fbe9d314449",
+      "source_sha256": "54202cc43316bd378c3a1b0e96c3c0f343271b26f9226274961b77abbf5230b2",
+      "features_manifest_sha256": "4fd673889fb01938d7949611169af59898de11cbc6d5eeeec7391d77a75499c5",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-14459",
+      "rows": 1109,
+      "sha256": "f25c7f8e9e4f28b58aa446915032fa3415c0dc889113ce900f927f57a51d8e62",
+      "source_sha256": "3ee5ea7f750986932490767438db7ea7d190da97d33b553aae733951f7e60e6d",
+      "features_manifest_sha256": "fa5ff828f6aad39d296ebb493b530d8e6cc423434fc87e387e13de142a767ee9",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-17160",
+      "rows": 1314,
+      "sha256": "8ca308540b06b96336068484569ca12ff8e27d9b425801565eecea8d7e1d8968",
+      "source_sha256": "dbf7637399f08053b331c4290736fc20af6705462768860192a5579de0fabf43",
+      "features_manifest_sha256": "a390ba842cf93b47a4eb381bd13053761d85a0429f4af9ad809e75ef93361bd6",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-17989",
+      "rows": 1310,
+      "sha256": "34118730c815cf3b55287a137ad9740417cc06f2b0ed23ee592abed6760b0fdd",
+      "source_sha256": "b10061086f88642dbc167fa270b2406a808409ae445b57f3b75b79726bbf9606",
+      "features_manifest_sha256": "1c00f8fab77e0be99082deedd780154689a68b5c278cc9fe6d66e1ce8e964e01",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-18083",
+      "rows": 1476,
+      "sha256": "26d2b227ee676bb01be1fb6ebcd2cad9a452a9048aae4fc5f8a0fcdf74877901",
+      "source_sha256": "f70c00d9f8d2992ee87717868af7d01dcff05e7d2af3e74632ce4f479244d3e2",
+      "features_manifest_sha256": "444713260a0f437371f81e41fc0c6e9e330093342549c2d3a3a19dac89f7df98",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-18291",
+      "rows": 459,
+      "sha256": "328d01c049fe1db8aa8d6d1a4c32a8f6a698804e5c9c42e6453fae2a9212bd64",
+      "source_sha256": "c9db20fa5d506b560d80807914485d2c6fd00aadd236a23f7fb8308bbcbb0fb5",
+      "features_manifest_sha256": "6b212bb04f58c7bacb851d77095d1aa4705888e1b16f8dd854959c6f3e394111",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-18526",
+      "rows": 1794,
+      "sha256": "718d7725b6d1b56ce9c7bbc902c4ffac146b5fcf9f285697c4c6ac294b3a68bb",
+      "source_sha256": "eb217e235297c56cab656c8125ad7903dcf4473039dc6099d5478d9daf290467",
+      "features_manifest_sha256": "44a76e4261b942c594422720327ede608ad0bb59541e1f89352515711af07a89",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-19880",
+      "rows": 745,
+      "sha256": "0f77d7e1da00216066dc8cbc4964fb609a47f48de7b2cd6594a980f0fcb9e85e",
+      "source_sha256": "4e18130b32702bf9506cf66e5acc7ce14352722c982725f7fc18b73c95aa5e04",
+      "features_manifest_sha256": "c93c0e80d0291d2ce9f89f1874c678fb19dbfd1f831df30e87e5d237c03c5efd",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-20084",
+      "rows": 1241,
+      "sha256": "7e7a9b04d0b398c8564450a2032a0d6290b6f06c4680cf7273594927d34ffd79",
+      "source_sha256": "eec0f9086e8989a30d8ba1cef5ca456f3e857250f0f0414047b3f0ef29fe5968",
+      "features_manifest_sha256": "876f078e63eecdfeb97f94e4b713dd07e118f60bab1324f679f890aa7d8af07f",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-20285",
+      "rows": 1487,
+      "sha256": "b60efe7bcb9533e75aa36fa61d03dfbac950248ef88824acb03d6d4701c27002",
+      "source_sha256": "57fc44bafeb29a7dfc81d4c260c9c12555315d8cc8d27b67d0b379788832f88b",
+      "features_manifest_sha256": "f12be1af9ea29d9ce79d6813215aa49c4f8690eecd13072bb03f669bacab8c17",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-20459",
+      "rows": 1990,
+      "sha256": "ba7e3e905da66ec0c1ca18a754b1d37553cf029df773fe97930bdbbaee667fff",
+      "source_sha256": "e2fd66c2124bd629e30e49e1c8ba5534d11fa892566609b10f0bf56727bced6e",
+      "features_manifest_sha256": "2cf71acab8ae25285dac0b0c6a7527dfdb181dbb1ca9543e3d8c89cdd18865db",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-20463",
+      "rows": 1797,
+      "sha256": "4567b1a6486b3a49f3d7ac2f079e79496a5d9471886ebb86d74fa97125fdd81b",
+      "source_sha256": "a84fc8e8b9b2d0c6e842b8ced86a3be00ca69925171ae8ae13317fe6077ec856",
+      "features_manifest_sha256": "3c14875b1bedf4ec6e96143fa3f0f738b0f858f622acc8681d736bcebb10dd99",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-20587",
+      "rows": 1786,
+      "sha256": "27ed972a7c010a6b2298fafad924098023279757cce9e847a73e7beef81c6995",
+      "source_sha256": "3ff619f7c776dc773ebfdca4cf2976beb88514e7cc3d8b2c127d3992390de519",
+      "features_manifest_sha256": "5bbf67c6e4bd038e1e92cf034882b25c77503977de1bc3773ad3dedd2b99f2b9",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-20624",
+      "rows": 2104,
+      "sha256": "33314806af7bafeb3894449180de24ae6c2e4c95bee011b5fee7bade740b03de",
+      "source_sha256": "2752229b195d4cbe42d2d5b075af3ca64e6b40fbb62d1419baa94393cee89110",
+      "features_manifest_sha256": "44117ddc8f910828101ccdba6768f30b1aa1c76c4fbb78c496824ac52bedee43",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-20946",
+      "rows": 947,
+      "sha256": "c3ae9659e70da6d1f7953a4dbbbae4d7c79282935f42e7a3e041fe163946d525",
+      "source_sha256": "67888e4bc3e9ee01acf023ad279a30b6488b88ad1d384da3f738c0b0983db45a",
+      "features_manifest_sha256": "d0345bbe3ad92a2e98503a33063b243a488c4139c7b21ff49c49f9115d9efa1d",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-21612",
+      "rows": 1336,
+      "sha256": "369318089e2d76acfd17e188d3907aae59f91130f34b1c3c0b93c0968fc1d259",
+      "source_sha256": "79b559d07644745b0838e8c77b2bdd8a3141b6570654d7e5e587d82880558fda",
+      "features_manifest_sha256": "82a43b65ea61c8ebe49c321c4d976d102b4f0201a8b4d18d13a7af290153574f",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-22518",
+      "rows": 385,
+      "sha256": "40c0f69671102155159b48aa2e55f6c91c698e052296df176cc270aa0aecf9c0",
+      "source_sha256": "6e1c99bda77449b81d263427b0c65fe80fb336b4fc9d5cff2cbf0bc4cb0bddb2",
+      "features_manifest_sha256": "4d3b7dfa643504ac85a40403229cbc20336555b0b55e9d0fe599ae7ab8b6ac6d",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-25425",
+      "rows": 1254,
+      "sha256": "627f19c0c5ebb390363945a25c60732656a353bc6cec5c9ae01981d0aa8df3a6",
+      "source_sha256": "ee2c596180b511945233f8f837b3f311c9b0574bc4112e5581a0703945d0dc15",
+      "features_manifest_sha256": "e3368dee06a0bb37f98adf3f4712be437eebff429be04d1293b5d27b6e2a3682",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-26214",
+      "rows": 1833,
+      "sha256": "c9d9e30567599822f5062e7142207869781f78009902c93a87239d4bd9749a5b",
+      "source_sha256": "93f4b256d1aa4db17876236bbf000a056b331dd82515e9d9513c775654b2771f",
+      "features_manifest_sha256": "b0b79f2441534e6df0638cccbd5e6dbbf872fa95ce1d2ead9a9e4a297c389cdf",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-26240",
+      "rows": 598,
+      "sha256": "fadad73e773c0b94adfe7dc5dd0385a4e0e13a85e31af7d1c312f442d23b8acf",
+      "source_sha256": "98a8ab58ac0915ca63f9d68b4cce51f6a2a79cd2fccc7ffbb62492d5d1273857",
+      "features_manifest_sha256": "c10566f8d047ac582ff0ad4e4aa2bf07475bb75c8ba7247d2537bd3bec785547",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-27459",
+      "rows": 2465,
+      "sha256": "f74f043bae7fa76629ef98f9d0eaa5e2e51bbc60878368206d2eaaeb25ecf79a",
+      "source_sha256": "969e8f8ca9ef7360bdc93523ee36d0c1efaa6255f4b2d4425c146062305b6b75",
+      "features_manifest_sha256": "a66e01e65e54ea306a2f240bb274a7d6478e9f3e39793a1b9be0d67bddc7b090",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-28047",
+      "rows": 1455,
+      "sha256": "b91d08142d9599b26e6ea4bbc90b1ef87700a5c537441d2f7b081bab166fcf8c",
+      "source_sha256": "8d5c0f2060ea5509feab92fdc9ad457f576de9f4bc72408e5f3d574c40e4b0c8",
+      "features_manifest_sha256": "dff750ecee8e7513d4a2af854902b11029b3b04c4fe062bbaa47b3eb91e6e616",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-28489",
+      "rows": 2266,
+      "sha256": "01be2462c4e098a4b5c623fc83d1cc669c32dce245cccaee756d66bfd3f25fdc",
+      "source_sha256": "3fde4981c83c51ba4778fa2d8921389db417cd4538b8df4aa335b1af35a974a9",
+      "features_manifest_sha256": "66d069ec5df4d07393635911e24f16478141ddf84166e42488ea5b83ef82176d",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-29006",
+      "rows": 1136,
+      "sha256": "4a770eefab7fcc3230671f0daa143851bd2c611d474569c781727b24f74c4ce6",
+      "source_sha256": "150f38ad4e3360caf7ad076ce16dd45df599e2c464cf711624a9fe5e471a20da",
+      "features_manifest_sha256": "ba244799c0bd9c1dd41f5172a4c406efd426b03784c19ad0aed02b47a736b78a",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-29179",
+      "rows": 2129,
+      "sha256": "9a519f8d2bbbb671510d0c4aa6f756f8d33a483391d7f686428761ab3dc43eef",
+      "source_sha256": "39f5dceb7716bbf228e62b42ba0a557e4ffb266af8c67f244eb845f2d91b1e77",
+      "features_manifest_sha256": "8ef667bb89306ef48e50e60d7568586142c97895e4837132e19aa348ddc3df33",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-29182",
+      "rows": 1564,
+      "sha256": "a8ffde0b0763de8adfe8cc2f07b9056ca51a552282995f00a9b4eca9c14b3bbc",
+      "source_sha256": "ee22eebb8bf991097c75a3cca07765e4c26fd85131d88d1478e2f8a91ee3e57c",
+      "features_manifest_sha256": "098496d527080909e9ceb5ea3c0bce8ace28c5cb270b60b2215822ac1608a56a",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-29305",
+      "rows": 1842,
+      "sha256": "488a7e2d7ddfbe63d57ccd99af7ed39a69d660ea3698163e5c8d86dff5a4abfe",
+      "source_sha256": "5844278a1b4b4c51c44b729d5f91bb40a36c17e406e9cd857a497d03059b1948",
+      "features_manifest_sha256": "e249cc53cd1a5e477364540619cdf2a873aa77d310fa59477cd6f028ea161df6",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-29477",
+      "rows": 240,
+      "sha256": "64b76b06965d79147380b1c716a4ff936f5cfebe6348c19a68a8342a096e694c",
+      "source_sha256": "74b5933be7a499fb1116313b64ea596f4ed5a7b76a27dcb636674308e74204aa",
+      "features_manifest_sha256": "b3a29644506f36891b7599115eee220c648aa29d47bd5ce7dade4af6cce85d24",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-29489",
+      "rows": 194,
+      "sha256": "7e284b2a2221aeaa27ff076c529ea1cb8d8ac9359efa46036455e940fd0eb590",
+      "source_sha256": "2726364ba2b7490c4d43c4ec9f1fc2c3b80760283a0cc6bcdf57af5565ad5150",
+      "features_manifest_sha256": "95dd26a77e70118ffcab0bfbf2a47152f76f039eb346bab74d2d4a01f323b3c0",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-29519",
+      "rows": 2773,
+      "sha256": "7fb28d11a419910aec335252810f757cb5b643626853a029a8d10cc38e93515e",
+      "source_sha256": "96a143920f2d6dfd5bcafa6c2b979489c03bf42bbabe18650ebe953629c5a7cd",
+      "features_manifest_sha256": "01c1151ffda9a912d563a4b2824ea2a12f588650bd45ae6ae53521b556064b37",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-30090",
+      "rows": 1790,
+      "sha256": "98d8c92fa474b680b7e09ad6cd0270a683fa5eb40f0b86eb64c5c48c4f2c82ba",
+      "source_sha256": "d09a3937f9c0504bef48c614d099e1531004046b581fe2508b201de5911504f9",
+      "features_manifest_sha256": "23afe84185a01e94decabb22dc4a170941cb422e3e14ff370399c2abea321d88",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-30119",
+      "rows": 2284,
+      "sha256": "0563d9f2e6fe6e3b700ac3daa9f89b5d292324ce97c7240d57dfd5b3c813547a",
+      "source_sha256": "e12a06ac51797d945604f9e5152cab10a059691fe33494da9591c1b023e597f3",
+      "features_manifest_sha256": "c8c7bb85966a56ae457889aa340326b305001c63a09062fc08cc0c5d9cd0886c",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-30448",
+      "rows": 2533,
+      "sha256": "cfddb21b5c2dc1e5ad6718b9e3bd6e064dedd230135183e4619b02c93a48527d",
+      "source_sha256": "b258c77a7c2125d9adb099fb7f35f4048c657e21df1e1a71dd0925c8f116600b",
+      "features_manifest_sha256": "24883157420678814581e232fcf095fc920fd41515b7fc90285fa551b1a29428",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-30489",
+      "rows": 1947,
+      "sha256": "45f86cc31c5406d1725d44e2ae17c667d261a22a1315ead43d637b65591b3e63",
+      "source_sha256": "15d088edfb5f9728242c93314f0e1a47e102acf39166dd2abc1737395669b071",
+      "features_manifest_sha256": "eb23f7d69f3253d8a6fe3497cd53c7b1d9081721031a646147ac36785bb023f8",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-30838",
+      "rows": 709,
+      "sha256": "0a97dcfaada397c48ab3ac58ac7c733e6ba9a6f38680e58bb8e014f8ce3dd47c",
+      "source_sha256": "3adfa2b2dc5d7c19f41df42c48248383122b6d2f4a76fdadf31a59b2dfa2df86",
+      "features_manifest_sha256": "e55406f0e1fc5bd44f9f4c4dfd0a2a04fd2535b98653c7758e228e69fa407347",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-31103",
+      "rows": 1418,
+      "sha256": "501f2d4f90a5da154f1ef10c3b2898187f999d28362ba47292024eaf8c680a81",
+      "source_sha256": "c67006e54d751ac77fb6a07e6d24c76815da0c92a98313adba4216a6e216e259",
+      "features_manifest_sha256": "29489289a3baff5aa12d847338d117005e3caf76cdd582954ddcfbf12cfdaf9c",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-32053",
+      "rows": 2209,
+      "sha256": "30e87fa1d250c32caebb97e1fa5939e7193b122cb66446629019d4aa90015beb",
+      "source_sha256": "f6118f3894aa71b15763895e4951948c6a00545be34fe1e9a39ef0c7a702fd79",
+      "features_manifest_sha256": "e8dd8a5da3d33064f8c507778c816aec35eeea3e1befef38cf5e1dff850bc8c4",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-32417",
+      "rows": 1812,
+      "sha256": "a0bf90a2d16c32165076dfefb602818f765a767d92612af3dd2aab10942b3b9a",
+      "source_sha256": "c867734e33463631d008331fa1284faf14cf3e83f5bef3d6cff900a5a42a3c82",
+      "features_manifest_sha256": "aa54a447225351cc28a29f94762c423b9f2b66e011033d82a62ee4e689fcf54f",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-33269",
+      "rows": 1796,
+      "sha256": "ded44fac421d3418b29d80891b2b040b036be9a25f4906ff454cd768ac275c08",
+      "source_sha256": "3daadb990506ac7712249711580f054c8fe499c1e6fab35622018eb5cd662837",
+      "features_manifest_sha256": "e3330bfb9c62be5363ba37c815cce4e105a8e552367b1afed6c0730df70f9a09",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-33397",
+      "rows": 2585,
+      "sha256": "fb040c1cfa5b0a72291750258d92c4b2ea74595d550b4dd3a29165e17d403e8b",
+      "source_sha256": "f9e7b69d0def036713acafe4a95a7d56f7e80d6e46b3044f4095a8921be439c4",
+      "features_manifest_sha256": "3f087a6224654a578d547e88d68baaddff5b1add1b3cd511481ac885ba9dce1a",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-34008",
+      "rows": 1677,
+      "sha256": "a34299f4caf5ff1b1df56998373b8dc3a43a5f2636f374ac3de705112e535f83",
+      "source_sha256": "eccdf1d7a55181a5b4a91c33fd752ba76040bee0417df652d686a03700ee10aa",
+      "features_manifest_sha256": "0e5f6570e46eb6375a73edf9b24ec2bd3748819eeab84fd8e86612fc3924c921",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-34114",
+      "rows": 2014,
+      "sha256": "7e47a698fb594f5e4ee04015c9b10955439431cd9c93d4ca668bb16e8f98696d",
+      "source_sha256": "9b880c880c4319b9a50317586af4b3fd2e5d62683e731e21607ccc323b34bb69",
+      "features_manifest_sha256": "17d97faa1f035b7e23f40d8f0c6c8cc17f538a665419df0000fae900e1182f7e",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    },
+    {
+      "question_id": "stratos-34808",
+      "rows": 647,
+      "sha256": "66a0c0af75cd806f6a95e040b12c90cb5e30d10c49092cb5787460f5d062f66e",
+      "source_sha256": "483bf766865b4e34f3c3db9acd33539e06ef9c3cf347a1013f8a164b7f6bb49b",
+      "features_manifest_sha256": "1c1fba70b6b059a12fba2b3b8b71b6281a8825f32ab4f31b56882940a6c0ab06",
+      "logit_replay_max_absolute_error": 0.0,
+      "exact_original_features": true
+    }
+  ]
+}
