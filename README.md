@@ -29,6 +29,7 @@ canary_pub/
 ├── sft/             # Router SFT data and generation workflow
 │   ├── sft_data/     # End-to-end annotations and manual review
 │   └── sft_data_generation/ # Scan, intervene/continue, and rule-grade
+│       └── data_preprocessing/ # Screen SLM errors and LLM successes first
 ├── tools/           # Release integrity checks
 ├── requirements.txt
 └── NOTICE.md

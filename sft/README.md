@@ -1,7 +1,8 @@
 # Router SFT data and generation
 
-This directory contains the annotated datasets and the three-stage, rule-only
-data-generation workflow. All existing annotations retain their original labels,
+This directory contains the annotated datasets and a rule-only data-generation
+workflow: screen question pairs, scan disagreements, intervene, and grade.
+All existing annotations retain their original labels,
 responses and token IDs. New runs write to a separate work directory.
 
 ```text
@@ -10,6 +11,7 @@ sft/
 │   ├── bespoken-e2e-60/       # R2R-format features, E2E labels and original responses
 │   └── manual_check/         # Manual review worksheets and assistant annotations
 └── sft_data_generation/
+    ├── data_preprocessing/   # Screening code and preserved question pools
     ├── find_disagreements.py
     ├── generate_end2end.py
     └── grade_rules.py
@@ -17,6 +19,7 @@ sft/
 
 | Script | Responsibility |
 | --- | --- |
+| [data_preprocessing/screen.py](sft_data_generation/data_preprocessing/screen.py) | Prepare source questions and verifiers, generate the SLM answers, retain verified errors, then generate and retain verified LLM successes. Imports the same grade_rules.py used below. |
 | [find_disagreements.py](sft_data_generation/find_disagreements.py) | Replay every original SLM prefix through the LLM. Save all top-1 disagreements, their positions and LLM top-five tokens. No top-k or semantic filtering. |
 | [generate_end2end.py](sft_data_generation/generate_end2end.py) | Replace exactly one token with the recorded LLM token, let the SLM finish, invoke the rule grader, and optionally extract features in the official R2R Parquet schema. |
 | [grade_rules.py](sft_data_generation/grade_rules.py) | Grade complete responses using reference answers or original tests. Supports arbitrary question IDs and dataset sizes. Can also regrade saved continuations independently. |
@@ -57,6 +60,11 @@ installed system interpreter under `/usr` if needed. `CANARY_GRADE_SCRATCH` can
 point to writable scratch space. There is no unsandboxed execution fallback.
 
 ## Input records and generic verifiers
+
+For raw source data, start with the [preprocessing workflow](sft_data_generation/data_preprocessing/README.md).
+Its paired export already has the fields below. The screening archives moved into
+that folder retain their original data and grading versions; they were not regraded
+as part of the directory move.
 
 Supply a JSONL or gzipped JSONL file with one record per question:
 
