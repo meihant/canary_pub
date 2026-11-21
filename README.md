@@ -2,7 +2,7 @@
 
 ### Token-level routing between Qwen3-0.6B and Qwen3-8B
 
-[Checkpoints](checkpoints/) · [Training](train/) · [HF Evaluation](hf_eval/) · [Baselines](baseline/) · [Manual checks](manual_check/)
+[Checkpoints](checkpoints/) · [Training](train/) · [HF Evaluation](hf_eval/) · [Baselines](baseline/) · [Manual checks](sft_data/manual_check/)
 
 Canary uses a lightweight classifier to choose which language model generates
 the next token. Its three feature groups follow [R2R](https://github.com/thu-nics/R2R):
@@ -26,7 +26,9 @@ canary_pub/
 ├── train/           # Preparation, feature extraction, training, and search
 ├── hf_eval/         # Calibration, HF generation, and task-specific grading
 ├── baseline/        # Random and deterministic Entropy routing
-├── manual_check/    # Human review worksheets and annotations
+├── sft_data/        # Router training data and manual review
+│   ├── bespoken-e2e-60/ # End-to-end annotations in R2R format
+│   └── manual_check/   # Human review worksheets and annotations
 ├── tools/           # Release integrity checks
 ├── requirements.txt
 └── NOTICE.md
