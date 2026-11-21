@@ -2,7 +2,7 @@
 
 ### Token-level routing between Qwen3-0.6B and Qwen3-8B
 
-[Checkpoints](checkpoints/) · [Training](train/) · [HF Evaluation](hf_eval/) · [Baselines](baseline/) · [Manual checks](sft_data/manual_check/)
+[Checkpoints](checkpoints/) · [Training](train/) · [HF Evaluation](hf_eval/) · [Baselines](baseline/) · [SFT](sft/) · [Manual checks](sft/sft_data/manual_check/)
 
 Canary uses a lightweight classifier to choose which language model generates
 the next token. Its three feature groups follow [R2R](https://github.com/thu-nics/R2R):
@@ -26,9 +26,9 @@ canary_pub/
 ├── train/           # Preparation, feature extraction, training, and search
 ├── hf_eval/         # Calibration, HF generation, and task-specific grading
 ├── baseline/        # Random and deterministic Entropy routing
-├── sft_data/        # Router training data and manual review
-│   ├── bespoken-e2e-60/ # End-to-end annotations in R2R format
-│   └── manual_check/   # Human review worksheets and annotations
+├── sft/             # Router SFT data and generation workflow
+│   ├── sft_data/     # End-to-end annotations and manual review
+│   └── sft_data_generation/ # Scan, intervene/continue, and rule-grade
 ├── tools/           # Release integrity checks
 ├── requirements.txt
 └── NOTICE.md
@@ -131,7 +131,7 @@ in [checkpoints/README.md](checkpoints/README.md).
 
 `bespoken-e2e` predicts verified final correctness after replacing one token with
 the LLM token and letting the SLM finish. Its training data is in
-[sft_data/bespoken-e2e-60](sft_data/bespoken-e2e-60/); its supervision differs from
+[sft/sft_data/bespoken-e2e-60](sft/sft_data/bespoken-e2e-60/); its supervision differs from
 raw token disagreement and official R2R semantic divergence.
 
 Each checkpoint includes its own input-normalization buffers. The separate

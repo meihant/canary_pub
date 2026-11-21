@@ -28,7 +28,7 @@ uses `bhheo/nvidia_open_reasoning_balanced_100k` and `OpenDataArena/ODA-Mixture-
 Official fine-tuning variants use the public R2R router training labels.
 
 `bespoken-e2e` fine-tunes the Bespoke-Stratos router on the
-[60-question end-to-end annotations](../sft_data/bespoken-e2e-60/):
+[60-question end-to-end annotations](../sft/sft_data/bespoken-e2e-60/):
 84,513 disagreement states from 20 math, 20 code and 20 general-reasoning
 questions. A positive label means replacing one SLM token with the recorded
 LLM token made the SLM continuation deterministically correct; incorrect and

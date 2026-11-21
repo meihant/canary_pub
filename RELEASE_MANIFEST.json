@@ -14,8 +14,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "d94bbb5f9714332e0e45d5d290f4b4e86de6394b92c3c362edccf297d2001253",
-      "bytes": 9904
+      "bytes": 9939,
+      "sha256": "d316ffc8ec8a74ac451cb8966a6186a0e1406b9b9132974da2a783f810e2c61e"
     },
     {
       "path": "baseline/README.md",
@@ -34,8 +34,8 @@
     },
     {
       "path": "checkpoints/README.md",
-      "sha256": "14a5c700cebc1b058cc56393de5a9a2ed234ce7d5eeba55fa5283a2515e3ff6b",
-      "bytes": 4543
+      "bytes": 4547,
+      "sha256": "45d87d1c7a439998c299729a81c0f044c0d07bb9bff03d0c78cf8da7fb1ba115"
     },
     {
       "path": "checkpoints/bespoken-e2e.pt",
@@ -1181,6 +1181,31 @@
       "path": "requirements.txt",
       "sha256": "2ef9f0adcdd179d59e8410ec59b9a05d0728e8f5417dc6a4b964ce93a62f8ad4",
       "bytes": 133
+    },
+    {
+      "path": "sft/README.md",
+      "bytes": 11070,
+      "sha256": "b32bb3064194e0799cd823ed0d28a8dca139c8d2b4568725a21f9177c3ef90a2"
+    },
+    {
+      "path": "sft/sft_data/bespoken-e2e-60/metadata/verifiers.json",
+      "bytes": 282138,
+      "sha256": "577867bcb077c48cb8eb60050e26c899a9508c3308898d473b8de94af84d5d4d"
+    },
+    {
+      "path": "sft/sft_data_generation/find_disagreements.py",
+      "bytes": 12665,
+      "sha256": "497e9a0f27de5e97efda55855d6b16542d9000daa9f03c428848a395b0495f5a"
+    },
+    {
+      "path": "sft/sft_data_generation/generate_end2end.py",
+      "bytes": 16920,
+      "sha256": "c7df2e593e9956599fa014bfc9f8f95142744b75a5324dead6ab393f819c0cd6"
+    },
+    {
+      "path": "sft/sft_data_generation/grade_rules.py",
+      "bytes": 60600,
+      "sha256": "002cfee9d1691e1cc6b66d25b3c237ee56e76939c114cb50c9ec79682a2bdf65"
     },
     {
       "path": "tools/verify_release.py",
