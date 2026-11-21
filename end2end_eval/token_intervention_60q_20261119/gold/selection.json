@@ -1,0 +1,39 @@
+{
+  "questions": 60,
+  "seed": 42,
+  "domain_counts": {
+    "math": 20,
+    "code": 20,
+    "general_reasoning": 20
+  },
+  "slm_tokens": 505661,
+  "reusable_full_scans": 37,
+  "code_test_counts": {
+    "stratos-32053": 8,
+    "stratos-33269": 79,
+    "stratos-29182": 137,
+    "stratos-30119": 79,
+    "stratos-30448": 162,
+    "stratos-29489": 125,
+    "stratos-34808": 232,
+    "stratos-32417": 2,
+    "stratos-34114": 4,
+    "stratos-29179": 142,
+    "stratos-30090": 48,
+    "stratos-34008": 2,
+    "stratos-30489": 142,
+    "stratos-29006": 155,
+    "stratos-29305": 124,
+    "stratos-31103": 3,
+    "stratos-30838": 105,
+    "stratos-33397": 3,
+    "stratos-29519": 68,
+    "stratos-29477": 125
+  },
+  "caveats": [
+    "All questions come from the deterministic Bespoke-Stratos SLM-wrong/LLM-correct pool.",
+    "General reasoning is a curated logic/constraint subset, not a general-domain benchmark.",
+    "Math/code prioritize the existing seed-42 random scan pilot for reuse; this is not an unbiased 60-question sample of the entire corpus.",
+    "Manual general-domain selection avoids known paraphrased duplicate question pairs."
+  ]
+}

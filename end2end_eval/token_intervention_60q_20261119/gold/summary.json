@@ -1,0 +1,293 @@
+{
+  "complete": true,
+  "questions": 60,
+  "disagreements": 84513,
+  "counts": {
+    "math/incorrect": 17758,
+    "reason/exact_scalar_equivalence": 35716,
+    "outcome/incorrect": 66647,
+    "math/correct": 3877,
+    "outcome/correct": 10559,
+    "math/unknown": 1312,
+    "reason/generation_context_limit": 7307,
+    "outcome/context_limit": 7307,
+    "code/incorrect": 28081,
+    "reason/test_output_mismatch": 21290,
+    "reason/candidate_exception_ValueError": 772,
+    "reason/candidate_exception_NameError": 1249,
+    "code/unknown": 4087,
+    "reason/candidate_exception_IndentationError": 66,
+    "reason/candidate_exception_IndexError": 2839,
+    "reason/candidate_exception_TypeError": 491,
+    "reason/candidate_exception_ZeroDivisionError": 12,
+    "reason/memory_or_recursion_limit": 118,
+    "reason/unclassified_nonzero_exit": 490,
+    "reason/candidate_exception_SyntaxError": 339,
+    "code/correct": 1131,
+    "reason/all_supplied_tests_passed": 1131,
+    "reason/candidate_exception_UnboundLocalError": 305,
+    "reason/no_single_python_code_block": 67,
+    "reason/candidate_exception_AttributeError": 26,
+    "general_reasoning/incorrect": 20808,
+    "reason/decisive_symbolic_inequality": 6426,
+    "general_reasoning/correct": 5551,
+    "reason/symbolic_equivalence": 1017,
+    "general_reasoning/unknown": 1908,
+    "reason/candidate_exception_KeyError": 12,
+    "reason/candidate_exception_EOFError": 2,
+    "reason/explicit_final_choice_comparison": 4822,
+    "reason/choice_answer_ambiguous": 12,
+    "reason/dependency_or_environment_error": 3,
+    "reason/equivalence_not_established": 1
+  },
+  "baselines": {
+    "overall": {
+      "top3": {
+        "counts": {
+          "total": 84513,
+          "known_gold": 77206,
+          "binary_gold": 84513,
+          "evaluated": 84513,
+          "tn": 54677,
+          "tp": 2890,
+          "fn": 7669,
+          "fp": 19277,
+          "unknown_gold": 7307
+        },
+        "confusion_matrix": {
+          "tp": 2890,
+          "fp": 19277,
+          "fn": 7669,
+          "tn": 54677
+        },
+        "accuracy": 0.6811614781157929,
+        "precision": 0.13037397933865655,
+        "recall": 0.2737001610000947,
+        "f1": 0.17661797958809508,
+        "gold_policy": "verified_correct_positive_all_other_completed_outcomes_negative",
+        "prediction_policy": "top3",
+        "gold_coverage": 1.0,
+        "decisive_grade_coverage": 0.9135399287683552,
+        "prediction_coverage": 1.0,
+        "retained_fraction": 0.2622910084839019,
+        "uncertain_fraction": null
+      },
+      "top5": {
+        "counts": {
+          "total": 84513,
+          "known_gold": 77206,
+          "binary_gold": 84513,
+          "evaluated": 84513,
+          "tn": 64623,
+          "tp": 1419,
+          "fn": 9140,
+          "fp": 9331,
+          "unknown_gold": 7307
+        },
+        "confusion_matrix": {
+          "tp": 1419,
+          "fp": 9331,
+          "fn": 9140,
+          "tn": 64623
+        },
+        "accuracy": 0.7814419083454617,
+        "precision": 0.132,
+        "recall": 0.13438772611042712,
+        "f1": 0.13318316204420666,
+        "gold_policy": "verified_correct_positive_all_other_completed_outcomes_negative",
+        "prediction_policy": "top5",
+        "gold_coverage": 1.0,
+        "decisive_grade_coverage": 0.9135399287683552,
+        "prediction_coverage": 1.0,
+        "retained_fraction": 0.12719936577804597,
+        "uncertain_fraction": null
+      }
+    },
+    "math": {
+      "top3": {
+        "counts": {
+          "total": 22947,
+          "known_gold": 21635,
+          "binary_gold": 22947,
+          "evaluated": 22947,
+          "tn": 14455,
+          "tp": 1005,
+          "fn": 2872,
+          "fp": 4615,
+          "unknown_gold": 1312
+        },
+        "confusion_matrix": {
+          "tp": 1005,
+          "fp": 4615,
+          "fn": 2872,
+          "tn": 14455
+        },
+        "accuracy": 0.6737264130387415,
+        "precision": 0.17882562277580072,
+        "recall": 0.2592210472014444,
+        "f1": 0.21164578287880384,
+        "gold_policy": "verified_correct_positive_all_other_completed_outcomes_negative",
+        "prediction_policy": "top3",
+        "gold_coverage": 1.0,
+        "decisive_grade_coverage": 0.9428247701224561,
+        "prediction_coverage": 1.0,
+        "retained_fraction": 0.24491218895716216,
+        "uncertain_fraction": null
+      },
+      "top5": {
+        "counts": {
+          "total": 22947,
+          "known_gold": 21635,
+          "binary_gold": 22947,
+          "evaluated": 22947,
+          "tn": 16861,
+          "tp": 496,
+          "fn": 3381,
+          "fp": 2209,
+          "unknown_gold": 1312
+        },
+        "confusion_matrix": {
+          "tp": 496,
+          "fp": 2209,
+          "fn": 3381,
+          "tn": 16861
+        },
+        "accuracy": 0.756395171482111,
+        "precision": 0.1833641404805915,
+        "recall": 0.12793396956409595,
+        "f1": 0.15071406867213613,
+        "gold_policy": "verified_correct_positive_all_other_completed_outcomes_negative",
+        "prediction_policy": "top5",
+        "gold_coverage": 1.0,
+        "decisive_grade_coverage": 0.9428247701224561,
+        "prediction_coverage": 1.0,
+        "retained_fraction": 0.1178803329411252,
+        "uncertain_fraction": null
+      }
+    },
+    "code": {
+      "top3": {
+        "counts": {
+          "total": 33299,
+          "known_gold": 29212,
+          "binary_gold": 33299,
+          "evaluated": 33299,
+          "tn": 23695,
+          "fp": 8473,
+          "unknown_gold": 4087,
+          "fn": 785,
+          "tp": 346
+        },
+        "confusion_matrix": {
+          "tp": 346,
+          "fp": 8473,
+          "fn": 785,
+          "tn": 23695
+        },
+        "accuracy": 0.721973632841827,
+        "precision": 0.039233473182900554,
+        "recall": 0.3059239610963749,
+        "f1": 0.06954773869346734,
+        "gold_policy": "verified_correct_positive_all_other_completed_outcomes_negative",
+        "prediction_policy": "top3",
+        "gold_coverage": 1.0,
+        "decisive_grade_coverage": 0.8772635814889336,
+        "prediction_coverage": 1.0,
+        "retained_fraction": 0.26484278807171385,
+        "uncertain_fraction": null
+      },
+      "top5": {
+        "counts": {
+          "total": 33299,
+          "known_gold": 29212,
+          "binary_gold": 33299,
+          "evaluated": 33299,
+          "tn": 28087,
+          "fp": 4081,
+          "unknown_gold": 4087,
+          "fn": 960,
+          "tp": 171
+        },
+        "confusion_matrix": {
+          "tp": 171,
+          "fp": 4081,
+          "fn": 960,
+          "tn": 28087
+        },
+        "accuracy": 0.8486140724946695,
+        "precision": 0.04021636876763876,
+        "recall": 0.15119363395225463,
+        "f1": 0.06353334571800111,
+        "gold_policy": "verified_correct_positive_all_other_completed_outcomes_negative",
+        "prediction_policy": "top5",
+        "gold_coverage": 1.0,
+        "decisive_grade_coverage": 0.8772635814889336,
+        "prediction_coverage": 1.0,
+        "retained_fraction": 0.12769152226793598,
+        "uncertain_fraction": null
+      }
+    },
+    "general_reasoning": {
+      "top3": {
+        "counts": {
+          "total": 28267,
+          "known_gold": 26359,
+          "binary_gold": 28267,
+          "evaluated": 28267,
+          "tn": 16527,
+          "fp": 6189,
+          "tp": 1539,
+          "fn": 4012,
+          "unknown_gold": 1908
+        },
+        "confusion_matrix": {
+          "tp": 1539,
+          "fp": 6189,
+          "fn": 4012,
+          "tn": 16527
+        },
+        "accuracy": 0.6391198217002158,
+        "precision": 0.19914596273291926,
+        "recall": 0.2772473428211133,
+        "f1": 0.23179456284358763,
+        "gold_policy": "verified_correct_positive_all_other_completed_outcomes_negative",
+        "prediction_policy": "top3",
+        "gold_coverage": 1.0,
+        "decisive_grade_coverage": 0.9325007959811795,
+        "prediction_coverage": 1.0,
+        "retained_fraction": 0.27339300244100895,
+        "uncertain_fraction": null
+      },
+      "top5": {
+        "counts": {
+          "total": 28267,
+          "known_gold": 26359,
+          "binary_gold": 28267,
+          "evaluated": 28267,
+          "tn": 19675,
+          "fp": 3041,
+          "fn": 4799,
+          "tp": 752,
+          "unknown_gold": 1908
+        },
+        "confusion_matrix": {
+          "tp": 752,
+          "fp": 3041,
+          "fn": 4799,
+          "tn": 19675
+        },
+        "accuracy": 0.7226447801323097,
+        "precision": 0.1982599525441603,
+        "recall": 0.13547108629075844,
+        "f1": 0.16095890410958905,
+        "gold_policy": "verified_correct_positive_all_other_completed_outcomes_negative",
+        "prediction_policy": "top5",
+        "gold_coverage": 1.0,
+        "decisive_grade_coverage": 0.9325007959811795,
+        "prediction_coverage": 1.0,
+        "retained_fraction": 0.13418473838751901,
+        "uncertain_fraction": null
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": "judge_useful_only_positive_v1",
+  "authorized_unix": 1795177240.9158254,
+  "user_instruction": "Qwen3.8-27B也只用useful吧",
+  "positive_labels": [
+    "Useful"
+  ],
+  "negative_labels": [
+    "Not useful",
+    "Uncertain"
+  ],
+  "exclude_uncertain": false,
+  "raw_three_class_labels_preserved": true,
+  "generation_prompt_unchanged": true,
+  "inference_fingerprint_unchanged": true,
+  "precedence": "Overrides legacy positive_labels in the frozen judge generation configuration and the retained prompt note; this is a reporting-only change.",
+  "missing_prediction": "Missing/invalid inference remains missing coverage; never converted to Not useful.",
+  "prm_positive_rule": "score_B > score_A; otherwise Not useful"
+}

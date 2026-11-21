@@ -1,0 +1,13 @@
+{
+  "version": "last_final_candidate_v1",
+  "authorized_unix": 1795133001.8797417,
+  "user_instruction": "When the answer is not unique, take the last one.",
+  "scope": "Original SLM/LLM baseline checks and every completed/future intervention continuation in this experiment.",
+  "math": "Select the last complete boxed answer in the final response when multiple boxes are present.",
+  "code": "Select the last Python/python3/py fenced block; when no explicit Python blocks exist, select the last unlabeled fenced block.",
+  "order": "Textual order only; do not use reference correctness, passing tests, or syntactic validity to select among candidates.",
+  "thinking": "Only content after the last closing </think> is eligible.",
+  "unchanged": "Zero/one candidate outputs retain the existing verification rules. Generation/context and execution limits retain the existing policy.",
+  "archive": "Legacy grades remain in grades/; revised grades are in grades_last/.",
+  "integration": "A CPU worker in the existing Slurm allocation revises finished chunks. Gold export waits for complete revised coverage and matched baseline validation."
+}

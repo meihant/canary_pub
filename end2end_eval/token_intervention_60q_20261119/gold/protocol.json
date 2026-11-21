@@ -1,0 +1,148 @@
+{
+  "questions_per_domain": {
+    "math": 20,
+    "code": 20,
+    "general_reasoning": 20
+  },
+  "gpus": 4,
+  "slm_batch": 512,
+  "slm": "/cluster/work/projects/nn9851k/model/Qwen3-0.6B",
+  "llm": "/cluster/work/projects/nn9851k/model/Qwen3-8B",
+  "temperature": 0,
+  "thinking": true,
+  "total_context_tokens": 32768,
+  "repetition_penalty": 1.1,
+  "repetition_penalty_scope": "generated_tokens_only",
+  "disagreement_selection": "Every original SLM token whose identity differs from the LLM top-1 token; no top-k or semantic prefilter",
+  "intervention": "Replace exactly one SLM token with the LLM top-1 token; continue with the SLM to EOS or the total context limit",
+  "gold": "Deterministic grading of the full intervention continuation, conditional on a verified incorrect original SLM response and correct original LLM response",
+  "candidate_execution_limits": "incorrect",
+  "candidate_generation_context_limit": "unknown; outcome_class=context_limit; negative for binary intervention metrics",
+  "grader_errors_and_ambiguous_answers": "Three reporting classes: correct, incorrect, context_limit. Missing code/answers and runtime failures count as incorrect. Only verified correct is binary positive; all other completed outcomes are binary negative.",
+  "judge": {
+    "requested_model": "Qwen/Qwen3.8-27B",
+    "resolved_model": "Qwen/Qwen3.8-27B",
+    "local_model": "/cluster/work/projects/nn9851k/mht/end2end_eval_20261119/models/Qwen3.8-27B",
+    "model_resolution_status": "confirmed by user",
+    "enable_thinking": true,
+    "reasoning_effort": "low",
+    "max_output_tokens": 2048,
+    "retry_max_output_tokens": 4096,
+    "engine": "vLLM",
+    "input_fields": [
+      "Question",
+      "Previous three sentences",
+      "SLM-only current sentence",
+      "Current sentence after one LLM token"
+    ],
+    "sentence_source": "Extract from the saved original SLM trace and full intervention continuation; never pass text after the current sentence",
+    "code_and_equation_units": "Use a complete code or equation line when ordinary sentence punctuation does not apply; record the boundary type and completeness",
+    "output_labels": [
+      "Useful",
+      "Not useful",
+      "Uncertain"
+    ],
+    "positive_labels": [
+      "Useful",
+      "Uncertain"
+    ],
+    "negative_labels": [
+      "Not useful"
+    ],
+    "parse_failure": "inference_error, not a semantic Uncertain label; retry then report missing coverage",
+    "notes_language": "English",
+    "speed_tuning": "Choose the highest measured throughput among valid batch configurations on a fixed calibration workload, then freeze before evaluation"
+  },
+  "predictors": {
+    "top3": "positive if the original SLM token is outside the LLM top 3",
+    "top5": "positive if the original SLM token is outside the LLM top 5",
+    "llm_judge": "positive only if Useful; negative if Not useful or Uncertain; no samples excluded"
+  },
+  "metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "confusion_matrix",
+    "coverage",
+    "retained_fraction",
+    "uncertain_fraction"
+  ],
+  "report_groups": [
+    "overall",
+    "math",
+    "code",
+    "general_reasoning"
+  ],
+  "gpu_cost_reporting": {
+    "unit": "GPU-hours = sum of worker wall seconds times assigned GPUs / 3600",
+    "common_cost": "LLM scan of original SLM prefixes; reused scans reported separately from newly incurred cost",
+    "end2end_incremental_cost": "SLM continuation from every one-token intervention to EOS/context limit, including model initialization",
+    "judge_model_cost": "Qwen3.8-27B production evaluation, including initialization and failed-request retries",
+    "judge_standalone_cost": "SLM continuation only through the intervened current sentence plus Qwen3.8-27B evaluation",
+    "sentence_cost_measurement": "Matched stratified sentence-only GPU benchmark; extrapolation labeled as an estimate, not a measured full run",
+    "tuning_cost": "Report judge batch sweep and sentence-cost benchmark separately from steady-state production cost",
+    "allocation_cost": "Also report allocated GPU-hours, including idle time during CPU grading, upload and orchestration",
+    "cpu_cost": "Code/math deterministic grading is reported as CPU/wall time, never mislabeled as GPU compute",
+    "normalization": "Same raw disagreements and same 60 questions; report per-question and per-1000-disagreement costs",
+    "reuse": "Actual judge sentences reuse the full end-to-end rollouts; do not present this reuse as zero standalone sentence-generation cost"
+  },
+  "github_repo": "meihant/canary_pub",
+  "github_prefix": "end2end_eval/token_intervention_60q_20261119",
+  "language": "English",
+  "answer_selection": {
+    "version": "last_final_candidate_v1",
+    "authorized_unix": 1795133001.8797417,
+    "user_instruction": "When the answer is not unique, take the last one.",
+    "scope": "Original SLM/LLM baseline checks and every completed/future intervention continuation in this experiment.",
+    "math": "Select the last complete boxed answer in the final response when multiple boxes are present.",
+    "code": "Select the last Python/python3/py fenced block; when no explicit Python blocks exist, select the last unlabeled fenced block.",
+    "order": "Textual order only; do not use reference correctness, passing tests, or syntactic validity to select among candidates.",
+    "thinking": "Only content after the last closing </think> is eligible.",
+    "unchanged": "Zero/one candidate outputs retain the existing verification rules. Generation/context and execution limits retain the existing policy.",
+    "archive": "Legacy grades remain in grades/; revised grades are in grades_last/.",
+    "integration": "A CPU worker in the existing Slurm allocation revises finished chunks. Gold export waits for complete revised coverage and matched baseline validation."
+  },
+  "explicit_failure_policy": {
+    "version": "parse_failure_and_nonzero_exit_incorrect_v1",
+    "authorized_unix": 1795133156.8630822,
+    "user_instruction": "Count scalar_parse_failed and unclassified_nonzero_exit as incorrect.",
+    "incorrect_reasons": [
+      "scalar_parse_failed",
+      "unclassified_nonzero_exit"
+    ],
+    "scope": "Every prior and future intervention grade in this experiment; original SLM/LLM baseline checks are already binary and unchanged.",
+    "evidence": "Preserve the original reason, prior grade and execution evidence.",
+    "generation_changed": false
+  },
+  "outcome_reporting": {
+    "version": "three_outcomes_verified_correct_positive_v2",
+    "classes": [
+      "correct",
+      "incorrect",
+      "context_limit"
+    ],
+    "extraction_repair": "boxed_arithmetic_numeric_rhs_v1",
+    "original_outputs_preserved": true,
+    "authorized_unix": 1795171461.172578
+  },
+  "judge_prediction_policy_override": {
+    "version": "judge_useful_only_positive_v1",
+    "authorized_unix": 1795177240.9158254,
+    "user_instruction": "Qwen3.8-27B也只用useful吧",
+    "positive_labels": [
+      "Useful"
+    ],
+    "negative_labels": [
+      "Not useful",
+      "Uncertain"
+    ],
+    "exclude_uncertain": false,
+    "raw_three_class_labels_preserved": true,
+    "generation_prompt_unchanged": true,
+    "inference_fingerprint_unchanged": true,
+    "precedence": "Overrides legacy positive_labels in the frozen judge generation configuration and the retained prompt note; this is a reporting-only change.",
+    "missing_prediction": "Missing/invalid inference remains missing coverage; never converted to Not useful.",
+    "prm_positive_rule": "score_B > score_A; otherwise Not useful"
+  }
+}

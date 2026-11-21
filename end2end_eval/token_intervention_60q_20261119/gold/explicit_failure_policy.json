@@ -1,0 +1,12 @@
+{
+  "version": "parse_failure_and_nonzero_exit_incorrect_v1",
+  "authorized_unix": 1795133156.8630822,
+  "user_instruction": "Count scalar_parse_failed and unclassified_nonzero_exit as incorrect.",
+  "incorrect_reasons": [
+    "scalar_parse_failed",
+    "unclassified_nonzero_exit"
+  ],
+  "scope": "Every prior and future intervention grade in this experiment; original SLM/LLM baseline checks are already binary and unchanged.",
+  "evidence": "Preserve the original reason, prior grade and execution evidence.",
+  "generation_changed": false
+}

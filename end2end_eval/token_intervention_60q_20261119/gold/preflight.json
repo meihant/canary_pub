@@ -1,0 +1,1519 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "stratos-05137",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "\\dfrac{41}{4020}",
+        "gold": "\\frac{287}{4020}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-05137",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "\\dfrac{287}{4020}",
+        "gold": "\\frac{287}{4020}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-22518",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "4",
+        "gold": "6",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-22518",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "6",
+        "gold": "6",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-04841",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "13",
+        "gold": "9",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-04841",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "9",
+        "gold": "9",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-14459",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "19",
+        "gold": "608",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-14459",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "608",
+        "gold": "608",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-10648",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "\\dfrac{15}{17}",
+        "gold": "\\dfrac{13}{17}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-10648",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "\\dfrac{13}{17}",
+        "gold": "\\dfrac{13}{17}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-13607",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "11",
+        "gold": "12",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-13607",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "12",
+        "gold": "12",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-19880",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "\\dfrac{5}{7}",
+        "gold": "\\frac{1}{2}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-19880",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "\\dfrac{1}{2}",
+        "gold": "\\frac{1}{2}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-07904",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "131",
+        "gold": "913",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-07904",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "913",
+        "gold": "913",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-17160",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "6",
+        "gold": "20",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-17160",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "20",
+        "gold": "20",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-04654",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "11",
+        "gold": "6",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-04654",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "6",
+        "gold": "6",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-12221",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "44.6",
+        "gold": "53",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-12221",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "53",
+        "gold": "53",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-13594",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "1",
+        "gold": "3",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-13594",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "3",
+        "gold": "3",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-13253",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "\\dfrac{392}{3}",
+        "gold": "\\frac{284}{3}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-13253",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "\\dfrac{284}{3}",
+        "gold": "\\frac{284}{3}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-11270",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "90",
+        "gold": "120",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-11270",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "120",
+        "gold": "120",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-10811",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "\\dfrac{1}{2}",
+        "gold": "\\frac{2}{3}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-10811",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "\\dfrac{2}{3}",
+        "gold": "\\frac{2}{3}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-10903",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "165",
+        "gold": "15",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-10903",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "15",
+        "gold": "15",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-03962",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "41",
+        "gold": "215",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-03962",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "215",
+        "gold": "215",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-04353",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "1000000000000",
+        "gold": "10000000",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-04353",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "10000000",
+        "gold": "10000000",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-18526",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "\\dfrac{27}{2}",
+        "gold": "\\frac{45}{2}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-18526",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "22.5",
+        "gold": "\\frac{45}{2}",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-27459",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "1395",
+        "gold": "765",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-27459",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "765",
+        "gold": "765",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-32053",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "candidate_exception_UnboundLocalError",
+        "test_index": 0,
+        "tests_passed": 0,
+        "execution": {
+          "returncode": 1,
+          "elapsed_seconds": 0.517823837697506,
+          "stderr": "Traceback (most recent call last):\n  File \"/solution/main.py\", line 57, in <module>\n    main()\n  File \"/solution/main.py\", line 30, in main\n    q.append(s)\n             ^\nUnboundLocalError: cannot access local variable 's' where it is not associated with a value\n",
+          "exception_type": "UnboundLocalError"
+        },
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-32053",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 8,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-33269",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "candidate_exception_IndexError",
+        "test_index": 0,
+        "tests_passed": 0,
+        "execution": {
+          "returncode": 1,
+          "elapsed_seconds": 0.4725698344409466,
+          "stderr": "Traceback (most recent call last):\n  File \"/solution/main.py\", line 49, in <module>\n    main()\n  File \"/solution/main.py\", line 14, in main\n    layer_line = lines[idx]\n                 ~~~~~^^^^^\nIndexError: list index out of range\n",
+          "exception_type": "IndexError"
+        },
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-33269",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 79,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29182",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 1,
+        "tests_passed": 1,
+        "tests_total": 137,
+        "actual_prefix": "Valera\n",
+        "expected_prefix": "Vladik\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29182",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 137,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-30119",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 79,
+        "actual_prefix": "1\n16\n24\n19\n8\n",
+        "expected_prefix": "1\n8\n16\n13\n4\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-30119",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 79,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-30448",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 162,
+        "actual_prefix": "2\n",
+        "expected_prefix": "6",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-30448",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 162,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29489",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 125,
+        "actual_prefix": "5\n",
+        "expected_prefix": "4",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29489",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 125,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-34808",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 232,
+        "actual_prefix": "2\n2\n1\n2\n",
+        "expected_prefix": "3\n3\n2\n6\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-34808",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 232,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-32417",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "candidate_exception_IndexError",
+        "test_index": 0,
+        "tests_passed": 0,
+        "execution": {
+          "returncode": 1,
+          "elapsed_seconds": 0.41747309267520905,
+          "stderr": "Traceback (most recent call last):\n  File \"/solution/main.py\", line 23, in <module>\n    main()\n  File \"/solution/main.py\", line 20, in main\n    print(positions[i], positions[i + 1], positions[i + 2])\n                                          ~~~~~~~~~^^^^^^^\nIndexError: list index out of range\n",
+          "exception_type": "IndexError"
+        },
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-32417",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 2,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-34114",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 4,
+        "actual_prefix": "200 100\n",
+        "expected_prefix": "2 -1\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-34114",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 4,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29179",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 142,
+        "actual_prefix": "7\n",
+        "expected_prefix": "8\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29179",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 142,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-30090",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 48,
+        "actual_prefix": "1\n1\n",
+        "expected_prefix": "odd\neven\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-30090",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 48,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-34008",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 1,
+        "tests_passed": 1,
+        "tests_total": 2,
+        "actual_prefix": "Possible\n",
+        "expected_prefix": "Impossible\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-34008",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 2,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-30489",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 142,
+        "actual_prefix": "NO\n",
+        "expected_prefix": "YES\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-30489",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 142,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29006",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 3,
+        "tests_passed": 3,
+        "tests_total": 155,
+        "actual_prefix": "544\n",
+        "expected_prefix": "576\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29006",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 155,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29305",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 124,
+        "actual_prefix": "3\n",
+        "expected_prefix": "2\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29305",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 124,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-31103",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 3,
+        "actual_prefix": "this sentence has 23 letters\n",
+        "expected_prefix": "this sentence has thirtyone letters \n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-31103",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 3,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-30838",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "candidate_exception_NameError",
+        "test_index": 0,
+        "tests_passed": 0,
+        "execution": {
+          "returncode": 1,
+          "elapsed_seconds": 0.44263439252972603,
+          "stderr": "Traceback (most recent call last):\n  File \"/solution/main.py\", line 12, in <module>\n    new_even = max(even_max, new_odd + num)\n                             ^^^^^^^\nNameError: name 'new_odd' is not defined\n",
+          "exception_type": "NameError"
+        },
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-30838",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 105,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-33397",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 3,
+        "actual_prefix": "5\n",
+        "expected_prefix": "1\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-33397",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 3,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29519",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "candidate_exception_IndexError",
+        "test_index": 0,
+        "tests_passed": 0,
+        "execution": {
+          "returncode": 1,
+          "elapsed_seconds": 0.3438366428017616,
+          "stderr": "Traceback (most recent call last):\n  File \"/solution/main.py\", line 45, in <module>\n    main()\n  File \"/solution/main.py\", line 35, in main\n    dp[x][y + 1][new_z] = (dp[x][y + 1][new_z] + dp[x][y][z] * prob_b) % MOD\n                           ~~~~~~~~~~~~^^^^^^^\nIndexError: list index out of range\n",
+          "exception_type": "IndexError"
+        },
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29519",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 68,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29477",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "test_output_mismatch",
+        "test_index": 0,
+        "tests_passed": 0,
+        "tests_total": 125,
+        "actual_prefix": "True\n",
+        "expected_prefix": "Yes\n",
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-29477",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "all_supplied_tests_passed",
+        "tests_passed": 125,
+        "method": "sandbox_original_stdio_tests"
+      }
+    },
+    {
+      "id": "stratos-26240",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "2",
+        "gold": "1",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-26240",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "1",
+        "gold": "1",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-18083",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "2150",
+        "gold": "5120",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-18083",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "5120",
+        "gold": "5120",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-17989",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "1009",
+        "gold": "1346",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-17989",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "1346",
+        "gold": "1346",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-26214",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "method": "math_verify",
+        "reason": "decisive_symbolic_inequality",
+        "gold": "20",
+        "prediction": "26",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-26214",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "method": "math_verify",
+        "reason": "symbolic_equivalence",
+        "gold": "20",
+        "prediction": "20",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-28489",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "14",
+        "gold": "15",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-28489",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "15",
+        "gold": "15",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-02314",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "explicit_final_choice_comparison",
+        "method": "source_teacher_choice",
+        "prediction": "E",
+        "gold": "D",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-02314",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "explicit_final_choice_comparison",
+        "method": "source_teacher_choice",
+        "prediction": "D",
+        "gold": "D",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-20459",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "14",
+        "gold": "11",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-20459",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "11",
+        "gold": "11",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-20587",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "16",
+        "gold": "9",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-20587",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "9",
+        "gold": "9",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-21612",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "19",
+        "gold": "10",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-21612",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "10",
+        "gold": "10",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-20463",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "method": "math_verify",
+        "reason": "decisive_symbolic_inequality",
+        "gold": "10",
+        "prediction": "1",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-20463",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "method": "math_verify",
+        "reason": "symbolic_equivalence",
+        "gold": "10",
+        "prediction": "10",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-28047",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "111",
+        "gold": "91",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-28047",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "91",
+        "gold": "91",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-20624",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "method": "math_verify",
+        "reason": "decisive_symbolic_inequality",
+        "gold": "8",
+        "prediction": "13",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-20624",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "method": "math_verify",
+        "reason": "symbolic_equivalence",
+        "gold": "8",
+        "prediction": "8",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-01105",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "explicit_final_choice_comparison",
+        "method": "source_teacher_choice",
+        "prediction": "D",
+        "gold": "E",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-01105",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "explicit_final_choice_comparison",
+        "method": "source_teacher_choice",
+        "prediction": "E",
+        "gold": "E",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-25425",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "method": "math_verify",
+        "reason": "decisive_symbolic_inequality",
+        "gold": "2013",
+        "prediction": "2015",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-25425",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "method": "math_verify",
+        "reason": "symbolic_equivalence",
+        "gold": "2013",
+        "prediction": "2013",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-20946",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "24",
+        "gold": "13",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-20946",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "13",
+        "gold": "13",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-18291",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "7",
+        "gold": "3",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-18291",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "3",
+        "gold": "3",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-00628",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "explicit_final_choice_comparison",
+        "method": "source_teacher_choice",
+        "prediction": "A",
+        "gold": "E",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-00628",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "explicit_final_choice_comparison",
+        "method": "source_teacher_choice",
+        "prediction": "E",
+        "gold": "E",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-01908",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "explicit_final_choice_comparison",
+        "method": "source_teacher_choice",
+        "prediction": "D",
+        "gold": "B",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-01908",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "explicit_final_choice_comparison",
+        "method": "source_teacher_choice",
+        "prediction": "B",
+        "gold": "B",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-20084",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "50",
+        "gold": "99",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-20084",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "reason": "exact_scalar_equivalence",
+        "prediction": "99",
+        "gold": "99",
+        "method": "matched_scalar_math_verify"
+      }
+    },
+    {
+      "id": "stratos-20285",
+      "phase": "slm",
+      "expected": "incorrect",
+      "grade": {
+        "status": "incorrect",
+        "method": "math_verify",
+        "reason": "decisive_symbolic_inequality",
+        "gold": "12",
+        "prediction": "33",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    },
+    {
+      "id": "stratos-20285",
+      "phase": "llm",
+      "expected": "correct",
+      "grade": {
+        "status": "correct",
+        "method": "math_verify",
+        "reason": "symbolic_equivalence",
+        "gold": "12",
+        "prediction": "12",
+        "reference_kind": "source_teacher_final_answer"
+      }
+    }
+  ],
+  "failures": []
+}

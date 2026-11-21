@@ -1,0 +1,19 @@
+{
+  "version": "shared_queue_32_adaptive_admission_v1",
+  "epoch": "93fbdad8a45b",
+  "job_id": "3096113",
+  "expected_records": 84513,
+  "reused_records": 73544,
+  "remaining_records": 10969,
+  "blocks": 350,
+  "block_size": 32,
+  "blocks_sha256": "c5b7e318c2731e21d3b947f55d74af1738ad76401e9230ed557085427e1c80f7",
+  "inventory_sha256": "af4413f90f03810103bde31f62a14c2e09147a4c5e0de544f1e45e2b8b3cc4e4",
+  "decoder": "Unchanged worker.engine and sampling parameters.",
+  "batch_cap": 512,
+  "admission": "Start at 128; adapt 64..512 to actual running/waiting requests; cap new admission at 128 near queue exhaustion.",
+  "ordering": "Highest estimated continuation/context cost first; 32 adjacent positions per question preserve prefix locality.",
+  "saved_outputs": "Immutable. All previously committed request IDs are excluded globally.",
+  "numerical_note": "Greedy decoding settings are unchanged; different batch composition can change floating-point tie behavior.",
+  "created_unix": 1795217908.592705
+}

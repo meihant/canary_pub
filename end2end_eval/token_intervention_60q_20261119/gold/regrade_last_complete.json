@@ -1,0 +1,35 @@
+{
+  "policy": "last_final_candidate_v1",
+  "updated_unix": 1795224891.5356612,
+  "complete": true,
+  "rows": 84513,
+  "regraded_multiple_candidates": 3985,
+  "previous_counts": {
+    "incorrect": 72558,
+    "correct": 10555,
+    "unknown": 1400
+  },
+  "counts": {
+    "incorrect": 66647,
+    "correct": 10559,
+    "unknown": 7307
+  },
+  "changed_candidate_transitions": {
+    "correct -> correct": 125,
+    "incorrect -> incorrect": 3010,
+    "unknown -> incorrect": 816,
+    "correct -> incorrect": 15,
+    "unknown -> correct": 19
+  },
+  "legacy_grades_preserved": true,
+  "explicit_failure_policy": "parse_failure_and_nonzero_exit_incorrect_v1",
+  "explicit_failure_counts": {
+    "unclassified_nonzero_exit": 490
+  },
+  "outcome_policy": "three_outcomes_verified_correct_positive_v2",
+  "outcome_counts": {
+    "incorrect": 66647,
+    "correct": 10559,
+    "context_limit": 7307
+  }
+}

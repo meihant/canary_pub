@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "checksums": {
+    "dynamic_rollout.py": "6bee877556eb247707fa28664e3f3411dace60754d9602a8f637d1dfb30696ba",
+    "test_dynamic_rollout.py": "d3a5e5bd71b2319409378bcdecc7472d5245d0c588613d31af240b8023bc5492"
+  },
+  "gpu_inference_tested": false,
+  "scope": "Queue concurrency, durable output reuse, crash recovery, stale ownership rejection."
+}
