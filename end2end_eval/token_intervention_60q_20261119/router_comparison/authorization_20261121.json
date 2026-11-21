@@ -1,0 +1,8 @@
+{
+  "user_instruction": "\u8dd1\u4e00\u4e2abespoken router+60\u6761finetune.(r2r\u90a3\u4e2a\u5bf9\u6bd4\u4e0d\u8dd1\u4e86)\uff0c60\u6761finetune\u5728r2r\u7684\u6d4b\u8bd5\u96c6\u4e0a\u6bd4\u8f83\u5427",
+  "time": 1795222859.5735562,
+  "reused_pending_job": "3096115",
+  "cancelled_variant": "bespoken-r2rtrain",
+  "training": "All 60 questions",
+  "evaluation": "Unchanged Bespoke parent versus bespoken-e2e on external official R2R test; classification only."
+}

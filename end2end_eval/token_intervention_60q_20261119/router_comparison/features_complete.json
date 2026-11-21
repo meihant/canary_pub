@@ -1,0 +1,787 @@
+{
+  "complete": true,
+  "questions": 60,
+  "states": 84513,
+  "manifests": [
+    {
+      "question_id": "stratos-00628",
+      "source_sha256": "f33baca4daf08bfa5bd8eb19e5ae8b24649c7222030929df12d4edc1cdf6f799",
+      "states": 1471,
+      "files": {
+        "features.npy": "6238df2f40f846ba488a0a3d8fd1205efcee584c90a3cf062ef6447acc2c305e",
+        "positions.npy": "f1420480059230a4c6a436d2950034cfa224164182c1d5072597991d1c0983c9",
+        "raw_candidates.npy": "e415fd1534b32c320a886b821dbfb7bfeb45b7ec405b130ec3c76bdf4c2891c4"
+      },
+      "raw_candidate_differs_from_recorded_slm": 195,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-01105",
+      "source_sha256": "8c4a5ebe6148dd5ba88a437540e92e23bb249082e07362f83c347738b94c651d",
+      "states": 625,
+      "files": {
+        "features.npy": "29cde9a5f303cf5f1ff17b4d69a93beb3d691f841ee59d23aa599734714d7a27",
+        "positions.npy": "cfe509127d7f0a778faab181f7746f23d61fd160d12929027543615ca0bf5aee",
+        "raw_candidates.npy": "92d5c248b5494d2b8b92432e130f2c4492988cbb2bc657006513efe75bd03e00"
+      },
+      "raw_candidate_differs_from_recorded_slm": 117,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-01908",
+      "source_sha256": "91fb2efadbd60c8b4d71ef77711e37539d2d630fe7928df5a99c98d0b9bb5f01",
+      "states": 1394,
+      "files": {
+        "features.npy": "6232a7c0e8fd3aaec84c6f75196a9529b689d1f6bbbfe14a1a60abd0bda7619a",
+        "positions.npy": "5881aba663a6255a7293923b92a17f3b6009867afaf259233cd33fc80f335797",
+        "raw_candidates.npy": "284d92ed61eaeda5eb6863d05ff9dc05e06e0bedd1d6817a45ae5ad79f9aa270"
+      },
+      "raw_candidate_differs_from_recorded_slm": 159,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-02314",
+      "source_sha256": "c554aadb0501eda3be32ea3927be6b633dba85def86ac2c5390039e8c328c9fc",
+      "states": 1438,
+      "files": {
+        "features.npy": "77456197024098bdc77d4cca0b33244c840a50505f1af14650a100546bd94535",
+        "positions.npy": "32b51ec6804f7494fe6b3bbdbf86628fcd7aaef6033fec67894137c660b57811",
+        "raw_candidates.npy": "34e864190a70a8219f0cff23e57eb95947551a32fab47d30b164db26eee2fc1d"
+      },
+      "raw_candidate_differs_from_recorded_slm": 211,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-03962",
+      "source_sha256": "77e87ae06413b927c49dd3e85cc7a259002de439d7332ccaf4242119282b3f1d",
+      "states": 1084,
+      "files": {
+        "features.npy": "da99e1877e7201f2aab66e3a1d0ccb408025b64c0e5e7d4b57b019f04813eb23",
+        "positions.npy": "541e45906a07bdd41504e8e9664424ffa579664390d227eef631109b7d5cf5c3",
+        "raw_candidates.npy": "263560325bd1feb2438567224235d8edc590825b0d139329301e98d68e1b7fd7"
+      },
+      "raw_candidate_differs_from_recorded_slm": 189,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-04353",
+      "source_sha256": "8c26f3fe3962d057aeb67cf216cb795307b3ec8d2f01d74b17528ff624e75093",
+      "states": 986,
+      "files": {
+        "features.npy": "c80b5b9584f481928db3a746d67ae618ad1ecbb4dc79213de7c9ba514334b90f",
+        "positions.npy": "1a78d3bca67b8da69e446d64ecbef7f47f7753fb69cabb3d7c187b18bdafda95",
+        "raw_candidates.npy": "b090ad00a924f9f161e77116e20c5b5c10916f883984fcfeaec672a70c7367d6"
+      },
+      "raw_candidate_differs_from_recorded_slm": 196,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-04654",
+      "source_sha256": "f31b9088d3da642c62bc45eef10f7ff6717b002ea52a9bd60ee3b04d689a223e",
+      "states": 2384,
+      "files": {
+        "features.npy": "6922aafea00c60d76f138f339452a457d1b545e9aaa835540c3c732cd4f04949",
+        "positions.npy": "d86dcad835da07276e4fad555f2ce79619ceba45f519cc97c8cfa156e6b7ece4",
+        "raw_candidates.npy": "3d5cc8172423f5d59fad703447cb395fdc527d0b0b7f20d5b61ace297c747db5"
+      },
+      "raw_candidate_differs_from_recorded_slm": 308,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-04841",
+      "source_sha256": "d2fb952be6d9cbbe65ae5b8a97ffc27c063af760b467436ef2ee928c2536ec12",
+      "states": 268,
+      "files": {
+        "features.npy": "f13e480c6721ad02ad067731b2147fb83e0e853dd163cd40be9537d93c5ac0de",
+        "positions.npy": "be946cad46a596d0a16686bfbeacd0973cf7421348492677639ba53cf19ff970",
+        "raw_candidates.npy": "de944637549f893566be9bfbe60f266143c4febdc178087645bf246102b99ee5"
+      },
+      "raw_candidate_differs_from_recorded_slm": 81,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-05137",
+      "source_sha256": "3eca69acb508ba162f49719fdd28f7c221348063d7dad5daa4602326b7cf6e00",
+      "states": 789,
+      "files": {
+        "features.npy": "e099d98af0ab8049cc4db48bf26b683079ec73421faa59c0a246ec5c21b8d5ad",
+        "positions.npy": "453a814fbc1d1e647659c668b7c96558e4624ac1c9c380a2fe621bab38c1b320",
+        "raw_candidates.npy": "990fbbb01e669ebbd0e39bbd2b22a351360ee565fd3e0d4538a4e03a23938ba4"
+      },
+      "raw_candidate_differs_from_recorded_slm": 169,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-07904",
+      "source_sha256": "077c3f4d561f8e8429363ba1d070755c474261e4889cfbeb287bbd4f7795d672",
+      "states": 1413,
+      "files": {
+        "features.npy": "e69089bb992172200c5c15169f6038417daafe5c327ed8c615b4aa236cc7953e",
+        "positions.npy": "0de0a5f4492c8912aae85de4e57988d3c494d7fb3927edf8692ed5591bcd6529",
+        "raw_candidates.npy": "20115eb96f8fde5ee84812f216fdee5a0e3638b10866eef3338cffdc0034eb7a"
+      },
+      "raw_candidate_differs_from_recorded_slm": 223,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-10648",
+      "source_sha256": "d325581374ed346ebc09a5fa3863c92a29b95610b5af14c1125cf53e48617471",
+      "states": 1825,
+      "files": {
+        "features.npy": "d83615d5c1723bb8ab6f2a32ab1d1895f657e60f6a7b43c237294888cb1d7205",
+        "positions.npy": "bf55094c845285838296efeed492b9b40032649064d325f66164712672addcf2",
+        "raw_candidates.npy": "9f07b4c3d27b113454028ecd9a75b16a4bd5b3466fac3b8f8d228730b497360e"
+      },
+      "raw_candidate_differs_from_recorded_slm": 218,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-10811",
+      "source_sha256": "a68e919fbaf45e59a23f7f2671811fecba1c6c0bcc20b8fbd67bbad8786a1887",
+      "states": 302,
+      "files": {
+        "features.npy": "54fe5be2b46b959f8347d892fd52ed98a1ae86d2fc90fb2a41882089c750e828",
+        "positions.npy": "0180cec2e499eab144a8fd6c0f66d6999d48a6f6f89cb55c79fadad0cea2ac8c",
+        "raw_candidates.npy": "38f61f651d1bd1bd123bc6d15d9a46184c83221a8759b6f619b3756d20815b0f"
+      },
+      "raw_candidate_differs_from_recorded_slm": 75,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-10903",
+      "source_sha256": "c1f4740427e280fb974f1a69647b0063c0c49ed76e60e3734e4be1eb65bcd6e9",
+      "states": 240,
+      "files": {
+        "features.npy": "0517e8b3ff477b461f651fedd1d1070eb85b1bcfa268591df1052be8ea6453d6",
+        "positions.npy": "69f35137622c959027a20b4f866a65ab413a7f70b1d4ea5696bdefccf6cea1b9",
+        "raw_candidates.npy": "5f71080277890ca7a7cec90ff6e07d6d7fd50b293b739590ea4aa220f29edb8b"
+      },
+      "raw_candidate_differs_from_recorded_slm": 66,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-11270",
+      "source_sha256": "ded497e40be8479b61b248568af83d844f16007ddfc8f95e2abc698faf08e61c",
+      "states": 596,
+      "files": {
+        "features.npy": "e5b5e0ac4c2dec1929b36801cb71b21ac74a2f7f0d64aff1a058837d723f2e0e",
+        "positions.npy": "10f1e50b635cb08808bc69241bcb1fc258c0ac9166b92ac56a3d46149249b741",
+        "raw_candidates.npy": "014df411961e7029f14cbdbb3d4c513cf9ec0fa0f0d00108db402ff1c476c192"
+      },
+      "raw_candidate_differs_from_recorded_slm": 115,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-12221",
+      "source_sha256": "b17fd64d34e0394c0340ce92400686d570248e01ba69009f05e0045939b28e0a",
+      "states": 1341,
+      "files": {
+        "features.npy": "e890117b3b1ea6fc3c1638f70d9a7cc236a5a64328d39ecd47cb621d209ab3f2",
+        "positions.npy": "65499c52d616ecab223bc706a9a32478cc9428f2283d411685b3a890ce43cf06",
+        "raw_candidates.npy": "e4f963180c9d0ca3a9bbd7dd3cda88442bea21194826738002ceff7b0286f44d"
+      },
+      "raw_candidate_differs_from_recorded_slm": 217,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-13253",
+      "source_sha256": "1c5eb208aba5b6869b6820b225973e66e0030c14603bdf2bb8ea17b4287f90ed",
+      "states": 729,
+      "files": {
+        "features.npy": "f36c2649558b91a08bb542df5a8f6e8c68fe5ca5fe711160e5f6db8510e3c6b2",
+        "positions.npy": "b2870d2c4287a187013cf8a9ddd2d3dd0b8a3f85fc6559548177bb85f701158c",
+        "raw_candidates.npy": "e9363068e638cfeb54da18ab8db73adbdb92390d72f6db8ffe4c685b67ad426c"
+      },
+      "raw_candidate_differs_from_recorded_slm": 140,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-13594",
+      "source_sha256": "5d192fee3024cf8e5ba105f33f054fb933d92652598816d6bb3a22bdead428fa",
+      "states": 424,
+      "files": {
+        "features.npy": "d6b91f64b2a1f62be58fb66b558a08625af20f7f6a8ce89cbd0479ebf27415a0",
+        "positions.npy": "07ad586afb74349c13840f2ab85be0c18b56ee58c468902e959e9d639d7cc5e3",
+        "raw_candidates.npy": "dc8188f1ad1626f6ee7e684d286ca3daa77a2e748332a78b2330d10a482de06d"
+      },
+      "raw_candidate_differs_from_recorded_slm": 96,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-13607",
+      "source_sha256": "54202cc43316bd378c3a1b0e96c3c0f343271b26f9226274961b77abbf5230b2",
+      "states": 2754,
+      "files": {
+        "features.npy": "1b38ec5d46e56c86e1a5f158132927e127f62429fafe61d65902de7ddb711b8c",
+        "positions.npy": "53495ef6f3516c0e788c7d0074a17cac0cb9895ac7830005f4d113e032c2b980",
+        "raw_candidates.npy": "644c750662ac1eaf727b11c7f29ba0a18d43adba2b6168a468e4c90b06221a44"
+      },
+      "raw_candidate_differs_from_recorded_slm": 380,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-14459",
+      "source_sha256": "3ee5ea7f750986932490767438db7ea7d190da97d33b553aae733951f7e60e6d",
+      "states": 1109,
+      "files": {
+        "features.npy": "73e25e233ec9bb88bdcd88dec026d1248ed03b50f2fbd945de66bb1aa8ff2a2c",
+        "positions.npy": "f6b764dea5f50d795c63d039ab9353b7a0aeef299d950355ece4dc0a7a2191b1",
+        "raw_candidates.npy": "6b1e765c6ef3bb41d775fe5898204c0fa460e458dcb514b088d0f6a406159d99"
+      },
+      "raw_candidate_differs_from_recorded_slm": 192,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-17160",
+      "source_sha256": "dbf7637399f08053b331c4290736fc20af6705462768860192a5579de0fabf43",
+      "states": 1314,
+      "files": {
+        "features.npy": "49f30e10bde775d885caa78dbc223a60be146a1de7e410948a2a8875e88f5ec2",
+        "positions.npy": "2d57e64bcd8d0a2407907d62cad3bff730308e504aa747540ac784767b9f1386",
+        "raw_candidates.npy": "d608232c6da3cf0592d34b7b21455ff8b01a0848da57dfa50957f3e20a1d78cb"
+      },
+      "raw_candidate_differs_from_recorded_slm": 219,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-17989",
+      "source_sha256": "b10061086f88642dbc167fa270b2406a808409ae445b57f3b75b79726bbf9606",
+      "states": 1310,
+      "files": {
+        "features.npy": "7acd86071d46ccdf13136c7ee88d290a7660355cd42067e6301d156156521265",
+        "positions.npy": "aa94f2e864102f32dd01f50455a69d0100349baef494a7a9b621c2525165914c",
+        "raw_candidates.npy": "32095656875fd00d2410341ce7cdb142b1b9e39ac2f63f5d209eda88cbfde8d6"
+      },
+      "raw_candidate_differs_from_recorded_slm": 208,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-18083",
+      "source_sha256": "f70c00d9f8d2992ee87717868af7d01dcff05e7d2af3e74632ce4f479244d3e2",
+      "states": 1476,
+      "files": {
+        "features.npy": "3ed3438fd55dc0241a439bb125432f17747683621cb67edd0f16c486b60d43b9",
+        "positions.npy": "c52e72c90dbbe4f17d58ed008bb132541cd3c70f6e64a181ab85a66d36e81099",
+        "raw_candidates.npy": "d685b67728722468b2524b4ee09dd33692da6481d7da22656375fc4a51880aa1"
+      },
+      "raw_candidate_differs_from_recorded_slm": 209,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-18291",
+      "source_sha256": "c9db20fa5d506b560d80807914485d2c6fd00aadd236a23f7fb8308bbcbb0fb5",
+      "states": 459,
+      "files": {
+        "features.npy": "ab5ce6b6b1f22eb5c3f760e7110895c621bff09f85031a4b82e6e62a6e7ed71b",
+        "positions.npy": "f0de66ff118deab53a19f9391398533581d23e3657fba8e5a59ca19f2d8ffc29",
+        "raw_candidates.npy": "a096fdc7ee232fcbf7fc098d28f8769c59de6741f412f8176e5c6b51eee1c43d"
+      },
+      "raw_candidate_differs_from_recorded_slm": 90,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-18526",
+      "source_sha256": "eb217e235297c56cab656c8125ad7903dcf4473039dc6099d5478d9daf290467",
+      "states": 1794,
+      "files": {
+        "features.npy": "87c13f7fd9ad4cf75f82cf85dc6ba6f4cec5d07d1ac394714e3403e017030850",
+        "positions.npy": "97e09c7bd714dab5ecdc1361d0e6e920dc2149201f32bd62558810775c9c916e",
+        "raw_candidates.npy": "c097d7464160a8c533d06ac95c868091b6392041dd2bdb4a96bd98ec7bf425f7"
+      },
+      "raw_candidate_differs_from_recorded_slm": 248,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-19880",
+      "source_sha256": "4e18130b32702bf9506cf66e5acc7ce14352722c982725f7fc18b73c95aa5e04",
+      "states": 745,
+      "files": {
+        "features.npy": "124bd8dd40f7b65ca15de910a3c1ed637a4cd96d6f24f41228250b4727916175",
+        "positions.npy": "769d7e83ee69a63f26fa62713c7c347e1b3a8ae357355ed6292c30cddcc64341",
+        "raw_candidates.npy": "21a3c2d9fbbca5c536b854824c2aa96597c8212804257fc35bef32398a2f2e7c"
+      },
+      "raw_candidate_differs_from_recorded_slm": 120,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-20084",
+      "source_sha256": "eec0f9086e8989a30d8ba1cef5ca456f3e857250f0f0414047b3f0ef29fe5968",
+      "states": 1241,
+      "files": {
+        "features.npy": "29ac92d4c2f8384353d5a65647cbf47a594bff5fac80c57ebf66f38360d253b3",
+        "positions.npy": "8f9fd84c590bcce73bf4593d0adbef0c07616dafee0f65605a8e82912ac11040",
+        "raw_candidates.npy": "2433b79fd853dd083f8d257a34038a21eb2ecf458f29d7cbf8972364f6a8a7eb"
+      },
+      "raw_candidate_differs_from_recorded_slm": 220,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-20285",
+      "source_sha256": "57fc44bafeb29a7dfc81d4c260c9c12555315d8cc8d27b67d0b379788832f88b",
+      "states": 1487,
+      "files": {
+        "features.npy": "4565fc0942a9a31b7d6e92caa8bc120bfa6e494eba0775a8be7dbf3aae124a5b",
+        "positions.npy": "56799aba589f862bb84a70d2262d9f890878f7ce5c93cd912602ab7a049d63b7",
+        "raw_candidates.npy": "20904bb8c0487f136df02bd3383f0aa0cb8d7ba62584bfcd8ba8265fcb9e4751"
+      },
+      "raw_candidate_differs_from_recorded_slm": 208,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-20459",
+      "source_sha256": "e2fd66c2124bd629e30e49e1c8ba5534d11fa892566609b10f0bf56727bced6e",
+      "states": 1990,
+      "files": {
+        "features.npy": "3770ad7a4f1b241bc0586e444ddb81f3188fe9a0e8c3d548bbed34d0ca0680d6",
+        "positions.npy": "21c43c0df2ff3777456cb558e206765e5f2f99918ccc3fe0d1814c72a4f5f2ed",
+        "raw_candidates.npy": "3a566fddd30f22d2c64a8c393d4a263041d92ebbe1bfd3b3892146c7bc643e2d"
+      },
+      "raw_candidate_differs_from_recorded_slm": 234,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-20463",
+      "source_sha256": "a84fc8e8b9b2d0c6e842b8ced86a3be00ca69925171ae8ae13317fe6077ec856",
+      "states": 1797,
+      "files": {
+        "features.npy": "42e829ed08fd2fde3393cd509a4ac18cde7e7207be67a086d59b5e4aa70164de",
+        "positions.npy": "cb31081c576b0ed7031c7d9d79d87eabd296790b05bb9e92e6e9345bf9e7e3d3",
+        "raw_candidates.npy": "1b48627dc0bccefa511c3d45aa0a30d923e6008e51d88d13d2552af341c1af62"
+      },
+      "raw_candidate_differs_from_recorded_slm": 246,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-20587",
+      "source_sha256": "3ff619f7c776dc773ebfdca4cf2976beb88514e7cc3d8b2c127d3992390de519",
+      "states": 1786,
+      "files": {
+        "features.npy": "92a1b562034cec4f8b718050fe76e1973c777190693f4d45892d37d5a5298cac",
+        "positions.npy": "cec72cac327673eb670ff322a1ee059dc6d17589cb957ab4f6ea0e8db7c10a18",
+        "raw_candidates.npy": "7b78a059035eb51f1f549387b70c0acf631ace686c9866f6df013008b5802537"
+      },
+      "raw_candidate_differs_from_recorded_slm": 210,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-20624",
+      "source_sha256": "2752229b195d4cbe42d2d5b075af3ca64e6b40fbb62d1419baa94393cee89110",
+      "states": 2104,
+      "files": {
+        "features.npy": "325a70a76f0d14311aab974bde75400e14770df7d97e4156813abd9760056e92",
+        "positions.npy": "1aeb04e03253d35e513b521179ab71d23fa340596846adbfb340b7184e281d91",
+        "raw_candidates.npy": "1eaf8f49871b40ffe3e8738da0aa11fa73b2e07eae4febdfdac62df3735065eb"
+      },
+      "raw_candidate_differs_from_recorded_slm": 267,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-20946",
+      "source_sha256": "67888e4bc3e9ee01acf023ad279a30b6488b88ad1d384da3f738c0b0983db45a",
+      "states": 947,
+      "files": {
+        "features.npy": "30e7f4c5d704ef66193099b9bd0fa2695111a914ff17d0dac480a0185407ac00",
+        "positions.npy": "b5d7182914dc6b8a142d7698c6b6d2283bc3e2f2303310909078e3c63029494e",
+        "raw_candidates.npy": "9346f7bc9ef98da7cfd12bcf35f07a517cd32c48aa4215cfe0fee6d20a388afc"
+      },
+      "raw_candidate_differs_from_recorded_slm": 157,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-21612",
+      "source_sha256": "79b559d07644745b0838e8c77b2bdd8a3141b6570654d7e5e587d82880558fda",
+      "states": 1336,
+      "files": {
+        "features.npy": "5b8931c3f891963421e0931d99c297e1b2f69e5c1ba5f36854b16de220bfca16",
+        "positions.npy": "fc5c2a17dd19d0bb6cf1e8fad462ce7ebc294005fefa50210f0cba1edf35c20d",
+        "raw_candidates.npy": "db28bb16b95472295400e680e83a9afcd5c9b211ecb4fcfa0e4f29714fbb7f17"
+      },
+      "raw_candidate_differs_from_recorded_slm": 183,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-22518",
+      "source_sha256": "6e1c99bda77449b81d263427b0c65fe80fb336b4fc9d5cff2cbf0bc4cb0bddb2",
+      "states": 385,
+      "files": {
+        "features.npy": "418393cc3223ec36270de97d6782627e5044aaf7e5e7c1e9b1f6c6c1d2ffd7b2",
+        "positions.npy": "0773f6bfed43545811ca3a6c6cfcf1fde40fcdee68932686ba86cd1511fc3923",
+        "raw_candidates.npy": "9872ba4696379635e9fc942b617e38892bac1264faad7cc21d7ba196361a81bb"
+      },
+      "raw_candidate_differs_from_recorded_slm": 93,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-25425",
+      "source_sha256": "ee2c596180b511945233f8f837b3f311c9b0574bc4112e5581a0703945d0dc15",
+      "states": 1254,
+      "files": {
+        "features.npy": "0f5a9eee271e6725ba4f9ad484dda62ef410d7501435d8b5ff2661116a4c1b86",
+        "positions.npy": "22b2a21cd7de6adc55a1907687d156783fa335f8c4c0a22b4c5c8f3b9b8911da",
+        "raw_candidates.npy": "3a8645253cb2d57bdbfcc42a7231ba959f779a9aa9552808bd9cb0821675551b"
+      },
+      "raw_candidate_differs_from_recorded_slm": 186,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-26214",
+      "source_sha256": "93f4b256d1aa4db17876236bbf000a056b331dd82515e9d9513c775654b2771f",
+      "states": 1833,
+      "files": {
+        "features.npy": "f070c47b7d9f1d2f831040ad142311c70999dc2e9c74aa2f9bc4ab4a99717999",
+        "positions.npy": "53a1d9075082d018967b46a15359664b9fa0f4c34d0b2d8e8e909d0746fcad1d",
+        "raw_candidates.npy": "9e813570b9ed941f5552ca08a7896068d249a2f2cfcd0fff7e7d70875b8c28b8"
+      },
+      "raw_candidate_differs_from_recorded_slm": 242,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-26240",
+      "source_sha256": "98a8ab58ac0915ca63f9d68b4cce51f6a2a79cd2fccc7ffbb62492d5d1273857",
+      "states": 598,
+      "files": {
+        "features.npy": "7d3e1a6380bbf79b7676e25b50f1f2ee548874c0966684d21b15c40b2c6ec65e",
+        "positions.npy": "ec757afe894d46d669bbfa6407cc9d9f22ea02204f26f6afad6bc135f70ef802",
+        "raw_candidates.npy": "75ea5a414e9e9e6a3e66fb98656bddd17cff54263e07b0e3d633ace5e93ecaf4"
+      },
+      "raw_candidate_differs_from_recorded_slm": 126,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-27459",
+      "source_sha256": "969e8f8ca9ef7360bdc93523ee36d0c1efaa6255f4b2d4425c146062305b6b75",
+      "states": 2465,
+      "files": {
+        "features.npy": "0ed0890951f97cc544c2bc47f429d6e5def23704e3bf428c7ea9914c3ee8c9d4",
+        "positions.npy": "0f692d4391e8bf31d4d1430eea50015edab91164a903581b68cc80ab3d5f8293",
+        "raw_candidates.npy": "4ea17d06bc699b2492bd1ae3c7f61e5784f3b8aa2de93fa24843ef6658ca2e0e"
+      },
+      "raw_candidate_differs_from_recorded_slm": 360,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-28047",
+      "source_sha256": "8d5c0f2060ea5509feab92fdc9ad457f576de9f4bc72408e5f3d574c40e4b0c8",
+      "states": 1455,
+      "files": {
+        "features.npy": "54d922223fc9c7dba6cdc98dfcfbd13c9377b2aaa89b2ff715eb5ac591963150",
+        "positions.npy": "55907aa22c35c3197614f5b19c2ba7a177baf38663e80a0c8f23055685ee5673",
+        "raw_candidates.npy": "086ef985ea135f427211de89568a3d803e7ca06a1419a52e054ae8b173468832"
+      },
+      "raw_candidate_differs_from_recorded_slm": 225,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-28489",
+      "source_sha256": "3fde4981c83c51ba4778fa2d8921389db417cd4538b8df4aa335b1af35a974a9",
+      "states": 2266,
+      "files": {
+        "features.npy": "b51df8ac1978ce0e10cc26ddbd784b4a28129a9eac712e942b7b84a38a16a8de",
+        "positions.npy": "7460f40862403bc66785c0382b23bebd890f92f75019d6aea51c5d400577bcdb",
+        "raw_candidates.npy": "e59a4ddb137963bbf488ca3555583e39891d398d2946780ce45f62c15a723f7d"
+      },
+      "raw_candidate_differs_from_recorded_slm": 279,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-29006",
+      "source_sha256": "150f38ad4e3360caf7ad076ce16dd45df599e2c464cf711624a9fe5e471a20da",
+      "states": 1136,
+      "files": {
+        "features.npy": "d556171f13769270286d2248e4079d6c0b6bee840a80f882ac137cfa8af454b8",
+        "positions.npy": "72deacd6f75970440c1a0122de68a5324eef3cd4e6c0147bf8b69bf91c3c1f80",
+        "raw_candidates.npy": "6de90d028cc7c003223cb19ea31f7a0bb61e76bf74f549c0cd27ad2af0f4c954"
+      },
+      "raw_candidate_differs_from_recorded_slm": 211,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-29179",
+      "source_sha256": "39f5dceb7716bbf228e62b42ba0a557e4ffb266af8c67f244eb845f2d91b1e77",
+      "states": 2129,
+      "files": {
+        "features.npy": "d35c445de88f49e26a4aeb46ba1b2b65d321f2d1c070b70ee58bc80cb65f7e82",
+        "positions.npy": "4d87f9e9354756f6b83f16b4a2286c3ace3fcbefc4a66ff27c823fa0eeee281c",
+        "raw_candidates.npy": "0cc497b6152bc0be2c6efef072169be20a19f3ef417d08d057a85ba306763026"
+      },
+      "raw_candidate_differs_from_recorded_slm": 281,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-29182",
+      "source_sha256": "ee22eebb8bf991097c75a3cca07765e4c26fd85131d88d1478e2f8a91ee3e57c",
+      "states": 1564,
+      "files": {
+        "features.npy": "68a8071b91e6ae8e2b7377016eeb3adbc735d27201a9ad177cd166cccac5e471",
+        "positions.npy": "fadb9c449c17983513bdbfa0d402857f653ead2e83b553e6c87d66df1e8acf17",
+        "raw_candidates.npy": "b14caec92d74b1d7092a58c0ed48a1aed20c771df083c0bd766d59288a4896cc"
+      },
+      "raw_candidate_differs_from_recorded_slm": 300,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-29305",
+      "source_sha256": "5844278a1b4b4c51c44b729d5f91bb40a36c17e406e9cd857a497d03059b1948",
+      "states": 1842,
+      "files": {
+        "features.npy": "ad243e73ce4f18adc8b18d4de32b979aa7608d278abca3d8b109b659fc173e61",
+        "positions.npy": "b361ce406518a0335e4f62082a1b40f6f7eb2314a64946812174f2d9de2eb5b3",
+        "raw_candidates.npy": "73b5e7416ebc5c80a0d3c2d69f8a95aea9796cffc53cf57cee67767b84bd36b9"
+      },
+      "raw_candidate_differs_from_recorded_slm": 266,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-29477",
+      "source_sha256": "74b5933be7a499fb1116313b64ea596f4ed5a7b76a27dcb636674308e74204aa",
+      "states": 240,
+      "files": {
+        "features.npy": "bbb6d57b494b01306e3f863f3b8fceadea7c4aef0f28f8af4402e12f80a1ecf4",
+        "positions.npy": "6618c8d690651f99e8bcb5dcaa7cf3be56c7e0bc7cb4d85fe7553d0090602c13",
+        "raw_candidates.npy": "fb527c5bd304b905bc3ac875f0e51c88abf558e95a6a61305720f89d001f6bb4"
+      },
+      "raw_candidate_differs_from_recorded_slm": 76,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-29489",
+      "source_sha256": "2726364ba2b7490c4d43c4ec9f1fc2c3b80760283a0cc6bcdf57af5565ad5150",
+      "states": 194,
+      "files": {
+        "features.npy": "ab66093782c3e7c683aad5a0c8961e0ce0d4a60254f1bd07a2b8322cc99ff7cc",
+        "positions.npy": "138461dc1f673e6a766775c92b1759a23b801ebb41ed1f85df0cfe77bbaa3a83",
+        "raw_candidates.npy": "a3a072fed33f8c897218250e02f0abfb92dbf21be68f653e1ca2ba7bc378ae3c"
+      },
+      "raw_candidate_differs_from_recorded_slm": 63,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-29519",
+      "source_sha256": "96a143920f2d6dfd5bcafa6c2b979489c03bf42bbabe18650ebe953629c5a7cd",
+      "states": 2773,
+      "files": {
+        "features.npy": "e7b185a7f58921d0ef081b856529b01afe2b543c119949673b6685c6aaf9fd6f",
+        "positions.npy": "eabc6d4c0d36241e18f3ebd1fca3b9f9958243b8fb60469c2b9a0f554fb770cf",
+        "raw_candidates.npy": "6af77fcae7497e4fb2824c24b2cd03e3f1f2ebba4c141024d8bd3c10348d249e"
+      },
+      "raw_candidate_differs_from_recorded_slm": 423,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-30090",
+      "source_sha256": "d09a3937f9c0504bef48c614d099e1531004046b581fe2508b201de5911504f9",
+      "states": 1790,
+      "files": {
+        "features.npy": "32a48218d3a3ad5cef9c134cd251811f072864366505a929e15f622d26872db7",
+        "positions.npy": "e9acd6e23a9e38d7b81347bcf631f4c9040c1f7d51a64d84723de7bce07c7be6",
+        "raw_candidates.npy": "cc3f413334b8de8e86ad4b36a2f53e46717dad203c5fec43f5a381e40d1d144e"
+      },
+      "raw_candidate_differs_from_recorded_slm": 330,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-30119",
+      "source_sha256": "e12a06ac51797d945604f9e5152cab10a059691fe33494da9591c1b023e597f3",
+      "states": 2284,
+      "files": {
+        "features.npy": "c6fd18825b9d6e579a35a4d20518170e59198374b10923e29a9cc84f9fad8bff",
+        "positions.npy": "c29c226525faf608816bdde7aac4173caec637085c1fb7a6b0ab23a34dfa11f9",
+        "raw_candidates.npy": "e3f8b3bd8574152f33206e51d9a9f33afcb61ffb2357a315448c342addca2390"
+      },
+      "raw_candidate_differs_from_recorded_slm": 291,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-30448",
+      "source_sha256": "b258c77a7c2125d9adb099fb7f35f4048c657e21df1e1a71dd0925c8f116600b",
+      "states": 2533,
+      "files": {
+        "features.npy": "297145a02bf909da1ebde6105403ccc45b2a3a46ed2b8fd2d149efab85ecb7c0",
+        "positions.npy": "5e7073e6fadf2ff8edecb73ee8380a9ab3ef7551c1abd26929cfb73cc8e4a638",
+        "raw_candidates.npy": "f82371551b63db4b03cc52f14d5df7ab19235d4b01464161b0dd2073beab25cb"
+      },
+      "raw_candidate_differs_from_recorded_slm": 329,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-30489",
+      "source_sha256": "15d088edfb5f9728242c93314f0e1a47e102acf39166dd2abc1737395669b071",
+      "states": 1947,
+      "files": {
+        "features.npy": "39e71408a478a86abb5ec2601dc4e8d2810126da36142ec97b30c6d19de0b160",
+        "positions.npy": "ae89a95456e9edc3e890bdf5e24541ac60c69745efe1ea675367c4fccb08eafe",
+        "raw_candidates.npy": "fd79a1d4b6a0091f525d217c0939c027df9e853297af6fc6b5827a6c853ebba4"
+      },
+      "raw_candidate_differs_from_recorded_slm": 280,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-30838",
+      "source_sha256": "3adfa2b2dc5d7c19f41df42c48248383122b6d2f4a76fdadf31a59b2dfa2df86",
+      "states": 709,
+      "files": {
+        "features.npy": "ec601573af2386a48102597c3159333d2aaf4def41750b2eac821a07faa8a394",
+        "positions.npy": "4042d045c9d0ef73acc8506e34a6ae1ce2be2a5e41c0c82aea7fcce34e3ded0e",
+        "raw_candidates.npy": "7139ef59bb7613278ce8db7d57bfe017f0beb8cf59a71d901b89ffa576c884af"
+      },
+      "raw_candidate_differs_from_recorded_slm": 165,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-31103",
+      "source_sha256": "c67006e54d751ac77fb6a07e6d24c76815da0c92a98313adba4216a6e216e259",
+      "states": 1418,
+      "files": {
+        "features.npy": "5b412af5a84259ac443e7ac90464d066ff7049b589abfdd6be5fb888d3fbdb6e",
+        "positions.npy": "d6b6013151096198ff6bb4426ec52eebb5218618db262f01750948dba875567e",
+        "raw_candidates.npy": "c971252dfa7e5ef60c79175bee549a1bd2b4c6d34c29c681fe09ce9a7b99ca99"
+      },
+      "raw_candidate_differs_from_recorded_slm": 240,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-32053",
+      "source_sha256": "f6118f3894aa71b15763895e4951948c6a00545be34fe1e9a39ef0c7a702fd79",
+      "states": 2209,
+      "files": {
+        "features.npy": "d32993a8a6eb4f81b2cdb4d41fec14c04ce054a29b9b9fd9cb254965dd6b3837",
+        "positions.npy": "48587c817cb32f3623afe2c4c1e349080f3f38f0fd5c1eb5fede27834179e494",
+        "raw_candidates.npy": "cd7aae7cc3453ddb3bf9d44988324561f856e6fbfd4fe379e72117152b4a29fc"
+      },
+      "raw_candidate_differs_from_recorded_slm": 287,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-32417",
+      "source_sha256": "c867734e33463631d008331fa1284faf14cf3e83f5bef3d6cff900a5a42a3c82",
+      "states": 1812,
+      "files": {
+        "features.npy": "bcce7ebcf203b51c522ae45f1e4b448d4259d3e874ad0c19ac5c1d4ce0ae7e80",
+        "positions.npy": "21cb652aa837ff31e4d864a712d1849055be2525650b9beb03e2ad458c644ddc",
+        "raw_candidates.npy": "260544780098bc1cf86c4b102b0895e67567d32a73c1dbaa4499cbd946d3155c"
+      },
+      "raw_candidate_differs_from_recorded_slm": 260,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-33269",
+      "source_sha256": "3daadb990506ac7712249711580f054c8fe499c1e6fab35622018eb5cd662837",
+      "states": 1796,
+      "files": {
+        "features.npy": "8ded5d2373df2e40c27da2c4f68d2e8bea869c11f1aa6c36c154e17a47b162f6",
+        "positions.npy": "85a7e13526dba7760e0a03824f7eba5e7782321a7b00609e202e99641a74ec45",
+        "raw_candidates.npy": "6899e295ac9f9bd82d3b260ed57e2e1f4a4a70961534371e99c29b49b4d8e1a4"
+      },
+      "raw_candidate_differs_from_recorded_slm": 295,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-33397",
+      "source_sha256": "f9e7b69d0def036713acafe4a95a7d56f7e80d6e46b3044f4095a8921be439c4",
+      "states": 2585,
+      "files": {
+        "features.npy": "d87b5f5f121c01fbf812758184c39a68e7cf4023771c1b03058835e52c6dbdb9",
+        "positions.npy": "5404fbc0784a2c9c2d96d84ce8b40ac23aa366a1e1d928a4535c73d3c93a82fb",
+        "raw_candidates.npy": "1436c3a66a5834b6bde70850f4f581ca6fea896e69d6cfb40f782983a8f97b73"
+      },
+      "raw_candidate_differs_from_recorded_slm": 394,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-34008",
+      "source_sha256": "eccdf1d7a55181a5b4a91c33fd752ba76040bee0417df652d686a03700ee10aa",
+      "states": 1677,
+      "files": {
+        "features.npy": "de042080dffa0cedad2caf564d5d64b0d1f3c5348afd6c919ed69fdbb1ad6b4b",
+        "positions.npy": "f71f5927e57fa3f00dd789d64a82368f578a2ef1628a485ba5c4bd4b02e908ea",
+        "raw_candidates.npy": "5331ed64d55fdcbb771d2fb2e5bd37b1982ca1ffd0bb4c985bc4467653c13dd3"
+      },
+      "raw_candidate_differs_from_recorded_slm": 256,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-34114",
+      "source_sha256": "9b880c880c4319b9a50317586af4b3fd2e5d62683e731e21607ccc323b34bb69",
+      "states": 2014,
+      "files": {
+        "features.npy": "66272302b078bdd739feef3a74007228705406f1c9808c3b4615c525cf52baf8",
+        "positions.npy": "b717a92cfca082eb185f866f7112becd0e45cc26c696d221dbda6cc1cff05de3",
+        "raw_candidates.npy": "c76e24a68dc9a6d5a627588d13f11e2ee578ee02dfed48a48c6ec0faa2c4674e"
+      },
+      "raw_candidate_differs_from_recorded_slm": 264,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    },
+    {
+      "question_id": "stratos-34808",
+      "source_sha256": "483bf766865b4e34f3c3db9acd33539e06ef9c3cf347a1013f8a164b7f6bb49b",
+      "states": 647,
+      "files": {
+        "features.npy": "b2c69125a501c4bfcafc8a48602f9515c1b3e7f89a306192c0c39ce5d4aff076",
+        "positions.npy": "95850daf0e0a3b512e43009999baa922c15b7e21f566704d3fc903e6e21b25ba",
+        "raw_candidates.npy": "5c9f5dde40a0f740e46f136246506f0952396ea5f775efd67796ef9d1209053b"
+      },
+      "raw_candidate_differs_from_recorded_slm": 153,
+      "feature_contract": "Frozen parent contract: raw logits, raw-argmax candidate embedding; no repetition penalty on features. Recorded rollout tokens use generated-only repetition penalty 1.1. Prefixes are unchanged.",
+      "causal_prefix": "Feature at output position p reads prompt+original_slm[:p], never token p or future tokens."
+    }
+  ]
+}

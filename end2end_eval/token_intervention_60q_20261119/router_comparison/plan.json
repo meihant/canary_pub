@@ -1,0 +1,118 @@
+{
+  "name": "bespoken-e2e60-on-official-r2r-test",
+  "base_checkpoint": "/cluster/work/projects/nn9851k/mht/comb_jellies/training/stratos35k_all_states_r2r_20261102/checkpoints/lr-3e-04/step-14140.pt",
+  "base_checkpoint_sha256": "ae98df53a57330a61739ba237bc3c8192ffe4676b8d7a5858443fa6639377e39",
+  "base_identity": {
+    "key": "stratos_standardized",
+    "label": "Stratos all states, standardized",
+    "tier": "main",
+    "kind": "ours",
+    "checkpoint": "/cluster/work/projects/nn9851k/mht/comb_jellies/training/stratos35k_all_states_r2r_20261102/checkpoints/lr-3e-04/step-14140.pt",
+    "sha256": "ae98df53a57330a61739ba237bc3c8192ffe4676b8d7a5858443fa6639377e39",
+    "config": {
+      "hidden_dim": 1024,
+      "top_k": 100,
+      "projection_dim": 256,
+      "widths": [
+        1024,
+        512
+      ],
+      "include_entropy": false
+    },
+    "feature_dim": 2148,
+    "input_standardization": true,
+    "normalization_fit": "train_states_only",
+    "post_projection_layernorm": true,
+    "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+    "feature_order": [
+      "final_hidden_1024",
+      "raw_top100_logits_descending",
+      "raw_greedy_small_token_embedding_1024"
+    ],
+    "feature_storage_dtype": "float16",
+    "training_target": "argmaxSLM(prefix)!=argmaxLLM(prefix);1=disagreement",
+    "training_index": "/cluster/work/projects/nn9851k/mht/comb_jellies/training/stratos35k_all_states_r2r_20261102/input/train.jsonl",
+    "training_index_sha256": "90c7fd923c0285733b6edbc4a5042c3e66ca46967c4e117dddfe704b41324a2f",
+    "training_index_sha256_source": "frozen training plan",
+    "corpus": {
+      "name": "bespokelabs/Bespoke-Stratos-35k",
+      "revision": "e25709a08e900b2b346eb67387d4c55ef64f16fb",
+      "training_records": 35018,
+      "unique_questions": 27757,
+      "state_sampling": "all eligible assistant-content/EOS states"
+    },
+    "provenance": {
+      "study": "/cluster/projects/nn9851k/mht/comb_jellies/results/stratos35k_all_states_r2r_20261102",
+      "plan": "/cluster/projects/nn9851k/mht/comb_jellies/results/stratos35k_all_states_r2r_20261102/plan.json",
+      "plan_sha256": "e312263f6c523a6aa9a3360b1d568ce29a600c51314b1b8be7c7a2efa387eb1b",
+      "training_report": "/cluster/projects/nn9851k/mht/comb_jellies/results/stratos35k_all_states_r2r_20261102/training_complete.json",
+      "training_report_sha256": "1bfbd567fa75bca60cddc0c2ea463dc4a9f4ceab8c8e99264ea101e75e174105",
+      "selection": "final published winner",
+      "selected_epoch": 5,
+      "selected_step": 14140,
+      "selected_learning_rate": 0.0003,
+      "training_states": 185285797,
+      "validation_states": 68967,
+      "decoder": {
+        "small": "/cluster/work/projects/nn9851k/model/Qwen3-0.6B",
+        "large": "/cluster/work/projects/nn9851k/model/Qwen3-8B",
+        "context_window": 32768,
+        "max_new_tokens": null,
+        "dtype": "bfloat16",
+        "token_temperature": 0.0
+      },
+      "checkpoint_sha256_verified": true,
+      "checkpoint_config_verified_with_cpu_torch": true,
+      "published_head": "/cluster/work/projects/nn9851k/mht/comb_jellies/training/stratos35k_all_states_r2r_20261102/d_head.pt"
+    },
+    "reuse_existing_scores_if_checkpoint_and_test_sha256_match": true
+  },
+  "variants": {
+    "bespoken-e2e": "Fine-tune the Bespoke parent on all 60 questions and every raw disagreement using end-to-end labels; compare with unchanged parent on official R2R test."
+  },
+  "split_sha256": "af7261f73703a3cb36d01526e8b1338df667e3df262296160b5652d27477d33a",
+  "training": {
+    "epochs": 5,
+    "learning_rate": 3e-05,
+    "batch_size": 4096,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "seed": 42,
+    "loss": "Unweighted BCEWithLogits, natural class frequencies",
+    "normalization": "Freeze parent mean/std and SLM; train the router head only",
+    "selection": "Fixed epoch-5 checkpoint and logit>=0 threshold. All 60 questions train; no test-based checkpoint, hyperparameter or threshold selection."
+  },
+  "evaluation": {
+    "scope": "Token-level classification on official R2R test; full eligible population and token-disagreement subset; no answer generation.",
+    "threshold": "raw logit >= 0",
+    "metrics": [
+      "precision",
+      "recall",
+      "f1",
+      "accuracy",
+      "average_precision",
+      "roc_auc",
+      "predicted_positive_fraction"
+    ],
+    "groups": [
+      "official_full_test",
+      "token_disagreements",
+      "e2e60_exact_nonoverlap",
+      "parent_stratos_exact_nonoverlap",
+      "per_question"
+    ],
+    "gold_positive": "Official R2R divergent == 1",
+    "gold_negative": [
+      "Official R2R divergent == 0"
+    ],
+    "test_questions": 213,
+    "test_states": 1476420,
+    "training_label": "Verified end-to-end correct == 1; incorrect and context_limit == 0",
+    "label_shift": "Evaluation uses official semantic/reasoning divergence, which is distinct from training end-to-end usefulness."
+  },
+  "pretraining_exposure": "The parent was trained on Bespoke-Stratos; 98 of 213 official test questions have previously identified exact normalized matches to its training corpus. Report a separate nonoverlap view; retain the full official test.",
+  "github_prefix": "end2end_eval/token_intervention_60q_20261119/router_comparison",
+  "official_test_manifest_sha256": "6135c2bc10905a8caddd1ef1b559d61951971ea4e5864e58f23bc13300cc5316",
+  "overlap_policy": "Train on all 60 requested questions. Preserve full official test and additionally report exact-normalized nonoverlap subsets; no test labels select training.",
+  "supersedes": "The unstarted 50-train/10-test and R2R-train fine-tuning comparison archived in archive_50train_10test_20261121."
+}

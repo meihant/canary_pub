@@ -1,0 +1,15 @@
+{
+  "identity": {
+    "plan_sha256": "b00b0c5361d80d8232d782bfb2bf835f5d4a9cf0446fefb6c93dbd0b5251aa51",
+    "test_manifest_sha256": "6135c2bc10905a8caddd1ef1b559d61951971ea4e5864e58f23bc13300cc5316",
+    "checkpoint_sha256": "24c05e78e62a7da1397256b93526e032b240ad635f3deed89674f233896ca9a5",
+    "parent_checkpoint_sha256": "ae98df53a57330a61739ba237bc3c8192ffe4676b8d7a5858443fa6639377e39"
+  },
+  "sha256": "932d6078203beebdd5ce78f03ef6b6898e5cd7c7a44b7284af593aacce2ce5a8",
+  "raw_sha256": "1b98440a60253e5172b6456a5061ba5dba83c832b95420abe30430e75f11a1f1",
+  "cached_scores_sha256": "46b31d8c5cb8d4eac38229b9751674cc6ad16037b35a59d28333a24f401f6409",
+  "states": 84233,
+  "seconds": 0.6614691300783306,
+  "max_control_logit_error": 1.1444091796875e-05,
+  "file": "test-00008-of-00017.npz"
+}
