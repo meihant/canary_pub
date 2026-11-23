@@ -1,0 +1,72 @@
+{
+  "stage": "discovery",
+  "complete": true,
+  "annotations_complete": false,
+  "questions": 270,
+  "disagreements": 361736,
+  "domains": {
+    "math": 90,
+    "code": 90,
+    "general_reasoning": 90
+  },
+  "old_questions": 60,
+  "merged_questions": 330,
+  "questions_sha256": "79380868583350fbc7354787c7c4c4565287305cbed847269eb3a3ce67f2b52d",
+  "files": {
+    "README.md": {
+      "bytes": 718,
+      "sha256": "4e7e6298d84b048a62847b0a30f34f0ffdad375fe7239130eed3a21ee15924bf",
+      "git_blob_sha1": "56c22975d33242159b6846c5c5f9615f69784357"
+    },
+    "disagreements-00000.jsonl.gz": {
+      "bytes": 3727720,
+      "sha256": "214b8a70e5122f59ebac3437941186235b404b8d2eae299ac2ef283822877737",
+      "git_blob_sha1": "c7989343718748f2d9b71abb43a986299848bcbd"
+    },
+    "disagreements-00001.jsonl.gz": {
+      "bytes": 3729449,
+      "sha256": "9db79a41dd90f1fe0b4e94f5b95a2691d71eac13bc93e2bdd3098ec3b53070f7",
+      "git_blob_sha1": "b062b8fe85336497bec1b153444fc3cf085c6a51"
+    },
+    "disagreements-00002.jsonl.gz": {
+      "bytes": 3761363,
+      "sha256": "c18f9991742d53dc9884e33f0cbf61641823902e04bfea2fd34eaca1d30fa3a6",
+      "git_blob_sha1": "c4db9c58e048cba4c9e8698d3cb18bbde6f38cae"
+    },
+    "disagreements-00003.jsonl.gz": {
+      "bytes": 3756717,
+      "sha256": "1778ce02be6c701ca169705e9cfdc09f7f549e5dd6cfe3a8135985d99635f059",
+      "git_blob_sha1": "b240f92a267eac8f23e66bd4d0bf6ae73db4ff0a"
+    },
+    "disagreements-00004.jsonl.gz": {
+      "bytes": 3747266,
+      "sha256": "47ac151d48925194360eb4ec24535d1671941239b7977e6ca5121ec27a4461d1",
+      "git_blob_sha1": "62ec42c1f5e551885ac9b59f79369f7aedbf4025"
+    },
+    "disagreements-00005.jsonl.gz": {
+      "bytes": 3705877,
+      "sha256": "fbb6f0b12fc5f310c7bb209bc23471416d6ecae3e75721ae3ee942605e2299fc",
+      "git_blob_sha1": "253ce6c56963f306ead9d21f168f02d925031c73"
+    },
+    "disagreements-00006.jsonl.gz": {
+      "bytes": 3631734,
+      "sha256": "d8b18d84f251a447263121bc4bc72ad93e234159361a94ff08c4ddd6b08181db",
+      "git_blob_sha1": "f76def1088d7f76c2fa145137db83685e036c72c"
+    },
+    "disagreements-00007.jsonl.gz": {
+      "bytes": 2742639,
+      "sha256": "d12aa304b14593d9127897a314c283fd85be047a13065c10231393b899ceb075",
+      "git_blob_sha1": "369525af270ca755f4e641a800395c780611eb05"
+    },
+    "questions-00000.jsonl.gz": {
+      "bytes": 4606758,
+      "sha256": "31536afe6bc1401937843ffff6cd471cb1f515b234cf2688e831518659d593d5",
+      "git_blob_sha1": "ba7850fac7f64d8bc9af4083645101abbed4651f"
+    },
+    "questions-00001.jsonl.gz": {
+      "bytes": 2678135,
+      "sha256": "163c0a4da6b6e92fe00987077318acaa6789696c4724e86aa44d13ed5eec7ff5",
+      "git_blob_sha1": "58bcd384f959eeb08ddfd6faed1db75726ddcd5e"
+    }
+  }
+}
