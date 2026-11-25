@@ -1,0 +1,51 @@
+{
+  "decoding": {
+    "slm": "Qwen3-0.6B",
+    "llm": "Qwen3-8B",
+    "temperature": 0,
+    "thinking": true,
+    "total_context": 32768,
+    "repetition_penalty": 1.1,
+    "penalty_scope": "generated_tokens_only",
+    "dtype": "bfloat16",
+    "live_requests_per_gpu": 512,
+    "max_num_seqs": 512,
+    "max_num_batched_tokens": 8192,
+    "scan_batch": 64,
+    "prefix_cache": true,
+    "cuda_graphs": true
+  },
+  "grading": {
+    "complete": true,
+    "scope": "frozen_completed_subset",
+    "rows": 172950,
+    "questions": 141,
+    "counts": {
+      "incorrect": 137335,
+      "correct": 16862,
+      "context_limit": 18753
+    },
+    "domains": {
+      "general_reasoning": {
+        "incorrect": 27674,
+        "correct": 4130,
+        "context_limit": 3959
+      },
+      "math": {
+        "incorrect": 38514,
+        "correct": 9703,
+        "context_limit": 4760
+      },
+      "code": {
+        "incorrect": 71147,
+        "correct": 3029,
+        "context_limit": 10034
+      }
+    },
+    "grader_policy": "deterministic-engineering-last-answer-three-outcomes-v1",
+    "grader_sha256": "002cfee9d1691e1cc6b66d25b3c237ee56e76939c114cb50c9ec79682a2bdf65",
+    "snapshot_sha256": "f91854cea3150f364bdd766af5e64177c6f8bb479d0443e51371a5f169c69076"
+  },
+  "elapsed_seconds": "null when not measured",
+  "filtered": "Historical top-five annotation only; no points excluded by top-k."
+}

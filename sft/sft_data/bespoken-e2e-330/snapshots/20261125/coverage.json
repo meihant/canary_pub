@@ -1,0 +1,2169 @@
+{
+  "questions": [
+    {
+      "question_id": "stratos-02735",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 256,
+      "total": 957,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-03082",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 540,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-03089",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 1123,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-03444",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 873,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-03463",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 947,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-03552",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 480,
+      "total": 949,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-03565",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 2304,
+      "total": 2969,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-03604",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 769,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-04354",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 2528,
+      "total": 2855,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-04361",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1248,
+      "total": 1841,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-04410",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 254,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-04457",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 837,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-04686",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 896,
+      "total": 1508,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-04791",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 1791,
+      "total": 2463,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-04945",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 257,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-04986",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 992,
+      "total": 1685,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-05221",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 138,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-05302",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 448,
+      "total": 716,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-05418",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 704,
+      "total": 1257,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-05598",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1856,
+      "total": 2855,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-05650",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 610,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-05675",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1728,
+      "total": 2168,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-05834",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 1291,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-05881",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 846,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06103",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 512,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06131",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 815,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06220",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 294,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06247",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 217,
+      "total": 1226,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06297",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 887,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06301",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 555,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06309",
+      "domain": "general_reasoning",
+      "subdomain": "allocation_and_arrangement",
+      "completed": 95,
+      "total": 1366,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06385",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1376,
+      "total": 2086,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06484",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1856,
+      "total": 2426,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06718",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 1120,
+      "total": 1747,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06740",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 525,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06879",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 724,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06970",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 179,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-06979",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 398,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07010",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 800,
+      "total": 1690,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07037",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 66,
+      "total": 911,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07131",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 992,
+      "total": 1619,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07199",
+      "domain": "general_reasoning",
+      "subdomain": "allocation_and_arrangement",
+      "completed": 232,
+      "total": 1507,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07367",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 382,
+      "total": 890,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07543",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 573,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07579",
+      "domain": "general_reasoning",
+      "subdomain": "scheduling_and_time",
+      "completed": 160,
+      "total": 1153,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07746",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 496,
+      "total": 1362,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07758",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 446,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07884",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 619,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07908",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 814,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07963",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 307,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-07980",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 562,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-08084",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 760,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-08243",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 1097,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-08439",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 544,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-08499",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 499,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-08625",
+      "domain": "general_reasoning",
+      "subdomain": "age_and_relational_constraints",
+      "completed": 0,
+      "total": 800,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-08629",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 736,
+      "total": 1506,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-08868",
+      "domain": "general_reasoning",
+      "subdomain": "allocation_and_arrangement",
+      "completed": 1024,
+      "total": 1515,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-08872",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1856,
+      "total": 2491,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-08882",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 608,
+      "total": 1245,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-08925",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 853,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-09033",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 1022,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-09137",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 280,
+      "total": 1004,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-09283",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 2368,
+      "total": 2389,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-09335",
+      "domain": "general_reasoning",
+      "subdomain": "allocation_and_arrangement",
+      "completed": 1439,
+      "total": 2195,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-09660",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 2336,
+      "total": 2771,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-09729",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 808,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-09941",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 608,
+      "total": 1264,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-10236",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 988,
+      "total": 1757,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-10517",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 618,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-10682",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 416,
+      "total": 1549,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-10769",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 648,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-11119",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 1402,
+      "total": 2487,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-11199",
+      "domain": "general_reasoning",
+      "subdomain": "allocation_and_arrangement",
+      "completed": 2496,
+      "total": 3189,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-11222",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 204,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-12673",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 768,
+      "total": 1590,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-16463",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1152,
+      "total": 1765,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-16653",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1088,
+      "total": 1549,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-16810",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 305,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-16892",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 1016,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-17513",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 927,
+      "total": 1700,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-17620",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1248,
+      "total": 1895,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-17671",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 457,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-17699",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1472,
+      "total": 2024,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-17819",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 992,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-18115",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 800,
+      "total": 1175,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-18277",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 729,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-18464",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1600,
+      "total": 2383,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-18476",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 1183,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-18567",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 1182,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-18673",
+      "domain": "general_reasoning",
+      "subdomain": "allocation_and_arrangement",
+      "completed": 0,
+      "total": 460,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-18693",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1824,
+      "total": 2225,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-18846",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 513,
+      "total": 1747,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-18982",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 1504,
+      "total": 2242,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-18988",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 155,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-19011",
+      "domain": "general_reasoning",
+      "subdomain": "age_and_relational_constraints",
+      "completed": 160,
+      "total": 1248,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-19020",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 1208,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-19035",
+      "domain": "general_reasoning",
+      "subdomain": "allocation_and_arrangement",
+      "completed": 928,
+      "total": 1376,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-19117",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 526,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-19267",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 2080,
+      "total": 2516,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-19482",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 2400,
+      "total": 2644,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-19779",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 528,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-19910",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 819,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20072",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 576,
+      "total": 775,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20114",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 477,
+      "total": 1616,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20137",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 864,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20204",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1664,
+      "total": 2289,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20313",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1006,
+      "total": 1883,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20329",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 1088,
+      "total": 1533,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20405",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 416,
+      "total": 1112,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20467",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 492,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20503",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 2304,
+      "total": 2664,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20524",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 764,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20621",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 468,
+      "total": 1760,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-20787",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 465,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-21229",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 768,
+      "total": 1481,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-21447",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 540,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-21533",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 411,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-21613",
+      "domain": "general_reasoning",
+      "subdomain": "allocation_and_arrangement",
+      "completed": 0,
+      "total": 503,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-21752",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 448,
+      "total": 1467,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-21848",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 902,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-21859",
+      "domain": "general_reasoning",
+      "subdomain": "allocation_and_arrangement",
+      "completed": 992,
+      "total": 1978,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-21873",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 1280,
+      "total": 1694,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-22475",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1312,
+      "total": 1732,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-22743",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 849,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-22913",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 511,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-22929",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 471,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-22942",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1824,
+      "total": 2409,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23124",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1792,
+      "total": 2739,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23160",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 478,
+      "total": 1469,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23184",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 320,
+      "total": 1138,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23249",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 320,
+      "total": 1281,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23321",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 985,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23492",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 708,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23512",
+      "domain": "general_reasoning",
+      "subdomain": "scheduling_and_time",
+      "completed": 1440,
+      "total": 1839,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23550",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 2336,
+      "total": 2976,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23603",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 888,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23677",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 1120,
+      "total": 1604,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23704",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 66,
+      "total": 848,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-23710",
+      "domain": "general_reasoning",
+      "subdomain": "logical_deduction",
+      "completed": 651,
+      "total": 1833,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-24141",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 1096,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-24318",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 798,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-24512",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 357,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-24546",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 792,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-24577",
+      "domain": "general_reasoning",
+      "subdomain": "allocation_and_arrangement",
+      "completed": 0,
+      "total": 451,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-24628",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 1095,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-24732",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 352,
+      "total": 1506,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-24812",
+      "domain": "general_reasoning",
+      "subdomain": "age_and_relational_constraints",
+      "completed": 0,
+      "total": 390,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-25000",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 832,
+      "total": 1389,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-25073",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 402,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-25147",
+      "domain": "general_reasoning",
+      "subdomain": "logical_deduction",
+      "completed": 0,
+      "total": 822,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-25228",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 243,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-25329",
+      "domain": "general_reasoning",
+      "subdomain": "allocation_and_arrangement",
+      "completed": 576,
+      "total": 1503,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-25365",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 563,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-25377",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 864,
+      "total": 1558,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-25637",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 1074,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-25894",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 592,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-25986",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 242,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-26032",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 915,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-26201",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 607,
+      "total": 1689,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-26306",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 815,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-26405",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 96,
+      "total": 1280,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-26409",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 1001,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-26430",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 1567,
+      "total": 2066,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-26652",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 512,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-26699",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 621,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-26795",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 713,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-27044",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 704,
+      "total": 1483,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-27437",
+      "domain": "general_reasoning",
+      "subdomain": "age_and_relational_constraints",
+      "completed": 0,
+      "total": 474,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-27469",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 916,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-27653",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 707,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-27730",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 765,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-27876",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 727,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-27952",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 1066,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28117",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 1034,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28241",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 1952,
+      "total": 2542,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28282",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 955,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28516",
+      "domain": "general_reasoning",
+      "subdomain": "discrete_object_constraints",
+      "completed": 0,
+      "total": 340,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28518",
+      "domain": "general_reasoning",
+      "subdomain": "games_and_competitions",
+      "completed": 0,
+      "total": 166,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28616",
+      "domain": "math",
+      "subdomain": "mathematical_problem_solving",
+      "completed": 0,
+      "total": 215,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28830",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1600,
+      "total": 2375,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28845",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 512,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28860",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2080,
+      "total": 2304,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28896",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 303,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28924",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1952,
+      "total": 2571,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28925",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1088,
+      "total": 1866,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28931",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 1011,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28942",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1632,
+      "total": 2244,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28962",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2041,
+      "total": 2784,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-28964",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1536,
+      "total": 2246,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29038",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 826,
+      "total": 1766,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29085",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 548,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29102",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 591,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29119",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1440,
+      "total": 2009,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29122",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1024,
+      "total": 1585,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29184",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1181,
+      "total": 2025,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29242",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1374,
+      "total": 2199,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29272",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1440,
+      "total": 2084,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29274",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1376,
+      "total": 1969,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29389",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1600,
+      "total": 2112,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29415",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 267,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29455",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 536,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29484",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 869,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29686",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2176,
+      "total": 2521,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29687",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1053,
+      "total": 2015,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29692",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 459,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29716",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 307,
+      "total": 1340,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29752",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2080,
+      "total": 2631,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29798",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1024,
+      "total": 2116,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29849",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 1219,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-29996",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 293,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30037",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 484,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30051",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2144,
+      "total": 2738,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30113",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1664,
+      "total": 2487,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30153",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 863,
+      "total": 1966,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30192",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1632,
+      "total": 2081,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30211",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1376,
+      "total": 2159,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30323",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 882,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30347",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1952,
+      "total": 2922,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30362",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 894,
+      "total": 1534,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30381",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1504,
+      "total": 2406,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30416",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 947,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30474",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2016,
+      "total": 2771,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30548",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 992,
+      "total": 1930,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30557",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1408,
+      "total": 2231,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30608",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 581,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30636",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 945,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30648",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 296,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30856",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 1083,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30868",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2144,
+      "total": 2412,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-30880",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 864,
+      "total": 1383,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-31038",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 688,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-31060",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 297,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-31072",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 437,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-31163",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 299,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-31166",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 480,
+      "total": 1030,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32047",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 736,
+      "total": 1493,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32082",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1792,
+      "total": 2551,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32131",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 955,
+      "total": 1668,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32159",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 384,
+      "total": 1141,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32548",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2592,
+      "total": 3233,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32566",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 1203,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32573",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 760,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32604",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 1371,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32610",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 1328,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32689",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2624,
+      "total": 3155,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32799",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 896,
+      "total": 1685,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32815",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1792,
+      "total": 2787,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32823",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2016,
+      "total": 2657,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32828",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1564,
+      "total": 2226,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-32985",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2560,
+      "total": 3234,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33053",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1728,
+      "total": 2519,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33077",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 32,
+      "total": 1295,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33104",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2112,
+      "total": 2772,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33137",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 568,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33473",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2304,
+      "total": 2877,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33562",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 286,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33612",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 558,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33659",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 672,
+      "total": 1835,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33846",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 1159,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33878",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 800,
+      "total": 1505,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33902",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1408,
+      "total": 1659,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33933",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 768,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-33989",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2272,
+      "total": 2966,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-34306",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1632,
+      "total": 2323,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-34357",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 2016,
+      "total": 2715,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-34406",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 718,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-34460",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 0,
+      "total": 1481,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-34638",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 1632,
+      "total": 2133,
+      "complete": false
+    },
+    {
+      "question_id": "stratos-34813",
+      "domain": "code",
+      "subdomain": "original_stdio_tests",
+      "completed": 928,
+      "total": 1645,
+      "complete": false
+    }
+  ],
+  "rows": 172950,
+  "full_new_expected": 361736,
+  "fully_completed_questions": 0,
+  "represented_questions": 141,
+  "missing_points_not_labeled": true
+}
