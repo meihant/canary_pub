@@ -249,6 +249,23 @@
         ]
       },
       "output_target": "one_token_intervention_end_to_end_correctness"
+    },
+    {
+      "name": "e2e",
+      "file": "e2e.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "afdf3718586ef5381b22606183e6b8e261f1c1d881ae329affee95dff7c800d0",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "one_token_intervention_end_to_end_correctness"
     }
   ]
 }
