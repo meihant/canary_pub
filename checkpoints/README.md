@@ -23,6 +23,7 @@ Training records, evaluation results, logs, optimizer states, and machine paths 
 | `native_three_margin_official_finetuned` | Training-fitted mean/std | `official_r2r_semantic_divergence` |
 | `bespoken-e2e` | Frozen parent mean/std | `one_token_intervention_end_to_end_correctness` |
 | `e2e` | Snapshot-fitted mean/std | `one_token_intervention_end_to_end_correctness` |
+| `native_three_margin_e2e300` | Frozen parent mean/std | `one_token_intervention_end_to_end_correctness` |
 
 Stratos uses `bespokelabs/Bespoke-Stratos-35k`. The three-source corpus also
 uses `bhheo/nvidia_open_reasoning_balanced_100k` and `OpenDataArena/ODA-Mixture-500k`.
@@ -40,7 +41,7 @@ test-based checkpoint or threshold selection.
 The relative teacher margin is `1 - p_L(s) / p_L(argmax_L)`, where `s` is the small
 model's greedy candidate. Its sigmoid predicts that continuous target. Official
 fine-tuning changes the supervision to semantic-divergence labels; the remaining
-classifiers, except `bespoken-e2e` and `e2e`, predict raw next-token argmax disagreement.
+classifiers, except `bespoken-e2e`, `e2e` and `native_three_margin_e2e300`, predict raw next-token argmax disagreement.
 `bespoken-e2e` estimates final correctness after a one-token intervention.
 These targets differ.
 
@@ -73,3 +74,5 @@ use_llm = logits >= 0
 ```
 
 `e2e` uses the same router architecture with random initialization and trains on the [2026-11-25 completed E2E snapshot](../sft/sft_data/bespoken-e2e-330/snapshots/20261125/). The snapshot contains 257,463 intervention states across 201 questions. It includes the original 60-question set and only completed, deterministically graded new continuations. Pending continuations are excluded. Correct=1; incorrect/context_limit=0. Mean/std are fitted only on these training features; the SLM stays frozen. The fixed schedule is five epochs, learning rate 3e-4 and batch 4096, with no test-based selection. Load `checkpoints/e2e.pt` with the standard loader. No deployment threshold has been calibrated.
+
+`native_three_margin_e2e300` continues `native_three_margin.pt` on 300 questions from the [complete 330-question E2E annotations](../sft/sft_data/bespoken-e2e-330/), using all 398,005 disagreement states in those questions. Each domain (math, code, general_reasoning) contributes 100 training questions; the remaining 10 per domain are held out. Within each domain, sort the hexadecimal SHA256 digest of `42:domain:question_id` and select the first 100; selection does not use outcomes. Only a deterministically correct full continuation is positive; incorrect and context_limit are negative. The parent mean/std and SLM stay frozen. The fixed training schedule is five epochs, learning rate 3e-5, batch 4096 and unweighted BCE, with no heldout-based checkpoint or threshold selection. The parent may have seen these questions during pretraining. Load `checkpoints/native_three_margin_e2e300.pt` with the standard loader; sigmoid of its logit estimates final correctness after the recorded one-token LLM intervention. No deployment threshold is calibrated.

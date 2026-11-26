@@ -266,6 +266,23 @@
         ]
       },
       "output_target": "one_token_intervention_end_to_end_correctness"
+    },
+    {
+      "name": "native_three_margin_e2e300",
+      "file": "native_three_margin_e2e300.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "c330c38332661116ba82924f87b1794062bb1fe77dcc34981013da6d43bc85bc",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "one_token_intervention_end_to_end_correctness"
     }
   ]
 }
