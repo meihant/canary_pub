@@ -1,0 +1,1657 @@
+{
+  "questions": {
+    "stratos-00628": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "cdd6d4780cd9888e826dc278261065b504324dc78e3e418d280c83a85c46b1c1"
+    },
+    "stratos-01105": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "32f8629c23b88a5d9bcb45e84f921e7f469ac8145e234ace3aa90b92772d8491"
+    },
+    "stratos-01908": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "e54cc63a7a109c16e0a67b77b56f0b15d0d5cecc9cb09c3ea85d670fefc3eae8"
+    },
+    "stratos-02314": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "b506985b1cf738bbec972255f3c0fff1b91afef5b7620a8694764b64a150b801"
+    },
+    "stratos-03962": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "8b2b24934724460f59b3513912f4e67c63a9bd5b9a1c7e5968784a2667c55b50"
+    },
+    "stratos-04353": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "eeef2c551ab20b82bca16fc0f7cba52d33c83da35fae12772a21c15e72e4e62a"
+    },
+    "stratos-04654": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "17e341be02ab3e1387b5f78766a68ea8b96982af281d6b915be55450ba81284b"
+    },
+    "stratos-04841": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "b2d6904c54ed364055e1f37cf70bb642d2298c71fe5fbb5e04e223b6e19bed77"
+    },
+    "stratos-05137": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "1f1dde6598609acdcc14f351374e5985205ed5fa93f1a4f2fd9cc6c412876789"
+    },
+    "stratos-07904": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "e2a3e9ab091c37337f32824ba8e8a7d479c9f56513daf60d329bb743536a841c"
+    },
+    "stratos-10648": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "85f8b1bd7e9d53e4079f84652a75838f306ba0628a3056e9b22e1d4dfd07978c"
+    },
+    "stratos-10811": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "5ef271df6637f5808852166072b24a8ec482dcff78a8827b1785292377836faa"
+    },
+    "stratos-10903": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "c42a8baaf41404e45df1586ea2eb429b79bc5433f780674d924c96009d926ada"
+    },
+    "stratos-11270": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "fbdab8dd3a2bd69e671e9132a458b4802760cf47630f4029d97de0925a6a293d"
+    },
+    "stratos-12221": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "7c98016848711f1a630d857b6ecddf2242c9c8e9a003cd87e37a1da70564af33"
+    },
+    "stratos-13253": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "7a2302447c2e20b447d5657d244cb3932b580a2114aafe356002afeb8c67db67"
+    },
+    "stratos-13594": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "7a393fac8c8c3c477062c18317716e414d4e22346545ad1ef83e0cd0dba757a5"
+    },
+    "stratos-13607": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "d5acab4bbbc1a72a73ff8a99f5461f5fc014906252a7e3a7e43e8b147c2b706c"
+    },
+    "stratos-14459": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "caf7d10ec15ddc956367470c9aaf856397c7b01defbc791cc95184acd8b7f956"
+    },
+    "stratos-17160": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "6fd6b43db394faaaa8079f81129cc87e10a7a2121e0af67e64a29c88374c47c4"
+    },
+    "stratos-17989": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "aea44064125f85aa34ebf5da91a203dc292e4d31cb57b5d6384ab20c92d53549"
+    },
+    "stratos-18083": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "cd57229defa4aa231d848d705bf6e621a4773f4162c5976915cbcfe47020b34b"
+    },
+    "stratos-18291": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "5c2ff2e1fe96ee21af45f1cc1b04c5cc3ddb9c0ce252f40a612a708e50fbf7a1"
+    },
+    "stratos-18526": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "703248c62a4d06c2e6952cd9796d42fb4b74e413b160ca135e15f8801040a43e"
+    },
+    "stratos-19880": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "dcf2b7dbca49b6c7b8df336a9d3e68eaa85413e62ba6cb42a96a77e91cf2a4ec"
+    },
+    "stratos-20084": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "dd7e6664b4747c88ebbe7d64576294b28460eff994a7f51d0fe2c1a843888513"
+    },
+    "stratos-20285": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "a0bd8c3ee8c626d0eca4ff4a70b9063410d288627a53b66ec563f004c07dad6a"
+    },
+    "stratos-20459": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "b73223c8b43f82ddec926028f752ef329522c322036dd9e26f06c0a31c1fba79"
+    },
+    "stratos-20463": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "2596a3ce16d72086111bdc06c7f205d8c1681463a63f5702df5da452adafefe7"
+    },
+    "stratos-20587": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "08706cac8f6feb20ef32940d610a3f3d889d0449dad4ef30bf51f50c6bcbe5fb"
+    },
+    "stratos-20624": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "9b38a244d9d7f793ecd7fe7c323071d93c4c3b5db7f256bad65d9415f08ec65b"
+    },
+    "stratos-20946": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "9e09e7be78524575be5e2b049365f3e7966b4ae4750658cc6b45a86b297e92cf"
+    },
+    "stratos-21612": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "e1782284b1bd92512a0b8bb7ca596116f3067719542115edca055815b1785321"
+    },
+    "stratos-22518": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "d97b2168b317972dd45b9cb787f273a2b84da9ba99b63f6835b868bc60b7dd97"
+    },
+    "stratos-25425": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "222001d6bdb784f1f862218ac953fb731bc43dfcedd84435a2e4b13b497a73f6"
+    },
+    "stratos-26214": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "21d9067c538230e7a87c5682a3ea8de3eff36899dbd25def4e5041420f2dedc7"
+    },
+    "stratos-26240": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "269e793dbdd1526b31d767ab98796e056d3a6d2fecf20d5a7eb398b5db7b689e"
+    },
+    "stratos-27459": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "6518bd7a316307af959fbd7978d0e57a4bf661a86bb45176829a710416c243a1"
+    },
+    "stratos-28047": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "00bc519e6b8551f418fe6fb14c70ab70ed507fc1edb1bc25845cc5bf11ec295f"
+    },
+    "stratos-28489": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "6680e60678cc5cc8ad8207346dccf4c86090dbc2d0b4bf8038ed3ac2d145c022"
+    },
+    "stratos-29006": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "7c0874198284b58d99a643052851dcfd36c96a4fdcd603c4fcbe51550607874a"
+    },
+    "stratos-29179": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "8e4237b3bf2e6910abf472ca5064a79129cbf2cf21cf8d6ad11a918725a85cac"
+    },
+    "stratos-29182": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "8d5adf679e59dd532f9fb6bb9792a37291b0160e9dbe66c22ec9471a82ba586e"
+    },
+    "stratos-29305": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "91a4588153be528729ff49c2cb6b37faa07b1f4f4f51fb31fb6869b4a3c9c466"
+    },
+    "stratos-29477": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "7a31716bb45c506c4c81e2de74aa367414898ccd86f8e132fbe3e4b817a2e29e"
+    },
+    "stratos-29489": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "7dbacf85ea627330c1102044f110354c835d16601f9a16f6145c8df8c9566162"
+    },
+    "stratos-29519": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "3490c4a326fa174f39289ed0c2960504bdc19b5d53020a90f6409691ce12fbf2"
+    },
+    "stratos-30090": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "0bf627d8529142adab7deb393306b2d68214ea933fc86468a9508df69d5c6710"
+    },
+    "stratos-30119": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "e5bdeaca13def4618d42c62b0d0b5f3cacb950e40c48d3960fe4229bb48e0fa0"
+    },
+    "stratos-30448": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "5b2363038649de2b2093236fe24cc64179842e741654d4e6256486be2d96f314"
+    },
+    "stratos-30489": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "c4d8d8a6ff384901211cd973a5a217d76dbb87f59085587b56a016602d14953c"
+    },
+    "stratos-30838": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "694d1b1a9509238b4909df44eac2a8449e16468d2d2d53fc684d0d19c36be572"
+    },
+    "stratos-31103": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "52a1c8f92612c88a23fb887fca66b229e9f07db5c153d465cebfea1205d1567e"
+    },
+    "stratos-32053": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "42f5abf4c9c1c1657043707ee1325ab35bd9bc6fe2703f022838e00ac34f2ff3"
+    },
+    "stratos-32417": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "b54db43436c75e0a0c591068817e7ffa458f3d9a583448af9d44561df8bbb46f"
+    },
+    "stratos-33269": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "73285cdf195ae287c44851c528885a45db5c22c676961a701138bb13c0fdfeae"
+    },
+    "stratos-33397": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "aa5d544811c802c0e27dd90b9775e1817a4a3bab0e4dce0815dd7faf55b86e2f"
+    },
+    "stratos-34008": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "bef0d59ad7ffbc79c6549b296c75688ebf43859f5d5987f77a57453c94e761f3"
+    },
+    "stratos-34114": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "f66ed90d4514a08637e4c9c9184ad73c3632a518dba139378435e553dd9ad9a0"
+    },
+    "stratos-34808": {
+      "batch": "original60",
+      "subdomain": null,
+      "source_record_sha256": "e790c098c3a2b4b6c2bcc873d703356fde420474f08bd2131f042fd95e7cb3f9"
+    },
+    "stratos-24628": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "95df1276bba054adeada04792fe416cb0cd689d82efd3bff0254e5a343accd0f"
+    },
+    "stratos-04410": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "aed6cd806d2f10d9893d8adbe5313b0b5e952321eff5132a15e798bd07c46075"
+    },
+    "stratos-27044": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "c0102e421b13acc4d3b8abeadbc726836b1f9a26918f4635911ee7d0fb1b2f03"
+    },
+    "stratos-22743": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "dec3c10e9c4c89319f91044f3792be7b7448ad2deafbedfe65d96abff3569b17"
+    },
+    "stratos-02735": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "ca2f548d74db3e1798b40636c60f0ab61e6d918abdf5edf0928bbf249bc9e8b4"
+    },
+    "stratos-24546": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "2d1289ca93880335195fa12147a57d3c35b4e08ed6054647c6534e505ff76acf"
+    },
+    "stratos-17513": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "738e952b458b9b42ef8546d9acb6b421854ab69a5f9965c672197295cc2f42f0"
+    },
+    "stratos-07746": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "1323cc86c0325409011398fb12b6f3ca42c7152b506b346429eacb11c7443d07"
+    },
+    "stratos-21447": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "f56c8ba41ae31706599886ffa41b827c4cc5ce18ab917010d37e4cf5a18b5bb5"
+    },
+    "stratos-04361": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "2712d6730994925eb774974e602698f8217ff6dbc02203402463eebefbe8fdf7"
+    },
+    "stratos-25073": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "c214671cc77897ce622a86cba4513e63f22e45e48856e80f54959d06f404ea5b"
+    },
+    "stratos-26306": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "9521a50eed58e43be24e9609ff0ffa20962f0c3948c06a051d39fd3fdefab9cd"
+    },
+    "stratos-23704": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "4a0b3432df08bea56867c01c8575b8b4cebacf3ba3df79b584baaffc61108f03"
+    },
+    "stratos-09283": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "7ae06bfc7696216f65f091c75859c825e572fb00438a98e8c9b6bd6df26a44f8"
+    },
+    "stratos-18277": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "da02f50c7687b7308bb9f7e50720558ed6495501457f15697100b1649827fc3f"
+    },
+    "stratos-17699": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "8d11c3fbd4df5a2fe7bdc06d898423a03b63f426a3f1d358f31791718fd9cbb6"
+    },
+    "stratos-22475": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "274875a3c6f71f42180ee37ff68987e838bdc900a34474ff8141451f35ef12f5"
+    },
+    "stratos-18846": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "b7dbda56fbe5ebd18b2ae70ebef0d1110490627ed80a7ac914c145842b53f7a2"
+    },
+    "stratos-05302": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "cba0101d7f649e5232a6ece260fc6bebe78544887f359e10542092cf08eea4d4"
+    },
+    "stratos-27730": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "27e7fe3394d532416370565473109038c9ddfc1228d409069ae772e40b486239"
+    },
+    "stratos-08084": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "9166c033f14354b53356fe3fccc15b160534f2120d31c917fb93273c723e4538"
+    },
+    "stratos-08882": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "88dc52684fa93eab3b0f2c9872b41eb5fe138c856290f548b1a87dd489bb497e"
+    },
+    "stratos-17671": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "29583dd16b98a03548371d5152d7f1c463978216106209d068d8390ec4cf2d33"
+    },
+    "stratos-10236": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "a274143016f845a683a1c2ee7dd6a0db040b7eb3de2018b956d0abe67f6715e5"
+    },
+    "stratos-04354": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "35eeec6e56ae10050810334bd0a4ab9cb85b92e845c88a9a5b7f7c7db9b8e843"
+    },
+    "stratos-23321": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "dea5f01063701bdef254875a16f7b27ea2c2a84ca9a1e2e4735b1c1b3bbeb51f"
+    },
+    "stratos-20204": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "31f0e14ced0398883bb3e1855efa6efa1bae4ab0e6a635cdf303e67a971be6ec"
+    },
+    "stratos-05675": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "2ce1029084b9124aa89455b434be319bccfe44120b2aa9cee958d8774bd2ba9d"
+    },
+    "stratos-18693": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "1259fc34868cb40b8876a8644c084a242d2beac57a4c2ca9cc6ef406762dea25"
+    },
+    "stratos-04686": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "41e1de91c7e586ec82c7c24bc26c776df755168bf89f6cba4bd649afab6e95b7"
+    },
+    "stratos-20114": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "6b771bcb57489a307b449f378afbd323cde57873dbe788290d93ec671824b4dc"
+    },
+    "stratos-18476": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "b0fe6a3ed520890f65b956843cef6c3005ac4fc3d371ad8fb3c997b760654cf6"
+    },
+    "stratos-23184": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "4a029ecb19c9e2d1406973161b5089b9e318edcf079b50ee7a7a96e0493497fa"
+    },
+    "stratos-26032": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "fac6ca6bb28dd54bfe8cb377d19cfcbcd4b9b34e9c8f0475d1d327103272aed2"
+    },
+    "stratos-20405": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "60c0b5f8d0b428d15d3ff2932c3ccd4424116e8b08d3cce2e75f107ecd14edb9"
+    },
+    "stratos-26405": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "313d49de359da29d6b766601bb7c246c6071af4e4dee9909758ed2c98f514601"
+    },
+    "stratos-19482": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "bae13f5db96be4a56ed7eddf10989663586f52022e9db2960f8b0567d1433572"
+    },
+    "stratos-09137": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "24f911e0eaa4c92132315afc3a3445e4b9de9b6c187ccf702d97f06799259277"
+    },
+    "stratos-16463": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "e995a0b28efdbae69f0219866a32492822cb95e2fba01bdb22ae9683287c4513"
+    },
+    "stratos-22913": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "9a37a8c0c5f27b4cdec5d23904df578fe577ae1a5cee276987ff17670f363389"
+    },
+    "stratos-06297": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "c7ab603335dd96b92e9244e1280a3e720506549fc3ad899e3fb024f49c35d07c"
+    },
+    "stratos-04945": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "51e41b119e1022c3469431126cba1860e6b2da4acb8864467dca424d3219471a"
+    },
+    "stratos-16810": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "265c6a3ad42011590124a376bd5c9be7152902b8899826b2a3da99daa138dfd4"
+    },
+    "stratos-05598": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "6274dfd6dd0307e27c3d66113006fab8fb1c1d8cc9d9409ccded01b24fbe0d2e"
+    },
+    "stratos-03463": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "c0f9c49465b968b766d71746b14807247ce7d29f41819bbab0154ba59b716142"
+    },
+    "stratos-07980": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "4351ba59af00124e061c35946680cb1df115f301b4f4f135c027e61cfcea0f7f"
+    },
+    "stratos-04986": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "637f35b35da5d07dc1eaeb60f92bbfbc27fb3f98d83b7a3b91874b5a53510d5f"
+    },
+    "stratos-07367": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "ab0cf3f2e9f15a6a351d03ae2669571dc3a020a3873581b64eec558ff38acefe"
+    },
+    "stratos-06740": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "5996f66aaf4479b6ad68bb86a7761c984557ddaf2a8986b16d0cba3a45f7f2b9"
+    },
+    "stratos-06385": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "50bea78d951068842b0d9fa602c53a5a0d7134654e2ee2dde12916f41d2c9899"
+    },
+    "stratos-25228": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "b5ac6f2e824e99db3c270876cc385d461c71c601afc18cce1dc68db243322792"
+    },
+    "stratos-26795": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "0f73b1d33c9f90d29ab10392f7b6fdd9a8b78d95d85c7d5658408e2b04b8f77c"
+    },
+    "stratos-24141": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "bb593c4e510dc82a45f62b26775aa55de3f8964bf15f027a60e3cf1ad5ae93cd"
+    },
+    "stratos-07908": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "039a957a3d26c3b4cc0dc5ad625e63dacd0450cebcf00b4b1abc9b06e31e190f"
+    },
+    "stratos-28282": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "9d87e3f74e8d7ef71e516047ae97eebec5aadff8216ea3d3f5107d868585016a"
+    },
+    "stratos-18567": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "683356962e3b4defa63b9f91c8d1690fd8098f100c8b44ef1a30a5b0b0dac928"
+    },
+    "stratos-03552": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "4c2b00acbb2a9d664fc15d5c0858e17100297e71b683954c83f969d185298e6a"
+    },
+    "stratos-10517": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "6104c781889189040cd5f4d92b3f3af8877fd78f9782b8ec94c7f6a516a51bf1"
+    },
+    "stratos-07543": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "094e3f6a0f8d1de9742589e398e1871ec07bf7b2ac9e8b4eae536a764b585e11"
+    },
+    "stratos-25986": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "55c331db832aceeefbbc70b72952d2c6e1acd03334027f7bc3e64a143a9dd533"
+    },
+    "stratos-20137": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "0792051c84a87d9b73ee21f38109fd8b3a894104829d96bb34bd7be9be30851f"
+    },
+    "stratos-08439": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "33b4e29620fa89c1b7db50c3c68193a67c99047c8abd5f734f1d02999703af70"
+    },
+    "stratos-05418": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "eabcbf7b168a7cef26aae5794f4d342eb19cb1cf9f8d23b024adc6eb81418dff"
+    },
+    "stratos-16653": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "f8174b9dbaae05d6cc9d5d8f537f8729e36e035d00a6127aab6f0347efe435dd"
+    },
+    "stratos-17620": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "d4129a81c8ab570ca4cbde350c2150e74a6a548900cd79a1ed081d1d7d2229be"
+    },
+    "stratos-25000": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "3b33f5ed65077feb842e5209d9bf4d0f80326f9d3097cdfa68fff66e4b88086a"
+    },
+    "stratos-06103": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "7ba226ec29ed5e7d7ebf98949d5e88f1caf032332cabe06661865b62be15316a"
+    },
+    "stratos-06484": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "1796264e1a3ab0615b54f37d19f335fc04165e99849f0f8f3109620cd3f3e771"
+    },
+    "stratos-20503": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "52a55d1744150b7c69e9e220bcdb682cd697d23ae45303d6cdb34e09c9c2d685"
+    },
+    "stratos-03604": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "3087ac77c96d6580b6f08a2ed4f8be1054699511df77265e99f3574238a5d504"
+    },
+    "stratos-23124": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "589d01ed04ea917eecaf29a43dbea34c46fddbb4108fd55a860c9d849db27ea0"
+    },
+    "stratos-08872": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "dfe01b83736811cec85acccde8f1ca734621fe355748f73d2e993063b9f07845"
+    },
+    "stratos-07884": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "28f66d30129991f4bcb3c1b2c005529cb40a5497416317603484087c8efba9f8"
+    },
+    "stratos-12673": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "65c9cc988c02b3832451ccbabc5b7e04b2162f312d2c1a7dadfb38cd8939f4fd"
+    },
+    "stratos-06131": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "824e1e3882ebe63503c7809e6d3e734843d511e86353374c97da5b07cdf112bc"
+    },
+    "stratos-25365": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "87d9df949698e1caf1b60ffcec629e5e85df3c0a2d6c41849d92786b3e4f7a5b"
+    },
+    "stratos-22942": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "e73c57c66d169ee1cf18f21daae957e6f35865d5d465de354d6b98879fc7859e"
+    },
+    "stratos-27952": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "7b1c8be21b8f41f45debfe25498b95faea1ffc45666cb6419d647b06c510385c"
+    },
+    "stratos-28616": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "52f4093f099bf280a4c2a73df12ec857f084b79daef90af6fbd9d4965469738d"
+    },
+    "stratos-28117": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "30fa286ad3d72f93a7f7c41bfc4974fb0a7c2a9a3f913b58462b8416ea9a97fd"
+    },
+    "stratos-08629": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "f09d78b89275f01375ef6419080486898c9cddabe0965320d191d1cab066ee76"
+    },
+    "stratos-28241": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "5bc7d3b39e42b8c70582fd36db041c40210d8943604610a0196bca0015fe7cdd"
+    },
+    "stratos-23492": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "6ece490dabad544ed9bf6054e1dd095ea6b1efdf6a613fdf7bb3365691b73051"
+    },
+    "stratos-07131": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "c7280506d4eed37215b0d40962d4b0579242cce24bf24283c2b244120836a8c7"
+    },
+    "stratos-19267": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "b4d51ed13445e4676111368b9f9b1b399430dd829adb7d4e9ef4cabd1d7a1d8c"
+    },
+    "stratos-18464": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "1af3e01d43acbcc0a823edf376a9c83decb1ceffac58d5c46f1e4710069da3e1"
+    },
+    "stratos-22929": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "1404ffab4fff197348b22e838101243aaa20db80ae83203adebcf81200895a11"
+    },
+    "stratos-20313": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "928125d0c05798c111761617011b03a3673a71d310305f751665300e739b7827"
+    },
+    "stratos-03444": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "e30947cb1391a76cee797ed103c0313995e5e9b13a66516abcbc0a95d1ccf44b"
+    },
+    "stratos-07037": {
+      "batch": "additional270",
+      "subdomain": "mathematical_problem_solving",
+      "source_record_sha256": "23594aac6e0c31107578ea5d8833139bd4336ddfe1c1f4ec22c40b2d267b3b2a"
+    },
+    "stratos-30192": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "9350685ec3b1e87bd1aef0987b9c3b4ea8688fd060d3c13cd4ecbe7df2902939"
+    },
+    "stratos-33659": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "b3ddb9f7bcb992519947a5cd83f4d4eaf0a1827c1e17f1fb520e62902163454b"
+    },
+    "stratos-30636": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "60dd9342d18d5589fabc845259ccf59ad46ac8879586b6841222061171a7f543"
+    },
+    "stratos-30051": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "9d94533cd33e189ff5aef999f8432855c3c4522c0f740d93405b5fd3beaba6d2"
+    },
+    "stratos-30347": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "0236a8b311c81434f8dbd1d4092f319f637b27873f24381b56d233a4ef540eb9"
+    },
+    "stratos-29415": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "000729cd87ead545de304d531065e6347462c7aa384a8f26fca15e10ec38ab9c"
+    },
+    "stratos-30323": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "1c0c093abefd0fd46633232ce58ad4c59fa556962398b96374b874d6589bb132"
+    },
+    "stratos-34406": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "b0214ec4e0e4a54158ecef9fff10fda4b2b6f1707a73e502b7d76d53a1934839"
+    },
+    "stratos-34357": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "875bc8314cd761b22b460163cbe93c60d1651c2599782604c9045328ae5d43d1"
+    },
+    "stratos-33878": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "6ea4c9de9cefdd9e723105c80a30523e23f7a5a8440ce09ab3a190b97ba4e080"
+    },
+    "stratos-32689": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "ece01bbdc2c695140347b94f38ce4105771299e6804e62f47c860e22f7c5cd89"
+    },
+    "stratos-34460": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "2882175b3c3a2373d47f0cb1b91c235d1cef9a6b1dca37ff2343095fe5c671b0"
+    },
+    "stratos-29692": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "eccc1ef9e3cf811507b84974f10b421b287c02ac853f1c694c296b94d6997dd7"
+    },
+    "stratos-31038": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "f82acd53a8c54c73e610a99ebaf83d52349437a647681d15f98dd311607e5609"
+    },
+    "stratos-33989": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "f1dd8fb3f0ecd8a19ad91e241a3075f220ff7cd64a7b2c8b05d107255765bea9"
+    },
+    "stratos-29102": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "fb6840f53653b2c1b1fd6c538ab340ca897e33ce2fea7cb7bfd332e607be5b05"
+    },
+    "stratos-28942": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "ada139b916b932d27fe0b794513bf7fbe93b8ec7aa69f4fabd4049c2f2c01443"
+    },
+    "stratos-33053": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "20c0a4de1a9a6e61bb5cbf4320ddd6d25c74032907e5eb9e592f0bf51240a12d"
+    },
+    "stratos-30648": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "001fc158109d12e34d6cfdf3d0cabb0816aa49cd4e04b0eede50fdac51289567"
+    },
+    "stratos-29389": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "c52cdbd737dd75d46699ee93bd0bd17d8c2d8d791e59be298345864c4fe54955"
+    },
+    "stratos-32799": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "ffc783b8b9c6ace13b8ac05bb2bf795eabcd77646b9031cf47f1e7e067447c8b"
+    },
+    "stratos-29686": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "158f1615c209784b4a9b3893f22b18c32fc15ae1b494c75349505663d4f8b949"
+    },
+    "stratos-31163": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "68d3c35ce40c687dbb4c9932d8bd7db70f5c3a7765b2c4a68147a8f18e19826b"
+    },
+    "stratos-28962": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "cdc76d577a42aac95dfbfe66f52318878e0bbf5dcbc181e330824242b419071a"
+    },
+    "stratos-29085": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "1b6d4151a690409ea71b4534a529aa7aad67745dc7f0e84365149b80592284f0"
+    },
+    "stratos-33933": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "240b761540093bf8e1afc5869f32294fda946c4c1dd7962888b186e2b922fb68"
+    },
+    "stratos-29849": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "a4778dc824c02fc78966628242ef9908f3f419e297e824fda72cd48690d529e8"
+    },
+    "stratos-32815": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "132396189e29653fb6398242a7cceb24ef6eb3d433591647025c08652290d772"
+    },
+    "stratos-30037": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "384a48c028eeb3c7c9e7bb4d607a4a360764c46059f4c37ae8a157745410f477"
+    },
+    "stratos-34813": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "248c7b678a2b1955d86c9bc03dab24505a08fe39d0bc4ece35b2ced3e24ce393"
+    },
+    "stratos-34306": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "e2f8ad80c8844e30c76ea2961fd530a7c3b5b2799c53556c1ec05ef8d31ec444"
+    },
+    "stratos-31072": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "7cc8623d72f4aebca0f6a69f30b9a7c73772bbd1eeddb3f4d7558c628d6d968e"
+    },
+    "stratos-28925": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "4ef3761f0cd02cd3c07fced4d24e0ea45231d9e92c3d8f62ec8de4335332c130"
+    },
+    "stratos-29455": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "47975af42afa6da478b2bce1df7b8de5689d205ec687600b324599fe7c07633c"
+    },
+    "stratos-29242": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "6b7664abfacda2ce88e94151b13f96639b7d7a8cc6157cdc67eebd431e2291c6"
+    },
+    "stratos-33077": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "91c3d0bdb8ec225f5030de1bffdf503acd3eb2b2d22ba7f90bc375007c2cf516"
+    },
+    "stratos-30548": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "73c539a5170993f00aac119f89733a7a3879bf13dc1552fa0c786458033f1af2"
+    },
+    "stratos-30856": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "5c7a533a8ada20c4ffed37937e965a72d7a12a6de4c4f412933fbea85ccd9e48"
+    },
+    "stratos-33473": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "4b86eceff3c7a000a6292c8cd4dccd853ebb90f726ee5fc30c12b38f76630c7f"
+    },
+    "stratos-30608": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "9e3f3c27c6f9ff1a21075fe21d6e240c66218603d3258d29e1f17eef58730fa7"
+    },
+    "stratos-30474": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "a73ec388ecb8368491b0d47cfe9c01528b3922b21c9f4ce3d503dc322d4df6a9"
+    },
+    "stratos-29484": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "b9c76c8bdc17f585cb62d7499927207368dcd1bd3ffea667753af27b1e568cf0"
+    },
+    "stratos-29119": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "dd6932b7ef38f6decfaaa65d7d97aa726cf6f2a2070a4416e67afb79efb8d037"
+    },
+    "stratos-28830": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "47223dd597f08a2a29bf40ffe30853815c1177a91e7216cda137dff23bcd69d3"
+    },
+    "stratos-29272": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "9542a33846ce1acc26ef3e3461ba73b7172c290949364c9bb44e3db52cdf64e6"
+    },
+    "stratos-33846": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "f8d1870e242c48b7029808bc12cff3daad1245f9d3bd140de8c175585c6b17f6"
+    },
+    "stratos-28931": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "b3ac1fbd88e1895ad5cbf72d154e88ca0b33d2f294b38a8dcdd6a9d3429f7f0a"
+    },
+    "stratos-30153": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "993271b8c0af649cc5df54b3771cd54fc1925ca8909091dd3a324dd7b1190724"
+    },
+    "stratos-32082": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "d9c1d8abd2e103a8b4f75c770ffe6b15173f84b3c5ac539c5a6869413e1b025e"
+    },
+    "stratos-30381": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "49b1147cc63c57d441fb5cc9b511a84871e5e5bdbff839a746c127fa465be601"
+    },
+    "stratos-30868": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "69ec5deb669c1744c35de873a36c76debd335583cd3d964066fa056d1c095ac2"
+    },
+    "stratos-29274": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "56648cf3014a93ba92e1a16c3224a81d2df0b16eb3e85af1a9cbfb1835e9259a"
+    },
+    "stratos-32985": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "3e773aaa7f811a558b1c249e6595424bba45e93e573123bade2b303f4cfdb731"
+    },
+    "stratos-32047": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "3e7146362a632b7932a4a8573e1580ed78d33fff825bb1d22d56cfbb9565f3c7"
+    },
+    "stratos-29122": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "4492053812c4ec0ece4517863eb97143e35146191b72a46bc740c8fc42e44814"
+    },
+    "stratos-32131": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "899cfbb18688208beb2103506328954be92a6595b30da481586033bf813f5019"
+    },
+    "stratos-30211": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "f8484950541dc841bcab7221860c257b8832bcb7d10e4e7ccbe39bb82d458253"
+    },
+    "stratos-29996": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "87ca16b0f6e21b66e1b7da147217cca31fb3e9c303d50d01489bad626c6a9a3d"
+    },
+    "stratos-33104": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "fc5a3b20f1ad96ffff0f0bd59990020ec4886f2ded21bcb789f54d8920aa7677"
+    },
+    "stratos-33137": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "547629532a6319c1586bc40f05c425ff1843c9ed7941c70fa524ca90d7b9ffec"
+    },
+    "stratos-31060": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "bd2c5cd0d78478652457a680d03366ffc98e9b43f433f445fe31f7569118cdec"
+    },
+    "stratos-32604": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "cf7e72d3c29a3ddc2b88866c9728f230830ac8b43c3dd7a821c800cb98de5586"
+    },
+    "stratos-30362": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "65d4f1d1de59b6bb5a26a2ea6ca70da767869943b2b2fff688ae7ea56d88ceff"
+    },
+    "stratos-29798": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "9f7b3337ac0240de5e6ed0f0b890f903e0762cc15c3d3c8f9042802824834199"
+    },
+    "stratos-34638": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "ed577e7f9f8af7a6ef2e5aa0a7b0237febb60c2a915e63e4c456979177f146a7"
+    },
+    "stratos-28924": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "0967bdb40ef9efe49b39c28346162a519b1d73e77818fe041f1a06bdd1d049ea"
+    },
+    "stratos-32566": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "fc7792f42c33600002c0b76fb96f18fe38891a2d7e6ab875f7ed6cff4133bad8"
+    },
+    "stratos-33902": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "1abed367002827bf0a43e6cf31bbe8b36d44fc14bf0d143e020a43d93119c353"
+    },
+    "stratos-30557": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "b0e3cf0f019bb6356a6212e2de0aace419a4eda7274c70ca5d117532e8a3a053"
+    },
+    "stratos-28845": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "a435d497897d6cd02f9cf68d5358e4fcee5ce282b075cdee2c916ca785ebfb94"
+    },
+    "stratos-28964": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "144991b8926e2e9eb3db6d41de8e472d849c8d3f729529ab654c6c45008081c6"
+    },
+    "stratos-30113": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "633b39e5481f71b23736200aa35bc4775a1ff799fb66d9303e53ecbdf459933b"
+    },
+    "stratos-29752": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "91960f6d4e747493cba0f8223080e8ae3714d94b4c7b7e5b138588881ae5ece7"
+    },
+    "stratos-33612": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "59878c6d8146cc2a939447c10d7f0dda2cd203b092b7e4c94dd53cb9659000eb"
+    },
+    "stratos-32610": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "9000d2d8f4761361d8be4e32470f61e197972e1333ec493df37d48dfb7525402"
+    },
+    "stratos-29716": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "5f6cf1922904f2b458f04d970415675ece35d44d12a0bb4d00f47001039da5f6"
+    },
+    "stratos-32159": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "8b42c61ca7341533bb927e61512e76bd3d3bd1bf7eafa9c358197a79a834d2f1"
+    },
+    "stratos-33562": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "9927ee0532b7cf2d60f584d8a01665b68ace3980132bbd369af794e02b68f22f"
+    },
+    "stratos-32573": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "ded7e0dfacb85fc294649f4fe5ccf06cfb632e0711b901ea92d6be150d91cc67"
+    },
+    "stratos-29184": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "a3c5164e51f394daf414e1500170d8940a07dc4f903be0dd667f0dd0e6297a57"
+    },
+    "stratos-32828": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "862dc7a68ac9884b7a47da545efd11557e141de18cb98e2895d1a7295b66f875"
+    },
+    "stratos-32548": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "310dc186a0618dda72c5d05939603436e23fad1d52a806c66b2eb387bbef9613"
+    },
+    "stratos-30880": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "a5f06bc48d8c9adeee771916a97c4d502e8c6f755d4517e14fe872e51a427bc3"
+    },
+    "stratos-31166": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "aa0920b10a662dddff8c3589d3e1ecd54c631e216daf59d7216b540ff24929dc"
+    },
+    "stratos-29038": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "e3ff11f33c925c01f1c76d26e298ae21b48f42c28cc20c1058dbf064c995a821"
+    },
+    "stratos-29687": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "42c734304e68b3a3a5111bc9bef156054d88185789a62b4c08fea4033596f1b6"
+    },
+    "stratos-32823": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "1188fff47abaa6e9617ab72aec0785ec55da5f055fc35f33546edda551ae435a"
+    },
+    "stratos-28860": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "7589a24728f1509e5d51a9ae8f1e6672733384c67c0f90d70562d8098ca1fd2b"
+    },
+    "stratos-28896": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "255dfa50ecc4d99792cad08b02718785f239636542f967f2e6d72785d6ddb91d"
+    },
+    "stratos-30416": {
+      "batch": "additional270",
+      "subdomain": "original_stdio_tests",
+      "source_record_sha256": "2a0e56b6637201189f8fb613e371c966d41851862357ea7f7469f7ba89614cf8"
+    },
+    "stratos-05221": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "0ea38236b713c4557d62aa318433fb051cf72fa60753d51dbb0cedcc8bda0d42"
+    },
+    "stratos-19910": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "0ae24a6af02846d0f9e1ec7e01f8f1c073d0280d904bb6eac8c239c349f62061"
+    },
+    "stratos-07579": {
+      "batch": "additional270",
+      "subdomain": "scheduling_and_time",
+      "source_record_sha256": "77b8609f9dd9c4be573246268793ad140ae637df36ef03795fd2159bfb598e74"
+    },
+    "stratos-09033": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "ef411281410fb07a46c6b3d3ec65f4912ce513c3f096f826c94268a19114af35"
+    },
+    "stratos-23550": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "967c2a8b84e26e11f5ba0ac81a1ac47468628c9e7bd1b21d9d250f55ae0e497e"
+    },
+    "stratos-20467": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "4de018b44536ecad6c5df0b49e36e74ec731d3de6bb989ca232c01745644a565"
+    },
+    "stratos-26699": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "0c10bd44246801ab0614465e9f144fd0e8014f49f1d9601467052b7168c180cb"
+    },
+    "stratos-26409": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "82017b3c343694e68122d78af7f688bc26bd75ec952725d912914ce2a6af78ef"
+    },
+    "stratos-19117": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "9e4c9b06ccf6a38d326da108953a30ee6c72ae2edd54cde267c50127c4551b20"
+    },
+    "stratos-11199": {
+      "batch": "additional270",
+      "subdomain": "allocation_and_arrangement",
+      "source_record_sha256": "ca57123e4b88aeaa317187bf8c8f3bc056c35a94edc58cb944a5434e94313727"
+    },
+    "stratos-06979": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "daf8c30982b14715ad0f23554294b73e824d1366ce64770e699f7d0624de7e80"
+    },
+    "stratos-21873": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "7e11f67560e4591553d3c3240de164581cba89d8cc1b4f22f4264e2b9d2b423e"
+    },
+    "stratos-19011": {
+      "batch": "additional270",
+      "subdomain": "age_and_relational_constraints",
+      "source_record_sha256": "dd610d80255dc4171884a46db0fce614a1836b1df3883259d685c7f37159fee8"
+    },
+    "stratos-08243": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "bcdf6c9fd02b490dd8a850c929a7202bcc9a12371019212597271ea78b7ed796"
+    },
+    "stratos-06220": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "9e3deafc4a37dff09458b29829ca3e3d7c59547b5d730617d1609082208778f0"
+    },
+    "stratos-21229": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "b24b2a829d338284d2493d8417f677472868a120139d9d2de174337a09a27ad8"
+    },
+    "stratos-21752": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "216dde972cab0d7092a4048266059c830fd95f4a8ef33113f47f4d6e3af2cb20"
+    },
+    "stratos-24318": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "f14d437dbf00ff0499c8b53ddc0f2d01f1e490c96e7c6d1904285d5496b64e65"
+    },
+    "stratos-06970": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "234a556c1f3839d4a7fa3b878a23cdbe3b770d322a2d17483505f55f13283b51"
+    },
+    "stratos-07963": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "92079a853752384ea2d6b0b42c9008d7be25b96ea2d1aaa94cbf1d2194017924"
+    },
+    "stratos-03565": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "e678b28b63ed4cce355af5d674fecd63ee999c0d6b402be7f06f4a418719bddf"
+    },
+    "stratos-25147": {
+      "batch": "additional270",
+      "subdomain": "logical_deduction",
+      "source_record_sha256": "7579df5558a64ce47bd08ae14b973ad8ddc49411edb6afa38036739ceaf6611c"
+    },
+    "stratos-27876": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "da5b40055f442faaf142c982443a0e32107e599749dcd4088d203764fc4375b9"
+    },
+    "stratos-18115": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "8ec42be474bd5d4069789082e98962f0d7e4fd62f25f71fa5f0ef22eebd29245"
+    },
+    "stratos-23512": {
+      "batch": "additional270",
+      "subdomain": "scheduling_and_time",
+      "source_record_sha256": "7d6f0e948ea6859e06988fd96e936fc67a220110167cc3d8ac3d1d5cfa6077b6"
+    },
+    "stratos-05834": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "e648f054dbca94e7824e73d10eeee1f1d13c9d793d47e680285041642e7bbbb1"
+    },
+    "stratos-06718": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "cfadaa8b565977cd4665b3b72ad9cdf096a32f2d87cbe503a3d682dfae2f6fcf"
+    },
+    "stratos-20621": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "04907daad94c32d5860fdd8818acec02b194f1cc535e4013c56d373214a7c142"
+    },
+    "stratos-03089": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "e97b00a833fcd9508ab60abf2a7c611e4978232941ec3c32ba164596090fd3cd"
+    },
+    "stratos-24812": {
+      "batch": "additional270",
+      "subdomain": "age_and_relational_constraints",
+      "source_record_sha256": "cbe09013a46f387e49c0e3bfe6894e406f55d2bd4707956e441771dd889d69fb"
+    },
+    "stratos-23249": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "2f920663adcfb9713a8ee10c8d19ac896964798ed8ce8dc82b09ea68a5fce68b"
+    },
+    "stratos-19779": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "4a098761b6885e36cdf014bdbc8207e595796d4236ad27dd300769358ec8e374"
+    },
+    "stratos-27469": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "a89da2d1497e373968057f8461fa773e9865493b458f24312df497d6a7653e86"
+    },
+    "stratos-25637": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "c1e1088136130a1878b53a2932d92084ecd34dd433d8c1725b67b61eb65b20ed"
+    },
+    "stratos-26430": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "1911fe2285490c477b7e25949bd0fc5d1411e2c09514abbfda0d40716f327aa7"
+    },
+    "stratos-20524": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "cde0a3a225d66e40c735667d0ba2259e3381ae6dfc8b337064e62bf9d9d002be"
+    },
+    "stratos-08499": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "ee5fd5ee6367e8f67ec32592f05b6823f3a59c4fba0d8e603cb7a58de28d8365"
+    },
+    "stratos-28518": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "fead2290711f4232684451a2e0649f82bfa43c8b64f1aa426a377eaca9a7ac5f"
+    },
+    "stratos-18982": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "2814efc6cfdbfaf4c721124365544a5ef80607168144c64d2a0a641439e43d34"
+    },
+    "stratos-25377": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "887cd1566fa01e8be2cca35679f4bd18a844176737a9d3d2d93fb62d00c1411f"
+    },
+    "stratos-24577": {
+      "batch": "additional270",
+      "subdomain": "allocation_and_arrangement",
+      "source_record_sha256": "edb5812eb20089b111132c10860f801d01c7a21f84f21fef755ff506a3087131"
+    },
+    "stratos-20072": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "8cf6f056b97bf5e423408a9229e0d344b6bda1efa612b8131365bd2837fb34a5"
+    },
+    "stratos-20787": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "1b3ece4f5c0c0ed7389bcfb43efa0b337793a6f6ab109cc4f2cc7fe36496b8a1"
+    },
+    "stratos-09660": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "a6ab21019c988394cc1a48e573b8b4136e3e909e3ff8ba5680dbec1d81d926ea"
+    },
+    "stratos-07199": {
+      "batch": "additional270",
+      "subdomain": "allocation_and_arrangement",
+      "source_record_sha256": "97a35c648aa75191df07f743646e92f74e13ef88f26473b1910b84a98b324d63"
+    },
+    "stratos-07758": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "f6ab78c809a1bd54af84cfd38dfcb0499c2351fc3ac6cc34a4acddc3d47ab7dd"
+    },
+    "stratos-04791": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "c1c63e81e3cc426479afa4ac7a279061ab231bbbc5167d78302acd82c8d15e9b"
+    },
+    "stratos-26201": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "72773a52fa366ecc3fde4f6ef2c6df103adcbd1d99d790778c2fbc1806d40524"
+    },
+    "stratos-21613": {
+      "batch": "additional270",
+      "subdomain": "allocation_and_arrangement",
+      "source_record_sha256": "00a5135264be59b8ee5f4f89f14c2e051d793349339be8624ce82434bd8f37cf"
+    },
+    "stratos-24732": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "8c083cb865884885cce128746d4e8277aef97849da4fd881a54a0141a37e889b"
+    },
+    "stratos-27437": {
+      "batch": "additional270",
+      "subdomain": "age_and_relational_constraints",
+      "source_record_sha256": "b5da5217cdc317e65c8dd9a207e15783b0866b3a7264638358cd6e2b1be349ff"
+    },
+    "stratos-25329": {
+      "batch": "additional270",
+      "subdomain": "allocation_and_arrangement",
+      "source_record_sha256": "fc3b440f67eb354f5e6c26ed7bb13c14386472c70f1c316f6a0908a8de4da034"
+    },
+    "stratos-26652": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "d0e095e0569941ac5b12c6a6ec13f3b2a0d34ab3993bd9eed1743131980a064a"
+    },
+    "stratos-20329": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "cb613c7c888a5b8874b29ec66d49fc0b9e46678df8a793a2169d28949e8bfc30"
+    },
+    "stratos-05881": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "570fa43e9511f6179a8a78586869ae9eca2d495b3da37a360dec2c0d90412828"
+    },
+    "stratos-18673": {
+      "batch": "additional270",
+      "subdomain": "allocation_and_arrangement",
+      "source_record_sha256": "110eed2b8ebedc234192c8d9ed2da9b44d1be8c096984eecdfe2d56a345df517"
+    },
+    "stratos-06301": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "4a4040e7e05c00a4761c43a694c6beaf4039e3beed2c9494f55373d77a9d6072"
+    },
+    "stratos-23677": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "1a6162e3ec434365d0404fd0eecae30bbaf50ffda209c30959b7223cb1b402a2"
+    },
+    "stratos-10769": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "085b92a73a33b46615423ed3c9a66db12afe9886d5db240beb08399939e095cb"
+    },
+    "stratos-21533": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "f5f8b86366fab9cd84fe23f37e5daca3dafe34e87590e750d9a2e4033b61e572"
+    },
+    "stratos-08625": {
+      "batch": "additional270",
+      "subdomain": "age_and_relational_constraints",
+      "source_record_sha256": "5e64a952473e3b51c76c8bb493e9f96b65b07bb1716aa27ae03e48290b880fe9"
+    },
+    "stratos-08925": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "a3e3279a87c13ec86064c8f50287801e3af1da6a1a029441a9044c6287847308"
+    },
+    "stratos-04457": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "e2a7a94ca329892048194017345e7e3c09a365e426892f7c455c20fe568289fd"
+    },
+    "stratos-25894": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "ad1c415c2cde98d80a8da85c8e7e621caba36e3a952b65ce7ea2e0e115c81575"
+    },
+    "stratos-27653": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "577f79c7727f2bff1371a537c8f9eddd05d44dec364162ce0dd6aee5b9b7a370"
+    },
+    "stratos-06247": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "192760ed053be2b43dbf39bcbb420267c0c45d71162a35649cc77b1408647cc9"
+    },
+    "stratos-10682": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "e00a6a938f31151b8060f0dbce681c82c5c1d84e44b782387c354a0295e09c7c"
+    },
+    "stratos-21848": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "09a08e2bc63d1837b3cbc11e57587ab91dc66f7820a3bc47b75fa6d351547682"
+    },
+    "stratos-09941": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "3d658b199a86e9db182bf6ccc6437dbfa752e03c42ef6764d45aa3148d622b0a"
+    },
+    "stratos-23160": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "6c029456a6deb692a2ca80b4563e8905a787301a9581369137a7e2c69cff648f"
+    },
+    "stratos-06879": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "46c591950a48457412a35541b5b174176611d76a18ed539054f10c44cb452fc2"
+    },
+    "stratos-28516": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "19b414fcb44446ee382530bf05d2449d11035dd3c02edef9e033d281f5afb22a"
+    },
+    "stratos-23603": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "1239ad32e2a7e6943370f6e9b15722f236506e509337f5c43ce7b593e4ccf5ac"
+    },
+    "stratos-19020": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "83b804ea9066aba12e6967451afe269985ec439e1d2290e4eb0cd6c437c2492a"
+    },
+    "stratos-09335": {
+      "batch": "additional270",
+      "subdomain": "allocation_and_arrangement",
+      "source_record_sha256": "772c39f9bfc7d0b6cb43ca470ca36cc1585b77f2b4a33fd02e35c83f60063d3e"
+    },
+    "stratos-18988": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "b7c2f78644c168dc67788e8af3fd4b15715c28162b3b27cf66921892ba7cb887"
+    },
+    "stratos-03082": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "2a6661cd995216d2a3ea4dc111dedd9c98bc45fcd7f3e7b7411e543adde36dd6"
+    },
+    "stratos-07010": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "e4c323492a448668080a1b3944415455fe6ba7b501a33786b20dda2c25351ad3"
+    },
+    "stratos-11222": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "3bed021fa0812b0c5799b89725ff3f82eb7f1fb76bd3374db11c3a2e08883b56"
+    },
+    "stratos-08868": {
+      "batch": "additional270",
+      "subdomain": "allocation_and_arrangement",
+      "source_record_sha256": "45085cee702dcb70136fbaaf972aa6e70cd16f53b58152b8c6675ac80c056d26"
+    },
+    "stratos-21859": {
+      "batch": "additional270",
+      "subdomain": "allocation_and_arrangement",
+      "source_record_sha256": "c9481ce2ae2d5b3303f2df213a13c2d14104e8b3a4bd03b19e3b06454b511d83"
+    },
+    "stratos-16892": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "43300bf45e46ae92c2cf5a1c8c5825789cb05b581d8319f54691a92e116b9881"
+    },
+    "stratos-17819": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "9f1be693a993e1669db0b8bf0d9739fb6a80084f07c1265ef3c7c2f2e9b6d226"
+    },
+    "stratos-06309": {
+      "batch": "additional270",
+      "subdomain": "allocation_and_arrangement",
+      "source_record_sha256": "7bbcad43000bd4d94ce099ca6b2333d16fffc216659cad3a8533282b77ab883d"
+    },
+    "stratos-23710": {
+      "batch": "additional270",
+      "subdomain": "logical_deduction",
+      "source_record_sha256": "79c5a4a6e3706062924e626571702ad6cb93f157fabd1b7c9e873dd4d1f99289"
+    },
+    "stratos-09729": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "3f65574460e71b5ef9d96d7575d0e8a53726a0a4d15892fd0f062999f203d4de"
+    },
+    "stratos-11119": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "0d0d21f5dbcc05700a9fa40f60dd87d6deb2bbe6bd7a03b4850f441cf209c3d4"
+    },
+    "stratos-19035": {
+      "batch": "additional270",
+      "subdomain": "allocation_and_arrangement",
+      "source_record_sha256": "8dac882c41735d8c200366279907958276dc5b880b5cf3fa8208f9a05e5766b7"
+    },
+    "stratos-24512": {
+      "batch": "additional270",
+      "subdomain": "games_and_competitions",
+      "source_record_sha256": "06049d8f5fd70cc4d43352ca508537876d938c51af2938c03caacb665c54d635"
+    },
+    "stratos-05650": {
+      "batch": "additional270",
+      "subdomain": "discrete_object_constraints",
+      "source_record_sha256": "da8fcba5aac6072c391859b4350a09d01db941a20b7cc5ca786825b580f5982a"
+    }
+  },
+  "original60_metadata_schema_preserved": true,
+  "full_responses": "end2end_gold/outcomes-*.jsonl.gz",
+  "new_individual_request_timing": "Not recorded; elapsed_seconds is null."
+}

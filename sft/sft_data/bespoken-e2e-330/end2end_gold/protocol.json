@@ -1,0 +1,96 @@
+{
+  "models": {
+    "slm": "Qwen3-0.6B",
+    "llm": "Qwen3-8B"
+  },
+  "decoding": {
+    "slm": "Qwen3-0.6B",
+    "llm": "Qwen3-8B",
+    "temperature": 0,
+    "thinking": true,
+    "total_context": 32768,
+    "repetition_penalty": 1.1,
+    "penalty_scope": "generated_tokens_only",
+    "dtype": "bfloat16",
+    "live_requests_per_gpu": 512,
+    "max_num_seqs": 512,
+    "max_num_batched_tokens": 8192,
+    "scan_batch": 64,
+    "prefix_cache": true,
+    "cuda_graphs": true
+  },
+  "grading": {
+    "complete": true,
+    "records": 361736,
+    "counts": {
+      "incorrect": 299496,
+      "correct": 33640,
+      "context_limit": 28600
+    },
+    "domains": {
+      "general_reasoning": {
+        "incorrect": 81565,
+        "correct": 10280,
+        "context_limit": 7595
+      },
+      "math": {
+        "incorrect": 89245,
+        "correct": 16931,
+        "context_limit": 7487
+      },
+      "code": {
+        "incorrect": 128686,
+        "correct": 6429,
+        "context_limit": 13518
+      }
+    },
+    "subdomains": {
+      "discrete_object_constraints": {
+        "incorrect": 41933,
+        "correct": 5631,
+        "context_limit": 4067
+      },
+      "mathematical_problem_solving": {
+        "incorrect": 89245,
+        "correct": 16931,
+        "context_limit": 7487
+      },
+      "original_stdio_tests": {
+        "incorrect": 128686,
+        "correct": 6429,
+        "context_limit": 13518
+      },
+      "scheduling_and_time": {
+        "incorrect": 2540,
+        "context_limit": 313,
+        "correct": 139
+      },
+      "allocation_and_arrangement": {
+        "incorrect": 14029,
+        "context_limit": 1374,
+        "correct": 640
+      },
+      "games_and_competitions": {
+        "incorrect": 18652,
+        "correct": 3028,
+        "context_limit": 1527
+      },
+      "logical_deduction": {
+        "incorrect": 2312,
+        "context_limit": 278,
+        "correct": 65
+      },
+      "age_and_relational_constraints": {
+        "incorrect": 2099,
+        "correct": 777,
+        "context_limit": 36
+      }
+    },
+    "grader_policy": "deterministic-engineering-last-answer-three-outcomes-v1",
+    "grader_sha256": "002cfee9d1691e1cc6b66d25b3c237ee56e76939c114cb50c9ec79682a2bdf65"
+  },
+  "legacy_scan_annotations": "filtered/filter_reasons describe the historical top-five heuristic only; no points are excluded.",
+  "elapsed_seconds": "null for new rows because individual request timings were not measured",
+  "original60_shards_preserved_byte_for_byte": true,
+  "original60_manifest_sha256": "67ad24e0c55a790d32a456355e0ddf0574cd9d01fe84599d4919ee13eb331182"
+}

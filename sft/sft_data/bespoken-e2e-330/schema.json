@@ -1,0 +1,59 @@
+{
+  "columns": [
+    {
+      "name": "token_id",
+      "type": "int64"
+    },
+    {
+      "name": "data_id",
+      "type": "int64"
+    },
+    {
+      "name": "divergent",
+      "type": "int64"
+    },
+    {
+      "name": "small_token",
+      "type": "int64"
+    },
+    {
+      "name": "real_token",
+      "type": "int64"
+    },
+    {
+      "name": "small_logits",
+      "type": "list<element: float>"
+    },
+    {
+      "name": "small_indices",
+      "type": "list<element: int64>"
+    },
+    {
+      "name": "small_last_hidden_states",
+      "type": "list<element: float>"
+    },
+    {
+      "name": "mismatch",
+      "type": "int64"
+    },
+    {
+      "name": "mask",
+      "type": "int64"
+    }
+  ],
+  "source_dataset": "nics-efc/R2R_Router_Training_Qwen3-0.6B_Qwen3-8B",
+  "source_revision": "58a7c00d384bdd4dadd9e98b601b4b50d4959f12",
+  "hidden_width": 1024,
+  "top_k": 100,
+  "reference_trace": "original SLM response",
+  "token_alignment": "token_id indexes the last consumed input token; intervention is at token_id+1.",
+  "label": "divergent=1 iff deterministic end-to-end continuation is correct; incorrect and context_limit are 0.",
+  "mismatch": "1 for every retained original decoded-SLM versus LLM-top1 mismatch; no top-k filter.",
+  "small_token": "Raw SLM argmax. Recorded repetition-penalized SLM and intervening LLM tokens are in metadata.",
+  "scope": "All 446,249 evaluated disagreements from 330 questions; no test split.",
+  "dtype": "BF16 model features represented as float16 values and stored in official Arrow float32 lists.",
+  "batches": {
+    "original60": "Original validated feature shards reused byte for byte.",
+    "additional270": "Frozen shared export_r2r implementation; current 270-question run."
+  }
+}
