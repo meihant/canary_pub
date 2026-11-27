@@ -283,6 +283,23 @@
         ]
       },
       "output_target": "one_token_intervention_end_to_end_correctness"
+    },
+    {
+      "name": "native_three_margin_r2r300",
+      "file": "native_three_margin_r2r300.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "e74fb90f1c3ecb74cc9f96a2516690b8c30ee58acc15a993caf5d438949c2a3a",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "official_r2r_semantic_divergence"
     }
   ]
 }
