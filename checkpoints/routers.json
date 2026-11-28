@@ -317,6 +317,23 @@
         ]
       },
       "output_target": "relative_teacher_probability_margin"
+    },
+    {
+      "name": "native_litecot_margin_r2r300",
+      "file": "native_litecot_margin_r2r300.pt",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "sha256": "781ccc332de0d5961b16c22c8172dd5086613f2c15ed0376318c08d3f21ceb78",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      },
+      "output_target": "official_r2r_semantic_divergence"
     }
   ]
 }
