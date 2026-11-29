@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "release_url": "https://github.com/meihant/canary_pub/releases/tag/v4-baseline-checkpoints-20261129",
+  "evaluation_model_pair": [
+    "Qwen/Qwen3-0.6B",
+    "Qwen/Qwen3-8B"
+  ],
+  "routers": [
+    {
+      "name": "comb_jellies_step150_span",
+      "kind": "comb_jellies_span",
+      "checkpoint": {
+        "file": "comb_jellies_step150.pt",
+        "url": "https://github.com/meihant/canary_pub/releases/download/untagged-dce8b05f6e7991c32b09/comb_jellies_step150.pt",
+        "sha256": "64ee42a866cd6fa3ca09b1fa090d5881892248d1c327ba360289f3b776d1dd54",
+        "bytes": 203620709
+      },
+      "source_repository": "https://github.com/meihant/comb_jellies_pub",
+      "source_revision": "2735fd95c2b8d3f8f4e9c5b3404a1215eb1ddb89",
+      "source_file": "model/qwen3-0.6b-to-8b-step-150/router_checkpoint_step_150.pt",
+      "feature_version": "last_hidden_plus_accumulated_llm_usage",
+      "model_selection": "native model argmax at delta=0.5; P(LLM)>delta for threshold variants",
+      "span_selection": "native shared five-way length argmax, clipped to remaining output budget",
+      "standardization": false
+    },
+    {
+      "name": "citer_qwen3_06b_32b_transfer8b",
+      "kind": "citer",
+      "checkpoint": {
+        "file": "citer_qwen3_06b_32b.pth",
+        "url": "https://github.com/meihant/canary_pub/releases/download/untagged-dce8b05f6e7991c32b09/citer_qwen3_06b_32b.pth",
+        "sha256": "f5fa3efea741778bd8fa89f23ec0022c86077b06d5af5e8729bb39acce92275a",
+        "bytes": 16830415
+      },
+      "source_repository": "https://huggingface.co/nics-efc/CITER_Qwen3_0_6B_Qwen3_32B",
+      "source_revision": "e9575a67afaeae39d134bd4ae10ffa2b26e78da1",
+      "trained_pair": [
+        "Qwen/Qwen3-0.6B",
+        "Qwen/Qwen3-32B"
+      ],
+      "evaluated_pair": [
+        "Qwen/Qwen3-0.6B",
+        "Qwen/Qwen3-8B"
+      ],
+      "feature_version": "slm_hidden_state",
+      "large_when": "confidence < threshold",
+      "thresholds": [
+        0.98,
+        0.95,
+        0.9,
+        0.8
+      ],
+      "note": "32B-pair checkpoint transferred to 8B without retraining; results pending"
+    },
+    {
+      "name": "collm_qwen3_06b_transfer8b",
+      "kind": "collm",
+      "model_archive": {
+        "file": "collm_qwen3_0_6b.tar",
+        "url": "https://github.com/meihant/canary_pub/releases/download/untagged-dce8b05f6e7991c32b09/collm_qwen3_0_6b.tar",
+        "sha256": "cdeadc8b784204309d9fd1e91868bd7934e9300d8953f54a890896ad4ba6cccf",
+        "bytes": 1518120960
+      },
+      "archive_directory": "CoLLM_Qwen3_0_6B",
+      "source_repository": "https://huggingface.co/nics-efc/CoLLM_Qwen3_0_6B",
+      "source_revision": "68800c978075da174098c45683dfe4fab936ee2c",
+      "large_when": "sigmoid(hidden dot trained defer vector) > threshold",
+      "thresholds": [
+        0.15,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "defer_token_id": 151669,
+      "shared_text_vocab_size": 151669,
+      "note": "Requires the full trained CoLLM SLM, not stock Qwen3-0.6B. Shared-token sampling excludes defer control token and padding. Compare with its own SLM-only baseline. 8B transfer results pending."
+    },
+    {
+      "name": "rstitch",
+      "kind": "rstitch",
+      "checkpoint": null,
+      "thresholds": [
+        0.03,
+        0.01,
+        0.05,
+        0.1
+      ],
+      "large_when": "SLM normalized entropy > threshold; LLM entropy <= threshold returns to SLM after retaining current LLM token",
+      "note": "Both SLM and LLM routing rules are adapted; V4 still executes the SLM-first engine path."
+    },
+    {
+      "name": "random_absolute",
+      "kind": "random_absolute",
+      "checkpoint": null,
+      "p_large": [
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "seed": 17,
+      "note": "Fixed absolute next-model distribution, initial model SLM. Parameter is a probability, not a learned score threshold."
+    }
+  ],
+  "tokenrouter_source": {
+    "repository": "https://github.com/thu-nics/TokenRouter",
+    "revision": "4c1393adebe730509c2fa0a7340b33c2d0a4196d"
+  },
+  "co_llm_files": {
+    "special_tokens_map.json": "e128c36b00735d7bcba361cdc89e6f3b5ad2b292be5b3483d1c7035e4e08463a",
+    "added_tokens.json": "b19dc9f2561fa6e3da33fdb370692272d2c7fef77ed31b94d7fba41fa147ff9e",
+    "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "tokenizer.json": "780c5938a1a118222a7799c0bdf048d26eb2392bf20fecf73d7402a74dd403a1",
+    "model.safetensors": "9aac8eb2b82b7bfef69da7bb690349ad13b131017d153da60efe39f3fff378b1",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "config.json": "30504e24db0d5b7c57a0eb54cc596b3d1ea8d01c3d7489b2cbb212b041bafb2f",
+    "generation_config.json": "a11456f04db85ae8010eca3b91c5df7c9a49261571c3e62ae7d88b3189a55c30",
+    "tokenizer_config.json": "3f0a5cf6a370dabea7645aac0192911107c011c95bf62e115a5d2763f86b1b04",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+  }
+}
