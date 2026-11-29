@@ -1,0 +1,18 @@
+{
+  "upstream_repository": "https://github.com/sw1666666/vllm-dual-model",
+  "upstream_commit": "5807d0b85c187b17706e5b739c202cd7c553192b",
+  "protocol": "raw_candidate_v1",
+  "scope": "Five trained Canary/R2R token routers; no Comb-Jellies span policy",
+  "patch_sha256": "b8067afd4e27ab01017403d59736ba364f64e47c1a31f39bb1f3094d93a44c80",
+  "patched_file_sha256": {
+    "vllm_dual/__main__.py": "b2caf30ba2645ad3f32e8db68d67eb08c8dbf28fc1f653bafc943bcfb3c4006f",
+    "vllm_dual/checkpoint_router.py": "16d9008294169232832736a280c5fa38cf678e7d16190a1be4a0ee156864f1fb",
+    "vllm_dual/config.py": "30eb2508c5e9113cd4070fd38f1a5d964f9172f4d9df0c883d3c5ce0efc383fb",
+    "vllm_dual/scheduler.py": "fade9c999b6ebabae444a534e31473f7ec8d2a4e8fa90806b3504a25d3cebd56",
+    "vllm_dual/trace.py": "248ccb50ca368e94acc0c4b87d3e1a5eb96ffce3ef7ae6242a1fec0b4db3d4e8",
+    "vllm_dual/worker.py": "5c4275088ff2606304fb87674a0a244e09c6cd207a29819a2d00f1889c4882f7",
+    "vllm/v1/sample/ops/penalties.py": "f195fedf2ddfe71f0207e9b05b16e5d77d1c8f9099534a9b8c6eda0e76ca5b7e",
+    "vllm/model_executor/layers/layernorm.py": "d48a11805c79691b1a40572993a4790ecf5fca55506cef8d75ad184314e54de4"
+  },
+  "validation": "Derived from the completed 26-case V4 sweep. The process-local R2R raw-candidate override is inlined into score(); no GPU rerun is claimed for this packaging."
+}

@@ -1,0 +1,648 @@
+diff --git a/vllm_dual/__main__.py b/vllm_dual/__main__.py
+--- a/vllm_dual/__main__.py
++++ b/vllm_dual/__main__.py
+@@ -5,7 +5,7 @@
+ from pathlib import Path
+ from uuid import uuid4
+ 
+-from .config import DEFAULT_LARGE_THRESHOLD, add_grpo_threshold_args
++from .config import add_grpo_threshold_args
+ 
+ 
+ REPO = Path(__file__).resolve().parents[1]
+@@ -16,9 +16,8 @@
+     commands = parser.add_subparsers(dest="command", required=True)
+     common = argparse.ArgumentParser(add_help=False)
+     add_grpo_threshold_args(common)
+-    common.set_defaults(router_large_threshold=None)
+-    common.add_argument("--variant", choices=("v1", "v2", "v3", "v4"), default="v1",
+-                        help="v1 runs 8B immediately (default); v2 batches pending 8B work; v3 also returns routes with sampled tokens; v4 uses the Margin I policy")
++    common.add_argument("--variant", choices=("v1", "v2"), default="v1",
++                        help="v1 runs 8B immediately (default); v2 batches pending 8B work")
+     common.add_argument("--models", type=Path, default=Path("/root/autodl-tmp/models"),
+                         help="Parent of Qwen3-0.6B and Qwen3-8B (default: /root/autodl-tmp/models)")
+     common.add_argument("--checkpoint", type=Path,
+@@ -35,14 +34,6 @@
+     benchmark.add_argument("--workload", choices=("synthetic", "gsm8k", "check"),
+                            help="Fixed-request workload (default with --batch: synthetic)")
+     args = parser.parse_args()
+-    if args.variant == "v4":
+-        if args.checkpoint or args.router_large_threshold is not None:
+-            parser.error("V4 uses a fixed probability margin of 0.2")
+-        if args.command == "benchmark" and (args.workload not in (None, "gsm8k") or args.batch not in (None, 512)):
+-            parser.error("V4 benchmark uses the frozen GSM8K workload at batch 512")
+-        from .margin_v4 import run
+-        run(args)
+-        return
+     if args.command == "benchmark":
+         if args.workload and args.batch is None:
+             parser.error("--workload requires --batch")
+@@ -51,7 +42,7 @@
+         if args.workload == "gsm8k" and args.batch != 96:
+             parser.error("--workload gsm8k requires --batch 96")
+     checkpoint = args.checkpoint or args.models / "grpo_switch_policy_2600.pt"
+-    threshold = str(DEFAULT_LARGE_THRESHOLD if args.router_large_threshold is None else args.router_large_threshold)
++    threshold = str(args.router_large_threshold)
+     out = (args.output_root / f"{args.command}-{args.variant}-{threshold}-{uuid4().hex}").resolve()
+ 
+     if args.command == "generate":
+@@ -72,10 +63,8 @@
+                  "--questions", REPO / "artifacts/grpo-v100/questions.json"]
+         if args.batch is not None:
+             flags.extend(["--batch", str(args.batch), "--workload", args.workload or "synthetic"])
+-    if args.variant in ("v2", "v3"):
++    if args.variant == "v2":
+         flags.append("--queue-large")
+-    if args.variant == "v3":
+-        flags.append("--merge-route-readback")
+     flags.extend(["--router-large-threshold", threshold])
+     print(f"Run directory: {out}", flush=True)
+     env = os.environ.copy()
+diff --git a/vllm_dual/checkpoint_router.py b/vllm_dual/checkpoint_router.py
+new file mode 100644
+--- /dev/null
++++ b/vllm_dual/checkpoint_router.py
+@@ -0,0 +1,102 @@
++"""Canary and official R2R adapters preserving their distinct feature contracts."""
++from collections import defaultdict
++import importlib.util
++import os
++from types import SimpleNamespace
++import torch
++from torch import nn
++
++FEATURE_AUDIT = {}
++
++
++def penalized_argmax(logits, histories, penalty=1.1):
++    values = logits.float().clone()
++    if penalty != 1:
++        # One batched gather/scatter rather than hundreds of per-row GPU launches.
++        longest = max(map(len, histories), default=0)
++        if longest:
++            padded = [list(history)+[values.shape[1]]*(longest-len(history)) for history in histories]
++            ids = torch.tensor(padded,device=values.device,dtype=torch.long)
++            mask = torch.zeros((len(histories),values.shape[1]+1),device=values.device,dtype=torch.bool)
++            mask.scatter_(1,ids,True)
++            factors = torch.where(mask[:,:-1], penalty, 1.)
++            values = torch.where(values < 0, values*factors, values/factors)
++    return values.argmax(-1)
++
++
++class CheckpointRouter:
++    def __init__(self, config, embeddings, device):
++        self.kind = config.router_kind
++        self.threshold = config.router_large_threshold
++        self.embedding = embeddings
++        self.counts = defaultdict(lambda: [0, 0])
++        self.last_scores = {}
++        self.last_candidates = {}
++        if self.kind == 'native_three_standardized':
++            from comb_jellies.r2r_disagreement_head import load
++            self.head, _ = load(config.router_checkpoint, device)
++        else:
++            spec = importlib.util.spec_from_file_location('canary_official_router', config.official_router_source)
++            module = importlib.util.module_from_spec(spec)
++            spec.loader.exec_module(module)
++            # Reuse the resident SLM embedding, exactly as the HF reference does.
++            frozen = nn.Embedding.from_pretrained(embeddings.weight.detach().float(), freeze=True)
++            module.AutoModelForCausalLM = SimpleNamespace(from_pretrained=lambda *a, **kw:
++                SimpleNamespace(get_input_embeddings=lambda: frozen))
++            data = torch.load(config.router_checkpoint, map_location='cpu', weights_only=True)
++            assert data['model_type'] == 'HiddenStatesTokenLMHeadLogitsClassifier'
++            assert data['init_args']['freeze_lm_head'] and not data['init_args']['use_position_embedding']
++            head = module.create_classifier(data['model_type'], **data['init_args'])
++            module.AutoModelForCausalLM = None
++            state = dict(data['state_dict'])
++            assert 'token_embeddings.weight' not in state
++            state['token_embeddings.weight'] = head.token_embeddings.weight.detach()
++            head.load_state_dict(state, strict=True)
++            self.head = head.to(device=device, dtype=torch.float32).eval()
++
++    @torch.inference_mode()
++    def score(self, hidden, logits, histories):
++        top = logits.topk(100, sorted=True).values
++        if self.kind == 'native_three_standardized':
++            candidate = logits.argmax(-1)
++            # Match the fp16 feature-storage rounding used during training and HF eval.
++            features = torch.cat((hidden, top, self.embedding(candidate)), dim=-1).half()
++            scores = self.head(features).sigmoid()
++        else:
++            candidate = logits.argmax(-1)  # Raw candidate, before output-only penalties.
++            scores = self.head(hidden_states=hidden.float(), token=candidate,
++                               logits=top.float()).reshape(-1).sigmoid()
++        return scores, candidate
++
++    def decide(self, req_ids, hidden, logits, histories):
++        scores, candidates = self.score(hidden, logits, histories)
++        if os.environ.get('CANARY_FEATURE_AUDIT') == '1':
++            top = logits.topk(100, sorted=True)
++            for i, rid in enumerate(req_ids):
++                FEATURE_AUDIT.setdefault(rid, []).append(dict(
++                    hidden=hidden[i].detach().cpu(), values=top.values[i].detach().cpu(),
++                    indices=top.indices[i].detach().cpu(), candidate=int(candidates[i]),
++                    score=float(scores[i])))
++        scores, candidates = scores.tolist(), candidates.tolist()
++        self.last_scores.update(zip(req_ids, scores))
++        self.last_candidates.update(zip(req_ids, candidates))
++        return [int(score >= self.threshold) for score in scores]
++
++    @torch.inference_mode()
++    def decide_device(self, req_ids, hidden, logits, histories):
++        # Preserve raw feature math; formal V3 has no score/candidate CPU readback.
++        scores, candidates = self.score(hidden, logits, histories)
++        scores = scores.reshape(-1)
++        assert scores.shape[0] == len(req_ids)
++        if os.environ.get('CANARY_TRACE_MODE') == 'audit':
++            self.last_scores.update(zip(req_ids, scores.tolist()))
++            self.last_candidates.update(zip(req_ids, candidates.tolist()))
++        return (scores >= self.threshold).long()
++
++    def commit(self, req_id, output_index, route):
++        self.counts[req_id][0] += 1
++        self.counts[req_id][1] += route
++
++    def discard(self, req_id):
++        self.last_scores.pop(req_id, None)
++        self.last_candidates.pop(req_id, None)
+diff --git a/vllm_dual/config.py b/vllm_dual/config.py
+--- a/vllm_dual/config.py
++++ b/vllm_dual/config.py
+@@ -12,8 +12,8 @@
+ 
+ 
+ def validate_large_threshold(value: float) -> float:
+-    if not 0.1 <= value <= 0.9:
+-        raise ValueError("router_large_threshold must be in [0.1, 0.9]")
++    if not 0.1 <= value <= 0.95:
++        raise ValueError("router_large_threshold must be in [0.1, 0.95]")
+     return value
+ 
+ 
+@@ -35,7 +35,7 @@
+ 
+     group = parser.add_mutually_exclusive_group()
+     group.add_argument("--router-large-threshold", type=probability, default=DEFAULT_LARGE_THRESHOLD,
+-                       help="Use the large model when its GRPO probability exceeds this value in [0.1, 0.9] (default: 0.5).")
++                       help="Use the large model when its GRPO probability exceeds this value in [0.1, 0.95] (default: 0.5).")
+     group.add_argument("--router-thresholds", type=small_large_pair, metavar="SMALL/LARGE",
+                        dest="router_large_threshold", default=argparse.SUPPRESS,
+                        help="Equivalent boundary as SMALL/LARGE, e.g. 0.4/0.6 for P(large) > 0.6.")
+@@ -55,20 +55,20 @@
+     small_kv_cache_bytes: int = 1120 << 20
+     large_kv_cache_bytes: int = 1440 << 20
+     trace_path: str | None = "artifacts/traces/dual.jsonl"
++    router_kind: str = "grpo"
++    official_router_source: str | None = None
+     router_checkpoint: str | None = None
+     router_large_threshold: float = DEFAULT_LARGE_THRESHOLD
+     queue_large: bool = False
+     merge_route_readback: bool = False
+-
+     margin_v4: bool = False
+ 
+     def __post_init__(self) -> None:
+-        if self.merge_route_readback and not (self.queue_large and self.router_checkpoint):
+-            raise ValueError("GRPO V3 requires a router checkpoint and queued 8B execution")
++        if self.merge_route_readback and not (self.queue_large and (self.router_checkpoint or self.margin_v4)):
++            raise ValueError("V3 requires a router checkpoint and queued execution")
+         validate_large_threshold(self.router_large_threshold)
+-        if self.margin_v4 and (not self.enabled or not self.sync_forward_enabled or self.mode != "lazy"
+-                               or not self.queue_large or self.router_checkpoint or self.forced_routes is not None):
+-            raise ValueError("Margin V4 requires queued lazy dual forward")
++        if self.margin_v4 and (not self.enabled or not self.sync_forward_enabled or self.mode != "lazy" or not self.queue_large or not self.merge_route_readback or self.forced_routes is not None):
++            raise ValueError("V4 adapter requires queued lazy merged execution")
+         if self.queue_large and not (self.router_checkpoint or self.margin_v4):
+             raise ValueError("Queued large execution requires the online GRPO router")
+         if self.router_checkpoint and (
+@@ -93,14 +93,6 @@
+         ):
+             raise ValueError("forced routes must contain only 0 (small) or 1 (large)")
+ 
+-    @property
+-    def grpo_variant(self) -> str:
+-        if self.margin_v4:
+-            return "v4"
+-        if self.merge_route_readback:
+-            return "v3"
+-        return "v2" if self.queue_large else "v1"
+-
+     @classmethod
+     def from_additional_config(cls, additional_config: Any) -> "DualModelConfig":
+         if not isinstance(additional_config, dict):
+diff --git a/vllm_dual/scheduler.py b/vllm_dual/scheduler.py
+--- a/vllm_dual/scheduler.py
++++ b/vllm_dual/scheduler.py
+@@ -136,12 +136,14 @@
+         )
+ 
+     def _preempt_request(self, request, timestamp):
+-        if self.dual_model_config.margin_v4:
+-            rid = request.request_id
+-            self.large_kv_cache_manager.free(request)
+-            self.large_num_computed_tokens.pop(rid, None)
+-            self.pending_large.pop((rid, request.num_output_tokens), None)
+-        super()._preempt_request(request, timestamp)
++        # Mirror the existing experiment's two-pool recomputation semantics.
++        rid = request.request_id
++        self.large_kv_cache_manager.free(RequestIdView(rid))
++        self.large_num_computed_tokens.pop(rid, None)
++        for key in tuple(self.pending_large):
++            if key[0] == rid:
++                del self.pending_large[key]
++        return super()._preempt_request(request, timestamp)
+ 
+     def schedule(self):
+         if self.dual_model_config.queue_large and self.pending_large:
+diff --git a/vllm_dual/trace.py b/vllm_dual/trace.py
+--- a/vllm_dual/trace.py
++++ b/vllm_dual/trace.py
+@@ -3,8 +3,14 @@
+ from __future__ import annotations
+ 
+ import json
++import hashlib
++import os
+ from pathlib import Path
+ from typing import Any
++
++SUMMARIES = {}
++DETAILS = {}
++SCHEDULING_STATS = {'steps': 0, 'max_scheduled_requests': 0, 'scheduled_requests_sum': 0, 'preemptions': 0, 'large_flushes': 0, 'large_flush_positions': 0, 'max_large_flush_positions': 0, 'deferred_tokens': 0, 'audited_tokens': 0, 'merged_readbacks': 0}
+ 
+ 
+ class JsonlTraceWriter:
+@@ -15,6 +21,18 @@
+             self.path.write_text("", encoding="utf-8")
+ 
+     def write(self, row: dict[str, Any]) -> None:
++        if os.environ.get("CANARY_TRACE_MODE") in {"summary", "audit"}:
++            rid = row['request_id']
++            item = SUMMARIES.setdefault(rid, dict(tokens=0, large_tokens=0,
++                large_history_tokens=0, token_hash=hashlib.sha256()))
++            assert row['output_index'] == item['tokens']
++            item['tokens'] += 1
++            item['large_tokens'] += int(row['route'] == 'large')
++            item['large_history_tokens'] += max(0, row['large_delta'] - 1)
++            item['token_hash'].update(int(row['accepted_token']).to_bytes(4, 'little'))
++            if os.environ['CANARY_TRACE_MODE'] == 'audit':
++                DETAILS.setdefault(rid, []).append(row)
++            return
+         if self.path is None:
+             return
+         with self.path.open("a", encoding="utf-8") as stream:
+diff --git a/vllm_dual/worker.py b/vllm_dual/worker.py
+--- a/vllm_dual/worker.py
++++ b/vllm_dual/worker.py
+@@ -5,6 +5,7 @@
+ from copy import deepcopy
+ from dataclasses import replace
+ 
++import os
+ import torch
+ from transformers import AutoConfig, AutoTokenizer
+ from vllm.logger import init_logger
+@@ -19,7 +20,6 @@
+ 
+ from .config import DualModelConfig
+ from .grpo_router import GrpoRouter
+-from .margin_router import MarginRouter
+ from .model_runner import DualRuntime
+ from .router import LARGE, SMALL, ROUTE_NAMES, DeterministicRouter
+ from .scheduler_output import DualStepMetadata
+@@ -49,13 +49,13 @@
+             p_large=self.dual_model_config.p_large,
+             forced_routes=self.dual_model_config.forced_routes,
+         )
+-        self.grpo_router: GrpoRouter | MarginRouter | None = None
++        self.grpo_router: GrpoRouter | None = None
+         self.dual_request_states: dict[str, DualRequestState] = {}
+         self.large_model_runner: GPUModelRunner | None = None
+         self.pending_dual_steps: dict[
+-            str, tuple[StepPlan, DualStepMetadata, list[int] | None]
++            str, tuple[StepPlan, DualStepMetadata, list[int]]
+         ] = {}
+-        self.pending_large: dict[tuple[str, int], tuple[StepPlan, DualStepMetadata, list[int] | None]] = {}
++        self.pending_large: dict[tuple[str, int], tuple[StepPlan, DualStepMetadata, list[int]]] = {}
+         self.pending_small_argmax: dict[tuple[str, int], int] = {}
+         self.dual_cleanup_count = 0
+         self.dual_trace = JsonlTraceWriter(
+@@ -118,10 +118,8 @@
+                     large_vllm_config.model_config.is_encoder_decoder
+                 ),
+                 max_num_batched_tokens=(
+-                    large_vllm_config.scheduler_config.max_num_batched_tokens
+-                    if self.dual_model_config.margin_v4 else
+-                    large_vllm_config.scheduler_config.max_num_seqs
+-                    * large_vllm_config.model_config.max_model_len
++                    max(large_vllm_config.scheduler_config.max_num_batched_tokens,
++                        large_vllm_config.model_config.max_model_len)
+                 ),
+             )
+             large_vllm_config = replace(
+@@ -147,14 +145,21 @@
+         assert large_vllm_config is not None
+         self._check_model_compatibility()
+         if self.dual_model_config.router_checkpoint:
+-            self.grpo_router = GrpoRouter(
+-                self.dual_model_config.router_checkpoint, self.model_config.model,
+-                self.model_config.hf_config.hidden_size, self.device,
+-                large_threshold=self.dual_model_config.router_large_threshold,
+-            )
+-        if self.dual_model_config.margin_v4:
++            if self.dual_model_config.router_kind == "grpo":
++                self.grpo_router = GrpoRouter(
++                    self.dual_model_config.router_checkpoint, self.model_config.model,
++                    self.model_config.hf_config.hidden_size, self.device,
++                    large_threshold=self.dual_model_config.router_large_threshold,
++                )
++            else:
++                from .checkpoint_router import CheckpointRouter
++                self.grpo_router = CheckpointRouter(
++                    self.dual_model_config, self.model_runner.model.model.embed_tokens, self.device,
++                )
++        if self.dual_model_config.margin_v4 and not self.dual_model_config.router_checkpoint:
++            from .margin_router import MarginRouter
+             self.grpo_router = MarginRouter()
+-        if self.dual_model_config.merge_route_readback or self.dual_model_config.margin_v4:
++        if self.dual_model_config.merge_route_readback:
+             self.device_routes = None
+             self.merged_readbacks = 0
+             self._native_token_readback = self.model_runner._to_list
+@@ -224,23 +229,30 @@
+ 
+     @torch.inference_mode()
+     def execute_model(self, scheduler_output):
++        from .trace import SCHEDULING_STATS
++        preempted = getattr(scheduler_output, 'preempted_req_ids', None) or set()
++        batch = len(scheduler_output.num_scheduled_tokens)
++        if batch:
++            SCHEDULING_STATS['steps'] += 1
++            SCHEDULING_STATS['max_scheduled_requests'] = max(SCHEDULING_STATS['max_scheduled_requests'], batch)
++            SCHEDULING_STATS['scheduled_requests_sum'] += batch
++        SCHEDULING_STATS['preemptions'] += len(preempted)
++        self.audit_this_step = os.environ.get('CANARY_TRACE_MODE') == 'audit' or (
++            os.environ.get('CANARY_SPARSE_AUDIT') == '1' and SCHEDULING_STATS['steps'] % 200 == 0)
++        for rid in preempted:
++            state = self.dual_request_states.get(rid)
++            if state is not None:
++                state.small_num_computed_tokens = 0
++                state.large_num_computed_tokens = 0
++                self.pending_large.pop((rid, state.output_index), None)
++                self.pending_small_argmax.pop((rid, state.output_index), None)
++        if preempted and self.large_model_runner is not None:
++            cleanup = SchedulerOutput.make_empty()
++            cleanup.finished_req_ids = set(preempted)
++            self.large_model_runner.execute_model(cleanup)
+         flush = getattr(scheduler_output, "dual_flush", None)
+         if flush:
+             return self._flush_large(scheduler_output, flush)
+-        if self.dual_model_config.margin_v4 and scheduler_output.preempted_req_ids:
+-            # Keep the committed public tokens, output index, and GRPO usage.
+-            # Both runners must rebuild the evicted KV from public history.
+-            evicted = SchedulerOutput.make_empty()
+-            evicted.finished_req_ids = set(scheduler_output.preempted_req_ids)
+-            self.large_model_runner.execute_model(evicted)
+-            for rid in evicted.finished_req_ids:
+-                state = self.dual_request_states.get(rid)
+-                if state is not None:
+-                    key = (rid, state.output_index)
+-                    self.pending_large.pop(key, None)
+-                    self.pending_small_argmax.pop(key, None)
+-                    state.small_num_computed_tokens = 0
+-                    state.large_num_computed_tokens = 0
+         for finished_req_id in scheduler_output.finished_req_ids:
+             if self.dual_model_config.queue_large and finished_req_id in self.dual_request_states:
+                 key = (finished_req_id, self.dual_request_states[finished_req_id].output_index)
+@@ -286,15 +298,20 @@
+         large_req_ids: list[str] = []
+         req_ids = self.model_runner.input_batch.req_ids
+         actions = None
+-        if self.dual_model_config.margin_v4:
++        if self.dual_model_config.margin_v4 and not self.dual_model_config.router_checkpoint:
+             actions = self._stage_device_routes(self.grpo_router.decide(self.model_runner.execute_model_state.logits))
+         elif self.grpo_router is not None:
+             hidden = self.model_runner.execute_model_state.sample_hidden_states
++            decide = self.grpo_router.decide_device if self.dual_model_config.merge_route_readback else self.grpo_router.decide
++            if self.dual_model_config.router_kind == "grpo":
++                actions = decide(req_ids, hidden)
++            else:
++                actions = decide(
++                    req_ids, hidden, self.model_runner.execute_model_state.logits,
++                    [self.model_runner.requests[rid].output_token_ids for rid in req_ids],
++                )
+             if self.dual_model_config.merge_route_readback:
+-                actions = self._stage_device_routes(self.grpo_router.decide_device(req_ids, hidden))
+-            else:
+-                actions = self.grpo_router.decide(req_ids, hidden)
+-        defer_history = self.dual_model_config.margin_v4
++                actions = self._stage_device_routes(actions)
+         for row, req_id in enumerate(req_ids):
+             if req_id not in scheduler_output.num_scheduled_tokens:
+                 continue
+@@ -302,7 +319,7 @@
+             if request.prompt_token_ids is None:
+                 raise AssertionError("M7 does not support prompt embeddings")
+             history_len = len(request.prompt_token_ids) + len(request.output_token_ids)
+-            history = None if defer_history else list(request.prompt_token_ids) + list(request.output_token_ids)
++            history = None if self.dual_model_config.margin_v4 else list(request.prompt_token_ids) + list(request.output_token_ids)
+             state = self.dual_request_states.setdefault(req_id, DualRequestState())
+             if req_id not in scheduler_metadata:
+                 raise RuntimeError(f"missing route metadata for {req_id}")
+@@ -369,8 +386,7 @@
+                 new_reqs.append(
+                     NewRequestData(
+                         req_id=req_id,
+-                        prompt_token_ids=(self._history_slice(small_request, 0, plan.history_len_before)
+-                                          if history is None else history.copy()),
++                        prompt_token_ids=(self._history_slice(small_request, 0, plan.history_len_before) if history is None else history.copy()),
+                         mm_features=[],
+                         sampling_params=small_request.sampling_params,
+                         pooling_params=small_request.pooling_params,
+@@ -435,6 +451,15 @@
+             batch.num_tokens[row] = start + 1
+         request.output_token_ids.append(token)
+ 
++    def _audit_choices(self, runner):
++        from .checkpoint_router import penalized_argmax
++        ids = list(runner.input_batch.req_ids)
++        histories = [list(self.model_runner.requests[rid].output_token_ids) for rid in ids]
++        penalties = {self.model_runner.requests[rid].sampling_params.repetition_penalty for rid in ids}
++        assert len(penalties) == 1
++        choices = penalized_argmax(runner.execute_model_state.logits, histories, penalties.pop()).tolist()
++        return dict(zip(ids, choices))
++
+     def _stage_device_routes(self, actions):
+         if self.device_routes is not None:
+             raise RuntimeError("Previous routes were never consumed")
+@@ -453,6 +478,8 @@
+         rows = self._native_token_readback(tagged)
+         self.device_routes = None
+         self.merged_readbacks += 1
++        from .trace import SCHEDULING_STATS
++        SCHEDULING_STATS["merged_readbacks"] += 1
+         runner = self.model_runner
+         for row, ids in enumerate(rows):
+             if ids[0] != DEFER_LARGE:
+@@ -472,11 +499,11 @@
+         runner = self.model_runner
+         if (grammar_output is not None or runner.use_async_scheduling or
+                 not runner.input_batch.sampling_metadata.all_greedy):
+-            raise ValueError("Queued GRPO requires synchronous greedy decoding")
++            raise ValueError("Queued routing requires synchronous greedy decoding")
+         batch = runner.input_batch
+-        validate = self.dual_trace.path is not None
+-        top = runner.execute_model_state.logits.argmax(-1).tolist() if validate else None
+-        merged = self.dual_model_config.merge_route_readback or self.dual_model_config.margin_v4
++        audit = self.audit_this_step
++        top = self._audit_choices(runner) if audit else {}
++        merged = self.dual_model_config.merge_route_readback
+         if merged:
+             if self.device_routes is None or runner.speculative_config is not None:
+                 raise RuntimeError("Missing device routes or unsupported speculative decoding")
+@@ -491,51 +518,66 @@
+                 if key in self.pending_large:
+                     raise RuntimeError(f"Duplicate pending position: {key}")
+                 row = batch.req_id_to_index[rid]
+-                # Normal synchronous sampler bookkeeping drops these rows:
+-                # neither its dense input batch nor the request receives a token.
+                 if not merged:
+                     runner.discard_request_mask.np[row] = True
+                 self.pending_large[key] = step
+                 self.dual_request_states[rid].small_num_computed_tokens = plan.history_len_before
+-                if validate:
+-                    self.pending_small_argmax[key] = top[row]
++                if audit:
++                    self.pending_small_argmax[key] = top[rid]
+                 deferred.append((key, plan.large_delta))
+         if not merged:
+             output = super().sample_tokens(grammar_output)
+         output.dual_deferred = deferred
++        from .trace import SCHEDULING_STATS
++        SCHEDULING_STATS['deferred_tokens'] += len(deferred)
+         for rid, (plan, meta, _) in self.pending_dual_steps.items():
+             if plan.route == LARGE:
+                 continue
+             row = batch.req_id_to_index[rid]
+             if merged and not output.sampled_token_ids[row]:
+-                continue  # Native discard, e.g. incomplete prefill.
++                continue
+             token = output.sampled_token_ids[row][0]
+             self._append_runner_token(self.large_model_runner, rid, token)
+             state = self.dual_request_states[rid]
+             state.commit_forwards(plan)
+-            if validate:
+-                assert token == top[row]
+-                self._trace_queued(rid, meta, plan, token, top[row], None, [])
++            if audit:
++                assert token == top[rid]
++                SCHEDULING_STATS['audited_tokens'] += 1
++            self._trace_queued(rid, meta, plan, token, top.get(rid), None, [])
+             self.grpo_router.commit(rid, state.output_index, plan.route)
+             state.commit_sample()
+         self.pending_dual_steps = {}
+         return output
+ 
+     def _flush_large(self, scheduler_output, keys):
++        from .trace import SCHEDULING_STATS
+         steps = {rid: self.pending_large[(rid, index)] for rid, index in keys}
+         private = self._make_lazy_large_output(scheduler_output, list(steps), steps)
+         runner = self.large_model_runner
++        SCHEDULING_STATS['large_flushes'] += 1
++        SCHEDULING_STATS['large_flush_positions'] += private.total_num_scheduled_tokens
++        SCHEDULING_STATS['max_large_flush_positions'] = max(SCHEDULING_STATS['max_large_flush_positions'], private.total_num_scheduled_tokens)
++        assert private.total_num_scheduled_tokens <= self.scheduler_config.max_num_batched_tokens
+         large_output = runner.execute_model(private)
+         if large_output is not None:
+             raise RuntimeError("Expected deferred sampling on the private runner")
+-        validate = self.dual_trace.path is not None
+-        if validate:
+-            logits = runner.execute_model_state.logits
+-            if not torch.isfinite(logits).all():
+-                raise FloatingPointError("Non-finite large logits in queued execution")
+-            top = logits.argmax(-1).tolist()
+-        # Sampling on the private runner appends its own token exactly once.
+-        output = runner.sample_tokens(None)
++        # The private prompt may include earlier generated tokens. Feed the
++        # canonical public output history to the unchanged generated-only penalty.
++        metadata = runner.input_batch.sampling_metadata
++        old_histories = metadata.output_token_ids
++        metadata.output_token_ids = [list(self.model_runner.requests[rid].output_token_ids)
++                                     for rid in runner.input_batch.req_ids]
++        audit = self.audit_this_step
++        top = self._audit_choices(runner) if audit else {}
++        if audit:
++            for rid in runner.input_batch.req_ids:
++                private_request = runner.requests[rid]
++                public_request = self.model_runner.requests[rid]
++                assert private_request.prompt_token_ids + private_request.output_token_ids == public_request.prompt_token_ids + public_request.output_token_ids
++        try:
++            output = runner.sample_tokens(None)
++        finally:
++            metadata.output_token_ids = old_histories
+         for rid, index in keys:
+             row = output.req_id_to_index[rid]
+             token = output.sampled_token_ids[row][0]
+@@ -544,24 +586,26 @@
+             assert state.output_index == index and state.small_num_computed_tokens == plan.history_len_before
+             self._append_runner_token(self.model_runner, rid, token)
+             state.large_num_computed_tokens = plan.history_len_before
+-            if validate:
+-                assert token == top[row]
+-                self._trace_queued(rid, meta, plan, token, self.pending_small_argmax.pop((rid, index)),
+-                                   top[row], (history[plan.large_before:plan.history_len_before]
+-                                              if history is not None else self._history_slice(
+-                                                  self.model_runner.requests[rid], plan.large_before,
+-                                                  plan.history_len_before)))
++            if audit:
++                assert token == top[rid]
++                SCHEDULING_STATS['audited_tokens'] += 1
++            self._trace_queued(rid, meta, plan, token, self.pending_small_argmax.pop((rid, index), None),
++                               top.get(rid), (history[plan.large_before:plan.history_len_before] if history is not None else self._history_slice(self.model_runner.requests[rid], plan.large_before, plan.history_len_before)) if audit else [])
+             self.grpo_router.commit(rid, index, LARGE)
+             state.commit_sample()
+         return output
+ 
+     def _trace_queued(self, rid, meta, plan, token, small_top, large_top, large_inputs):
+         self.dual_trace.write(dict(request_id=rid, output_index=meta.output_index,
+-                                   route=ROUTE_NAMES[plan.route], accepted_token=token,
+-                                   small_argmax=small_top, large_argmax=large_top,
+-                                   large_input_token_ids=large_inputs,
+-                                   large_before=plan.large_before, large_delta=plan.large_delta,
+-                                   large_after=self.dual_request_states[rid].large_num_computed_tokens))
++            route=ROUTE_NAMES[plan.route], accepted_token=token,
++            small_argmax=small_top, large_argmax=large_top,
++            selected_argmax=large_top if plan.route == LARGE else small_top,
++            router_score=getattr(self.grpo_router, "last_scores", {}).get(rid),
++            router_candidate=getattr(self.grpo_router, "last_candidates", {}).get(rid),
++            history_len_before=plan.history_len_before,
++            large_input_token_ids=large_inputs,
++            large_before=plan.large_before, large_delta=plan.large_delta,
++            large_after=self.dual_request_states[rid].large_num_computed_tokens))
+ 
+     @torch.inference_mode()
+     def sample_tokens(self, grammar_output):
+diff --git a/vllm/v1/sample/ops/penalties.py b/vllm/v1/sample/ops/penalties.py
+--- a/vllm/v1/sample/ops/penalties.py
++++ b/vllm/v1/sample/ops/penalties.py
+@@ -31,7 +31,7 @@
+ 
+     return apply_penalties(
+         logits,
+-        prompt_token_ids,
++        prompt_token_ids[:, :0],  # Canary hf_eval: penalize generated tokens only.
+         output_tokens_t,
+         presence_penalties,
+         frequency_penalties,
+diff --git a/vllm/model_executor/layers/layernorm.py b/vllm/model_executor/layers/layernorm.py
+--- a/vllm/model_executor/layers/layernorm.py
++++ b/vllm/model_executor/layers/layernorm.py
+@@ -22,6 +22,8 @@
+ 
+     if vllm_is_batch_invariant():
+         return rms_norm_batch_invariant(x, weight, variance_epsilon)
++    # The 0.11.2 wheel kernel flattens Qwen3's split Q/K tensors with view().
++    x = x.contiguous()
+     out = torch.empty_like(x)
+     ops.rms_norm(
+         out,
