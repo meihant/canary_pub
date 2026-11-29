@@ -11,24 +11,29 @@
       "kind": "comb_jellies_span",
       "checkpoint": {
         "file": "comb_jellies_step150.pt",
-        "url": "https://github.com/meihant/canary_pub/releases/download/untagged-dce8b05f6e7991c32b09/comb_jellies_step150.pt",
+        "url": "https://github.com/meihant/canary_pub/releases/download/v4-baseline-checkpoints-20261129/comb_jellies_step150.pt",
         "sha256": "64ee42a866cd6fa3ca09b1fa090d5881892248d1c327ba360289f3b776d1dd54",
         "bytes": 203620709
       },
       "source_repository": "https://github.com/meihant/comb_jellies_pub",
       "source_revision": "2735fd95c2b8d3f8f4e9c5b3404a1215eb1ddb89",
-      "source_file": "model/qwen3-0.6b-to-8b-step-150/router_checkpoint_step_150.pt",
       "feature_version": "last_hidden_plus_accumulated_llm_usage",
       "model_selection": "native model argmax at delta=0.5; P(LLM)>delta for threshold variants",
       "span_selection": "native shared five-way length argmax, clipped to remaining output budget",
-      "standardization": false
+      "standardization": false,
+      "source_parts": [
+        "model/qwen3-0.6b-to-8b-step-150/router_checkpoint_step_150.pt.00.part",
+        "model/qwen3-0.6b-to-8b-step-150/router_checkpoint_step_150.pt.01.part",
+        "model/qwen3-0.6b-to-8b-step-150/router_checkpoint_step_150.pt.02.part",
+        "model/qwen3-0.6b-to-8b-step-150/router_checkpoint_step_150.pt.03.part"
+      ]
     },
     {
       "name": "citer_qwen3_06b_32b_transfer8b",
       "kind": "citer",
       "checkpoint": {
         "file": "citer_qwen3_06b_32b.pth",
-        "url": "https://github.com/meihant/canary_pub/releases/download/untagged-dce8b05f6e7991c32b09/citer_qwen3_06b_32b.pth",
+        "url": "https://github.com/meihant/canary_pub/releases/download/v4-baseline-checkpoints-20261129/citer_qwen3_06b_32b.pth",
         "sha256": "f5fa3efea741778bd8fa89f23ec0022c86077b06d5af5e8729bb39acce92275a",
         "bytes": 16830415
       },
@@ -57,7 +62,7 @@
       "kind": "collm",
       "model_archive": {
         "file": "collm_qwen3_0_6b.tar",
-        "url": "https://github.com/meihant/canary_pub/releases/download/untagged-dce8b05f6e7991c32b09/collm_qwen3_0_6b.tar",
+        "url": "https://github.com/meihant/canary_pub/releases/download/v4-baseline-checkpoints-20261129/collm_qwen3_0_6b.tar",
         "sha256": "cdeadc8b784204309d9fd1e91868bd7934e9300d8953f54a890896ad4ba6cccf",
         "bytes": 1518120960
       },
