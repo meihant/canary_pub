@@ -108,21 +108,17 @@ def main():
         distributed_executor_backend="uni", enforce_eager=a.smoke,
     )
     if dual:
-        if a.router == "native_margin":
-            router_checkpoint, margin_v4 = None, True
-            kind = "native_three_margin"
-        else:
-            router_checkpoint, margin_v4 = a.checkpoint, False
-            kind = ROUTERS[a.router][0]
-            if not router_checkpoint:
-                raise ValueError(f"--checkpoint is required for {a.router}")
+        router_checkpoint, margin_v4 = a.checkpoint, True
+        kind = ROUTERS[a.router][0]
+        if not router_checkpoint:
+            raise ValueError(f"--checkpoint is required for {a.router}")
         engine.update(worker_cls="vllm_dual.worker.DualWorker",
                       scheduler_cls="vllm_dual.scheduler.DualScheduler",
                       additional_config={"dual_model": {
                           "enabled": True, "large_model": a.large_model,
                           "router_seed": 17, "mode": "lazy",
                           "sync_forward_enabled": True, "queue_large": True,
-                          "merge_route_readback": not margin_v4,
+                          "merge_route_readback": True,
                           "margin_v4": margin_v4,
                           "router_kind": kind,
                           "router_checkpoint": router_checkpoint,
