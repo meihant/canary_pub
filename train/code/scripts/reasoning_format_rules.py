@@ -108,4 +108,4 @@ def classify_response(text):
     thought, final = text[:begin], inline + '\n' + text[end:]
     if not thought.strip() or not final.strip():
         return _result('unresolved', 'heading_empty_segment')
-    return _result('structural', 'explicit_final_heading', thought, final)
+    return dict(_result('structural', 'explicit_final_heading', thought, final), final_start=begin)

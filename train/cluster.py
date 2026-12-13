@@ -155,6 +155,7 @@ def main():
     elif a.phase=='download':
         call('preprocessing.py','download','--work',work,'--config',work/'requested_config.json')
     elif a.phase=='corpus':
+        call('audit_formats.py','--work',work)
         config=read(work/'model_config.json')
         call('tests/smoke_preprocessing.py','--work',work/'preprocessing_smoke','--benchmark-root',runtime['benchmark_root'],'--slm',config['slm'],'--family',config['family'])
         call('preprocessing.py','build','--work',work,'--benchmark-root',runtime['benchmark_root'])

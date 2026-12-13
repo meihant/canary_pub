@@ -87,7 +87,7 @@ def build(args):
     import pyarrow.parquet as pq
     from transformers import AutoTokenizer
     from scripts.model_pair import encode
-    from scripts.native_corpus import raw_pair, normalize_native_response, question_group_id
+    from scripts.native_corpus import raw_pair, normalize_training_response, question_group_id
     from scripts.heldout import ProtectedMatcher
     config = json.loads((args.work/'model_config.json').read_text())
     downloads = json.loads((args.work/'downloads.json').read_text())
@@ -105,7 +105,8 @@ def build(args):
     output = args.work/'corpus'
     if (output/'manifest.json').exists(): raise FileExistsError('Corpus already exists; use a new work directory')
     output.mkdir(parents=True,exist_ok=True)
-    seen = set();counts = Counter();source_counts = Counter()
+    seen = set();counts = Counter();source_counts = Counter();format_counts = Counter();format_rejections = Counter()
+    format_policy = args.response_format_policy
     with (output/'train.jsonl.partial').open('w') as sink, (output/'audit.jsonl.partial').open('w') as audit:
         for source in sources:
             asset = downloads[source['key']]
@@ -120,10 +121,15 @@ def build(args):
                         row_number += 1;counts['scanned'] += 1
                         try:
                             question,response = raw_pair(source['key'],raw)
-                            normalized = normalize_native_response(response)
-                        except ValueError:
-                            counts['non_native'] += 1
+                            normalized = normalize_training_response(response, format_policy)
+                        except ValueError as error:
+                            counts['format_rejected'] += 1
+                            reason = str(error)
+                            format_rejections[reason] += 1
+                            audit.write(json.dumps(dict(id=object_sha(locator),source=locator,
+                                reason='format_rejected',format_reason=reason,matches=[]))+'\n')
                             continue
+                        format_counts[normalized['format_reason']] += 1
                         messages = [dict(role='user',content=question),dict(role='assistant',content=normalized['assistant'])]
                         ids,positions,encoding = encode(tokenizer,messages,config['family'],config['context_window'])
                         gid = question_group_id(question)
@@ -141,7 +147,8 @@ def build(args):
                         row = dict(id=object_sha(locator),group_id=gid,source_key=source['key'],
                             source_dataset=source['repository'],source_revision=source['revision'],
                             source_file=relative,source_row=row_number-1,domain='other',messages=messages,
-                            full_sequence_tokens=encoding['original_tokens'])
+                            full_sequence_tokens=encoding['original_tokens'],
+                            response_format=dict(policy=format_policy,category=normalized['format_category'],reason=normalized['format_reason']))
                         sink.write(json.dumps(row)+'\n')
                         counts['retained'] += 1;source_counts[source['key']] += 1
                 print(json.dumps(dict(event='source_preprocessed',source=source['key'],file=relative,counts=counts)),flush=True)
@@ -149,13 +156,14 @@ def build(args):
     for name in ('train','audit'): (output/f'{name}.jsonl.partial').replace(output/f'{name}.jsonl')
     atomic_json(output/'manifest.json',dict(status='complete',train_sha256=sha256(output/'train.jsonl'),
         source_keys=list(source_counts),sources=sources,source_counts=source_counts,counts=counts,
+        response_format=dict(policy=format_policy,target='<think>reasoning</think>final',accepted_before_other_filters=dict(format_counts),rejections=dict(format_rejections)),
         tokenizer_sha256=downloads['slm']['files'],family=config['family'],
         length_filter=dict(minimum_tokens=None,maximum_tokens_exclusive=config['context_window']),
         test_decontamination=dict(rule='normalized exact OR nonempty word5gram Jaccard >=0.8; validation AND test; representatives only',
             benchmark_release_sha256=sha256(root/'release.json'),
             test_questions_sha256=release['files']['test_questions.jsonl'],
             validation_questions_sha256=release['files']['development_questions.jsonl']),
-        order=['native_format','full_length_lt_context_no_minimum','exact_question_dedup','test_decontamination'],
+        order=['response_format','full_length_lt_context_no_minimum','exact_question_dedup','test_decontamination'],
         development_excluded=True))
 
 
@@ -320,6 +328,7 @@ def main():
     p.add_argument('--policy',type=Path,default=HERE/'configs/development.json')
     p.add_argument('--sources',type=Path,default=HERE/'configs/sources.json')
     p.add_argument('--workers',type=int,default=4)
+    p.add_argument('--response-format-policy',choices=['native_only','native_or_structural'],default='native_or_structural',help='Normalize native tags and explicit structural boundaries; native_only reproduces the old filter')
     p.add_argument('--historical-root',type=Path)
     p.add_argument('--smoke',action='store_true')
     p.add_argument('--device',default='cuda:0')

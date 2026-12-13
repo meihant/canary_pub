@@ -1,6 +1,6 @@
 """Native-format and exact test-contamination policy regression tests."""
 import unittest
-from scripts.native_corpus import normalize_native_response, canonical_question
+from scripts.native_corpus import normalize_native_response, normalize_training_response, canonical_question
 from scripts.heldout import HeldoutMatcher, ProtectedMatcher
 
 
@@ -9,6 +9,30 @@ class CorpusTests(unittest.TestCase):
         response='<|begin_of_thought|>a\n b<|end_of_thought|>\n<|begin_of_solution|>42<|end_of_solution|>'
         self.assertEqual(normalize_native_response(response)['assistant'],'<think>a\n b</think>\n42')
         with self.assertRaises(ValueError): normalize_native_response('The answer is 42.')
+
+    def test_structural_conversion_preserves_text(self):
+        cases = [
+            ('reason\n</think>42', '<think>reason\n</think>42'),
+            ('reason\n<answer>42</answer>', '<think>reason\n</think>42'),
+            ('reason\n## Final answer: 42\n', '<think>reason\n</think>## Final answer: 42\n'),
+            ('reason\n最终答案：42', '<think>reason\n</think>最终答案：42'),
+        ]
+        for original, expected in cases:
+            with self.subTest(original=original):
+                result = normalize_training_response(original)
+                self.assertEqual(result['assistant'], expected)
+                self.assertEqual(result['format_category'], 'structural')
+                self.assertEqual(normalize_training_response(expected)['assistant'], expected)
+                with self.assertRaises(ValueError):
+                    normalize_training_response(original, 'native_only')
+
+    def test_ambiguous_or_malformed_is_not_repaired(self):
+        for value in ('The answer is 42.', 'reason \\boxed{42}',
+                      '<think>reason', '<think></think>42',
+                      'reason\nFinal answer: 1\nFinal answer: 2',
+                      'reason\n```\nFinal answer: 42\n```'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                normalize_training_response(value)
 
     def test_exact_identity_preserves_internal_space_and_case(self):
         self.assertNotEqual(canonical_question('A  B'),canonical_question('A B'))

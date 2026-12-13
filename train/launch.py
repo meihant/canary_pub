@@ -17,6 +17,7 @@ def main():
     p.add_argument('--benchmark-root',type=Path);p.add_argument('--reuse-downloads',type=Path)
     p.add_argument('--import-responses-from',type=Path)
     p.add_argument('--shared-slm-root',type=Path,help='Reuse an already submitted published SLM producer without recomputing features')
+    p.add_argument('--shared-development-root',type=Path,help='Reuse an existing validation producer and its exact cache')
     a=p.parse_args();root=a.root.resolve()
     if a.stage=='init':
         if root.exists():raise FileExistsError('Use a fresh immutable run root')
@@ -48,6 +49,16 @@ def main():
             producer=read(a.shared_slm_root/'shared_slm_submitted.json')
             producer['producer_root']=str(a.shared_slm_root.resolve())
             write(root/'shared_slm_submitted.json',producer)
+        if a.shared_development_root:
+            prior=a.shared_development_root.resolve();old=read(prior/'runtime.json')
+            if old['benchmark_root']!=runtime['benchmark_root']:raise ValueError('Validation release differs')
+            before=read(prior/PAIRS[0]/'model_config.json');after=read(root/PAIRS[0]/'model_config.json')
+            for key in ('slm','family','context_window','benchmark_release_sha256'):
+                if before.get(key)!=after.get(key):raise ValueError('Validation configuration differs: '+key)
+            (root/'validation_cache').symlink_to(prior/'validation_cache',target_is_directory=True)
+            producer=read(prior/'qwen3_development_submitted.json')
+            producer['producer_root']=str(prior)
+            write(root/'qwen3_development_submitted.json',producer)
         print(json.dumps(runtime));return
     runtime=read(root/'runtime.json')
     # Submit using the exact frozen cluster.py rather than the editable checkout.
@@ -63,11 +74,11 @@ def main():
     if a.stage=='start-slm':
         receipt=root/'shared_slm_submitted.json'
         if receipt.exists():raise FileExistsError('Shared SLM already submitted')
-        gate=read(root/PAIRS[0]/'slm_smoke/passed.json')
-        if gate['commit']!=remote or gate['status']!='passed':raise ValueError('SLM gate not passed')
+        check=read(root/'slm_check_submitted.json')
+        if check['commit']!=remote:raise ValueError('SLM check uses another commit')
         corpus=frozen.submit(root,PAIRS[0],'corpus')
-        slm=frozen.submit(root,PAIRS[0],'slm',corpus)
-        write(receipt,dict(job=slm,corpus=corpus,commit=remote,gpus=4))
+        slm=frozen.submit(root,PAIRS[0],'slm',corpus+':'+check['job'])
+        write(receipt,dict(job=slm,corpus=corpus,slm_check=check['job'],commit=remote,gpus=4))
         print(json.dumps(dict(corpus=corpus,slm=slm)));return
     if a.stage=='check':
         receipt=root/'checks_submitted.json'

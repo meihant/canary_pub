@@ -31,6 +31,13 @@ def main():
         short_response='<think>Read the supplied code.</think>\nZqxshort'
         rows.append(dict(instruction=short_question,response=short_response) if key=='mixture' else
                     dict(conversations=[dict(from_='human',value=short_question),dict(from_='gpt',value=short_response)]))
+        for suffix,structural in [('implicit','Reason carefully.</think>42'),
+                                  ('heading','Reason carefully.\nFinal answer: 42'),
+                                  ('answer','Reason carefully.\n<answer>42</answer>'),
+                                  ('ambiguous','Reason carefully, so 42.')]:
+            question=f'Unique synthetic format {key} {suffix} Zqx.'
+            rows.append(dict(instruction=question,response=structural) if key=='mixture' else
+                        dict(conversations=[dict(from_='human',value=question),dict(from_='gpt',value=structural)]))
         if key!='mixture':
             for row in rows:
                 row['conversations']=[{'from':r['from_'],'value':r['value']} for r in row['conversations']]
@@ -44,8 +51,10 @@ def main():
     subprocess.run([sys.executable,'-P',str(TRAIN/'preprocessing.py'),'build','--work',str(args.work),
                     '--benchmark-root',str(args.benchmark_root),'--sources',str(args.work/'sources.json')],check=True)
     kept=list(read_jsonl(args.work/'corpus/train.jsonl'));audit=list(read_jsonl(args.work/'corpus/audit.jsonl'))
-    assert len(kept)==6
-    assert sum(row['full_sequence_tokens']<128 for row in kept)==3
+    assert len(kept)==15
+    assert sum(row['full_sequence_tokens']<128 for row in kept)==12
+    assert sum(row['response_format']['category']=='structural' for row in kept)==9
+    assert sum(row['reason']=='format_rejected' for row in audit)==3
     matches=[m for row in audit for m in row['matches']]
     assert {m['split'] for m in matches}=={'validation','test'}
     manifest=json.loads((args.work/'corpus/manifest.json').read_text())

@@ -46,6 +46,31 @@ def normalize_native_response(text: str) -> dict:
     return dict(assistant=assistant, format_reason=reason,
                 thought_chars=result['thought_chars'], final_chars=result['final_chars'])
 
+def normalize_training_response(text: str, policy: str = 'native_or_structural') -> dict:
+    """Normalize explicit boundaries; never infer a final answer from prose or numbers."""
+    if policy not in ('native_only', 'native_or_structural'):
+        raise ValueError('Unknown response format policy: ' + policy)
+    result = classify_response(text)
+    if result['category'] == 'native':
+        return dict(normalize_native_response(text), format_category='native', format_policy=policy)
+    if policy == 'native_only' or result['category'] != 'structural':
+        raise ValueError('Unsupported response format: ' + result['reason'])
+    reason = result['reason']
+    if reason == 'closing_think_with_implicit_start':
+        assistant = '<think>' + text
+    elif reason == 'answer_tags_with_unlabeled_reasoning':
+        boundary = text.index('<answer>')
+        assistant = '<think>' + text[:boundary] + '</think>' + text[boundary:].replace('<answer>', '', 1).replace('</answer>', '', 1)
+    elif reason == 'explicit_final_heading':
+        # Keep the heading and every content character; insert only delimiters.
+        boundary = result['final_start']
+        assistant = '<think>' + text[:boundary] + '</think>' + text[boundary:]
+    else:
+        raise ValueError('Unsupported structural boundary: ' + reason)
+    validated = normalize_native_response(assistant)
+    return dict(validated, format_reason=reason, format_category='structural', format_policy=policy)
+
+
 def raw_pair(source_key: str, row: dict) -> tuple[str, str]:
     if source_key == 'mixture':
         pair = row.get('instruction'), row.get('response')

@@ -92,8 +92,16 @@ the work-volume verifier records and never published in the code repository.
 LiveCodeBench gold files reference hash-checked source Parquet rows; hidden tests
 are loaded on demand during scoring.
 
-`build` validates native reasoning delimiters and normalizes them without
-rewriting reasoning. It applies full native-tokenized length strictly below 32768 (no minimum length) and exact
+`build` defaults to `--response-format-policy native_or_structural`: native
+Stratos/OpenO1/think tags, an implicit start before `</think>`, unlabeled reasoning
+before `<answer>`, and exactly one explicit final-answer heading normalize to
+`<think>reasoning</think>final`. It preserves content, including final headings;
+it never infers a boundary from a boxed expression, concluding sentence or number.
+Ambiguous/malformed records remain excluded. Use `--response-format-policy native_only`
+to reproduce the earlier strict filter. The manifest records the policy and per-format
+counts; every format rejection has a source locator and detailed reason in the audit.
+Evaluation already extracts the final segment after `</think>`; generated outputs,
+frozen validation responses, decoding and scoring are unchanged by corpus normalization. It applies full native-tokenized length strictly below 32768 (no minimum length) and exact
 training-question deduplication (Stratos → NVIDIA → ODA priority).
 
 **Validation AND test decontamination:** before retaining a training record,
@@ -342,3 +350,10 @@ already running, initialize a fresh run with `--shared-slm-root /work/slm_run`.
 It references the original shared cache, corpus, encoded training shards and job
 receipt; it does not resubmit SLM extraction or modify that frozen producer.
 Both teacher inputs must still match the producer's training shard hashes exactly.
+
+When replacing training preprocessing, use a fresh run root and
+`launch.py init --shared-development-root /path/to/previous/run` to retain the
+existing validation producer/cache. Do not reuse its old training corpus. Run
+`check-slm` then `start-slm`: CPU preparation can run while the four-GPU gate queues,
+and SLM extraction depends on both. Run `check` and then `start` after both pair
+gates pass. Frozen validation inputs and generated-token cache bindings are still verified.
