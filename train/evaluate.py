@@ -35,7 +35,7 @@ def run(root,pair):
     with (root/'grading_env.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         if not (grading/'bin/python').exists():
-            subprocess.run([sys.executable,'-m','venv','--copies','--system-site-packages',str(grading)],check=True)
+            subprocess.run([sys.executable,'-m','venv','--copies','--without-pip','--system-site-packages',str(grading)],check=True)
     if not shutil.which('bwrap'):raise RuntimeError('bubblewrap required for LiveCodeBench')
     sandbox=['bwrap','--unshare-all','--die-with-parent','--new-session','--clearenv']
     for path in ('/usr','/lib','/lib64'):

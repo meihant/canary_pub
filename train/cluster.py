@@ -41,7 +41,7 @@ def submit(root,pair,phase,dependency=None,array=None):
     """Submit one bounded stage and return its Slurm job identifier."""
     runtime=read(root/'runtime.json'); gpu=phase!='download'
     command=['sbatch','--parsable','--nodes=1','--account=nn9851k','--partition='+('accel' if gpu else 'small'),
-             '--job-name=nm3-'+pair+'-'+phase,'--cpus-per-task=8','--mem='+('192G' if gpu else '64G'),
+             '--job-name=nm3-'+pair+'-'+phase,'--cpus-per-task='+('16' if phase=='slm' else '8'),'--mem='+('192G' if gpu else '64G'),
              '--time='+('7-00:00:00' if phase in ('development','prepare','extract','slm','teacher','fit','evaluate') else '2-00:00:00'),
              '--output='+runtime['logs']+'/%x-%A_%a.out','--error='+runtime['logs']+'/%x-%A_%a.err']
     if gpu:command+=['--gpus-per-node='+('4' if phase=='slm' else '1' if phase=='development' else '2')]
@@ -139,7 +139,7 @@ def publish(root,pair):
 
 def main():
     """Dispatch download, smoke-gated preparation, extraction, refit and publication."""
-    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['submit','download','development','prepare','schedule','extract','slm','teacher','fit','evaluate','publish'])
+    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['submit','download','check','development','prepare','schedule','extract','slm','teacher','fit','evaluate','publish'])
     parser.add_argument('--root',type=Path,required=True);parser.add_argument('--pair',choices=list(NAMES),required=True)
     a=parser.parse_args();root=a.root;work=root/a.pair;runtime=read(root/'runtime.json');study=work/'study'
     active=runtime.get('active_pairs',list(NAMES))
@@ -154,6 +154,12 @@ def main():
         print(a.pair,download,prepare,flush=True)
     elif a.phase=='download':
         call('preprocessing.py','download','--work',work,'--config',work/'requested_config.json')
+    elif a.phase=='check':
+        for directory in (HERE/'tests',HERE.parent/'hf_eval/tests'):
+            subprocess.run([sys.executable,'-m','unittest','discover','-s',str(directory),'-p','test_*.py','-v'],
+                           env=dict(os.environ,PYTHONPATH=str(HERE/'code')),check=True)
+        call('smoke.py','--config',work/'model_config.json','--work',work/'gpu_smoke')
+        call('check_evaluation.py','--root',root,'--pair',a.pair)
     elif a.phase=='development':
         family=read(work/'model_config.json')['family']
         source=runtime.get('development_imports',{}).get(family)

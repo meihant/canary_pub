@@ -1329,8 +1329,8 @@
     },
     {
       "path": "train/README.md",
-      "sha256": "eab87dbebeca92f6769d326206e90747e4bf21fa66734363d315808f61196c68",
-      "bytes": 18199
+      "sha256": "1273e5ae9143a5baf95663211570ad69e7b4e86b7a9b316aef430a2951dc404b",
+      "bytes": 19487
     },
     {
       "path": "train/benchmarks.py",
@@ -1338,9 +1338,14 @@
       "bytes": 16803
     },
     {
+      "path": "train/check_evaluation.py",
+      "sha256": "b0bddfaa1047995b23be216bd755da8e0171f6622a5a8541b6b1bafca6c13753",
+      "bytes": 3108
+    },
+    {
       "path": "train/cluster.py",
-      "sha256": "0e34372e00ae43fffd2ba6bf52931a594f1b4712cdb31a59114f2488787cc632",
-      "bytes": 15570
+      "sha256": "f0e3019442afcd0056a2304f95fcad60fd32a048eb2a1a2a97bf8df9ad1dea92",
+      "bytes": 16060
     },
     {
       "path": "train/cluster.slurm",
@@ -1494,13 +1499,18 @@
     },
     {
       "path": "train/evaluate.py",
-      "sha256": "8b259e3d59651b54d749879731b9b775165516c8b162548273da280c044e1bc9",
-      "bytes": 4577
+      "sha256": "90457c98fbe400a3cebe28cb8afad76c5d2c09ea9fcd5df32f8e499bfb072633",
+      "bytes": 4593
     },
     {
       "path": "train/feature_pool.py",
       "sha256": "06c80dd0b48d57422d45af83294923bff6875055c4f65912e8997835ea5df8eb",
       "bytes": 3094
+    },
+    {
+      "path": "train/launch.py",
+      "sha256": "77f77754242469fd577f8eb0d07a486f8599b132f6236a9e9052515186aef3a1",
+      "bytes": 4060
     },
     {
       "path": "train/preprocessing.py",
@@ -1514,8 +1524,8 @@
     },
     {
       "path": "train/smoke.py",
-      "sha256": "7e004ee7415b68ab5bee1e616c0758c96720c5a4552352fb2818f62e0dacb64c",
-      "bytes": 7790
+      "sha256": "a261e4a168aa0402c95ff6ee48790c3d76f86f2c3e2c8fdf2534f6b3e8d1d080",
+      "bytes": 8964
     },
     {
       "path": "train/tests/smoke_preprocessing.py",
@@ -1529,8 +1539,8 @@
     },
     {
       "path": "train/tests/test_dynamic_queue.py",
-      "sha256": "539199d9b8b3ce22e2cad5ef161b1d861acd797adf2732129a4e26c08fae7169",
-      "bytes": 3158
+      "sha256": "c201e9c047fcb45712bccf69d76874aa2e9d7c3cee1a67dacf30490e6d6228ad",
+      "bytes": 3242
     },
     {
       "path": "train/tests/test_model_pair.py",

@@ -10,6 +10,35 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import train
 
 
+def generate_budget(config, dev, destination):
+    """Own and release a CUDA context in an isolated process before worker pools."""
+    import torch
+    from scripts.release_io import atomic_json
+    from transformers import AutoTokenizer
+    from scripts.model_pair import load_model
+    from scripts.development_prefix import generation_record, encode_prefix
+    tokenizer=AutoTokenizer.from_pretrained(config['slm'],local_files_only=True)
+    small=load_model(config['slm'],config.get('slm_revision'),'cuda:0')
+    prompt=tokenizer.apply_chat_template(dev['messages'][:1],tokenize=False,add_generation_prompt=True)
+    inputs=tokenizer(prompt,add_special_tokens=False,return_tensors='pt').to('cuda:0')
+    eos=small.generation_config.eos_token_id
+    eos=[eos] if isinstance(eos,int) else eos or []
+    with torch.inference_mode(), torch.cuda.device(0):
+        output=small.generate(**inputs,do_sample=False,repetition_penalty=1.1,max_new_tokens=8,
+                              suppress_tokens=eos,forced_eos_token_id=None)
+    prompt_ids=inputs['input_ids'][0].tolist()
+    response=output[0,len(prompt_ids):].tolist()
+    limited=copy.deepcopy(dev);limited.update(id='dev-budget',group_id='dev-budget')
+    limited['generation']=generation_record(prompt_ids,response,eos,8)
+    assert limited['generation']['stop_reason']=='length'
+    ids,positions,_=encode_prefix(limited['generation'],config['context_window'],len(tokenizer))
+    assert ids==output[0].tolist() and len(positions)==8 and ids[-1] not in eos
+    limited['messages'][1]['content']=tokenizer.decode(response,skip_special_tokens=True)
+    atomic_json(destination,limited)
+    del small,output,inputs
+    torch.cuda.empty_cache()
+
+
 def main():
     """Run the public stages on small native conversations, then compare exact resume."""
     import torch
@@ -18,7 +47,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config',type=Path,required=True)
     p.add_argument('--work',type=Path,required=True)
+    p.add_argument('--generation-only',action='store_true')
     a=p.parse_args()
+    if a.generation_only:
+        generate_budget(json.loads(a.config.read_text()),json.loads((a.work/'generation_input.json').read_text()),a.work/'budget_generation.json')
+        return
     if not torch.cuda.is_available() or torch.cuda.device_count()<2:
         raise RuntimeError('This smoke requires the intended two CUDA devices')
     if a.work.exists(): raise FileExistsError('Use a new smoke work directory')
@@ -43,29 +76,14 @@ def main():
     dev['messages'][1]['content']='<think>Eight plus two is ten.</think>\n10'
     # Exercise real SLM generation hitting its budget, then exact-token validation
     # through the same preparation/extraction/search/refit path as full runs.
-    from transformers import AutoTokenizer
-    from scripts.model_pair import load_model
-    from scripts.development_prefix import generation_record, encode_prefix
-    tokenizer=AutoTokenizer.from_pretrained(config['slm'],local_files_only=True)
-    small=load_model(config['slm'],config.get('slm_revision'),'cuda:0')
-    prompt=tokenizer.apply_chat_template(dev['messages'][:1],tokenize=False,add_generation_prompt=True)
-    inputs=tokenizer(prompt,add_special_tokens=False,return_tensors='pt').to('cuda:0')
-    eos=small.generation_config.eos_token_id
-    eos=[eos] if isinstance(eos,int) else eos or []
-    with torch.inference_mode(), torch.cuda.device(0):
-        output=small.generate(**inputs,do_sample=False,repetition_penalty=1.1,max_new_tokens=8,
-                              suppress_tokens=eos,forced_eos_token_id=None)
-    prompt_ids=inputs['input_ids'][0].tolist()
-    response=output[0,len(prompt_ids):].tolist()
-    limited=copy.deepcopy(dev);limited.update(id='dev-budget',group_id='dev-budget')
-    limited['generation']=generation_record(prompt_ids,response,eos,8)
-    assert limited['generation']['stop_reason']=='length'
-    ids,positions,_=encode_prefix(limited['generation'],config['context_window'],len(tokenizer))
-    assert ids==output[0].tolist() and len(positions)==8 and ids[-1] not in eos
-    limited['messages'][1]['content']=tokenizer.decode(response,skip_special_tokens=True)
-    atomic_json(a.work/'budget_generation.json',limited)
-    del small,output,inputs
-    torch.cuda.empty_cache()
+    import subprocess
+    atomic_json(a.work/'generation_input.json',dev)
+    subprocess.run([sys.executable,'-P',__file__,'--config',str(a.work/'config.json'),
+                    '--work',str(a.work),'--generation-only'],check=True)
+    limited=json.loads((a.work/'budget_generation.json').read_text())
+    from scripts.development_prefix import encode_prefix
+    ids,positions,_=encode_prefix(limited['generation'],config['context_window'],config.get('vocab_size',1000000))
+    response=limited['generation']['response_token_ids']
     development.write_text(json.dumps(dev)+'\n'+json.dumps(limited)+'\n')
     manifest=a.work/'manifest.json'
     atomic_json(manifest,dict(train_sha256=train.sha256(corpus),source_keys=['stratos','nvidia','mixture'],
@@ -86,7 +104,16 @@ def main():
         assert receipt['slm_cache_misses']==0 and receipt['slm_cache_hits']==receipt['records']
     torch.cuda.empty_cache()
     plan=train.verify(study)
-    train_margin.normalize(study,plan)
+    # Run parallel search before this process acquires an exclusive GPU context.
+    subprocess.run([sys.executable,'-P',str(Path(__file__).parent/'train.py'),'normalize','--study',str(study)],check=True)
+    search_study=a.work/'search_study'
+    shutil.copytree(study,search_study)
+    search_plan=dict(plan,learning_rates=[1e-5,3e-5],matched_final_epoch=None,matched_final_learning_rate=None)
+    atomic_json(search_study/'plan.json',search_plan)
+    for stage in ('search','final'):
+        extra=['--search-workers','2'] if stage=='search' else []
+        subprocess.run([sys.executable,'-P',str(Path(__file__).parent/'train.py'),stage,'--study',str(search_study),*extra],check=True)
+
     # Uninterrupted two epochs is the reference; the second study saves at one
     # epoch and reloads its actual optimizer/model state for the second epoch.
     resumed=a.work/'resumed'
@@ -104,25 +131,17 @@ def main():
     if reference['seen']!=restarted['seen'] or reference['step']!=restarted['step']:
         raise AssertionError('Resume cursor differs')
     train_margin.select(study,plan)
-    # Exercise the same search and final-refit entry points used in full runs.
-    search_study=a.work/'search_study'
-    shutil.copytree(study,search_study)
-    for name in ('d_head.pt','dev_best_head.pt'):
-        (search_study/'artifacts'/name).unlink()
-    search_plan=dict(plan,matched_final_epoch=None,matched_final_learning_rate=None)
-    atomic_json(search_study/'plan.json',search_plan)
-    train.search(SimpleNamespace(study=search_study,search_workers=2))
-    train.final_train(SimpleNamespace(study=search_study))
-    final_state=torch.load(search_study/'final_refit/artifacts/checkpoints'/f'lr-{lr:.0e}'/'resume.pt',map_location='cpu',weights_only=True)
     chosen=json.loads((search_study/'hyperparameter_search.json').read_text())['selected']
-    if chosen['epoch']==2:
+    chosen_lr=chosen['learning_rate']
+    final_state=torch.load(search_study/'final_refit/artifacts/checkpoints'/f'lr-{chosen_lr:.0e}'/'resume.pt',map_location='cpu',weights_only=True)
+    if chosen['epoch']==2 and chosen_lr==lr:
         for name,tensor in reference['model'].items():
             torch.testing.assert_close(tensor,final_state['model'][name],rtol=0,atol=0)
     atomic_json(a.work/'passed.json',dict(status='passed',model_pins=plan['model_pins'],
         code_commit=plan['code_commit'],code_sha256=plan['code_sha256'],
         devices=[torch.cuda.get_device_name(i) for i in range(2)],
         extracted_states=sum(r['response_tokens'] for r in train_margin.rows_for(study,'train')),
-        exact_model_resume=True,search_and_final_refit=True,shared_slm_teacher_only=True,training_steps=reference['step'],
+        exact_model_resume=True,search_and_final_refit=True,shared_slm_teacher_only=True,parallel_search_workers=2,training_steps=reference['step'],
         actual_budget_limited_validation=True,budget_generated_tokens=len(response),
         limitation='Short synthetic conversations; full-context capacity still needs representative long-record extraction'))
 

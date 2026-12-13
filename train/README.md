@@ -299,3 +299,27 @@ public grading/reporting. Calibration never reads test answers. LiveCodeBench
 requires the bubblewrap preflight; generated code is never run unsandboxed.
 Outputs stay in the pair's `evaluation/` directory on work. Reports are not
 claimed complete until every selected test record has generated and graded.
+
+
+Reproducible cluster launch from the Git checkout (all paths below are on work):
+
+```bash
+python3.11 train/launch.py init --root /work/new_run \
+  --benchmark-root /work/benchmarks/balanced20_v1/development \
+  --reuse-downloads /work/completed_downloads \
+  --import-responses-from /work/previous_qwen8_pair
+python3.11 train/launch.py check --root /work/new_run
+# Wait for both checked jobs: real GPU extraction/search/resume, public routing
+# smoke, all four test preparations, and isolated code-grading imports.
+python3.11 train/launch.py start --root /work/new_run
+```
+
+`completed_downloads` contains the two pair directories and their verified
+`downloads.json`, produced by the public preprocessing download command. Omit
+`--import-responses-from` to generate fresh canonical validation responses.
+`start` requires that the frozen commit is published as GitHub main and both
+actual gates passed; it refuses duplicate submissions. No private bootstrap or
+local-only worker script is required. Model/data identity is rechecked before use.
+Runtime and publication receipts record exact commits, jobs and artifact hashes.
+The check isolates budget generation and optimizer phases in separate processes:
+emptying CUDA memory alone does not release the parent context on exclusive GPUs.

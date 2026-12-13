@@ -16,8 +16,9 @@ cluster=importlib.util.module_from_spec(spec);spec.loader.exec_module(cluster)
 
 class QueueTests(unittest.TestCase):
     def test_safe_path_entrypoint_imports(self):
-        proc=subprocess.run([sys.executable,'-P',str(HERE/'feature_pool.py'),'--help'],capture_output=True,text=True)
-        self.assertEqual(proc.returncode,0,proc.stderr)
+        for name in ('feature_pool.py','launch.py','evaluate.py','check_evaluation.py'):
+            proc=subprocess.run([sys.executable,'-P',str(HERE/name),'--help'],capture_output=True,text=True)
+            self.assertEqual(proc.returncode,0,proc.stderr)
 
     def test_live_claim_exclusion_and_failure_retry(self):
         with tempfile.TemporaryDirectory() as tmp:
