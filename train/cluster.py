@@ -40,7 +40,7 @@ def call(script,*args):
 def submit(root,pair,phase,dependency=None,array=None):
     """Submit one bounded stage and return its Slurm job identifier."""
     runtime=read(root/'runtime.json'); gpu=phase!='download'
-    command=['sbatch','--parsable','--account=nn9851k','--partition='+('accel' if gpu else 'small'),
+    command=['sbatch','--parsable','--nodes=1','--account=nn9851k','--partition='+('accel' if gpu else 'small'),
              '--job-name=nm3-'+pair+'-'+phase,'--cpus-per-task=8','--mem='+('192G' if gpu else '64G'),
              '--time='+('7-00:00:00' if phase in ('prepare','extract','fit') else '2-00:00:00'),
              '--output='+runtime['logs']+'/%x-%A_%a.out','--error='+runtime['logs']+'/%x-%A_%a.err']

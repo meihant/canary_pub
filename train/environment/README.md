@@ -1,5 +1,6 @@
 # Training environment
 
+Use one node with two GPUs (`sbatch --nodes=1 --gpus=2`).
 GPU-tested on 2 × NVIDIA GH200 120GB (aarch64): Python 3.12.3,
 PyTorch **2.13.0a0+8145d630e8.nv26.06**, CUDA 13.3, Triton
 3.6.0+git5d72932fc5.nv26.3, Transformers 5.6.2, NumPy 2.2.2,
