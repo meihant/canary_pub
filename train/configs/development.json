@@ -1,0 +1,62 @@
+{
+  "version": "balanced20_v1",
+  "seed": 42,
+  "per_benchmark": 20,
+  "total": 200,
+  "excluded_benchmarks": [
+    "harmbench",
+    "aime2025"
+  ],
+  "benchmarks": {
+    "math500": {
+      "domain": "math",
+      "source_dataset": "math",
+      "source_split": "train"
+    },
+    "aime2026": {
+      "domain": "math",
+      "source_dataset": "aime2025",
+      "source_split": "test"
+    },
+    "gsm8k": {
+      "domain": "math",
+      "source_dataset": "gsm8k",
+      "source_split": "calibration"
+    },
+    "livecodebench": {
+      "domain": "code",
+      "source_dataset": "mbpp",
+      "source_split": "validation"
+    },
+    "humanevalplus": {
+      "domain": "code",
+      "source_dataset": "mbpp",
+      "source_split": "validation"
+    },
+    "gpqa": {
+      "domain": "qa",
+      "source_dataset": "gpqa",
+      "source_split": "calibration"
+    },
+    "mmlu_pro": {
+      "domain": "qa",
+      "source_dataset": "mmlu_pro",
+      "source_split": "validation"
+    },
+    "bbh": {
+      "domain": "qa",
+      "source_dataset": "bbh",
+      "source_split": "calibration"
+    },
+    "zebralogic": {
+      "domain": "qa",
+      "source_dataset": "zebralogic",
+      "source_split": "calibration"
+    },
+    "ifeval": {
+      "domain": "if",
+      "source_dataset": "ifeval",
+      "source_split": "calibration"
+    }
+  }
+}

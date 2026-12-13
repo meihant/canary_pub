@@ -28,11 +28,22 @@
     "math",
     "code",
     "if",
-    "qa",
-    "safety"
+    "qa"
   ],
   "slm": "Qwen/Qwen3-0.6B",
   "llm": "Qwen/Qwen3-32B",
   "family": "qwen3",
-  "expected_development_records": 179
+  "expected_development_records": 200,
+  "development_counts": {
+    "math500": 20,
+    "aime2026": 20,
+    "gsm8k": 20,
+    "livecodebench": 20,
+    "humanevalplus": 20,
+    "gpqa": 20,
+    "mmlu_pro": 20,
+    "bbh": 20,
+    "zebralogic": 20,
+    "ifeval": 20
+  }
 }

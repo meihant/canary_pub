@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import shutil
 from types import SimpleNamespace
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import train
 
 
@@ -22,6 +24,7 @@ def main():
     if a.work.exists(): raise FileExistsError('Use a new smoke work directory')
     a.work.mkdir(parents=True)
     config=json.loads(a.config.read_text())
+    config.pop('development_counts', None)
     config.update(extraction_shards=1,optimization_batch=32,shuffle_buffer_states=128,
                   training_epochs=[1,2],matched_final_epoch=2,expected_development_records=1)
     atomic_json(a.work/'config.json',config)

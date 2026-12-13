@@ -1,5 +1,6 @@
 """Portable native-three relative-margin preparation, extraction and head training."""
 import argparse
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -45,6 +46,10 @@ def prepare(args):
     plan = json.loads(args.config.read_text())
     for key in ('slm','llm'):
         if getattr(args,key): plan[key] = getattr(args,key)
+    if plan.get('development_counts'):
+        counts = Counter(r.get('benchmark') for r in read_jsonl(args.development))
+        if dict(counts) != plan['development_counts']:
+            raise ValueError('Development must contain exactly 20 records for each configured benchmark')
     pins = {key:model_pin(plan[key],plan.get(key+'_revision')) for key in ('slm','llm')}
     tokenizers = [AutoTokenizer.from_pretrained(pins[k]['path'], revision=pins[k]['revision']) for k in ('slm','llm')]
     check_pair(*tokenizers)
@@ -106,7 +111,7 @@ def prepare(args):
             for handle in handles: handle.close()
         if not count: raise ValueError('Empty split: '+split)
         if split=='validation' and count!=plan.get('expected_development_records',count):
-            raise ValueError('Historical development membership must contain exactly '+str(plan['expected_development_records'])+' encodable records')
+            raise ValueError('Development membership must contain exactly '+str(plan['expected_development_records'])+' encodable records')
         stats[split] = dict(records=count,states=states,skipped=skipped)
         if split=='train': training_groups=groups
         else: stats['development_overlap_groups']=len(groups & training_groups)

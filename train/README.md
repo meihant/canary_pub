@@ -81,14 +81,36 @@ Jaccard ≥ 0.8 against test questions, on retained representatives only. Gemma
 lengths are recomputed with Gemma's tokenizer. Original Qwen population counts
 are not asserted for a different tokenizer. Removed records are audited.
 
-The supplied configs require the historical **179** development records; no new
-split is generated. Development JSONL uses `id`, `group_id`, `domain`, and complete `messages`.
-Domains must appear in `metric_groups`. Historical model-selection domains are
-`math`, `code`, `if`, `qa`, `safety`. Supply messages, not another tokenizer's token
-IDs. Development/calibration overlaps are reported; as in the original native
-recipe, they do not filter training. The old generated development responses
-are not distributed in this repository and cannot be reconstructed from model
-IDs alone. Test labels must never choose a checkpoint.
+The supplied configs require **200** development records: 20 each for Math500,
+AIME2026, GSM8K, LiveCodeBench v6, HumanEvalPlus, GPQA-Diamond, MMLU-Pro,
+BBH, ZebraLogic and IFEval. HarmBench is excluded. AIME2025 is not a test task;
+20 of its questions supply AIME2026 development. MMLU-Pro uses 20 official
+validation questions. Other tasks retain their existing calibration sources:
+MATH train, MBPP validation for both code tasks, BBH demonstration questions,
+and the existing calibration splits for the remaining tasks.
+`configs/development.json` fixes source routing, seed 42 and counts.
+
+Build normalized candidate JSONL with `benchmark`, `id`, `question`,
+`source_dataset`, and `source_split` matching that policy. Preserve source
+revisions and any answer/verifier fields. The selector sorts stable ID hashes,
+rejects duplicate IDs/questions within each pool, and writes selected questions,
+remaining tests and a hash manifest. Both model pairs use this same selection:
+
+```bash
+python train/preprocessing.py development --work "$CANARY_WORK/balanced20" \
+  --candidates "$CANARY_WORK/calibration_candidates.jsonl" \
+  --heldout "$CANARY_WORK/heldout/questions.jsonl"
+```
+
+The resulting `development_questions.jsonl` is a question selection, not yet
+training-ready assistant responses. Supply development JSONL with `benchmark`,
+`id`, `group_id`, `domain`, and complete `messages` to `encode`. Domains are
+`math`, `code`, `if`, `qa`. Shared MBPP questions count as separate benchmark
+entries, so 200 records need not mean 200 unique questions. Retained test files
+exclude selected question identities and normalized exact question matches;
+all variants of a selected question are removed. Development/calibration
+training overlaps remain reported under the original native recipe. Test labels
+must never choose a checkpoint. Historical 179-record runs remain unchanged.
 
 ## Extract and train
 

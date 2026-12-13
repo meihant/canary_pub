@@ -119,12 +119,78 @@ def build(args):
         development_excluded=False))
 
 
+def select_development(args):
+    """Select balanced calibration questions and remove them from supplied test pools."""
+    import re
+    policy = json.loads(args.policy.read_text())
+    def identity(question):
+        """Normalize whitespace and case for exact question exclusion."""
+        return re.sub(r'\s+', ' ', question).strip().casefold()
+    pools = {key: [] for key in policy['benchmarks']}
+    seen = {key: set() for key in pools}
+    questions = {key: set() for key in pools}
+    for row in read_jsonl(args.candidates):
+        task = row['benchmark']
+        if task not in pools:
+            continue
+        rule = policy['benchmarks'][task]
+        if any(row.get(k) != rule[k] for k in ('source_dataset', 'source_split')):
+            raise ValueError('Wrong development source: ' + task)
+        key = str(row['id'])
+        question = identity(row['question'])
+        if not question or key in seen[task] or question in questions[task]:
+            raise ValueError('Empty or duplicate calibration question: ' + task)
+        seen[task].add(key); questions[task].add(question)
+        pools[task].append(row)
+    selected = []
+    for task, rows in pools.items():
+        if len(rows) < policy['per_benchmark']:
+            raise ValueError('Insufficient calibration candidates: ' + task)
+        # Source-based ranking keeps the shared MBPP calibration identical.
+        rows.sort(key=lambda r: object_sha([policy['seed'], r['source_dataset'], r['source_split'], str(r['id'])]))
+        for row in rows[:policy['per_benchmark']]:
+            selected.append(dict(row, source_id=row['id'], id=task+':'+str(row['id']),
+                                 domain=policy['benchmarks'][task]['domain']))
+    excluded_questions = {identity(row['question']) for row in selected}
+    excluded_ids = {(r['source_dataset'], str(r['source_id'])) for r in selected}
+    tests = []
+    removed = Counter()
+    for row in read_jsonl(args.heldout):
+        task = row['benchmark']
+        if task not in pools:
+            removed[task] += 1
+            continue
+        if row['split'] != 'test':
+            raise ValueError('Expected test question inventory')
+        if identity(row['question']) in excluded_questions or (task, str(row['heldout_id'])) in excluded_ids:
+            removed[task] += 1
+            continue
+        tests.append(row)
+    if set(r['benchmark'] for r in tests) != set(pools):
+        raise ValueError('Missing test benchmarks after selection')
+    output = args.work/'development'
+    if output.exists():
+        raise FileExistsError('Development selection is immutable; use a new work directory')
+    output.mkdir(parents=True)
+    for name, rows in [('development_questions', selected), ('test_questions', tests)]:
+        (output/(name+'.jsonl')).write_text(''.join(json.dumps(r, ensure_ascii=True)+'\n' for r in rows))
+    atomic_json(output/'test_inventory.json', dict(questions_sha256=sha256(output/'test_questions.jsonl'),
+                counts=dict(Counter(r['benchmark'] for r in tests))))
+    atomic_json(output/'manifest.json', dict(policy=policy, policy_sha256=sha256(args.policy),
+        candidates_sha256=sha256(args.candidates), original_tests_sha256=sha256(args.heldout),
+        selected_sha256=sha256(output/'development_questions.jsonl'),
+        selected_counts=dict(Counter(r['benchmark'] for r in selected)),
+        unique_questions=len(excluded_questions), removed_test_variants=dict(removed)))
+
+
 def main():
     """Expose downloads, corpus rebuilding and model-specific encoding."""
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=['download','build','encode'])
+    p.add_argument('stage',choices=['download','build','encode','development'])
     p.add_argument('--work',type=Path,required=True)
     p.add_argument('--config',type=Path)
+    p.add_argument('--candidates',type=Path)
+    p.add_argument('--policy',type=Path,default=HERE/'configs/development.json')
     p.add_argument('--sources',type=Path,default=HERE/'configs/sources.json')
     p.add_argument('--workers',type=int,default=4)
     p.add_argument('--source-root',type=Path,help='Optional shared pinned dataset directory')
@@ -140,7 +206,10 @@ def main():
     os.environ.setdefault('XDG_CACHE_HOME',str(cache))
     temporary=a.work.parent/'tmp';temporary.mkdir(parents=True,exist_ok=True)
     os.environ.setdefault('TMPDIR',str(temporary))
-    if a.stage=='download':
+    if a.stage=='development':
+        if not a.candidates or not a.heldout: p.error('--candidates and --heldout required')
+        select_development(a)
+    elif a.stage=='download':
         if not a.config: p.error('--config required')
         download(a)
     elif a.stage=='build':
@@ -148,6 +217,7 @@ def main():
         build(a)
     else:
         if not a.development or not a.study: p.error('--development and --study required')
+        sys.path.insert(0, str(HERE))
         import train
         a.config=a.work/'model_config.json';a.corpus=a.work/'corpus/train.jsonl'
         a.corpus_manifest=a.work/'corpus/manifest.json';a.slm=a.llm=None
