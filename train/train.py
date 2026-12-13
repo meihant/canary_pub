@@ -44,20 +44,23 @@ def prepare(args):
     if (study/'plan.json').exists():
         raise FileExistsError('Prepared studies are immutable; use a new directory')
     plan = json.loads(args.config.read_text())
+    train_only=getattr(args,'train_only',False)
+    plan['train_only']=train_only
     for key in ('slm','llm'):
         if getattr(args,key): plan[key] = getattr(args,key)
-    if plan.get('development_counts'):
+    if not train_only and plan.get('development_counts'):
         counts = Counter(r.get('benchmark') for r in read_jsonl(args.development))
         if dict(counts) != plan['development_counts']:
             raise ValueError('Development must contain exactly 20 records for each configured benchmark')
-    pins = {key:model_pin(plan[key],plan.get(key+'_revision')) for key in ('slm','llm')}
-    tokenizers = [AutoTokenizer.from_pretrained(pins[k]['path'], revision=pins[k]['revision']) for k in ('slm','llm')]
-    check_pair(*tokenizers)
+    keys=('slm',) if train_only else ('slm','llm')
+    pins = {key:model_pin(plan[key],plan.get(key+'_revision')) for key in keys}
+    tokenizers = [AutoTokenizer.from_pretrained(pins[k]['path'], revision=pins[k]['revision']) for k in keys]
+    if not train_only:check_pair(*tokenizers)
     config = AutoConfig.from_pretrained(pins['slm']['path'],revision=pins['slm']['revision'])
     text_config = getattr(config,'text_config',config)
     plan.update(model_pins=pins,hidden_dim=text_config.hidden_size,feature_dim=2*text_config.hidden_size+plan['top_k'])
     plan.setdefault('slm_feature_cache',str(study.parent.parent/'slm_feature_cache'))
-    plan['contract'] = dict(decoder={k:pins[v] for k,v in [('small','slm'),('large','llm')]},
+    plan['contract'] = dict(decoder={k:pins.get(v) for k,v in [('small','slm'),('large','llm')]},
         feature_version='small_last_hidden_top100_logits_candidate_embedding_v1',
         label='margin=1-p_teacher(slm_argmax)/p_teacher(llm_argmax); raw logits, FP32 ratio',
         prefix='native '+plan['family']+' conversation; preserve supplied assistant reasoning',
@@ -68,7 +71,7 @@ def prepare(args):
         commit = os.environ.get("CANARY_CODE_COMMIT")
     plan['code_commit'] = commit
     plan['code_sha256'] = {str(p.relative_to(HERE)):sha256(p) for p in sorted(HERE.rglob('*.py'))}
-    plan['source_sha256'] = {str(p.resolve()):sha256(p) for p in (args.corpus,args.development,args.corpus_manifest)}
+    plan['source_sha256'] = {str(p.resolve()):sha256(p) for p in (args.corpus,args.development,args.corpus_manifest) if p is not None}
     manifest = json.loads(args.corpus_manifest.read_text())
     if manifest['train_sha256'] != sha256(args.corpus):
         raise ValueError('Corpus manifest does not match train JSONL')
@@ -78,14 +81,15 @@ def prepare(args):
         expected=plan['benchmark_release_sha256']
         if not manifest.get('development_excluded') or manifest.get('test_decontamination',{}).get('benchmark_release_sha256')!=expected:
             raise ValueError('Training corpus must exclude the frozen validation AND test release')
-        if any(r.get('benchmark_release_sha256')!=expected for r in read_jsonl(args.development)):
+        if not train_only and any(r.get('benchmark_release_sha256')!=expected for r in read_jsonl(args.development)):
             raise ValueError('Development responses belong to a different benchmark release')
     if not manifest.get('test_decontamination') or not manifest.get('sources'):
         raise ValueError('Corpus manifest must document source revisions and test decontamination')
     (study/'input').mkdir(parents=True,exist_ok=True)
     sources = set()
     stats = {}
-    for split,path in [('train',args.corpus),('validation',args.development)]:
+    splits=[('train',args.corpus)] if train_only else [('train',args.corpus),('validation',args.development)]
+    for split,path in splits:
         handles = [(study/f'input/extract-{split}-{i:03d}.jsonl').open('w')
                    for i in range(plan['extraction_shards'] if split=='train' else 1)]
         count = states = skipped = 0
@@ -265,12 +269,13 @@ def main():
     parser.add_argument('--corpus-manifest',type=Path)
     parser.add_argument('--split',choices=['train','validation'],default='train')
     parser.add_argument('--shard',type=int,default=0);parser.add_argument('--index',type=int,default=0)
+    parser.add_argument('--train-only',action='store_true',help='Prepare shared SLM training inputs without loading a teacher or waiting for validation responses')
     parser.add_argument('--mode',choices=['combined','slm','teacher'],default='combined')
     parser.add_argument('--search-workers',type=int,default=1)
     parser.add_argument('--slm-device',default='cuda:0');parser.add_argument('--llm-device',default='cuda:1')
     args = parser.parse_args()
     if args.stage=='prepare':
-        for name in ('config','corpus','development','corpus_manifest'):
+        for name in (('config','corpus','corpus_manifest') if args.train_only else ('config','corpus','development','corpus_manifest')):
             if getattr(args,name) is None: parser.error('--'+name.replace('_','-')+' is required for prepare')
         prepare(args)
     elif args.stage=='extract': extract(args)

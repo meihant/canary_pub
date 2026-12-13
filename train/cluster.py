@@ -39,12 +39,12 @@ def call(script,*args):
 
 def submit(root,pair,phase,dependency=None,array=None):
     """Submit one bounded stage and return its Slurm job identifier."""
-    runtime=read(root/'runtime.json'); gpu=phase!='download'
+    runtime=read(root/'runtime.json'); gpu=phase not in ('download','corpus')
     command=['sbatch','--parsable','--nodes=1','--account=nn9851k','--partition='+('accel' if gpu else 'small'),
-             '--job-name=nm3-'+pair+'-'+phase,'--cpus-per-task='+('16' if phase=='slm' else '8'),'--mem='+('192G' if gpu else '64G'),
-             '--time='+('7-00:00:00' if phase in ('development','prepare','extract','slm','teacher','fit','evaluate') else '2-00:00:00'),
+             '--job-name=nm3-'+pair+'-'+phase,'--cpus-per-task='+('16' if phase in ('slm','corpus') else '8'),'--mem='+('192G' if gpu or phase=='corpus' else '64G'),
+             '--time='+('7-00:00:00' if phase in ('corpus','development','prepare','extract','slm','teacher','fit','evaluate') else '2-00:00:00'),
              '--output='+runtime['logs']+'/%x-%A_%a.out','--error='+runtime['logs']+'/%x-%A_%a.err']
-    if gpu:command+=['--gpus-per-node='+('4' if phase=='slm' else '1' if phase=='development' else '2')]
+    if gpu:command+=['--gpus-per-node='+('4' if phase in ('slm','check-slm') else '1' if phase in ('development','slm-validation') else '2')]
     if dependency:command+=['--dependency=afterok:'+dependency,'--kill-on-invalid-dep=yes']
     if array:command+=['--array='+array]
     command += [str(HERE/'cluster.slurm'),str(root),pair,phase]
@@ -139,7 +139,7 @@ def publish(root,pair):
 
 def main():
     """Dispatch download, smoke-gated preparation, extraction, refit and publication."""
-    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['submit','download','check','development','prepare','schedule','extract','slm','teacher','fit','evaluate','publish'])
+    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['submit','download','corpus','check-slm','check','development','prepare','schedule','extract','slm','slm-validation','teacher','fit','evaluate','publish'])
     parser.add_argument('--root',type=Path,required=True);parser.add_argument('--pair',choices=list(NAMES),required=True)
     a=parser.parse_args();root=a.root;work=root/a.pair;runtime=read(root/'runtime.json');study=work/'study'
     active=runtime.get('active_pairs',list(NAMES))
@@ -154,6 +154,14 @@ def main():
         print(a.pair,download,prepare,flush=True)
     elif a.phase=='download':
         call('preprocessing.py','download','--work',work,'--config',work/'requested_config.json')
+    elif a.phase=='corpus':
+        config=read(work/'model_config.json')
+        call('tests/smoke_preprocessing.py','--work',work/'preprocessing_smoke','--benchmark-root',runtime['benchmark_root'],'--slm',config['slm'],'--family',config['family'])
+        call('preprocessing.py','build','--work',work,'--benchmark-root',runtime['benchmark_root'])
+        call('train.py','prepare','--train-only','--study',work/'slm_study','--config',work/'model_config.json',
+             '--corpus',work/'corpus/train.jsonl','--corpus-manifest',work/'corpus/manifest.json')
+    elif a.phase=='check-slm':
+        call('check_slm.py','--config',work/'model_config.json','--work',work/'slm_smoke')
     elif a.phase=='check':
         for directory in (HERE/'tests',HERE.parent/'hf_eval/tests'):
             subprocess.run([sys.executable,'-m','unittest','discover','-s',str(directory),'-p','test_*.py','-v'],
@@ -175,6 +183,10 @@ def main():
         if not (work/'preprocessing_smoke/passed.json').exists():
             call('tests/smoke_preprocessing.py','--work',work/'preprocessing_smoke','--benchmark-root',benchmark,'--slm',config['slm'],'--family',config['family'])
         call('preprocessing.py','development-responses','--work',work,'--benchmark-root',benchmark,'--cached-only')
+        if runtime.get('early_slm') and a.pair!=active[0]:
+            shared=root/active[0]/'corpus'
+            if not (shared/'manifest.json').exists():raise ValueError('Shared corpus incomplete')
+            if not (work/'corpus').exists():(work/'corpus').symlink_to(shared)
         if not (work/'corpus/manifest.json').exists():call('preprocessing.py','build','--work',work,'--benchmark-root',benchmark)
         if not (study/'plan.json').exists():
             call('preprocessing.py','encode','--work',work,'--study',study,'--development',work/'development_responses/development_messages.jsonl')
@@ -215,11 +227,21 @@ def main():
                     left={p.name:digest(p) for p in (studies[0]/'input').glob('extract-*.jsonl')}
                     right={p.name:digest(p) for p in (other/'input').glob('extract-*.jsonl')}
                     if left!=right:raise ValueError('Qwen training/validation inputs differ')
+                if runtime.get('early_slm'):
+                    early=root/active[0]/'slm_study/input'
+                    for path in (studies[0]/'input').glob('extract-train-*.jsonl'):
+                        if digest(path)!=digest(early/path.name):raise ValueError('Early shared SLM prefixes differ')
                 receipt=root/'shared_slm_submitted.json'
                 if not receipt.exists():
                     job=submit(root,active[0],'slm')
                     write(receipt,dict(job=job,commit=runtime['commit'],gpus=4))
                 slm=read(receipt)['job']
+                if runtime.get('early_slm'):
+                    validation_receipt=root/'shared_validation_submitted.json'
+                    if not validation_receipt.exists():
+                        validation=submit(root,active[0],'slm-validation')
+                        write(validation_receipt,dict(job=validation,commit=runtime['commit']))
+                    slm=read(validation_receipt)['job']
                 for pair in active:
                     pair_work=root/pair
                     if (pair_work/'scheduled.json').exists():continue
@@ -235,7 +257,20 @@ def main():
                     extraction=submit(root,pair,'extract',array=f'0-{shards}%4')
                     fit=submit(root,pair,'fit',extraction)
                     write(pair_work/'scheduled.json',dict(extraction=extraction,fit_and_publish=fit,commit=runtime['commit']))
+    elif a.phase=='slm-validation':
+        call('train.py','extract','--study',study,'--split','validation','--mode','slm')
     elif a.phase in ('slm','teacher'):
+        if a.phase=='slm' and runtime.get('early_slm'):
+            study=work/'slm_study'
+            if read(work/'slm_smoke/passed.json')['commit']!=runtime['commit']:raise ValueError('Stale SLM gate')
+            # Exercise the actual longest shard before releasing all four workers.
+            longest=(-1,0)
+            for path in (study/'input').glob('extract-train-*.jsonl'):
+                for line in path.open():
+                    row=json.loads(line)
+                    if len(row['input_ids'])>longest[0]:longest=(len(row['input_ids']),int(path.stem.rsplit('-',1)[1]))
+            call('train.py','extract','--study',study,'--mode','slm','--shard',longest[1])
+            write(work/'slm_capacity_passed.json',dict(status='passed',commit=runtime['commit'],longest_tokens=longest[0],shard=longest[1]))
         call('feature_pool.py','--study',study,'--mode',a.phase,'--workers',4 if a.phase=='slm' else 2)
     elif a.phase=='extract':
         index=int(os.environ['SLURM_ARRAY_TASK_ID']);shards=read(study/'plan.json')['extraction_shards']

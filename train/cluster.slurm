@@ -15,7 +15,7 @@ if [ "$(uname -m)" = aarch64 ]; then
     container=/cluster/projects/nn9851k/containers/pytorch2.13_vllm_py3.12_arm_nlpl.sif
 fi
 flags=()
-if [ "$phase" != download ]; then flags+=(--nv); fi
+if [ "$phase" != download ] && [ "$phase" != corpus ]; then flags+=(--nv); fi
 apptainer exec "${flags[@]}" --bind /cluster:/cluster "$container" python3 -P -u "$code/train/cluster.py" "$phase" --root "$root" --pair "$pair"
 if [ "$phase" = prepare ]; then
     python3.11 "$code/train/cluster.py" schedule --root "$root" --pair "$pair"

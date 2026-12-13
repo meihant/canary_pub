@@ -15,7 +15,7 @@ from scripts.release_io import atomic_json
 def tasks_for(study,mode):
     plan=train.verify(study)
     tasks=[]
-    for split in ('train','validation'):
+    for split in (('train',) if plan.get('train_only') else ('train','validation')):
         for shard in range(plan['extraction_shards'] if split=='train' else 1):
             source=study/f'input/extract-{split}-{shard:03d}.jsonl'
             # Prefix attention grows superlinearly: long shards first reduces the tail.

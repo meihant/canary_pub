@@ -308,6 +308,10 @@ python3.11 train/launch.py init --root /work/new_run \
   --benchmark-root /work/benchmarks/balanced20_v1/development \
   --reuse-downloads /work/completed_downloads \
   --import-responses-from /work/previous_qwen8_pair
+python3.11 train/launch.py check-slm --root /work/new_run
+# After the independent four-GPU SLM gate passes, release corpus preparation and
+# shared training features immediately, without waiting for teachers/validation.
+python3.11 train/launch.py start-slm --root /work/new_run
 python3.11 train/launch.py check --root /work/new_run
 # Wait for both checked jobs: real GPU extraction/search/resume, public routing
 # smoke, all four test preparations, and isolated code-grading imports.
@@ -323,3 +327,11 @@ local-only worker script is required. Model/data identity is rechecked before us
 Runtime and publication receipts record exact commits, jobs and artifact hashes.
 The check isolates budget generation and optimizer phases in separate processes:
 emptying CUDA memory alone does not release the parent context on exclusive GPUs.
+
+The early SLM path uses `train.py prepare --train-only`: no teacher weights and
+no generated validation answers are required. It still applies the same frozen
+validation/test decontamination and training-length policy. CPU corpus generation
+runs first, then a longest-training-shard SLM capacity gate and the four-worker
+pool. Both teacher preparations must match the early encoded training shard hashes
+exactly. Validation features are added once after the shared answers are available.
+All check/start stages require the frozen commit to match published GitHub main.
