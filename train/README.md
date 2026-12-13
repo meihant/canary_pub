@@ -1,135 +1,134 @@
-# Stratos router training
+# Native-three relative-margin router training
 
-This directory contains portable data preparation, feature extraction, streaming
-training, and hyperparameter search code. Data, fixed development responses,
-feature caches, and experiment results are not distributed. Commands run from
-the repository root; all data and model locations are supplied explicitly.
+One implementation supports **Qwen3-0.6B → Qwen3-32B** and
+**Gemma 3 1B IT → Gemma 3 27B IT**. Both language models stay frozen.
+`configs/*.json` selects `slm`, `llm`, and the native conversation family.
+Changing a model pair requires fresh features, margins and normalization.
+Token IDs must have identical meanings within a pair; cross-tokenizer pairs are
+rejected. Gemma uses its native template and official forward/logit softcapping.
 
-## Environment
+The head and bounded-memory optimizer come from `native_three_relative_margin`
+and `train_stratos_margin`. Features are the SLM's final hidden state, sorted
+100 largest logits and greedy candidate embedding. The soft target is
+`1 - exp(teacher_logit[small_argmax] - max(teacher_logits))`, computed in FP32.
+All eligible assistant-content and end-of-turn states contribute once per epoch.
+Loss is unweighted soft-target BCE; binary disagreement is diagnostic only.
+Training-only mean/std normalization, AdamW LR `3e-5`, weight decay `1e-4`,
+effective batch `65536`, seed `42` and deployment epoch **5** are preserved.
+Development soft-BCE selects a separate diagnostic checkpoint, not deployment.
+No official-R2R fine-tuning is added to this recipe.
 
-Use Python 3.12 and a CUDA-compatible PyTorch 2.13 build. Install dependencies
-with `python -m pip install -r train/requirements.txt`. Transformers is pinned to
-5.6.2. Extraction uses PyTorch SDPA and does not require the separate Flash
-Attention package. A CPU PyTorch build can load the released router, but feature
-extraction, normalization, and training require CUDA.
+## Storage and setup
 
-Acquire Qwen3-0.6B and Qwen3-8B under their upstream terms, then pass their local
-directories as `--small` and `--large`. `--allow-download` permits Hugging Face
-model identifiers instead. Keep model revisions and tokenizer files fixed across
-data preparation, feature extraction, and evaluation.
-
-## Data preparation
-
-The public training source is `bespokelabs/Bespoke-Stratos-35k`, revision
-`e25709a08e900b2b346eb67387d4c55ef64f16fb`. The configuration contains the two
-public Parquet checksums. Download and verify this source locally:
-
-```bash
-python train/train.py download --source /path/to/stratos
-```
-
-Prepare two local JSONL inputs. Neither input is included in this repository:
-
-- Held-out questions: each row has `problem` or `raw_problem`. Include the test
-  and calibration questions against which training contamination is audited.
-  Answers and test labels are not read.
-- Development candidates: each row has a unique string `id`, a `domain` from
-  `math`, `code`, `if`, `qa`, `safety`, and either `problem` or teacher `messages`.
-  Optional `raw_problem` controls question identity when `problem` adds formatting.
-  Use independent development splits, never test answers. Public sources may
-  include MATH training questions, MBPP validation, and separately reserved
-  instruction-following, question-answering, and safety development questions.
-  The caller is responsible for acquiring them under their upstream terms.
-
-Generate fixed greedy SLM responses with thinking enabled, repetition penalty
-1.1, and a 32,768-token context. Rows with teacher `messages` are preserved.
+Keep only code, configs and small logs in this checkout. Set `CANARY_WORK` to a
+large **work/scratch volume outside the checkout**. Models, source data, encoded
+inputs, features, checkpoints, temporary files and all caches belong there.
 
 ```bash
-python train/references.py --input /path/to/dev_candidates.jsonl \
-  --output /path/to/dev_references.jsonl --small /path/to/Qwen3-0.6B
-python train/train.py prepare --source /path/to/stratos --study /path/to/run \
-  --small /path/to/Qwen3-0.6B --large /path/to/Qwen3-8B \
-  --development /path/to/dev_references.jsonl --heldout /path/to/heldout.jsonl \
-  --shards 128
+export CANARY_WORK=/path/to/work/canary-native-margin
+export HF_HOME="$CANARY_WORK/cache/huggingface"
+export HF_XET_CACHE="$HF_HOME/xet"
+export XDG_CACHE_HOME="$CANARY_WORK/cache"
+export TMPDIR="$CANARY_WORK/tmp"
+mkdir -p "$HF_HOME" "$TMPDIR"
+python -m pip install -r train/requirements.txt
 ```
 
-Question identity removes whitespace and applies Unicode case folding before
-SHA256 hashing. The overlap audit also matches word 5-gram sets with Jaccard
-similarity at least 0.8 when the query has at least ten distinct 5-grams. Any
-training question group matching a held-out question is removed in full,
-including all answer variants. Development candidates that overlap the source
-training questions or held-out questions are excluded. The process requires
-remaining development questions in every configured domain.
-
-Multiple answers to a retained training question are preserved. There is no
-answer resampling, class balancing, or question deduplication within training.
-The question grouping prevents split contamination; it does not collapse answers.
-The Stratos formatting adapter replaces its thought delimiters with Qwen think
-tags, drops solution delimiter markers, and omits the source formatting-only
-system message. It preserves the supplied reasoning and solution content.
-
-The original development records and removal identities are intentionally not
-published. These commands reproduce the training procedure with the caller's
-audited splits; they do not promise the original selection outcome or bitwise
-retraining of the released checkpoint.
-
-## Feature extraction
-
-Run every training shard from 0 through 127 on GPU workers, then extract the
-development set once. The commands below show one training shard:
+Use Python 3.12 and a CUDA-enabled PyTorch installation. Gemma downloads require
+an authenticated Hugging Face account with access granted by Google; use
+`hf auth login`, never put tokens in configs. Record the environment/container
+identity with the run. CPU tests are not GPU qualification:
 
 ```bash
-python train/train.py extract --study /path/to/run --split train --shard 0
-python train/train.py extract --study /path/to/run --split validation --shard 0
+PYTHONPATH=train/code python -P -m unittest discover -s train/tests -v
 ```
 
-Every assistant-content and assistant EOS prediction position inside the
-32,768-token prefix is a training state. User/system text, role headers, and
-separator newlines are context only. Longer answers contribute more states.
-Development uses a seed-42 uniform sample of at most 512 positions per answer.
-
-Both language models see exactly the same supplied prefix. Labels are raw
-next-token argmax disagreement, without a repetition penalty. Each feature is
-the small model's final hidden vector, its largest 100 logits in descending
-order, and the embedding of its argmax token: 1,024 + 100 + 1,024 dimensions.
-Features are stored in FP16. Chunked causal extraction retains KV state and
-computes vocabulary logits only at required prediction positions. No new
-training responses are generated.
-
-The full feature cache is large. Budget storage from the number of retained
-states times 2,148 times two bytes, plus candidate IDs, labels, and file overhead.
-Each extraction worker loads both base models. The streaming trainer also needs
-host memory for multiple feature buffers and a CUDA GPU for its optimizer.
-
-## Training and search
+## Download and preprocess
 
 ```bash
-python train/train.py normalize --study /path/to/run
-python train/train.py train --study /path/to/run --index 0
-python train/train.py train --study /path/to/run --index 1
-python train/train.py train --study /path/to/run --index 2
-python train/train.py select --study /path/to/run
+export PAIR=qwen3_06b_32b  # or gemma3_1b_27b
+export RUN="$CANARY_WORK/$PAIR"
+python train/preprocessing.py download --config "train/configs/$PAIR.json" \
+  --work "$RUN" --source-root "$CANARY_WORK/sources"
 ```
 
-Normalization is fitted on training states only. Each feature block is projected
-to 256 dimensions, concatenated, and passed through LayerNorm and an MLP with
-widths 1,024 and 512, SiLU activations, and one logit output. Arithmetic in the
-router and standardization is FP32.
+The three dataset revisions are pinned in `configs/sources.json`: Bespoke
+Stratos, NVIDIA Open Reasoning Balanced 100k and ODA-Mixture-500k. Model revisions
+are resolved once and retained on retries. Downloads resume using the Hub cache;
+`downloads.json` records revisions and file SHA-256 values. `model_config.json`
+binds this run to its downloaded models. Do not change its paths after encoding.
 
-The configuration searches learning rates 3e-5, 1e-4, and 3e-4, saving epochs 1,
-3, 5, and 10. Training starts from scratch with seed 42, AdamW weight decay 1e-4,
-an optimizer batch of 65,536 states, and a shuffle buffer of 1,048,576 states.
-Files are shuffled each epoch and states are shuffled within bounded buffers.
-Every state is visited once per epoch. BCE uses the natural class ratio and
-gradient norm clipping at 1.0. The trainer selects a fitting microbatch size and
-supports resuming at saved epoch boundaries.
+Provide complete benchmark test questions as JSONL, with `benchmark`, `split`
+(always `test`), `heldout_id`, and `question`. Optional `question_variant` retains
+multiple representations of the same question. Its inventory JSON must contain
+`questions_sha256` and `counts` (counts of question variants per benchmark).
+The historical benchmark inventory covered Math500, AIME2025/2026, GSM8K,
+IFEval, HumanEvalPlus, LiveCodeBench v6, MMLU-Pro, BBH, ZebraLogic, GPQA and
+HarmBench. Do not substitute sampled evaluation subsets for full test pools.
 
-Selection maximizes aggregate development Macro-F1 at a 15% state-selection
-budget. Thresholds depend only on predicted scores; equal scores are not split.
-Macro-F1 averages the agreement and disagreement class F1 values. Ties between
-checkpoints prefer fewer optimizer steps. There is no final refit on development
-data. New checkpoints and search records are written only under `--study`.
+```bash
+python train/preprocessing.py build --work "$RUN" \
+  --heldout "$CANARY_WORK/heldout/questions.jsonl" \
+  --heldout-manifest "$CANARY_WORK/heldout/inventory.json"
+python train/preprocessing.py encode --work "$RUN" --study "$RUN/study" \
+  --development "$CANARY_WORK/development.jsonl"
+```
 
-Run `python train/train.py --help` and `python train/references.py --help` for
-the interfaces. `python train/verify.py` performs CPU checks of the released
-router, normalization, state sampling, and optimizer schedule.
+`build` validates native reasoning delimiters and normalizes them without
+rewriting reasoning. It applies full native-tokenized length 128–32768, exact
+question deduplication (Stratos → NVIDIA → ODA priority), then nonempty word-5gram
+Jaccard ≥ 0.8 against test questions, on retained representatives only. Gemma
+lengths are recomputed with Gemma's tokenizer. Original Qwen population counts
+are not asserted for a different tokenizer. Removed records are audited.
+
+The supplied configs require the historical **179** development records; no new
+split is generated. Development JSONL uses `id`, `group_id`, `domain`, and complete `messages`.
+Domains must appear in `metric_groups`. Historical model-selection domains are
+`math`, `code`, `if`, `qa`, `safety`. Supply messages, not another tokenizer's token
+IDs. Development/calibration overlaps are reported; as in the original native
+recipe, they do not filter training. The old generated development responses
+are not distributed in this repository and cannot be reconstructed from model
+IDs alone. Test labels must never choose a checkpoint.
+
+## Extract and train
+
+A two-GPU worker places the SLM on `cuda:0` and the teacher on `cuda:1`; one GPU
+per model must have enough memory for its BF16 weights and the full context KV
+cache. Device placement is configurable. Schedule each of the 512 extraction
+shards once, limiting concurrency to your allocation. Every worker calls this
+same public entrypoint:
+
+```bash
+python train/train.py extract --study "$RUN/study" --split train --shard 0 \
+  --slm-device cuda:0 --llm-device cuda:1
+# Repeat for shards 1..511, then validation:
+python train/train.py extract --study "$RUN/study" --split validation
+python train/train.py normalize --study "$RUN/study"
+python train/train.py train --study "$RUN/study" --index 0
+python train/train.py select --study "$RUN/study"
+```
+
+Before full work, run actual two-device extraction and head
+forward/backward/save/resume using the downloaded models:
+
+```bash
+python train/smoke.py --config "$RUN/model_config.json" --work "$RUN/smoke"
+```
+
+This requires two CUDA GPUs, compares resumed and uninterrupted model tensors
+exactly, and writes `smoke/passed.json` only on success. It uses short synthetic
+conversations; also check representative long records before full extraction.
+Stop on any failure.
+Unit tests and successful downloads do not satisfy that runtime gate.
+Completed extraction records are verified on retry. Head training resumes at
+saved epoch boundaries using the same shuffle stream. Checkpoints at epochs
+1/3/5 include optimizer recovery; interruptions between these boundaries replay
+from the latest saved boundary. Nonfinite losses or gradients fail closed.
+
+`plan.json` records Git commit, code/input hashes, model artifact pins and the
+full configuration. Preserve it with `downloads.json`, corpus manifests, logs
+and the environment version. `artifacts/d_head.pt` is the fixed epoch-5 router;
+`artifacts/dev_best_head.pt` is the development diagnostic optimum.
+
+Previous Stratos binary-label code is preserved in
+[`archive/stratos_binary`](../archive/stratos_binary/).

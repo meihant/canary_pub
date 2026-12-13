@@ -1,0 +1,47 @@
+{
+  "sources": [
+    {
+      "key": "stratos",
+      "repository": "bespokelabs/Bespoke-Stratos-35k",
+      "revision": "e25709a08e900b2b346eb67387d4c55ef64f16fb",
+      "files": [
+        "data/train-00000-of-00002.parquet",
+        "data/train-00001-of-00002.parquet"
+      ]
+    },
+    {
+      "key": "nvidia",
+      "repository": "bhheo/nvidia_open_reasoning_balanced_100k",
+      "revision": "6834794dad2a24c221ef8e35674193598c064e2b",
+      "files": [
+        "data/train-00000-of-00005.parquet",
+        "data/train-00001-of-00005.parquet",
+        "data/train-00002-of-00005.parquet",
+        "data/train-00003-of-00005.parquet",
+        "data/train-00004-of-00005.parquet"
+      ]
+    },
+    {
+      "key": "mixture",
+      "repository": "OpenDataArena/ODA-Mixture-500k",
+      "revision": "d4fd0d9d1fe1c2ae98dd653e45864bb5a74663de",
+      "files": [
+        "data/train-00000-of-00015.parquet",
+        "data/train-00001-of-00015.parquet",
+        "data/train-00002-of-00015.parquet",
+        "data/train-00003-of-00015.parquet",
+        "data/train-00004-of-00015.parquet",
+        "data/train-00005-of-00015.parquet",
+        "data/train-00006-of-00015.parquet",
+        "data/train-00007-of-00015.parquet",
+        "data/train-00008-of-00015.parquet",
+        "data/train-00009-of-00015.parquet",
+        "data/train-00010-of-00015.parquet",
+        "data/train-00011-of-00015.parquet",
+        "data/train-00012-of-00015.parquet",
+        "data/train-00013-of-00015.parquet",
+        "data/train-00014-of-00015.parquet"
+      ]
+    }
+  ]
+}

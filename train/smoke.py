@@ -1,0 +1,77 @@
+"""Actual two-device extraction and head training/save/resume gate on downloaded models."""
+import argparse
+import copy
+import json
+from pathlib import Path
+import shutil
+from types import SimpleNamespace
+import train
+
+
+def main():
+    """Run the public stages on small native conversations, then compare exact resume."""
+    import torch
+    from scripts.release_io import atomic_json, torch_save, object_sha
+    from scripts import train_margin
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--config',type=Path,required=True)
+    p.add_argument('--work',type=Path,required=True)
+    a=p.parse_args()
+    if not torch.cuda.is_available() or torch.cuda.device_count()<2:
+        raise RuntimeError('This smoke requires the intended two CUDA devices')
+    if a.work.exists(): raise FileExistsError('Use a new smoke work directory')
+    a.work.mkdir(parents=True)
+    config=json.loads(a.config.read_text())
+    config.update(extraction_shards=1,optimization_batch=32,shuffle_buffer_states=128,
+                  training_epochs=[1,2],matched_final_epoch=2,expected_development_records=1)
+    atomic_json(a.work/'config.json',config)
+    records=[]
+    for i,key in enumerate(('stratos','nvidia','mixture')):
+        records.append(dict(id=str(i),group_id=object_sha(['smoke',i]),source_key=key,
+            domain=config['metric_groups'][0],messages=[dict(role='user',content=f'Compute {i}+2.'),
+            dict(role='assistant',content=f'<think>Add two to {i}.</think>\n{i+2}')]))
+    corpus=a.work/'corpus.jsonl'
+    corpus.write_text(''.join(json.dumps(r)+'\n' for r in records))
+    development=a.work/'development.jsonl'
+    dev=copy.deepcopy(records[0]);dev.update(id='dev',group_id='dev')
+    dev['messages'][0]['content']='Compute 8+2.'
+    dev['messages'][1]['content']='<think>Eight plus two is ten.</think>\n10'
+    development.write_text(json.dumps(dev)+'\n')
+    manifest=a.work/'manifest.json'
+    atomic_json(manifest,dict(train_sha256=train.sha256(corpus),source_keys=['stratos','nvidia','mixture'],
+        sources=['synthetic runtime fixtures, not training data'],test_decontamination='smoke fixtures only'))
+    study=a.work/'study'
+    args=SimpleNamespace(study=study,config=a.work/'config.json',slm=None,llm=None,corpus=corpus,
+                         development=development,corpus_manifest=manifest)
+    train.prepare(args)
+    for split in ('train','validation'):
+        train.extract(SimpleNamespace(study=study,split=split,shard=0,slm_device='cuda:0',llm_device='cuda:1'))
+    torch.cuda.empty_cache()
+    plan=train.verify(study)
+    train_margin.normalize(study,plan)
+    # Uninterrupted two epochs is the reference; the second study saves at one
+    # epoch and reloads its actual optimizer/model state for the second epoch.
+    resumed=a.work/'resumed'
+    shutil.copytree(study,resumed)
+    train_margin.fit(study,plan,0)
+    first=dict(plan,training_epochs=[1],completion_tag='-smoke-first')
+    train_margin.fit(resumed,first,0)
+    train_margin.fit(resumed,plan,0)
+    lr=plan['learning_rates'][0]
+    rel=f'artifacts/checkpoints/lr-{lr:.0e}/resume.pt'
+    reference=torch.load(study/rel,map_location='cpu',weights_only=True)
+    restarted=torch.load(resumed/rel,map_location='cpu',weights_only=True)
+    for name,tensor in reference['model'].items():
+        torch.testing.assert_close(tensor,restarted['model'][name],rtol=0,atol=0)
+    if reference['seen']!=restarted['seen'] or reference['step']!=restarted['step']:
+        raise AssertionError('Resume cursor differs')
+    train_margin.select(study,plan)
+    atomic_json(a.work/'passed.json',dict(status='passed',model_pins=plan['model_pins'],
+        code_commit=plan['code_commit'],code_sha256=plan['code_sha256'],
+        devices=[torch.cuda.get_device_name(i) for i in range(2)],
+        extracted_states=sum(r['response_tokens'] for r in train_margin.rows_for(study,'train')),
+        exact_model_resume=True,training_steps=reference['step'],
+        limitation='Short synthetic conversations; full-context capacity still needs representative long-record extraction'))
+
+
+if __name__=='__main__': main()

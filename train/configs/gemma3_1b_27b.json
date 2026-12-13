@@ -1,0 +1,38 @@
+{
+  "seed": 42,
+  "context_window": 32768,
+  "top_k": 100,
+  "projection_dim": 256,
+  "widths": [
+    1024,
+    512
+  ],
+  "learning_rates": [
+    3e-05
+  ],
+  "training_epochs": [
+    1,
+    3,
+    5
+  ],
+  "matched_final_epoch": 5,
+  "matched_final_learning_rate": 3e-05,
+  "optimization_batch": 65536,
+  "weight_decay": 0.0001,
+  "shuffle_buffer_states": 1048576,
+  "extraction_chunk": 256,
+  "extraction_shards": 512,
+  "resume_at_epoch_boundary": true,
+  "evaluate_checkpoints": true,
+  "metric_groups": [
+    "math",
+    "code",
+    "if",
+    "qa",
+    "safety"
+  ],
+  "slm": "google/gemma-3-1b-it",
+  "llm": "google/gemma-3-27b-it",
+  "family": "gemma3",
+  "expected_development_records": 179
+}

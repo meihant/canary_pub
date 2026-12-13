@@ -32,4 +32,8 @@ def verify(study):
     for relative, digest in plan.get('artifact_sha256', {}).items():
         if sha256(study / relative) != digest:
             raise ValueError('Prepared input changed: ' + relative)
+    code = Path(__file__).resolve().parents[2]
+    for relative, digest in plan.get('code_sha256', {}).items():
+        if sha256(code / relative) != digest:
+            raise ValueError('Prepared run code changed; use its pinned Git checkout: ' + relative)
     return plan

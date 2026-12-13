@@ -23,7 +23,8 @@ benchmark datasets separately using the corresponding upstream access process.
 ```text
 canary_pub/
 ├── checkpoints/     # Router weights and normalization statistics
-├── train/           # Preparation, feature extraction, training, and search
+├── train/           # Configurable native-three margin download, preprocessing and training
+├── archive/         # Previous training implementations
 ├── hf_eval/         # Calibration, HF generation, and task-specific grading
 ├── baseline/        # Random and deterministic Entropy routing
 ├── sft/             # Router SFT data and generation workflow
@@ -143,18 +144,13 @@ are excluded from the release; the trained tensors are preserved.
 
 ## Train your own router
 
-Follow the all-state Stratos recipe in [train/README.md](train/README.md) to:
-
-1. Download and format the reasoning corpus.
-2. Extract features and next-token disagreement labels from frozen models on
-   the supplied answer prefixes.
-3. Estimate feature normalization using training states only.
-4. Train the classifier and select hyperparameters on separate validation data.
-
-Training uses binary cross-entropy with disagreement as the positive class.
-Every eligible training state is visited once per epoch. Questions are shuffled,
-then states are shuffled within bounded buffers. The training guide documents
-input schemas, the all-state extraction path, and hyperparameter-search commands.
+[train/README.md](train/README.md) documents the native-three relative-margin
+pipeline, including pinned downloads, native preprocessing, feature extraction
+and router training. SLM/LLM are configurable; supplied configurations cover
+Qwen3-0.6B/32B and Gemma 3 1B/27B. Keep all models, data and caches on an external
+work volume. The previous Stratos binary-disagreement recipe is preserved in
+[archive/stratos_binary](archive/stratos_binary/). New model-pair configurations
+do not imply that trained weights for those pairs are already available.
 
 ## Benchmark evaluation
 
