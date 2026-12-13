@@ -44,7 +44,7 @@ def submit(root,pair,phase,dependency=None,array=None):
              '--job-name=nm3-'+pair+'-'+phase,'--cpus-per-task=8','--mem='+('192G' if gpu else '64G'),
              '--time='+('7-00:00:00' if phase in ('prepare','extract','fit') else '2-00:00:00'),
              '--output='+runtime['logs']+'/%x-%A_%a.out','--error='+runtime['logs']+'/%x-%A_%a.err']
-    if gpu:command+=['--gpus='+('1' if phase=='fit' else '2')]
+    if gpu:command+=['--gpus-per-node='+('1' if phase=='fit' else '2')]
     if dependency:command+=['--dependency=afterok:'+dependency,'--kill-on-invalid-dep=yes']
     if array:command+=['--array='+array]
     command += [str(HERE/'cluster.slurm'),str(root),pair,phase]
