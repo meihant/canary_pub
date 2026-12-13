@@ -390,7 +390,11 @@ def main(argv=None, default_policy="r2r"):
     if args.stage in ("smoke", "generate", "calibrate"):
         from scripts import cross_task_pilot
         if args.stage == "smoke":
-            cross_task_pilot.smoke(args.study, plan)
+            smoke_plan = copy.deepcopy(plan)
+            calibration = args.study / f"calibration/{args.task}/{args.policy}/result.json"
+            if calibration.exists():
+                smoke_plan['initial_thresholds'][args.policy] = read(calibration)['threshold']
+            cross_task_pilot.smoke(args.study, smoke_plan)
         elif args.stage == "calibrate":
             if args.policy == "random":
                 parser.error("Random uses probability 0.15 and has no threshold calibration")

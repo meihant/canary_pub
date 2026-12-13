@@ -56,10 +56,11 @@ def run(root,pair):
             def call(stage,*extra):
                 with (base/(task+'-'+stage+'.log')).open('a') as log:
                     subprocess.run([sys.executable,'-P','-u',str(entry),stage,*common,*extra],env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
-            if not (study/'plan.json').exists():call('prepare','--recalibrate')
+            if not (study/'plan.json').exists():call('prepare','--threshold','0.2')
             if not (study/'smoke.json').exists():call('smoke')
-            # Reuse only this checkpoint's own completed calibration, never test answers.
-            if not (study/f'calibration/{task}/r2r/result.json').exists():call('calibrate')
+            # User-fixed threshold, identical across teachers and tasks; no calibration.
+            calibration=read(study/f'calibration/{task}/r2r/result.json')
+            if calibration['threshold']!=0.2:raise ValueError('Expected fixed test threshold 0.2')
             for stage in ('generate','grade','report'):call(stage)
     with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(lane,range(2)))
     reports={task:read(base/task/'report.json') for task in TASKS}

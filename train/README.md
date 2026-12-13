@@ -292,8 +292,8 @@ After each Qwen checkpoint is published, a separate two-GPU evaluation job runs
 only GSM8K, LiveCodeBench, BBH and MMLU-Pro from the frozen test release. Two task
 lanes use one GPU each. The published checkpoint is registered by SHA256 and the
 public `hf_eval` code is frozen at that publication commit. Each task first runs
-the existing 64-token GPU smoke, then calibrates the threshold on its 20 frozen
-validation questions using the existing 15% routing target. Full test generation
+the existing 64-token GPU smoke, then uses the user-fixed threshold **0.2** for both routers on all four tasks.
+There is no test-threshold calibration. Full test generation
 keeps the public greedy/repetition-1.1/32768-total-context protocol, followed by
 public grading/reporting. Calibration never reads test answers. LiveCodeBench
 requires the bubblewrap preflight; generated code is never run unsandboxed.

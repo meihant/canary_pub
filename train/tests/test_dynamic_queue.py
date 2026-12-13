@@ -40,6 +40,14 @@ class QueueTests(unittest.TestCase):
             self.assertEqual(proc.returncode,7)
             with claim(tmp,dict(shard=1)) as retry:self.assertIsNotNone(retry)
 
+    def test_evaluation_scope_and_fixed_threshold(self):
+        source=(HERE/'evaluate.py').read_text()
+        spec=importlib.util.spec_from_file_location('nm_evaluation',HERE/'evaluate.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        self.assertEqual(set(module.TASKS),{'gsm8k','livecodebench','bbh','mmlu_pro'})
+        self.assertIn("call('prepare','--threshold','0.2')",source)
+        self.assertNotIn("call('calibrate')",source)
+
     def test_stage_gpu_counts_and_dependencies(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'runtime.json').write_text(json.dumps(dict(logs=tmp)))
