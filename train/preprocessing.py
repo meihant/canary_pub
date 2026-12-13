@@ -241,7 +241,8 @@ def generate_development(args):
     config=json.loads(config_path.read_text())
     questions=list(read_jsonl(root/'development_questions.jsonl'))
     binding=dict(config_sha256=sha256(config_path),release_sha256=sha256(root/'release.json'),
-                 code_sha256=sha256(Path(__file__)),seed=42,do_sample=False,repetition_penalty=1.1)
+                 code_sha256=sha256(Path(__file__)),seed=42,do_sample=False,repetition_penalty=1.1,
+                 generation_policy='actual_slm_tokens_eos_or_budget_v1')
     output=args.work/('development_response_smoke' if args.smoke else 'development_responses')
     if args.smoke:
         questions=questions[:2]
@@ -273,20 +274,24 @@ def generate_development(args):
         new=generated[0,inputs['input_ids'].shape[1]:]
         eos=model.generation_config.eos_token_id
         eos=[eos] if isinstance(eos,int) else eos or []
-        if len(new)>=limit and int(new[-1]) not in eos:
-            raise ValueError('Validation response reached context limit; no silent truncation')
+        from scripts.development_prefix import generation_record, encode_prefix
+        generation=generation_record(inputs['input_ids'][0].tolist(),new.tolist(),eos,limit)
+        encode_prefix(generation,config['context_window'],len(tokenizer))
         prefix=rendered.rsplit('<|im_start|>assistant\n',1)[1] if config['family']=='qwen3' else ''
         answer=prefix+tokenizer.decode(new,skip_special_tokens=True)
         if not answer.strip(): raise ValueError('Empty validation response')
         row=dict(id=identifier,benchmark=question['benchmark'],group_id=question_group_id(prompt),
                  domain=question['domain'],messages=messages+[dict(role='assistant',content=answer)],
-                 question_id=question['id'],benchmark_release_sha256=binding['release_sha256'])
+                 question_id=question['id'],benchmark_release_sha256=binding['release_sha256'],
+                 generation=generation)
         atomic_json(destination,dict(binding=binding,question_sha256=object_sha(question),record=row))
         completed.append(row)
-        print(json.dumps(dict(event='development_response',id=identifier,completed=len(completed))),flush=True)
+        print(json.dumps(dict(event='development_response',id=identifier,completed=len(completed),
+                              stop_reason=generation['stop_reason'],generated_tokens=len(new))),flush=True)
     path=output/'development_messages.jsonl'
     path.write_text(''.join(json.dumps(r)+'\n' for r in completed))
-    atomic_json(output/'passed.json',dict(binding=binding,records=len(completed),messages_sha256=sha256(path)))
+    atomic_json(output/'passed.json',dict(binding=binding,records=len(completed),messages_sha256=sha256(path),
+        stop_reasons=dict(Counter(row['generation']['stop_reason'] for row in completed))))
 
 
 def main():

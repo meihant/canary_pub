@@ -88,13 +88,18 @@ def prepare(args):
         handles = [(study/f'input/extract-{split}-{i:03d}.jsonl').open('w')
                    for i in range(plan['extraction_shards'] if split=='train' else 1)]
         count = states = skipped = 0
+        stop_reasons = Counter()
         seen = set()
         groups = set()
         try:
             with (study/f'input/{split}.jsonl').open('w') as index:
                 for raw in read_jsonl(path):
                     if split=='train': sources.add(raw['source_key'])
-                    ids,pos,encoding = encode(tokenizers[0],raw['messages'],plan['family'],plan['context_window'])
+                    if split=='validation' and 'generation' in raw:
+                        from scripts.development_prefix import encode_prefix
+                        ids,pos,encoding = encode_prefix(raw['generation'],plan['context_window'],len(tokenizers[0]))
+                    else:
+                        ids,pos,encoding = encode(tokenizers[0],raw['messages'],plan['family'],plan['context_window'])
                     # Do not silently truncate long native reasoning traces.
                     if encoding['truncated'] or not pos:
                         skipped += 1
@@ -113,12 +118,14 @@ def prepare(args):
                     handles[count%len(handles)].write(json.dumps(dict(record=row,input_ids=ids,positions=pos))+'\n')
                     count += 1
                     states += len(pos)
+                    if split=='validation' and 'generation' in raw:
+                        stop_reasons[encoding['stop_reason']] += 1
         finally:
             for handle in handles: handle.close()
         if not count: raise ValueError('Empty split: '+split)
         if split=='validation' and count!=plan.get('expected_development_records',count):
             raise ValueError('Development membership must contain exactly '+str(plan['expected_development_records'])+' encodable records')
-        stats[split] = dict(records=count,states=states,skipped=skipped)
+        stats[split] = dict(records=count,states=states,skipped=skipped,stop_reasons=dict(stop_reasons))
         if split=='train': training_groups=groups
         else: stats['development_overlap_groups']=len(groups & training_groups)
     if sources != {'stratos','nvidia','mixture'}: raise ValueError('Missing source population')

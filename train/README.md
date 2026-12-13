@@ -113,6 +113,18 @@ record ID, reason, matched benchmark/split/question ID, method and score.
 Gemma lengths are recomputed with Gemma's tokenizer. Model pairs may consequently
 retain different training rows but use the same frozen validation/test questions.
 
+Validation responses use the SLM's native chat template, greedy generation
+(`do_sample=False`), `repetition_penalty=1.1`, and a new-token budget of
+`context_window - prompt_tokens - 8`. EOS and budget exhaustion are both valid
+stops. A budget-limited response is an incomplete prefix, not a completed answer;
+no question is dropped or replaced. Each record saves exact prompt/response token
+IDs, a token hash, budget, EOS IDs and `stop_reason` (`eos` or `length`). Router
+validation extracts from those exact prefixes and samples only actual generated
+tokens (up to 512 positions per question); it never inserts a synthetic EOS or
+retokenizes the decoded answer. Both models see the same SLM-generated prefix.
+This state-level validation does not claim completed benchmark-answer accuracy.
+Stop counts are saved in response receipts and `study/data_summary.json`.
+
 The supplied configs require **200** development records: 20 each for Math500,
 AIME2026, GSM8K, LiveCodeBench v6, HumanEvalPlus, GPQA-Diamond, MMLU-Pro,
 BBH, ZebraLogic and IFEval. HarmBench is excluded. AIME2025 is not a test task;

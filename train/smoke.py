@@ -27,7 +27,7 @@ def main():
     config.pop('development_counts', None)
     config.pop('benchmark_release_sha256', None)
     config.update(learning_rates=[3e-5],matched_final_learning_rate=3e-5,extraction_shards=1,optimization_batch=32,shuffle_buffer_states=128,
-                  training_epochs=[1,2],matched_final_epoch=2,expected_development_records=1)
+                  training_epochs=[1,2],matched_final_epoch=2,expected_development_records=2)
     atomic_json(a.work/'config.json',config)
     records=[]
     for i,key in enumerate(('stratos','nvidia','mixture')):
@@ -40,7 +40,32 @@ def main():
     dev=copy.deepcopy(records[0]);dev.update(id='dev',group_id='dev')
     dev['messages'][0]['content']='Compute 8+2.'
     dev['messages'][1]['content']='<think>Eight plus two is ten.</think>\n10'
-    development.write_text(json.dumps(dev)+'\n')
+    # Exercise real SLM generation hitting its budget, then exact-token validation
+    # through the same preparation/extraction/search/refit path as full runs.
+    from transformers import AutoTokenizer
+    from scripts.model_pair import load_model
+    from scripts.development_prefix import generation_record, encode_prefix
+    tokenizer=AutoTokenizer.from_pretrained(config['slm'],local_files_only=True)
+    small=load_model(config['slm'],config.get('slm_revision'),'cuda:0')
+    prompt=tokenizer.apply_chat_template(dev['messages'][:1],tokenize=False,add_generation_prompt=True)
+    inputs=tokenizer(prompt,add_special_tokens=False,return_tensors='pt').to('cuda:0')
+    eos=small.generation_config.eos_token_id
+    eos=[eos] if isinstance(eos,int) else eos or []
+    with torch.inference_mode(), torch.cuda.device(0):
+        output=small.generate(**inputs,do_sample=False,repetition_penalty=1.1,max_new_tokens=8,
+                              suppress_tokens=eos,forced_eos_token_id=None)
+    prompt_ids=inputs['input_ids'][0].tolist()
+    response=output[0,len(prompt_ids):].tolist()
+    limited=copy.deepcopy(dev);limited.update(id='dev-budget',group_id='dev-budget')
+    limited['generation']=generation_record(prompt_ids,response,eos,8)
+    assert limited['generation']['stop_reason']=='length'
+    ids,positions,_=encode_prefix(limited['generation'],config['context_window'],len(tokenizer))
+    assert ids==output[0].tolist() and len(positions)==8 and ids[-1] not in eos
+    limited['messages'][1]['content']=tokenizer.decode(response,skip_special_tokens=True)
+    atomic_json(a.work/'budget_generation.json',limited)
+    del small,output,inputs
+    torch.cuda.empty_cache()
+    development.write_text(json.dumps(dev)+'\n'+json.dumps(limited)+'\n')
     manifest=a.work/'manifest.json'
     atomic_json(manifest,dict(train_sha256=train.sha256(corpus),source_keys=['stratos','nvidia','mixture'],
         sources=['synthetic runtime fixtures, not training data'],test_decontamination='smoke fixtures only'))
@@ -48,6 +73,8 @@ def main():
     args=SimpleNamespace(study=study,config=a.work/'config.json',slm=None,llm=None,corpus=corpus,
                          development=development,corpus_manifest=manifest)
     train.prepare(args)
+    encoded=[json.loads(line) for line in (study/'input/extract-validation-000.jsonl').read_text().splitlines()]
+    assert encoded[1]['input_ids']==ids and encoded[1]['positions']==positions
     for split in ('train','validation'):
         train.extract(SimpleNamespace(study=study,split=split,shard=0,slm_device='cuda:0',llm_device='cuda:1'))
     torch.cuda.empty_cache()
@@ -89,6 +116,7 @@ def main():
         devices=[torch.cuda.get_device_name(i) for i in range(2)],
         extracted_states=sum(r['response_tokens'] for r in train_margin.rows_for(study,'train')),
         exact_model_resume=True,search_and_final_refit=True,training_steps=reference['step'],
+        actual_budget_limited_validation=True,budget_generated_tokens=len(response),
         limitation='Short synthetic conversations; full-context capacity still needs representative long-record extraction'))
 
 
