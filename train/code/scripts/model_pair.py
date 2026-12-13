@@ -19,25 +19,38 @@ def encode(tokenizer, messages, family, context):
         if not messages or messages[0]['role'] != 'user':
             raise ValueError('System must precede a user')
         messages[0]['content'] = system + '\n\n' + messages[0]['content']
-    ids = [tokenizer.bos_token_id]
+    rendered = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
+    text = tokenizer.bos_token
     spans = []
     for index, message in enumerate(messages):
         expected = 'user' if index % 2 == 0 else 'assistant'
         if message['role'] != expected or not isinstance(message['content'], str):
             raise ValueError('Gemma requires alternating text user/assistant turns')
         role = 'model' if expected == 'assistant' else 'user'
-        ids.extend(tokenizer.encode('<start_of_turn>' + role + '\n', add_special_tokens=False))
-        start = len(ids)
-        ids.extend(tokenizer.encode(message['content'].strip(), add_special_tokens=False))
-        ids.extend(tokenizer.encode('<end_of_turn>', add_special_tokens=False))
+        text += '<start_of_turn>' + role + '\n'
+        start = len(text)
+        text += message['content'].strip() + '<end_of_turn>'
         if expected == 'assistant':
-            spans.append(dict(turn=index, start=start, stop=min(len(ids), context)))
-        ids.extend(tokenizer.encode('\n', add_special_tokens=False))
-    reference = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=False)
+            spans.append(dict(turn=index, start=start, stop=len(text)))
+        text += '\n'
+    if text != rendered:
+        raise ValueError('Gemma assistant spans differ from the native chat template')
+    # SentencePiece can merge tokens across text segment boundaries. Tokenize the
+    # complete native rendering once, then map assistant character spans to tokens.
+    encoded = tokenizer(rendered, add_special_tokens=False, return_offsets_mapping=True)
+    ids = encoded['input_ids']
+    reference = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=False, return_dict=False)
     if ids != reference:
-        raise ValueError('Gemma segmented encoding differs from the native chat template')
-    positions = [t for s in spans for t in range(max(1, s['start']), s['stop'])]
-    return ids[:context], positions, dict(original_tokens=len(ids), truncated=len(ids)>context, assistant_spans=spans)
+        raise ValueError('Gemma full encoding differs from the native chat template')
+    token_spans = []
+    positions = []
+    for span in spans:
+        selected = [i for i,(start,stop) in enumerate(encoded['offset_mapping'])
+                    if i >= 1 and stop > span['start'] and start < span['stop'] and stop > start]
+        if selected:
+            token_spans.append(dict(turn=span['turn'],start=selected[0],stop=min(selected[-1]+1,context)))
+            positions.extend(i for i in selected if i < context)
+    return ids[:context], positions, dict(original_tokens=len(ids), truncated=len(ids)>context, assistant_spans=token_spans)
 
 
 def load_model(path, revision, device):
