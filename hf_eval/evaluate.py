@@ -333,7 +333,7 @@ def report(args, plan):
 
 def main(argv=None, default_policy="r2r"):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("verify", "prepare", "calibrate", "generate", "grade", "report"))
+    parser.add_argument("stage", choices=("verify", "prepare", "smoke", "calibrate", "generate", "grade", "report"))
     parser.add_argument("--task", choices=TASKS)
     parser.add_argument("--study", type=Path)
     parser.add_argument("--benchmark-root", type=Path, help="Frozen balanced20 validation/test release")
@@ -387,9 +387,11 @@ def main(argv=None, default_policy="r2r"):
     plan = verified_plan(args, config)
     if args.index is not None and not 0 <= args.index < plan["shards"]:
         parser.error("--index is outside the original shard range")
-    if args.stage in ("generate", "calibrate"):
+    if args.stage in ("smoke", "generate", "calibrate"):
         from scripts import cross_task_pilot
-        if args.stage == "calibrate":
+        if args.stage == "smoke":
+            cross_task_pilot.smoke(args.study, plan)
+        elif args.stage == "calibrate":
             if args.policy == "random":
                 parser.error("Random uses probability 0.15 and has no threshold calibration")
             destination = args.study / f"calibration/{args.task}/{args.policy}/result.json"

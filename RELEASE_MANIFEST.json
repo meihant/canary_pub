@@ -889,8 +889,8 @@
     },
     {
       "path": "hf_eval/evaluate.py",
-      "sha256": "68e50f04709d744b737f1338d2da01ef49f1b74fb67f665f384eea06519b2e85",
-      "bytes": 22529
+      "sha256": "87ddbdf8ff759ac597c1124223505bdc2a8d803fc15566e5b27bdd920a83f41d",
+      "bytes": 22636
     },
     {
       "path": "hf_eval/portable_harm.py",
@@ -1329,8 +1329,8 @@
     },
     {
       "path": "train/README.md",
-      "sha256": "d4cc3cdebe46c1bc41baec832e6e92e11fd751bbcaedc8aca885e439b3111123",
-      "bytes": 17312
+      "sha256": "853c5faf36a1dcab104ccdbcbc6ed46bb8034303e8917a63d57fb1d80e2f6d35",
+      "bytes": 18187
     },
     {
       "path": "train/benchmarks.py",
@@ -1339,8 +1339,8 @@
     },
     {
       "path": "train/cluster.py",
-      "sha256": "991c035b03a2f0fd9a35c197a27cd2e13faacc40482fd4e9a778e2377120f627",
-      "bytes": 14252
+      "sha256": "0e34372e00ae43fffd2ba6bf52931a594f1b4712cdb31a59114f2488787cc632",
+      "bytes": 15570
     },
     {
       "path": "train/cluster.slurm",
@@ -1493,9 +1493,14 @@
       "bytes": 1620
     },
     {
+      "path": "train/evaluate.py",
+      "sha256": "98669a5d2235bd73bc7e8dc6e4f949cc6a1fb75ac7cfc45a549c9866f456130c",
+      "bytes": 4493
+    },
+    {
       "path": "train/feature_pool.py",
-      "sha256": "76077decf376017dfa39f5ba47bb2caede8564a5cb37dd199bd7ce158efd0845",
-      "bytes": 3038
+      "sha256": "06c80dd0b48d57422d45af83294923bff6875055c4f65912e8997835ea5df8eb",
+      "bytes": 3094
     },
     {
       "path": "train/preprocessing.py",
@@ -1524,8 +1529,8 @@
     },
     {
       "path": "train/tests/test_dynamic_queue.py",
-      "sha256": "114f0b4171cabd823c7ec8a818e138d8ad93c6b091cd715ad2759355c386c09d",
-      "bytes": 2432
+      "sha256": "0019dfa5f7d80480a79a14e8ede3ea2bbe3fbf28859f7d99e24ce391af34379a",
+      "bytes": 2671
     },
     {
       "path": "train/tests/test_model_pair.py",

@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 from types import SimpleNamespace
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import train
 from scripts.dynamic_queue import claim,complete
 from scripts.release_io import atomic_json

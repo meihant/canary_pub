@@ -286,3 +286,16 @@ Historical margin semantics remain raw-prefix, fresh teacher top-1, FP32
 `-expm1(logit_slm_candidate - max_logit)`. Unknown teacher outcomes are never
 assumed to have zero margin. Existing two-device CUDA and actual-prefix tests,
 resume tests and no-synthetic-EOS validation checks remain mandatory.
+
+
+After each Qwen checkpoint is published, a separate two-GPU evaluation job runs
+only GSM8K, LiveCodeBench, BBH and MMLU-Pro from the frozen test release. Two task
+lanes use one GPU each. The published checkpoint is registered by SHA256 and the
+public `hf_eval` code is frozen at that publication commit. Each task first runs
+the existing 64-token GPU smoke, then calibrates the threshold on its 20 frozen
+validation questions using the existing 15% routing target. Full test generation
+keeps the public greedy/repetition-1.1/32768-total-context protocol, followed by
+public grading/reporting. Calibration never reads test answers. LiveCodeBench
+requires the bubblewrap preflight; generated code is never run unsandboxed.
+Outputs stay in the pair's `evaluation/` directory on work. Reports are not
+claimed complete until every selected test record has generated and graded.

@@ -15,6 +15,10 @@ cluster=importlib.util.module_from_spec(spec);spec.loader.exec_module(cluster)
 
 
 class QueueTests(unittest.TestCase):
+    def test_safe_path_entrypoint_imports(self):
+        proc=subprocess.run([sys.executable,'-P',str(HERE/'feature_pool.py'),'--help'],capture_output=True,text=True)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+
     def test_live_claim_exclusion_and_failure_retry(self):
         with tempfile.TemporaryDirectory() as tmp:
             task=dict(shard=1,source_sha256='a')
@@ -39,7 +43,7 @@ class QueueTests(unittest.TestCase):
     def test_stage_gpu_counts_and_dependencies(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'runtime.json').write_text(json.dumps(dict(logs=tmp)))
-            for stage,gpus in [('slm',4),('teacher',2),('fit',2),('development',1)]:
+            for stage,gpus in [('slm',4),('teacher',2),('fit',2),('evaluate',2),('development',1)]:
                 with patch.object(cluster.subprocess,'check_output',return_value='42\n') as submit:
                     self.assertEqual(cluster.submit(root,'qwen3_06b_8b',stage,'12'),'42')
                     command=submit.call_args.args[0]

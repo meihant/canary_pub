@@ -42,7 +42,7 @@ def submit(root,pair,phase,dependency=None,array=None):
     runtime=read(root/'runtime.json'); gpu=phase!='download'
     command=['sbatch','--parsable','--nodes=1','--account=nn9851k','--partition='+('accel' if gpu else 'small'),
              '--job-name=nm3-'+pair+'-'+phase,'--cpus-per-task=8','--mem='+('192G' if gpu else '64G'),
-             '--time='+('7-00:00:00' if phase in ('development','prepare','extract','slm','teacher','fit') else '2-00:00:00'),
+             '--time='+('7-00:00:00' if phase in ('development','prepare','extract','slm','teacher','fit','evaluate') else '2-00:00:00'),
              '--output='+runtime['logs']+'/%x-%A_%a.out','--error='+runtime['logs']+'/%x-%A_%a.err']
     if gpu:command+=['--gpus-per-node='+('4' if phase=='slm' else '1' if phase=='development' else '2')]
     if dependency:command+=['--dependency=afterok:'+dependency,'--kill-on-invalid-dep=yes']
@@ -108,11 +108,23 @@ def publish(root,pair):
             git('config',key,git('log','-1','--format='+field))
         checkpoint=repo/'checkpoints'/(name+'.pt');shutil.copy2(source,checkpoint)
         receipt=checkpoint.with_suffix('.json');write(receipt,provenance)
+        # Register the new model with an exact hash; thresholds must be calibrated
+        # on the fixed validation split, never inherited from the historical router.
+        plan=read(study/'plan.json')
+        registry_path=repo/'checkpoints/routers.json';registry=read(registry_path)
+        registry['routers']=[entry for entry in registry['routers'] if entry['name']!=name]
+        registry['routers'].append(dict(name=name,file=name+'.pt',sha256=digest(source),standardization=True,
+            feature_version=plan['contract']['feature_version'],output_target='relative_teacher_probability_margin',
+            config={key:plan[key] for key in ('hidden_dim','top_k','projection_dim','widths')}))
+        write(registry_path,registry)
+        threshold_path=repo/'hf_eval/configs/router_thresholds.json';thresholds=read(threshold_path)
+        tasks=read(repo/'hf_eval/configs/tasks.json')['tasks']
+        thresholds['reference_thresholds'][name]={task:None for task in tasks};write(threshold_path,thresholds)
         manifest=read(repo/'RELEASE_MANIFEST.json');entries={r['path']:r for r in manifest['files']}
-        for path in (checkpoint,receipt):
+        for path in (checkpoint,receipt,registry_path,threshold_path):
             relative=str(path.relative_to(repo));entries[relative]=dict(path=relative,sha256=digest(path),bytes=path.stat().st_size)
         manifest['files']=sorted(entries.values(),key=lambda r:r['path']);write(repo/'RELEASE_MANIFEST.json',manifest)
-        git('add','--',str(checkpoint.relative_to(repo)),str(receipt.relative_to(repo)),'RELEASE_MANIFEST.json')
+        git('add','--',str(checkpoint.relative_to(repo)),str(receipt.relative_to(repo)),str(registry_path.relative_to(repo)),str(threshold_path.relative_to(repo)),'RELEASE_MANIFEST.json')
         if git('diff','--cached','--name-only'):git('-c','core.hooksPath=/dev/null','-c','commit.gpgsign=false','commit','-m','Publish '+name+' after validation search and final training')
         for attempt in range(3):
             try:git('push','origin','HEAD:main');break
@@ -127,7 +139,7 @@ def publish(root,pair):
 
 def main():
     """Dispatch download, smoke-gated preparation, extraction, refit and publication."""
-    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['submit','download','development','prepare','schedule','extract','slm','teacher','fit','publish'])
+    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['submit','download','development','prepare','schedule','extract','slm','teacher','fit','evaluate','publish'])
     parser.add_argument('--root',type=Path,required=True);parser.add_argument('--pair',choices=list(NAMES),required=True)
     a=parser.parse_args();root=a.root;work=root/a.pair;runtime=read(root/'runtime.json');study=work/'study'
     active=runtime.get('active_pairs',list(NAMES))
@@ -207,7 +219,8 @@ def main():
                     if (pair_work/'scheduled.json').exists():continue
                     teacher=submit(root,pair,'teacher',slm)
                     fit=submit(root,pair,'fit',teacher)
-                    write(pair_work/'scheduled.json',dict(shared_slm=slm,teacher=teacher,fit_and_publish=fit,commit=runtime['commit']))
+                    evaluation=submit(root,pair,'evaluate',fit)
+                    write(pair_work/'scheduled.json',dict(shared_slm=slm,teacher=teacher,fit_and_publish=fit,evaluation=evaluation,commit=runtime['commit']))
             else:
                 for pair in active:
                     pair_work=root/pair
@@ -221,6 +234,8 @@ def main():
     elif a.phase=='extract':
         index=int(os.environ['SLURM_ARRAY_TASK_ID']);shards=read(study/'plan.json')['extraction_shards']
         call('train.py','extract','--study',study,'--split','validation' if index==shards else 'train','--shard',0 if index==shards else index)
+    elif a.phase=='evaluate':
+        call('evaluate.py','--root',root,'--pair',a.pair)
     elif a.phase=='fit':
         for stage in ('normalize','search','final'):
             extra=['--search-workers','2'] if stage=='search' else []
