@@ -25,6 +25,7 @@ def main():
     a.work.mkdir(parents=True)
     config=json.loads(a.config.read_text())
     config.pop('development_counts', None)
+    config.pop('benchmark_release_sha256', None)
     config.update(extraction_shards=1,optimization_batch=32,shuffle_buffer_states=128,
                   training_epochs=[1,2],matched_final_epoch=2,expected_development_records=1)
     atomic_json(a.work/'config.json',config)

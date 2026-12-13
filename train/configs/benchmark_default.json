@@ -1,0 +1,48 @@
+{
+  "version": "balanced20_v1",
+  "release_sha256": "4cf895a35acfed0557292ec7ca7869d9f2ae97ba67d26c2a84120b4579b95e5a",
+  "counts": {
+    "math500": {
+      "validation": 20,
+      "test": 500
+    },
+    "aime2026": {
+      "validation": 20,
+      "test": 30
+    },
+    "gsm8k": {
+      "validation": 20,
+      "test": 1319
+    },
+    "livecodebench": {
+      "validation": 20,
+      "test": 1055
+    },
+    "humanevalplus": {
+      "validation": 20,
+      "test": 164
+    },
+    "gpqa": {
+      "validation": 20,
+      "test": 198
+    },
+    "mmlu_pro": {
+      "validation": 20,
+      "test": 12032
+    },
+    "bbh": {
+      "validation": 20,
+      "test": 6511
+    },
+    "zebralogic": {
+      "validation": 20,
+      "test": 980
+    },
+    "ifeval": {
+      "validation": 20,
+      "test": 521
+    }
+  },
+  "validation_records": 200,
+  "test_records": 23310
+}

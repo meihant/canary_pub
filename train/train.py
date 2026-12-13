@@ -73,6 +73,12 @@ def prepare(args):
         raise ValueError('Corpus manifest does not match train JSONL')
     if set(manifest['source_keys']) != {'stratos','nvidia','mixture'}:
         raise ValueError('Expected native three-source corpus')
+    if plan.get('benchmark_release_sha256'):
+        expected=plan['benchmark_release_sha256']
+        if not manifest.get('development_excluded') or manifest.get('test_decontamination',{}).get('benchmark_release_sha256')!=expected:
+            raise ValueError('Training corpus must exclude the frozen validation AND test release')
+        if any(r.get('benchmark_release_sha256')!=expected for r in read_jsonl(args.development)):
+            raise ValueError('Development responses belong to a different benchmark release')
     if not manifest.get('test_decontamination') or not manifest.get('sources'):
         raise ValueError('Corpus manifest must document source revisions and test decontamination')
     (study/'input').mkdir(parents=True,exist_ok=True)

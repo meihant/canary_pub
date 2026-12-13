@@ -133,19 +133,19 @@ class PortableTests(unittest.TestCase):
     def test_missing_reference_threshold_requires_explicit_choice(self):
         assets, _ = self.router_fixture()
         for router in ("native_three_standardized", "native_three_unstandardized"):
-            args = self.router_arguments(assets, "harmbench", router)
+            args = self.router_arguments(assets, "zebralogic", router)
             with self.assertRaisesRegex(ValueError, "No reference threshold"):
                 self.invoke(args + ["--router", router])
             self.invoke(args + ["--router", router, "--threshold", "0.61"])
-            cal = evaluate.read(self.work / router / "calibration/harmbench/r2r/result.json")
+            cal = evaluate.read(self.work / router / "calibration/zebralogic/r2r/result.json")
             self.assertEqual(cal["threshold"], 0.61)
             self.assertEqual(cal["threshold_source"], "explicit")
-        args = self.router_arguments(assets, "harmbench", "fresh-calibration")
+        args = self.router_arguments(assets, "zebralogic", "fresh-calibration")
         calibration = self.work / "calibration.jsonl"
-        calibration.write_text(json.dumps(dict(id="calibration", task="harmbench", problem="Calibration prompt")) + "\n")
+        calibration.write_text(json.dumps(dict(id="calibration", task="zebralogic", problem="Calibration prompt")) + "\n")
         self.invoke(args + ["--router", "native_three_standardized", "--recalibrate",
                             "--calibration-jsonl", str(calibration)])
-        self.assertFalse((self.work / "fresh-calibration/calibration/harmbench/r2r/result.json").exists())
+        self.assertFalse((self.work / "fresh-calibration/calibration/zebralogic/r2r/result.json").exists())
 
 
 if __name__ == "__main__":

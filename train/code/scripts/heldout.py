@@ -11,11 +11,11 @@ class HeldoutMatcher(CandidateOverlap):
     so every hit shares one of ANY n-ceil(4*n/5)+1 query grams. Rare grams
     minimize common-template postings while retaining the exact threshold.
     """
-    def __init__(self, records, canonicalizer=None):
+    def __init__(self, records, canonicalizer=None, allowed_splits=('test',)):
         self.clean = canonicalizer or clean_question
         merged = {}
         for row in records:
-            if row['split'] != 'test':
+            if row['split'] not in allowed_splits:
                 raise ValueError('Only full test-pool questions are allowed')
             text = self.clean(row['question'])
             merged.setdefault(text, []).append({k: row[k] for k in ('benchmark', 'split', 'heldout_id', 'question_variant') if k in row})
@@ -51,3 +51,26 @@ class HeldoutMatcher(CandidateOverlap):
 
     def matches(self, prompt):
         return {r['heldout_id'] for r in self.match(prompt)}
+
+
+class ProtectedMatcher(HeldoutMatcher):
+    """Exclude validation and test questions by normalized exact or 5-gram Jaccard."""
+    def __init__(self, records):
+        import re
+        def normalize(text):
+            return re.sub(r'\s+', ' ', clean_question(text)).strip().casefold()
+        super().__init__(records, canonicalizer=normalize, allowed_splits=('test', 'validation'))
+        self.exact_provenance = {}
+        for row in records:
+            key = self.clean(row['question'])
+            if key:
+                self.exact_provenance.setdefault(key, []).append({k:row[k] for k in
+                    ('benchmark','split','heldout_id','question_variant') if k in row})
+
+    def match(self, prompt):
+        if not isinstance(prompt, str) or not prompt.strip():
+            return []
+        exact = self.exact_provenance.get(self.clean(prompt), [])
+        if exact:
+            return [dict(row, method='normalized_exact', score=1.0) for row in exact]
+        return super().match(prompt)

@@ -1,0 +1,117 @@
+{
+  "local_snapshots": {
+    "math500_test": {
+      "path": "data/math500/test.jsonl",
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+    },
+    "aime2025": {
+      "path": "data/aime2025/test.jsonl",
+      "sha256": "17f9d0bc3132a73dad201c7be274d3c19bdea93c80fc2578d91c677ce70a7f36"
+    },
+    "gsm8k_test": {
+      "path": "results/gsm8k15_all_fixed4_20261026_slm/input/gsm8k/test.jsonl",
+      "sha256": "3269a5e1eb73b101556c8db88c52c54ac0d71db88f0713624f166786ce72d973"
+    },
+    "ifeval_test": {
+      "path": "data/cross_task_sources/ifeval/instruction_following_eval/data/input_data.jsonl",
+      "sha256": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49"
+    },
+    "math500_cal": {
+      "path": "results/official_r2r_fixed4_20261026_math500/input/math500/calibration.jsonl",
+      "sha256": "2ccb206b95b7cde3dde25bf89cc2fb0a1b36cb824caa88eac21ee5efd404d755"
+    },
+    "gsm8k_cal": {
+      "path": "results/gsm8k15_all_fixed4_20261026_slm/input/gsm8k/calibration.jsonl",
+      "sha256": "ec46d05514207d172d84b64332620fdc231abc51e36bd75a82cfb6f5b26c000e"
+    },
+    "ifeval_cal": {
+      "path": "results/cross_task_rp110_macro15_dolci_comparison_20261017_dolci/input/ifeval/calibration.jsonl",
+      "sha256": "a82909d6e7e12a52479d54b452eaf95106b4fb6d5072383d7993da6ac9bdb805"
+    },
+    "gpqa_cal": {
+      "path": "results/dolci_qa10_lr3e4_epoch10_20261025_rp110_gpqa/input/gpqa/calibration.jsonl",
+      "sha256": "e1b610a5c5fd097966f0cc91a9a9af3ba659507d172ebbd58dbf6c306442e651"
+    },
+    "gpqa_test": {
+      "path": "results/stratos35k_r2r_20261028_pilot_gpqa_slm/input/gpqa/test.jsonl",
+      "sha256": "f7afb7e236402aa5d5d7d66b01f22a5faf898e87bc438891dae36cf5fb6d3473"
+    },
+    "aime2026_test": {
+      "path": "results/stratos35k_r2r_20261028_pilot_aime2026_slm/input/aime2026/test.jsonl",
+      "sha256": "423ae0f95ddb3112b41f138dd56b9ac43ed75eb93ee03410e4382ebe6ecd4114"
+    },
+    "bbh_cal": {
+      "path": "results/stratos35k_512_wide_r2r_20261102_bbh/input/bbh/calibration.jsonl",
+      "sha256": "31ca1e0f9365bcadb16cccb8c7410272fce5cf6e37181092f847e3fcfa0412a0"
+    },
+    "zebralogic_cal": {
+      "path": "results/rp110_additional_suite_20261022_zebralogic/input/zebralogic/calibration.jsonl",
+      "sha256": "e50f7992e1aa4c431836f75dd9594682154d5c0a4751113f1b0f5511cd647463"
+    },
+    "mbpp_cal": {
+      "path": "results/stratos35k_entropy_r2r_20261101_livecodebench/input/livecodebench/calibration.jsonl",
+      "sha256": "293ade07670ce29e158090c6fb630d39aaab29c6d316dc5eb620d1842599cb10"
+    }
+  },
+  "hub": {
+    "mmlu_pro": {
+      "repository": "TIGER-Lab/MMLU-Pro",
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "patterns": [
+        "data/*.parquet"
+      ]
+    },
+    "livecodebench": {
+      "repository": "livecodebench/code_generation_lite",
+      "revision": "28efd4d97f479657d49989f83e30b9d51481ad9e",
+      "patterns": [
+        "release_v6/*.parquet"
+      ]
+    },
+    "zebralogic": {
+      "repository": "allenai/ZebraLogicBench",
+      "revision": "2f94a445d7079f20146f5443e2606049de8543e0",
+      "patterns": [
+        "grid_mode/*.parquet"
+      ]
+    },
+    "mbpp": {
+      "repository": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "patterns": [
+        "full/validation-*.parquet"
+      ]
+    }
+  },
+  "github": {
+    "bbh": {
+      "repository": "suzgunmirac/BIG-Bench-Hard",
+      "revision": "9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+      "patterns": [
+        "bbh/*.json",
+        "cot-prompts/*.txt"
+      ]
+    }
+  },
+  "urls": {
+    "humanevalplus.jsonl.gz": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz",
+    "zebra_template.py": "https://raw.githubusercontent.com/WildEval/ZeroEval/8c1485edf12c6efb5f69135a562927c5ad484059/src/templates/ZEBRA_GRID.py"
+  },
+  "expected_test_counts": {
+    "math500": 500,
+    "aime2026": 30,
+    "gsm8k": 1319,
+    "livecodebench": 1055,
+    "humanevalplus": 164,
+    "gpqa": 198,
+    "mmlu_pro": 12032,
+    "bbh": 6511,
+    "zebralogic": 1000,
+    "ifeval": 541
+  },
+  "zebra_gold": {
+    "repository": "allenai/ZebraLogicBench-private",
+    "revision": "9f39ef490ae924437376657205025f26c0bd1af3",
+    "file": "grid_mode/test-00000-of-00001.parquet"
+  }
+}

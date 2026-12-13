@@ -12,6 +12,33 @@ from comb_jellies.data import read_jsonl, sha256
 from scripts.release_io import atomic_json, object_sha
 
 
+def resolve_benchmark_root(path=None):
+    """Resolve the frozen benchmark release from CLI, environment or local registry."""
+    if path is not None:
+        return Path(path).resolve()
+    value = os.environ.get('CANARY_BENCHMARK_ROOT')
+    if value:
+        return Path(value).resolve()
+    registry = HERE/'configs/benchmark_default.local.json'
+    if registry.exists():
+        return Path(json.loads(registry.read_text())['root']).resolve()
+    raise ValueError('Set CANARY_BENCHMARK_ROOT to the frozen balanced20 release')
+
+
+def verify_benchmark_release(root):
+    """Reject incomplete or changed frozen validation/test artifacts."""
+    release = json.loads((root/'release.json').read_text())
+    default = HERE/'configs/benchmark_default.json'
+    if default.exists() and sha256(root/'release.json') != json.loads(default.read_text())['release_sha256']:
+        raise ValueError('Benchmark release differs from the default frozen split')
+    if release['status'] != 'complete' or release['validation_records'] != 200:
+        raise ValueError('Incomplete balanced20 release')
+    for name, digest in release['files'].items():
+        if sha256(root/name) != digest:
+            raise ValueError('Frozen benchmark artifact changed: '+name)
+    return release
+
+
 def download(args):
     """Download resumable pinned model and dataset snapshots, recording file hashes."""
     from huggingface_hub import HfApi, snapshot_download, hf_hub_download
@@ -54,16 +81,19 @@ def build(args):
     from transformers import AutoTokenizer
     from scripts.model_pair import encode
     from scripts.native_corpus import raw_pair, normalize_native_response, question_group_id
-    from scripts.heldout import HeldoutMatcher
+    from scripts.heldout import ProtectedMatcher
     config = json.loads((args.work/'model_config.json').read_text())
     downloads = json.loads((args.work/'downloads.json').read_text())
     sources = json.loads(args.sources.read_text())['sources']
-    inventory = json.loads(args.heldout_manifest.read_text())
-    if inventory['questions_sha256'] != sha256(args.heldout): raise ValueError('Test question inventory mismatch')
-    test_rows = list(read_jsonl(args.heldout))
-    observed = Counter(row['benchmark'] for row in test_rows)
-    if dict(observed)!=inventory['counts']: raise ValueError('Incomplete test pools')
-    matcher = HeldoutMatcher(test_rows)
+    root = resolve_benchmark_root(args.benchmark_root)
+    release = verify_benchmark_release(root)
+    protected = []
+    for split, filename in [('test','test_questions.jsonl'),('validation','development_questions.jsonl')]:
+        for row in read_jsonl(root/filename):
+            for variant, question in [('question',row['question']),('prompt',row.get('problem',row['question']))]:
+                protected.append(dict(benchmark=row['benchmark'],split=split,heldout_id=str(row['heldout_id']),
+                                      question_variant=variant,question=question))
+    matcher = ProtectedMatcher(protected)
     tokenizer = AutoTokenizer.from_pretrained(config['slm'],local_files_only=True)
     output = args.work/'corpus'
     if (output/'manifest.json').exists(): raise FileExistsError('Corpus already exists; use a new work directory')
@@ -90,16 +120,17 @@ def build(args):
                         messages = [dict(role='user',content=question),dict(role='assistant',content=normalized['assistant'])]
                         ids,positions,encoding = encode(tokenizer,messages,config['family'],config['context_window'])
                         gid = question_group_id(question)
-                        reason = None
+                        reason = None; matches = []
                         if encoding['original_tokens']<128: reason='length_short'
                         elif encoding['truncated']: reason='length_long'
                         elif gid in seen: reason='duplicate_question'
                         else:
                             seen.add(gid)
-                            if matcher.match(question): reason='test_overlap'
+                            matches = matcher.match(question)
+                            if matches: reason='validation_or_test_overlap'
                         if reason:
                             counts[reason] += 1
-                            audit.write(json.dumps(dict(id=object_sha(locator),reason=reason))+'\n')
+                            audit.write(json.dumps(dict(id=object_sha(locator),reason=reason,matches=matches))+'\n')
                             continue
                         row = dict(id=object_sha(locator),group_id=gid,source_key=source['key'],
                             source_dataset=source['repository'],source_revision=source['revision'],
@@ -113,10 +144,12 @@ def build(args):
     atomic_json(output/'manifest.json',dict(status='complete',train_sha256=sha256(output/'train.jsonl'),
         source_keys=list(source_counts),sources=sources,source_counts=source_counts,counts=counts,
         tokenizer_sha256=downloads['slm']['files'],family=config['family'],
-        test_decontamination=dict(rule='nonempty word5gram Jaccard >=0.8; representatives only',
-            questions_sha256=sha256(args.heldout),inventory_sha256=sha256(args.heldout_manifest)),
+        test_decontamination=dict(rule='normalized exact OR nonempty word5gram Jaccard >=0.8; validation AND test; representatives only',
+            benchmark_release_sha256=sha256(root/'release.json'),
+            test_questions_sha256=release['files']['test_questions.jsonl'],
+            validation_questions_sha256=release['files']['development_questions.jsonl']),
         order=['native_format','full_length_128_to_context','exact_question_dedup','test_decontamination'],
-        development_excluded=False))
+        development_excluded=True))
 
 
 def select_development(args):
@@ -129,7 +162,8 @@ def select_development(args):
     pools = {key: [] for key in policy['benchmarks']}
     seen = {key: set() for key in pools}
     questions = {key: set() for key in pools}
-    for row in read_jsonl(args.candidates):
+    duplicate_questions = Counter()
+    for row in sorted(read_jsonl(args.candidates), key=lambda r:(r['benchmark'],str(r['id']))):
         task = row['benchmark']
         if task not in pools:
             continue
@@ -138,9 +172,13 @@ def select_development(args):
             raise ValueError('Wrong development source: ' + task)
         key = str(row['id'])
         question = identity(row['question'])
-        if not question or key in seen[task] or question in questions[task]:
-            raise ValueError('Empty or duplicate calibration question: ' + task)
-        seen[task].add(key); questions[task].add(question)
+        if not question or key in seen[task]:
+            raise ValueError('Empty question or duplicate calibration ID: ' + task)
+        seen[task].add(key)
+        if question in questions[task]:
+            duplicate_questions[task] += 1
+            continue
+        questions[task].add(question)
         pools[task].append(row)
     selected = []
     for task, rows in pools.items():
@@ -152,7 +190,8 @@ def select_development(args):
             selected.append(dict(row, source_id=row['id'], id=task+':'+str(row['id']),
                                  domain=policy['benchmarks'][task]['domain']))
     excluded_questions = {identity(row['question']) for row in selected}
-    excluded_ids = {(r['source_dataset'], str(r['source_id'])) for r in selected}
+    excluded_ids = {(r['source_dataset'], str(r['source_id'])) for r in selected
+                    if r['source_dataset'] in ('ifeval', 'zebralogic')}
     tests = []
     removed = Counter()
     for row in read_jsonl(args.heldout):
@@ -180,19 +219,84 @@ def select_development(args):
         candidates_sha256=sha256(args.candidates), original_tests_sha256=sha256(args.heldout),
         selected_sha256=sha256(output/'development_questions.jsonl'),
         selected_counts=dict(Counter(r['benchmark'] for r in selected)),
-        unique_questions=len(excluded_questions), removed_test_variants=dict(removed)))
+        unique_questions=len(excluded_questions), duplicate_candidate_questions=dict(duplicate_questions), removed_test_variants=dict(removed)))
+
+
+def generate_development(args):
+    """Generate resumable SLM-only native responses for the frozen validation questions."""
+    import torch
+    from transformers import AutoTokenizer
+    from scripts.model_pair import load_model
+    from scripts.native_corpus import question_group_id
+    root=resolve_benchmark_root(args.benchmark_root)
+    verify_benchmark_release(root)
+    config_path=args.config or args.work/'model_config.json'
+    config=json.loads(config_path.read_text())
+    questions=list(read_jsonl(root/'development_questions.jsonl'))
+    binding=dict(config_sha256=sha256(config_path),release_sha256=sha256(root/'release.json'),
+                 code_sha256=sha256(Path(__file__)),seed=42,do_sample=False,repetition_penalty=1.1)
+    output=args.work/('development_response_smoke' if args.smoke else 'development_responses')
+    if args.smoke:
+        questions=questions[:2]
+    else:
+        passed=json.loads((args.work/'development_response_smoke/passed.json').read_text())
+        if passed['binding']!=binding:
+            raise ValueError('Run development-responses --smoke with this code/config/release first')
+    output.mkdir(parents=True,exist_ok=True)
+    tokenizer=AutoTokenizer.from_pretrained(config['slm'],local_files_only=True)
+    model=load_model(config['slm'],config.get('slm_revision'),args.device)
+    torch.manual_seed(42)
+    completed=[]
+    for question in questions:
+        identifier=object_sha([question['benchmark'],question['id']])[:24]
+        destination=output/(identifier+'.json')
+        if destination.exists():
+            saved=json.loads(destination.read_text())
+            if saved['binding']!=binding or saved['question_sha256']!=object_sha(question):
+                raise ValueError('Changed validation response inputs')
+            completed.append(saved['record']);continue
+        prompt=question['problem']
+        messages=[dict(role='user',content=prompt)]
+        rendered=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=True)
+        inputs=tokenizer(rendered,add_special_tokens=False,return_tensors='pt').to(args.device)
+        limit=config['context_window']-inputs['input_ids'].shape[1]-8
+        if limit<=0: raise ValueError('Validation prompt exceeds context')
+        with torch.inference_mode():
+            generated=model.generate(**inputs,do_sample=False,repetition_penalty=1.1,max_new_tokens=limit)
+        new=generated[0,inputs['input_ids'].shape[1]:]
+        eos=model.generation_config.eos_token_id
+        eos=[eos] if isinstance(eos,int) else eos or []
+        if len(new)>=limit and int(new[-1]) not in eos:
+            raise ValueError('Validation response reached context limit; no silent truncation')
+        prefix=rendered.rsplit('<|im_start|>assistant\n',1)[1] if config['family']=='qwen3' else ''
+        answer=prefix+tokenizer.decode(new,skip_special_tokens=True)
+        if not answer.strip(): raise ValueError('Empty validation response')
+        row=dict(id=identifier,benchmark=question['benchmark'],group_id=question_group_id(prompt),
+                 domain=question['domain'],messages=messages+[dict(role='assistant',content=answer)],
+                 question_id=question['id'],benchmark_release_sha256=binding['release_sha256'])
+        atomic_json(destination,dict(binding=binding,question_sha256=object_sha(question),record=row))
+        completed.append(row)
+        print(json.dumps(dict(event='development_response',id=identifier,completed=len(completed))),flush=True)
+    path=output/'development_messages.jsonl'
+    path.write_text(''.join(json.dumps(r)+'\n' for r in completed))
+    atomic_json(output/'passed.json',dict(binding=binding,records=len(completed),messages_sha256=sha256(path)))
 
 
 def main():
     """Expose downloads, corpus rebuilding and model-specific encoding."""
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=['download','build','encode','development'])
+    p.add_argument('stage',choices=['download','build','encode','development','benchmarks-download','benchmarks-assemble','benchmarks-freeze','development-responses'])
     p.add_argument('--work',type=Path,required=True)
     p.add_argument('--config',type=Path)
+    p.add_argument('--benchmark-root',type=Path)
     p.add_argument('--candidates',type=Path)
     p.add_argument('--policy',type=Path,default=HERE/'configs/development.json')
     p.add_argument('--sources',type=Path,default=HERE/'configs/sources.json')
     p.add_argument('--workers',type=int,default=4)
+    p.add_argument('--historical-root',type=Path)
+    p.add_argument('--smoke',action='store_true')
+    p.add_argument('--device',default='cuda:0')
+    p.add_argument('--benchmark-sources',type=Path,default=HERE/'configs/benchmark_sources.json')
     p.add_argument('--source-root',type=Path,help='Optional shared pinned dataset directory')
     p.add_argument('--heldout',type=Path);p.add_argument('--heldout-manifest',type=Path)
     p.add_argument('--development',type=Path);p.add_argument('--study',type=Path)
@@ -206,14 +310,21 @@ def main():
     os.environ.setdefault('XDG_CACHE_HOME',str(cache))
     temporary=a.work.parent/'tmp';temporary.mkdir(parents=True,exist_ok=True)
     os.environ.setdefault('TMPDIR',str(temporary))
-    if a.stage=='development':
+    if a.stage.startswith('benchmarks-'):
+        sys.path.insert(0,str(HERE))
+        import benchmarks
+        a.sources=a.benchmark_sources
+        if a.stage=='benchmarks-download' and a.historical_root is None: p.error('--historical-root required')
+        getattr(benchmarks,a.stage.split('-',1)[1])(a,json.loads(a.sources.read_text()))
+    elif a.stage=='development-responses':
+        generate_development(a)
+    elif a.stage=='development':
         if not a.candidates or not a.heldout: p.error('--candidates and --heldout required')
         select_development(a)
     elif a.stage=='download':
         if not a.config: p.error('--config required')
         download(a)
     elif a.stage=='build':
-        if not a.heldout or not a.heldout_manifest: p.error('--heldout and --heldout-manifest required')
         build(a)
     else:
         if not a.development or not a.study: p.error('--development and --study required')

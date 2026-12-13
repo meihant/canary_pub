@@ -18,3 +18,5 @@ wandb/
 *.log
 *.partial
 .DS_Store
+
+train/configs/*.local.json

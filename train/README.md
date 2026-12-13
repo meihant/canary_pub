@@ -58,28 +58,56 @@ are resolved once and retained on retries. Downloads resume using the Hub cache;
 `downloads.json` records revisions and file SHA-256 values. `model_config.json`
 binds this run to its downloaded models. Do not change its paths after encoding.
 
-Provide complete benchmark test questions as JSONL, with `benchmark`, `split`
-(always `test`), `heldout_id`, and `question`. Optional `question_variant` retains
-multiple representations of the same question. Its inventory JSON must contain
-`questions_sha256` and `counts` (counts of question variants per benchmark).
-The historical benchmark inventory covered Math500, AIME2025/2026, GSM8K,
-IFEval, HumanEvalPlus, LiveCodeBench v6, MMLU-Pro, BBH, ZebraLogic, GPQA and
-HarmBench. Do not substitute sampled evaluation subsets for full test pools.
+The default release is `balanced20_v1`: ten benchmarks, 20 validation records
+per benchmark. Set `CANARY_BENCHMARK_ROOT` to its frozen `development/` folder.
+The repository's `configs/benchmark_default.json` pins its release SHA256.
+To restore source data and reproduce the split (historical source snapshots must
+match the checksums in `configs/benchmark_sources.json`):
 
 ```bash
-python train/preprocessing.py build --work "$RUN" \
-  --heldout "$CANARY_WORK/heldout/questions.jsonl" \
-  --heldout-manifest "$CANARY_WORK/heldout/inventory.json"
+export BENCH_WORK="$CANARY_WORK/benchmarks/balanced20_v1"
+python train/preprocessing.py benchmarks-download --work "$BENCH_WORK" --historical-root /path/to/historical/canary
+python train/preprocessing.py benchmarks-assemble --smoke --work "$BENCH_WORK"
+python train/preprocessing.py benchmarks-assemble --work "$BENCH_WORK"
+python train/preprocessing.py benchmarks-freeze --work "$BENCH_WORK"
+export CANARY_BENCHMARK_ROOT="$BENCH_WORK/development"
+python train/preprocessing.py build --work "$RUN"
+python train/preprocessing.py development-responses --smoke --work "$RUN"
+python train/preprocessing.py development-responses --work "$RUN"
 python train/preprocessing.py encode --work "$RUN" --study "$RUN/study" \
-  --development "$CANARY_WORK/development.jsonl"
+  --development "$RUN/development_responses/development_messages.jsonl"
 ```
 
+Frozen `tasks/<benchmark>/{validation,test}.jsonl` contain prompts and verifier
+metadata. `development_questions.jsonl` is the shared validation question list;
+`test_questions.jsonl` is the complete retained test pool. All artifacts are
+hashed in `release.json`; modifying a frozen artifact makes preprocessing fail.
+ZebraLogic public data contain answer placeholders. Downloads require authorized
+access to the pinned official gold repository; actual solutions are embedded in
+the work-volume verifier records and never published in the code repository.
+LiveCodeBench gold files reference hash-checked source Parquet rows; hidden tests
+are loaded on demand during scoring.
+
 `build` validates native reasoning delimiters and normalizes them without
-rewriting reasoning. It applies full native-tokenized length 128–32768, exact
-question deduplication (Stratos → NVIDIA → ODA priority), then nonempty word-5gram
-Jaccard ≥ 0.8 against test questions, on retained representatives only. Gemma
-lengths are recomputed with Gemma's tokenizer. Original Qwen population counts
-are not asserted for a different tokenizer. Removed records are audited.
+rewriting reasoning. It applies full native-tokenized length 128–32768 and exact
+training-question deduplication (Stratos → NVIDIA → ODA priority).
+
+**Validation AND test decontamination:** before retaining a training record,
+compare its user question against both raw questions and formatted prompts of
+all frozen validation and test records. Remove a record if either criterion hits:
+
+- Exact equality after NFC/newline normalization, removal of the legacy boxed-answer
+  prefix, whitespace collapsing and case folding. This also covers short questions.
+- Nonempty Unicode word 5-gram sets have Jaccard similarity ≥ 0.8, using the original
+  lossless prefix-index candidate retrieval. Empty gram sets never match this rule.
+
+Matching operates on retained deduplication representatives, never on assistant
+answers or benchmark labels. `corpus/audit.jsonl` records each removal's source
+record ID, reason, matched benchmark/split/question ID, method and score.
+`corpus/manifest.json` binds the frozen release, both question-file hashes and
+`development_excluded=true`. There is no semantic/paraphrase guarantee.
+Gemma lengths are recomputed with Gemma's tokenizer. Model pairs may consequently
+retain different training rows but use the same frozen validation/test questions.
 
 The supplied configs require **200** development records: 20 each for Math500,
 AIME2026, GSM8K, LiveCodeBench v6, HumanEvalPlus, GPQA-Diamond, MMLU-Pro,
@@ -93,7 +121,7 @@ and the existing calibration splits for the remaining tasks.
 Build normalized candidate JSONL with `benchmark`, `id`, `question`,
 `source_dataset`, and `source_split` matching that policy. Preserve source
 revisions and any answer/verifier fields. The selector sorts stable ID hashes,
-rejects duplicate IDs/questions within each pool, and writes selected questions,
+rejects duplicate IDs and deduplicates normalized questions within each pool, and writes selected questions,
 remaining tests and a hash manifest. Both model pairs use this same selection:
 
 ```bash
@@ -102,14 +130,18 @@ python train/preprocessing.py development --work "$CANARY_WORK/balanced20" \
   --heldout "$CANARY_WORK/heldout/questions.jsonl"
 ```
 
-The resulting `development_questions.jsonl` is a question selection, not yet
-training-ready assistant responses. Supply development JSONL with `benchmark`,
+The resulting `development_questions.jsonl` contains selected questions.
+`development-responses` turns them into training-ready messages with the configured
+frozen SLM, native chat template, greedy decoding, repetition penalty 1.1 and
+seed 42. It requires a successful two-question GPU smoke first, saves one bound
+response per question for resume, and rejects context truncation. The model pair
+therefore shares question membership, not another model's generated responses.
+Generation never reads verifier labels. Supply development JSONL with `benchmark`,
 `id`, `group_id`, `domain`, and complete `messages` to `encode`. Domains are
 `math`, `code`, `if`, `qa`. Shared MBPP questions count as separate benchmark
 entries, so 200 records need not mean 200 unique questions. Retained test files
 exclude selected question identities and normalized exact question matches;
-all variants of a selected question are removed. Development/calibration
-training overlaps remain reported under the original native recipe. Test labels
+all variants of a selected question are removed. Validation and test questions are excluded from training by the rules above. Test labels
 must never choose a checkpoint. Historical 179-record runs remain unchanged.
 
 ## Extract and train

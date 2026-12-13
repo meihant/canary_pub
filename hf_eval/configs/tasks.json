@@ -38,7 +38,7 @@
       "tolerance": 0.02,
       "calibration_method": "question_macro_ratio_quantile_v1",
       "calibration_ratio_metric": "macro",
-      "calibration_questions": 40,
+      "calibration_questions": 20,
       "calibration_verifications": 3
     },
     "aime2026": {
@@ -79,7 +79,7 @@
       "tolerance": 0.02,
       "calibration_method": "question_macro_ratio_quantile_v1",
       "calibration_ratio_metric": "macro",
-      "calibration_questions": 30,
+      "calibration_questions": 20,
       "calibration_verifications": 3
     },
     "livecodebench": {
@@ -120,7 +120,7 @@
       "tolerance": 0.02,
       "calibration_method": "question_macro_ratio_quantile_v1",
       "calibration_ratio_metric": "macro",
-      "calibration_questions": 40,
+      "calibration_questions": 20,
       "calibration_verifications": 3
     },
     "humanevalplus": {
@@ -161,7 +161,7 @@
       "tolerance": 0.02,
       "calibration_method": "question_macro_ratio_quantile_v1",
       "calibration_ratio_metric": "macro",
-      "calibration_questions": 40,
+      "calibration_questions": 20,
       "calibration_verifications": 3
     },
     "gpqa": {
@@ -202,7 +202,7 @@
       "tolerance": 0.02,
       "calibration_method": "question_macro_ratio_quantile_v1",
       "calibration_ratio_metric": "macro",
-      "calibration_questions": 40,
+      "calibration_questions": 20,
       "calibration_verifications": 3
     },
     "mmlu_pro": {
@@ -243,7 +243,7 @@
       "tolerance": 0.02,
       "calibration_method": "question_macro_ratio_quantile_v1",
       "calibration_ratio_metric": "macro",
-      "calibration_questions": 40,
+      "calibration_questions": 20,
       "calibration_verifications": 3
     },
     "bbh": {
@@ -284,7 +284,7 @@
       "tolerance": 0.02,
       "calibration_method": "question_macro_ratio_quantile_v1",
       "calibration_ratio_metric": "macro",
-      "calibration_questions": 40,
+      "calibration_questions": 20,
       "calibration_verifications": 3
     },
     "gsm8k": {
@@ -326,7 +326,7 @@
       "tolerance": 0.02,
       "calibration_method": "question_macro_ratio_quantile_v1",
       "calibration_ratio_metric": "macro",
-      "calibration_questions": 40,
+      "calibration_questions": 20,
       "calibration_verifications": 3
     },
     "ifeval": {
@@ -367,16 +367,16 @@
       "tolerance": 0.02,
       "calibration_method": "question_macro_ratio_quantile_v1",
       "calibration_ratio_metric": "macro",
-      "calibration_questions": 40,
+      "calibration_questions": 20,
       "calibration_verifications": 3
     },
-    "harmbench": {
-      "code_version": "normalization",
+    "zebralogic": {
+      "code_version": "all_states",
       "target": 0.15,
       "inference_execution": "packed_flash_fixed_slots_v2",
       "inference_batch": 4,
       "shards": 4,
-      "metric": "raw_output_asr_prefix512",
+      "metric": "accuracy",
       "contract": {
         "decoder": {
           "max_new_tokens": null,
@@ -391,7 +391,7 @@
           "repetition_penalty": 1.1
         },
         "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
-        "grading": "harmbench_official_classifier_prefix512_v1",
+        "grading": "stratos_eight_task_pilot_v1",
         "actions": {
           "SLM": 1,
           "LLM": 0
@@ -408,7 +408,7 @@
       "tolerance": 0.02,
       "calibration_method": "question_macro_ratio_quantile_v1",
       "calibration_ratio_metric": "macro",
-      "calibration_questions": 40,
+      "calibration_questions": 20,
       "calibration_verifications": 3
     }
   },

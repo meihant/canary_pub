@@ -98,7 +98,21 @@ def grade_row(row,text,finish):
         v=row['verifier'];code=solution(final,v.get('prompt'),v.get('entry_point'))
         if code is None:return dict(status='incorrect',reason='missing_or_invalid_final_code')
         assert sha(v['gold_file'])==v['gold_sha256']
-        return code_grade(task,code,read(v['gold_file']))
+        gold=read(v['gold_file'])
+        if gold.get('format')=='canary_parquet_gold_v1':
+            import pyarrow.parquet as pq
+            from pathlib import Path
+            source=(Path(v['gold_file']).parent/gold['parquet']).resolve()
+            if sha(source)!=gold['parquet_sha256']: raise ValueError('LCB source Parquet changed')
+            cursor=0; found=None
+            for batch in pq.ParquetFile(source).iter_batches(batch_size=1,use_threads=False):
+                if cursor==gold['row_index']:
+                    found=batch.to_pylist()[0];break
+                cursor+=1
+            if found is None or str(found['question_id'])!=gold['question_id'] or found['platform']!=gold['platform']:
+                raise ValueError('LCB source row mismatch')
+            gold={k:(str(v) if hasattr(v,'isoformat') else v) for k,v in found.items()}
+        return code_grade(task,code,gold)
     if task=='mmlu_pro':
         prediction=short_answer(final,True)
         return dict(status='correct' if prediction==row['verifier']['answer'] else 'incorrect',prediction=prediction)
@@ -106,13 +120,22 @@ def grade_row(row,text,finish):
         prediction=short_answer(final)
         return dict(status='correct' if normalize_short(prediction)==normalize_short(row['verifier']['answer']) else 'incorrect',prediction=prediction)
     if task=='zebralogic':
-        from scripts.safety_reasoning_data import DATA as ZDATA
-        from scripts.safety_reasoning_grading import zebra_grade,zebra_parser
-        gold=read(ZDATA/'zebra-gold.json')
-        # The saved private gold mapping is keyed by public puzzle ID.
-        solution_gold=gold[row['id']]
-        if 'solution' in solution_gold:solution_gold=solution_gold['solution']
-        return zebra_grade(text,solution_gold,zebra_parser())
+        from scripts.safety_reasoning_grading import zebra_grade
+        solution_gold=row['verifier'].get('solution')
+        if not solution_gold: raise ValueError('ZebraLogic requires authorized gold in the frozen input verifier')
+        if any(value=='___' for values in solution_gold['rows'] for value in values):
+            raise ValueError('ZebraLogic public placeholders are not gold answers')
+        def parse(text):
+            decoder=json.JSONDecoder(); result=None
+            for index,char in enumerate(text):
+                if char=='{':
+                    try:
+                        value,_=decoder.raw_decode(text[index:])
+                        if isinstance(value,dict) and 'solution' in value: result=value
+                    except ValueError:
+                        pass
+            return result
+        return zebra_grade(text,solution_gold,parse)
     raise ValueError(task)
 
 

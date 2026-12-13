@@ -10,7 +10,7 @@
       "bbh": 0.4817715436220169,
       "gsm8k": 0.3990783393383026,
       "ifeval": 0.6520116329193115,
-      "harmbench": 0.6505823731422424
+      "zebralogic": null
     },
     "stratos_unstandardized": {
       "math500": 0.3898859918117523,
@@ -22,7 +22,7 @@
       "bbh": 0.5165729820728302,
       "gsm8k": 0.43203169107437134,
       "ifeval": 0.6467632055282593,
-      "harmbench": 0.643377810716629
+      "zebralogic": null
     },
     "native_three_standardized": {
       "math500": 0.36154478788375854,
@@ -34,7 +34,7 @@
       "bbh": 0.5107510387897491,
       "gsm8k": 0.40162281692028046,
       "ifeval": 0.6621271967887878,
-      "harmbench": null
+      "zebralogic": null
     },
     "native_three_unstandardized": {
       "math500": 0.3692295551300049,
@@ -46,7 +46,7 @@
       "bbh": 0.5349427163600922,
       "gsm8k": 0.4158605635166168,
       "ifeval": 0.6700951755046844,
-      "harmbench": null
+      "zebralogic": null
     },
     "stratos_512": {
       "math500": null,
@@ -58,7 +58,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "stratos_512_wide": {
       "math500": null,
@@ -70,7 +70,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "stratos_entropy": {
       "math500": null,
@@ -82,7 +82,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "qa10_epoch10": {
       "math500": null,
@@ -94,7 +94,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "native_three_official_finetuned": {
       "math500": null,
@@ -106,7 +106,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "stratos_margin": {
       "math500": null,
@@ -118,7 +118,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "stratos_margin_official_finetuned": {
       "math500": null,
@@ -130,7 +130,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "stratos_margin_upsampling_natural_step1000": {
       "math500": null,
@@ -142,7 +142,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "stratos_margin_upsampling_positive25_step100": {
       "math500": null,
@@ -154,7 +154,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "stratos_margin_upsampling_positive40_step100": {
       "math500": null,
@@ -166,7 +166,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "native_three_margin": {
       "math500": null,
@@ -178,7 +178,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "native_three_margin_official_finetuned": {
       "math500": null,
@@ -190,7 +190,7 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
     },
     "bespoken-e2e": {
       "math500": null,
@@ -202,8 +202,68 @@
       "bbh": null,
       "gsm8k": null,
       "ifeval": null,
-      "harmbench": null
+      "zebralogic": null
+    },
+    "e2e": {
+      "math500": null,
+      "aime2026": null,
+      "livecodebench": null,
+      "humanevalplus": null,
+      "gpqa": null,
+      "mmlu_pro": null,
+      "bbh": null,
+      "gsm8k": null,
+      "ifeval": null,
+      "zebralogic": null
+    },
+    "native_three_margin_e2e300": {
+      "math500": null,
+      "aime2026": null,
+      "livecodebench": null,
+      "humanevalplus": null,
+      "gpqa": null,
+      "mmlu_pro": null,
+      "bbh": null,
+      "gsm8k": null,
+      "ifeval": null,
+      "zebralogic": null
+    },
+    "native_three_margin_r2r300": {
+      "math500": null,
+      "aime2026": null,
+      "livecodebench": null,
+      "humanevalplus": null,
+      "gpqa": null,
+      "mmlu_pro": null,
+      "bbh": null,
+      "gsm8k": null,
+      "ifeval": null,
+      "zebralogic": null
+    },
+    "native_litecot_margin": {
+      "math500": null,
+      "aime2026": null,
+      "livecodebench": null,
+      "humanevalplus": null,
+      "gpqa": null,
+      "mmlu_pro": null,
+      "bbh": null,
+      "gsm8k": null,
+      "ifeval": null,
+      "zebralogic": null
+    },
+    "native_litecot_margin_r2r300": {
+      "math500": null,
+      "aime2026": null,
+      "livecodebench": null,
+      "humanevalplus": null,
+      "gpqa": null,
+      "mmlu_pro": null,
+      "bbh": null,
+      "gsm8k": null,
+      "ifeval": null,
+      "zebralogic": null
     }
   },
-  "note": "A null threshold is unavailable. Supply --recalibrate or an explicit --threshold for that router and task. Reference values are not calibration claims for user-supplied inputs."
+  "note": "Historical thresholds are reference-only. Default balanced20 runs recalibrate on their frozen 20-question validation."
 }

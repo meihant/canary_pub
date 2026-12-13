@@ -12,8 +12,9 @@ import shutil
 import sys
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 TASKS = ("math500", "aime2026", "gsm8k", "livecodebench", "humanevalplus",
-         "gpqa", "mmlu_pro", "bbh", "ifeval", "harmbench")
+         "gpqa", "mmlu_pro", "bbh", "ifeval", "zebralogic")
 ROUTERS = tuple(entry["name"] for entry in json.loads(
     (HERE.parent / "checkpoints/routers.json").read_text())["routers"])
 DEFAULT_ROUTER = "stratos_standardized"
@@ -88,6 +89,8 @@ def load_code(root, config):
 
 
 def prepare(args, root, manifest, config, code):
+    from default_data import apply_defaults
+    benchmark_release = apply_defaults(args)
     study = args.study.resolve()
     if (study / "plan.json").exists():
         raise FileExistsError("Use a new study directory; existing plans are immutable")
@@ -103,13 +106,14 @@ def prepare(args, root, manifest, config, code):
     plan["contract"]["decoder"].update(
         small=str(Path(args.small).expanduser().resolve()),
         large=str(Path(args.large).expanduser().resolve()))
+    plan["benchmark_release"] = benchmark_release
     policy = args.policy
     reference = None
     checkpoint = None
     if policy == "r2r":
         router = args.router or DEFAULT_ROUTER
         entry = router_registry(root)[router]
-        reference = reference_thresholds(root)[router][args.task]
+        reference = reference_thresholds(root)[router].get(args.task)
         if reference is None and args.threshold is None and not args.recalibrate:
             raise ValueError(f"No reference threshold for {router}/{args.task}; use --recalibrate or --threshold")
         checkpoint = (args.checkpoint if args.checkpoint is not None
@@ -332,6 +336,7 @@ def main(argv=None, default_policy="r2r"):
     parser.add_argument("stage", choices=("verify", "prepare", "calibrate", "generate", "grade", "report"))
     parser.add_argument("--task", choices=TASKS)
     parser.add_argument("--study", type=Path)
+    parser.add_argument("--benchmark-root", type=Path, help="Frozen balanced20 validation/test release")
     parser.add_argument("--input-jsonl", type=Path, help="Normalized benchmark test inputs, required for prepare")
     parser.add_argument("--calibration-jsonl", type=Path, help="Disjoint normalized calibration inputs")
     parser.add_argument("--gold-dir", type=Path, help="User-owned code-test assets referenced by relative gold_file")

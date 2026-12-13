@@ -45,5 +45,6 @@
     "bbh": 20,
     "zebralogic": 20,
     "ifeval": 20
-  }
+  },
+  "benchmark_release_sha256": "4cf895a35acfed0557292ec7ca7869d9f2ae97ba67d26c2a84120b4579b95e5a"
 }
