@@ -93,7 +93,7 @@ LiveCodeBench gold files reference hash-checked source Parquet rows; hidden test
 are loaded on demand during scoring.
 
 `build` validates native reasoning delimiters and normalizes them without
-rewriting reasoning. It applies full native-tokenized length 128–32768 and exact
+rewriting reasoning. It applies full native-tokenized length strictly below 32768 (no minimum length) and exact
 training-question deduplication (Stratos → NVIDIA → ODA priority).
 
 **Validation AND test decontamination:** before retaining a training record,

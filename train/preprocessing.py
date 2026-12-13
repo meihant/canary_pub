@@ -128,8 +128,7 @@ def build(args):
                         ids,positions,encoding = encode(tokenizer,messages,config['family'],config['context_window'])
                         gid = question_group_id(question)
                         reason = None; matches = []
-                        if encoding['original_tokens']<128: reason='length_short'
-                        elif encoding['truncated']: reason='length_long'
+                        if encoding['original_tokens']>=config['context_window']: reason='length_long'
                         elif gid in seen: reason='duplicate_question'
                         else:
                             seen.add(gid)
@@ -151,11 +150,12 @@ def build(args):
     atomic_json(output/'manifest.json',dict(status='complete',train_sha256=sha256(output/'train.jsonl'),
         source_keys=list(source_counts),sources=sources,source_counts=source_counts,counts=counts,
         tokenizer_sha256=downloads['slm']['files'],family=config['family'],
+        length_filter=dict(minimum_tokens=None,maximum_tokens_exclusive=config['context_window']),
         test_decontamination=dict(rule='normalized exact OR nonempty word5gram Jaccard >=0.8; validation AND test; representatives only',
             benchmark_release_sha256=sha256(root/'release.json'),
             test_questions_sha256=release['files']['test_questions.jsonl'],
             validation_questions_sha256=release['files']['development_questions.jsonl']),
-        order=['native_format','full_length_128_to_context','exact_question_dedup','test_decontamination'],
+        order=['native_format','full_length_lt_context_no_minimum','exact_question_dedup','test_decontamination'],
         development_excluded=True))
 
 

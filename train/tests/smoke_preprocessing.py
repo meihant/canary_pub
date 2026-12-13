@@ -27,6 +27,10 @@ def main():
         questions=[f'Invent a tale about fictional planet Qzxorb{i} with lantern number {719+i}.',validation,test]
         rows=[dict(instruction=q,response=response) if key=='mixture' else
               dict(conversations=[dict(from_='human',value=q),dict(from_='gpt',value=response)]) for q in questions]
+        short_question=f'What is the invented code Zqxshort{i}?'
+        short_response='<think>Read the supplied code.</think>\nZqxshort'
+        rows.append(dict(instruction=short_question,response=short_response) if key=='mixture' else
+                    dict(conversations=[dict(from_='human',value=short_question),dict(from_='gpt',value=short_response)]))
         if key!='mixture':
             for row in rows:
                 row['conversations']=[{'from':r['from_'],'value':r['value']} for r in row['conversations']]
@@ -40,7 +44,8 @@ def main():
     subprocess.run([sys.executable,'-P',str(TRAIN/'preprocessing.py'),'build','--work',str(args.work),
                     '--benchmark-root',str(args.benchmark_root),'--sources',str(args.work/'sources.json')],check=True)
     kept=list(read_jsonl(args.work/'corpus/train.jsonl'));audit=list(read_jsonl(args.work/'corpus/audit.jsonl'))
-    assert len(kept)==3
+    assert len(kept)==6
+    assert sum(row['full_sequence_tokens']<128 for row in kept)==3
     matches=[m for row in audit for m in row['matches']]
     assert {m['split'] for m in matches}=={'validation','test'}
     manifest=json.loads((args.work/'corpus/manifest.json').read_text())
@@ -48,7 +53,7 @@ def main():
     atomic_json(args.work/'passed.json',dict(status='passed',retained=len(kept),removed=len(audit),
         protected_splits=['validation','test'],code_sha256=sha256(TRAIN/'preprocessing.py'),
         benchmark_release_sha256=sha256(args.benchmark_root/'release.json')))
-    print('PASS: actual tokenizer and public builder retain three clean sources and exclude validation/test')
+    print('PASS: actual tokenizer and public builder retain all three clean sources including short conversations and exclude validation/test')
 
 
 if __name__=='__main__':main()
