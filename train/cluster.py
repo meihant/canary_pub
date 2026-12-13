@@ -1,0 +1,181 @@
+"""Slurm orchestration of the shared public training entrypoints on Olivia."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+NAMES = {'qwen3_06b_8b':'qwen3_0.6b_8b', 'qwen3_06b_32b':'qwen3_0.6b_32b', 'gemma3_1b_27b':'gemma3_1b_27b'}
+
+
+def read(path):
+    """Read a JSON artifact."""
+    return json.loads(Path(path).read_text())
+
+
+def write(path, value):
+    """Atomically save a small orchestration receipt."""
+    path=Path(path); temporary=path.with_suffix('.partial')
+    temporary.write_text(json.dumps(value,indent=2)+'\n'); temporary.replace(path)
+
+
+def digest(path):
+    """Hash a file without loading it in memory."""
+    h=hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for chunk in iter(lambda:stream.read(8<<20),b''): h.update(chunk)
+    return h.hexdigest()
+
+
+def call(script,*args):
+    """Run a public Python entrypoint in the current container."""
+    subprocess.run([sys.executable,'-P','-u',str(HERE/script),*map(str,args)],check=True)
+
+
+def submit(root,pair,phase,dependency=None,array=None):
+    """Submit one bounded stage and return its Slurm job identifier."""
+    runtime=read(root/'runtime.json'); gpu=phase!='download'
+    command=['sbatch','--parsable','--account=nn9851k','--partition='+('accel' if gpu else 'small'),
+             '--job-name=nm3-'+pair+'-'+phase,'--cpus-per-task=8','--mem='+('192G' if gpu else '64G'),
+             '--time='+('7-00:00:00' if phase in ('prepare','extract','fit') else '2-00:00:00'),
+             '--output='+runtime['logs']+'/%x-%A_%a.out','--error='+runtime['logs']+'/%x-%A_%a.err']
+    if gpu:command+=['--gpus='+('1' if phase=='fit' else '2')]
+    if dependency:command+=['--dependency=afterok:'+dependency,'--kill-on-invalid-dep=yes']
+    if array:command+=['--array='+array]
+    command += [str(HERE/'cluster.slurm'),str(root),pair,phase]
+    return subprocess.check_output(command,text=True).strip().split(';')[0]
+
+
+def validate_checkpoint(path):
+    """Require a nonempty loadable checkpoint with only finite floating tensors."""
+    import torch
+    value=torch.load(path,map_location='cpu',weights_only=False)
+    count=0
+    def visit(item):
+        """Recursively validate checkpoint tensor values."""
+        nonlocal count
+        if isinstance(item,torch.Tensor):
+            count+=1
+            if item.is_floating_point() and not torch.isfinite(item).all():raise ValueError('Nonfinite checkpoint')
+        elif isinstance(item,dict):
+            for child in item.values():visit(child)
+        elif isinstance(item,(list,tuple)):
+            for child in item:visit(child)
+    visit(value)
+    if not count:raise ValueError('Checkpoint has no tensors')
+    return count
+
+
+def publish(root,pair):
+    """Publish only the validated head and provenance, serializing concurrent pushes."""
+    work=root/pair;study=work/'study';runtime=read(root/'runtime.json')
+    done=read(study/'final_training_complete.json');verified=read(work/'publication_ready.json')
+    source=Path(done['deployment_checkpoint'])
+    if done['status']!='complete' or digest(source)!=done['deployment_checkpoint_sha256'] or verified['sha256']!=digest(source):
+        raise ValueError('Unverified deployment checkpoint')
+    if read(work/'gpu_smoke/passed.json')['code_commit']!=runtime['commit']:raise ValueError('Wrong smoke version')
+    name='native_margin_three_'+NAMES[pair]
+    provenance=dict(code_commit=runtime['commit'],checkpoint_sha256=digest(source),
+                    benchmark_release_sha256=read(work/'model_config.json')['benchmark_release_sha256'],
+                    final_training=done,search=read(study/'hyperparameter_search.json'))
+    with (root/'publication.lock').open('w') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        repo=work/'publication_checkout'
+        if not repo.exists():subprocess.run(['git','clone','https://github.com/meihant/canary_pub.git',str(repo)],check=True)
+        def git(*args):
+            """Run Git against the dedicated publication checkout."""
+            return subprocess.check_output(['git','-C',str(repo),*args],text=True).strip()
+        git('pull','--rebase','origin','main')
+        checkpoint=repo/'checkpoints'/(name+'.pt');shutil.copy2(source,checkpoint)
+        receipt=checkpoint.with_suffix('.json');write(receipt,provenance)
+        manifest=read(repo/'RELEASE_MANIFEST.json');entries={r['path']:r for r in manifest['files']}
+        for path in (checkpoint,receipt):
+            relative=str(path.relative_to(repo));entries[relative]=dict(path=relative,sha256=digest(path),bytes=path.stat().st_size)
+        manifest['files']=sorted(entries.values(),key=lambda r:r['path']);write(repo/'RELEASE_MANIFEST.json',manifest)
+        git('add','--',str(checkpoint.relative_to(repo)),str(receipt.relative_to(repo)),'RELEASE_MANIFEST.json')
+        if git('diff','--cached','--name-only'):git('commit','-m','Publish '+name+' after validation search and final training')
+        for attempt in range(3):
+            try:git('push','origin','HEAD:main');break
+            except subprocess.CalledProcessError:
+                if attempt==2:raise
+                git('pull','--rebase','origin','main')
+        git('fetch','origin','main')
+        remote=subprocess.check_output(['git','-C',str(repo),'show','origin/main:checkpoints/'+name+'.pt'])
+        if hashlib.sha256(remote).hexdigest()!=digest(source):raise ValueError('Remote checkpoint hash mismatch')
+        write(work/'published.json',dict(status='complete',commit=git('rev-parse','origin/main'),checkpoint='checkpoints/'+name+'.pt',sha256=digest(source)))
+
+
+def main():
+    """Dispatch download, smoke-gated preparation, extraction, refit and publication."""
+    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['submit','download','prepare','schedule','extract','fit','publish'])
+    parser.add_argument('--root',type=Path,required=True);parser.add_argument('--pair',choices=list(NAMES),required=True)
+    a=parser.parse_args();root=a.root;work=root/a.pair;runtime=read(root/'runtime.json');study=work/'study'
+    os.environ['CANARY_CODE_COMMIT']=runtime['commit']
+    if a.phase=='submit':
+        if (work/'submitted.json').exists():raise FileExistsError('Already submitted; inspect receipt before retry')
+        download=submit(root,a.pair,'download');prepare=submit(root,a.pair,'prepare',download)
+        write(work/'submitted.json',dict(download=download,prepare=prepare,commit=runtime['commit']))
+        print(a.pair,download,prepare,flush=True)
+    elif a.phase=='download':
+        call('preprocessing.py','download','--work',work,'--config',work/'requested_config.json')
+    elif a.phase=='prepare':
+        config=read(work/'model_config.json');benchmark=runtime['benchmark_root']
+        if not (work/'gpu_smoke/passed.json').exists():call('smoke.py','--config',work/'model_config.json','--work',work/'gpu_smoke')
+        smoke=read(work/'gpu_smoke/passed.json')
+        if smoke['code_commit']!=runtime['commit'] or not smoke['search_and_final_refit']:raise ValueError('Stale GPU smoke')
+        validate_checkpoint(work/'gpu_smoke/search_study/final_refit/artifacts/d_head.pt')
+        if not (work/'preprocessing_smoke/passed.json').exists():
+            call('tests/smoke_preprocessing.py','--work',work/'preprocessing_smoke','--benchmark-root',benchmark,'--slm',config['slm'],'--family',config['family'])
+        for smoke_args in (['--smoke'],[]):
+            call('preprocessing.py','development-responses','--work',work,'--benchmark-root',benchmark,*smoke_args)
+        if not (work/'corpus/manifest.json').exists():call('preprocessing.py','build','--work',work,'--benchmark-root',benchmark)
+        if not (study/'plan.json').exists():
+            call('preprocessing.py','encode','--work',work,'--study',study,'--development',work/'development_responses/development_messages.jsonl')
+        # Use the actual production shard containing the longest training record as
+        # the capacity gate. Its outputs are reused by the later extraction array.
+        longest=(-1,0)
+        for path in (study/'input').glob('extract-train-*.jsonl'):
+            with path.open() as stream:
+                for line in stream:
+                    row=json.loads(line);length=len(row['input_ids'])
+                    if length>longest[0]:longest=(length,int(path.stem.rsplit('-',1)[1]))
+        call('train.py','extract','--study',study,'--shard',longest[1])
+        write(work/'capacity_passed.json',dict(status='passed',longest_tokens=longest[0],shard=longest[1],commit=runtime['commit']))
+    elif a.phase=='schedule':
+        # The last successful preparation job releases all three independent
+        # pipelines together. Missing/failed smoke or capacity gates block all.
+        with (root/'schedule.lock').open('w') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            for pair in NAMES:
+                gate=root/pair/'capacity_passed.json'
+                if not gate.exists():
+                    print('Waiting for all three smoke/capacity gates',flush=True)
+                    return
+                if read(gate)['commit']!=runtime['commit']:raise ValueError('Stale capacity gate')
+                smoke=read(root/pair/'gpu_smoke/passed.json')
+                if smoke['code_commit']!=runtime['commit'] or not smoke['search_and_final_refit']:
+                    raise ValueError('Stale GPU smoke gate')
+            for pair in NAMES:
+                pair_work=root/pair
+                if (pair_work/'scheduled.json').exists():continue
+                shards=read(pair_work/'study/plan.json')['extraction_shards']
+                extraction=submit(root,pair,'extract',array=f'0-{shards}%4')
+                fit=submit(root,pair,'fit',extraction)
+                write(pair_work/'scheduled.json',dict(extraction=extraction,fit_and_publish=fit,commit=runtime['commit']))
+    elif a.phase=='extract':
+        index=int(os.environ['SLURM_ARRAY_TASK_ID']);shards=read(study/'plan.json')['extraction_shards']
+        call('train.py','extract','--study',study,'--split','validation' if index==shards else 'train','--shard',0 if index==shards else index)
+    elif a.phase=='fit':
+        for stage in ('normalize','search','final'):call('train.py',stage,'--study',study)
+        done=read(study/'final_training_complete.json');path=Path(done['deployment_checkpoint'])
+        tensors=validate_checkpoint(path)
+        write(work/'publication_ready.json',dict(sha256=digest(path),finite_tensors=tensors,commit=runtime['commit']))
+    else:publish(root,a.pair)
+
+
+if __name__=='__main__':main()

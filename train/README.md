@@ -13,9 +13,13 @@ and `train_stratos_margin`. Features are the SLM's final hidden state, sorted
 `1 - exp(teacher_logit[small_argmax] - max(teacher_logits))`, computed in FP32.
 All eligible assistant-content and end-of-turn states contribute once per epoch.
 Loss is unweighted soft-target BCE; binary disagreement is diagnostic only.
-Training-only mean/std normalization, AdamW LR `3e-5`, weight decay `1e-4`,
-effective batch `65536`, seed `42` and deployment epoch **5** are preserved.
-Development soft-BCE selects a separate diagnostic checkpoint, not deployment.
+Training-only mean/std normalization, AdamW weight decay `1e-4`, effective
+batch `65536` and seed `42` are preserved. Both pairs search learning rates
+`1e-5, 3e-5, 1e-4` at epochs `1, 3, 5` (nine candidates). Minimum validation
+state-mean soft BCE selects the final learning rate and epoch; ties prefer fewer
+steps, then lower learning rate. Final training restarts from seed 42 using only
+train, with those selected hyperparameters. Validation is never merged into train
+and test never selects hyperparameters. This replaces fixed epoch-5 deployment.
 No official-R2R fine-tuning is added to this recipe.
 
 ## Storage and setup
@@ -158,8 +162,8 @@ python train/train.py extract --study "$RUN/study" --split train --shard 0 \
 # Repeat for shards 1..511, then validation:
 python train/train.py extract --study "$RUN/study" --split validation
 python train/train.py normalize --study "$RUN/study"
-python train/train.py train --study "$RUN/study" --index 0
-python train/train.py select --study "$RUN/study"
+python train/train.py search --study "$RUN/study"
+python train/train.py final --study "$RUN/study"
 ```
 
 Before full work, run actual two-device extraction and head
@@ -181,8 +185,30 @@ from the latest saved boundary. Nonfinite losses or gradients fail closed.
 
 `plan.json` records Git commit, code/input hashes, model artifact pins and the
 full configuration. Preserve it with `downloads.json`, corpus manifests, logs
-and the environment version. `artifacts/d_head.pt` is the fixed epoch-5 router;
-`artifacts/dev_best_head.pt` is the development diagnostic optimum.
+and the environment version. `hyperparameter_search.json` records all nine candidates and selection.
+`final_training_complete.json` binds the final fit and
+`final_refit/artifacts/d_head.pt`, the router to publish. The two artifact names
+are `native_margin_three_qwen3_0.6b_32b.pt` and
+`native_margin_three_gemma3_1b_27b.pt`.
 
 Previous Stratos binary-label code is preserved in
 [`archive/stratos_binary`](../archive/stratos_binary/).
+
+The Qwen3-0.6B to Qwen3-8B pair uses `configs/qwen3_06b_8b.json` with the same
+entrypoints and search grid. Its deployment filename is
+`checkpoints/native_margin_three_qwen3_0.6b_8b.pt`.
+Completed download receipts may reference shared immutable source/model directories;
+the downloader verifies every recorded file hash before reusing them.
+
+Olivia orchestration is in `cluster.py` and `cluster.slurm`. The work-root
+`runtime.json` pins `code`, Git `commit`, frozen `benchmark_root`, and a small-log
+`logs` directory. Each pair directory contains `requested_config.json` and optional
+verified shared `downloads.json` receipts. Invoke `cluster.py submit --root ROOT
+--pair PAIR`. The preparation allocation gates full work on actual two-GPU
+save/resume/search/refit smoke, corpus contamination smoke, generation smoke and
+the production shard containing the longest training sequence. Once all three pairs pass their gates, the last preparation job submits all
+three pipelines concurrently, each with 512 train shards plus validation (at most four concurrent two-GPU workers
+per pair), followed by normalization/search/refit and automatic GitHub publication.
+Failed stages block downstream work; retries preserve immutable inputs and feature
+files. Check `submitted.json`, `scheduled.json` and `published.json` in each work
+folder. A submitted job is not evidence of a passed GPU smoke or completed training.

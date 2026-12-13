@@ -56,6 +56,13 @@ def download(args):
         if key in previous:
             if previous[key]['repository']!=repo: raise ValueError('Use separate work roots for each pair')
             revision = previous[key]['revision']
+        if key in previous and previous[key].get('status') == 'complete':
+            saved = previous[key]
+            directory = Path(saved['path'])
+            if saved.get('files') and all((directory/name).is_file() and sha256(directory/name)==digest
+                                          for name,digest in saved['files'].items()):
+                print(json.dumps(dict(event='download_verified',asset=key,revision=revision)),flush=True)
+                continue
         destination = (args.work/'models'/key if kind=='model' else (args.source_root or args.work/'sources')/key)
         previous[key] = dict(repository=repo,revision=revision,kind=kind,path=str(destination.resolve()),status='downloading')
         atomic_json(receipt,previous)

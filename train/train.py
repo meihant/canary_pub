@@ -162,10 +162,58 @@ def extract(args):
     atomic_json(args.study/f'extraction/{done}.json',dict(status='complete',records=count,states=states))
 
 
+def search(args):
+    """Fit the configured LR grid and select only by held-out validation soft BCE."""
+    from scripts import train_margin
+    plan=verify(args.study)
+    if plan.get('matched_final_epoch') is not None:
+        raise ValueError('Search requires validation selection, not a fixed deployment epoch')
+    for index in range(len(plan['learning_rates'])):
+        train_margin.fit(args.study,plan,index)
+    train_margin.select(args.study,plan)
+    selected=json.loads((args.study/'training_complete.json').read_text())
+    atomic_json(args.study/'hyperparameter_search.json',dict(status='complete',
+        learning_rates=plan['learning_rates'],epochs=plan['training_epochs'],seed=plan['seed'],
+        metric='minimum validation state-mean soft BCE',selected=selected['selected'],
+        candidates=selected['candidates'],test_used=False,validation_merged_into_train=False,
+        plan_sha256=sha256(args.study/'plan.json')))
+
+
+def final_train(args):
+    """Refit the selected configuration from the fixed seed on training data only."""
+    from scripts import train_margin
+    plan=verify(args.study)
+    result=json.loads((args.study/'hyperparameter_search.json').read_text())
+    if result['status']!='complete' or result['plan_sha256']!=sha256(args.study/'plan.json'):
+        raise ValueError('Missing or stale hyperparameter search')
+    best=result['selected']
+    final=args.study/'final_refit'
+    final.mkdir(exist_ok=True)
+    (final/'artifacts').mkdir(exist_ok=True)
+    for relative in ('input','artifacts/labels','artifacts/normalization.pt','normalization.json'):
+        destination=final/relative
+        if not destination.exists():destination.symlink_to((args.study/relative).resolve())
+    final_plan=dict(plan,learning_rates=[best['learning_rate']],training_epochs=[best['epoch']],
+                    matched_final_learning_rate=best['learning_rate'],matched_final_epoch=best['epoch'])
+    if (final/'plan.json').exists():
+        if json.loads((final/'plan.json').read_text())!=final_plan:raise ValueError('Final refit plan changed')
+    else:atomic_json(final/'plan.json',final_plan)
+    train_margin.fit(final,final_plan,0)
+    train_margin.select(final,final_plan)
+    completion=json.loads((final/'training_complete.json').read_text())
+    atomic_json(args.study/'final_training_complete.json',dict(status='complete',
+        learning_rate=best['learning_rate'],epochs=best['epoch'],seed=plan['seed'],
+        search_sha256=sha256(args.study/'hyperparameter_search.json'),
+        final_plan_sha256=sha256(final/'plan.json'),
+        deployment_checkpoint=completion['deployment_checkpoint'],
+        deployment_checkpoint_sha256=completion['deployment_checkpoint_sha256'],
+        validation_merged_into_train=False,test_used=False))
+
+
 def main():
     """Dispatch portable stages with explicit inputs and model configuration."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['prepare','extract','normalize','train','select'])
+    parser.add_argument('stage',choices=['prepare','extract','normalize','train','select','search','final'])
     parser.add_argument('--study',type=Path,required=True)
     parser.add_argument('--config',type=Path)
     parser.add_argument('--slm');parser.add_argument('--llm')
@@ -180,6 +228,8 @@ def main():
             if getattr(args,name) is None: parser.error('--'+name.replace('_','-')+' is required for prepare')
         prepare(args)
     elif args.stage=='extract': extract(args)
+    elif args.stage=='search': search(args)
+    elif args.stage=='final': final_train(args)
     else:
         from scripts import train_margin
         plan = verify(args.study)

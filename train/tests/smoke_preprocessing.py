@@ -17,6 +17,7 @@ def main():
     import pyarrow.parquet as pq
     p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True)
     p.add_argument('--benchmark-root',type=Path,required=True);p.add_argument('--slm',required=True)
+    p.add_argument('--family',choices=['qwen3','gemma3'],default='qwen3')
     args=p.parse_args();args.work.mkdir(parents=True,exist_ok=True)
     validation=next(read_jsonl(args.benchmark_root/'development_questions.jsonl'))['question']
     test=next(read_jsonl(args.benchmark_root/'test_questions.jsonl'))['question']
@@ -35,7 +36,7 @@ def main():
         downloads[key]=dict(status='complete',revision='fixture',path=str(path.parent),files={'fixture.parquet':sha256(path)})
     atomic_json(args.work/'sources.json',dict(sources=sources))
     atomic_json(args.work/'downloads.json',downloads)
-    atomic_json(args.work/'model_config.json',dict(slm=args.slm,family='qwen3',context_window=32768))
+    atomic_json(args.work/'model_config.json',dict(slm=args.slm,family=args.family,context_window=32768))
     subprocess.run([sys.executable,'-P',str(TRAIN/'preprocessing.py'),'build','--work',str(args.work),
                     '--benchmark-root',str(args.benchmark_root),'--sources',str(args.work/'sources.json')],check=True)
     kept=list(read_jsonl(args.work/'corpus/train.jsonl'));audit=list(read_jsonl(args.work/'corpus/audit.jsonl'))

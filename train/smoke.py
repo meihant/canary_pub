@@ -26,7 +26,7 @@ def main():
     config=json.loads(a.config.read_text())
     config.pop('development_counts', None)
     config.pop('benchmark_release_sha256', None)
-    config.update(extraction_shards=1,optimization_batch=32,shuffle_buffer_states=128,
+    config.update(learning_rates=[3e-5],matched_final_learning_rate=3e-5,extraction_shards=1,optimization_batch=32,shuffle_buffer_states=128,
                   training_epochs=[1,2],matched_final_epoch=2,expected_development_records=1)
     atomic_json(a.work/'config.json',config)
     records=[]
@@ -70,11 +70,25 @@ def main():
     if reference['seen']!=restarted['seen'] or reference['step']!=restarted['step']:
         raise AssertionError('Resume cursor differs')
     train_margin.select(study,plan)
+    # Exercise the same search and final-refit entry points used in full runs.
+    search_study=a.work/'search_study'
+    shutil.copytree(study,search_study)
+    for name in ('d_head.pt','dev_best_head.pt'):
+        (search_study/'artifacts'/name).unlink()
+    search_plan=dict(plan,matched_final_epoch=None,matched_final_learning_rate=None)
+    atomic_json(search_study/'plan.json',search_plan)
+    train.search(SimpleNamespace(study=search_study))
+    train.final_train(SimpleNamespace(study=search_study))
+    final_state=torch.load(search_study/'final_refit/artifacts/checkpoints'/f'lr-{lr:.0e}'/'resume.pt',map_location='cpu',weights_only=True)
+    chosen=json.loads((search_study/'hyperparameter_search.json').read_text())['selected']
+    if chosen['epoch']==2:
+        for name,tensor in reference['model'].items():
+            torch.testing.assert_close(tensor,final_state['model'][name],rtol=0,atol=0)
     atomic_json(a.work/'passed.json',dict(status='passed',model_pins=plan['model_pins'],
         code_commit=plan['code_commit'],code_sha256=plan['code_sha256'],
         devices=[torch.cuda.get_device_name(i) for i in range(2)],
         extracted_states=sum(r['response_tokens'] for r in train_margin.rows_for(study,'train')),
-        exact_model_resume=True,training_steps=reference['step'],
+        exact_model_resume=True,search_and_final_refit=True,training_steps=reference['step'],
         limitation='Short synthetic conversations; full-context capacity still needs representative long-record extraction'))
 
 
