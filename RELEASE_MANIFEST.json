@@ -1339,8 +1339,8 @@
     },
     {
       "path": "train/check_evaluation.py",
-      "sha256": "b0bddfaa1047995b23be216bd755da8e0171f6622a5a8541b6b1bafca6c13753",
-      "bytes": 3108
+      "sha256": "27a8449ad4201b1eab0f3b0619a085615a248769f51fa30883d93e5ed08d64ab",
+      "bytes": 3273
     },
     {
       "path": "train/check_slm.py",
@@ -1499,18 +1499,23 @@
     },
     {
       "path": "train/environment/README.md",
-      "sha256": "33f89b87bdb0b10229e4e799147396422e4b365e4002e63e02b6af3f8a44b9f8",
-      "bytes": 2236
+      "sha256": "bf566da07edbed03fbac26f5476c8d702be07f101d55d4274c796ebe19339a33",
+      "bytes": 2782
+    },
+    {
+      "path": "train/environment/bwrap.sh",
+      "sha256": "ce72566031868dbf66892468901eca73419a2e0861184fb4dcb35b57cde4b8bf",
+      "bytes": 324
     },
     {
       "path": "train/environment/host_tools.sh",
-      "sha256": "755e5291811174c84e7ae6747b3d0b532505682e3814e763ea8aa60bcdd47a5e",
-      "bytes": 1007
+      "sha256": "b1f9b7a514698e04b547ae528b898011864c461a7b5e1ef2a0bad3d36ac887dc",
+      "bytes": 1325
     },
     {
       "path": "train/evaluate.py",
-      "sha256": "90457c98fbe400a3cebe28cb8afad76c5d2c09ea9fcd5df32f8e499bfb072633",
-      "bytes": 4593
+      "sha256": "9d9d9702591165db89578f5654fcee069d12c972e65dfc4cee9f35d0883be43d",
+      "bytes": 4758
     },
     {
       "path": "train/feature_pool.py",

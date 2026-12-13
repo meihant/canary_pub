@@ -37,3 +37,11 @@ must pass an actual isolated Python/NumPy/psutil/tqdm import preflight. Missing
 libraries or disabled user namespaces remain hard errors; there is no unsandboxed
 code-execution fallback. No root installation or downloaded executable is needed
 when the host already provides bubblewrap.
+
+Apptainer can mark its root mount `unbindable`, causing bubblewrap to fail on
+`--ro-bind /usr /usr` with `Invalid argument`. The launcher installs `bwrap.sh`
+ahead of the host binary: it opens a fresh user and mount namespace, makes mount
+propagation private there, then invokes the unchanged native bubblewrap binary.
+The parent container and host mounts remain unchanged. Bubblewrap still removes
+network access and exposes only the explicit grading mounts; no unsandboxed
+fallback is used. `unshare` and `mount` from util-linux are required.

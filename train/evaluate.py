@@ -42,7 +42,7 @@ def run(root,pair):
         if Path(path).exists():sandbox+=['--ro-bind',path,path]
     sandbox+=['--symlink','usr/bin','/bin','--proc','/proc','--dev','/dev','--tmpfs','/tmp',
               '--ro-bind',str(grading),'/env','--chdir','/tmp','/env/bin/python','-I','-B','-c',
-              'import numpy,psutil,tqdm;print("grading sandbox passed")']
+              'import numpy,psutil,tqdm,os,socket; assert not any(os.path.exists(p) for p in ("/cluster","/home","/root")); s=socket.socket(); s.settimeout(0.1); assert s.connect_ex(("1.1.1.1",443)) != 0; print("grading sandbox passed")']
     subprocess.run(sandbox,check=True)
     devices=os.environ.get('CUDA_VISIBLE_DEVICES','0,1').split(',')
     if len(devices)<2:raise RuntimeError('Evaluation requires two assigned GPUs')

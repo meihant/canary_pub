@@ -27,6 +27,6 @@ subprocess.run([sys.executable,'-m','venv','--copies','--without-pip','--system-
 sandbox=['bwrap','--unshare-all','--die-with-parent','--new-session','--clearenv']
 for path in ('/usr','/lib','/lib64'):
  if Path(path).exists():sandbox+=['--ro-bind',path,path]
-sandbox+=['--symlink','usr/bin','/bin','--proc','/proc','--dev','/dev','--tmpfs','/tmp','--ro-bind',str(grading),'/env','--chdir','/tmp','/env/bin/python','-I','-B','-c','import numpy,psutil,tqdm;print("grading sandbox passed")']
+sandbox+=['--symlink','usr/bin','/bin','--proc','/proc','--dev','/dev','--tmpfs','/tmp','--ro-bind',str(grading),'/env','--chdir','/tmp','/env/bin/python','-I','-B','-c','import numpy,psutil,tqdm,os,socket; assert not any(os.path.exists(p) for p in ("/cluster","/home","/root")); s=socket.socket(); s.settimeout(0.1); assert s.connect_ex(("1.1.1.1",443)) != 0; print("grading sandbox passed")']
 subprocess.run(sandbox,check=True)
 (base/'PASSED.json').write_text(json.dumps(dict(status='passed',commit=runtime['commit'],checkpoint_sha256=sha,test_threshold=0.2,tasks=['gsm8k','livecodebench','bbh','mmlu_pro'],gpu_smoke='gsm8k, five policies, 64-token cap',full_test_run=False,grading_sandbox=True),indent=2)+'\n')
