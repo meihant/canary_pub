@@ -212,3 +212,5 @@ per pair), followed by normalization/search/refit and automatic GitHub publicati
 Failed stages block downstream work; retries preserve immutable inputs and feature
 files. Check `submitted.json`, `scheduled.json` and `published.json` in each work
 folder. A submitted job is not evidence of a passed GPU smoke or completed training.
+
+Environment: [tested versions and minimal Conda setup](environment/README.md).

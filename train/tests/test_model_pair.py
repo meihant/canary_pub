@@ -41,4 +41,24 @@ class ModelPairTests(unittest.TestCase):
         torch.testing.assert_close(first['features'],second['features'])
 
 
+class DeviceContextTests(unittest.TestCase):
+    @unittest.skipUnless(torch.cuda.device_count() >= 2, 'requires two actual CUDA devices')
+    def test_second_device_features_margin_and_context_restoration(self):
+        """Match explicit-device reference and restore the caller's current GPU."""
+        torch.manual_seed(42)
+        config=Qwen3Config(vocab_size=128,hidden_size=32,intermediate_size=64,
+            num_hidden_layers=2,num_attention_heads=4,num_key_value_heads=2,head_dim=8)
+        model=Qwen3ForCausalLM(config).to('cuda:1').eval()
+        ids=[1,8,7,4,5,9,3];positions=[1,3,6]
+        with torch.cuda.device(0):
+            with torch.cuda.device(1):reference=extract_states(model,ids,positions,3,10)
+            result=extract_states(model,ids,positions,3,10)
+            for key in reference:torch.testing.assert_close(reference[key],result[key],rtol=0,atol=0)
+            self.assertEqual(torch.cuda.current_device(),0)
+            with torch.cuda.device(1):reference=extract_states(model,ids,positions,3,10,result['candidates'])
+            result=extract_states(model,ids,positions,3,10,result['candidates'])
+            for key in reference:torch.testing.assert_close(reference[key],result[key],rtol=0,atol=0)
+            self.assertEqual(torch.cuda.current_device(),0)
+
+
 if __name__=='__main__': unittest.main()

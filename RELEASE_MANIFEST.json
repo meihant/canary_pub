@@ -1329,8 +1329,8 @@
     },
     {
       "path": "train/README.md",
-      "sha256": "211501818ee2785725d8a718a8a19b3f9142628ab19623f4523a36c37ee3f129",
-      "bytes": 12256
+      "sha256": "7291a8b1120e66fa9ba7d35ebc675e33a746e52d606a7134430be190bf0c1a46",
+      "bytes": 12336
     },
     {
       "path": "train/benchmarks.py",
@@ -1339,8 +1339,8 @@
     },
     {
       "path": "train/cluster.py",
-      "sha256": "9d82b138f1974b1e6809bb94e9e4d9f64aee41babbe80379399668bb3bd19bcf",
-      "bytes": 10682
+      "sha256": "1534e92c98bd9a4d20549849468eda51a5024607399dbd1838fa921a0ca987d9",
+      "bytes": 10955
     },
     {
       "path": "train/cluster.slurm",
@@ -1399,8 +1399,8 @@
     },
     {
       "path": "train/code/scripts/model_pair.py",
-      "sha256": "b90d590b55983a82cf74b5166e6b9557308fbcba29aa861d54412ea0bd7ce82e",
-      "bytes": 5164
+      "sha256": "251c87c8b928ca31f0af7109ccdd32f39b28c434d6e3f58ed91d89476003bb92",
+      "bytes": 5442
     },
     {
       "path": "train/code/scripts/native_corpus.py",
@@ -1468,6 +1468,11 @@
       "bytes": 1554
     },
     {
+      "path": "train/environment/README.md",
+      "sha256": "79df0076a291f2ab21c2d77b6629360f9adb6717ff7f2e6c465cf7527b71e6f0",
+      "bytes": 1553
+    },
+    {
       "path": "train/preprocessing.py",
       "sha256": "51090890575f41d59e7dac13af9120a0fffc3e1a52e397314e64f4db3449822a",
       "bytes": 20259
@@ -1489,8 +1494,8 @@
     },
     {
       "path": "train/tests/test_model_pair.py",
-      "sha256": "394580be9124bd9a955f1cf98996fdf442634076aa941afcdcd4a6458e1b1ca2",
-      "bytes": 2558
+      "sha256": "473fc4fe717bacb4681af39752c3ec8e718a7b8bf8cf373879e7bf1d269b62e4",
+      "bytes": 3857
     },
     {
       "path": "train/tests/test_preprocessing.py",

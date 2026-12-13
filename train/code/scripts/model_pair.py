@@ -1,5 +1,6 @@
 """Native text encoders and frozen-model extraction for configurable model pairs."""
 import torch
+from contextlib import nullcontext
 from comb_jellies.teacher_margin import relative_margin
 
 
@@ -56,7 +57,10 @@ def extract_states(model, input_ids, positions, chunk_size, top_k, candidates=No
     cache = None
     cursor = 0
     features, tokens, margins = [], [], []
-    with torch.inference_mode():
+    # Triton kernels may use the current CUDA device when launching. Keep it
+    # aligned with the model, including when the teacher runs on cuda:1.
+    context = torch.cuda.device(device) if device.type == 'cuda' else nullcontext()
+    with context, torch.inference_mode():
         for start in range(0, positions[-1], chunk_size):
             stop = min(start + chunk_size, positions[-1])
             first = cursor
