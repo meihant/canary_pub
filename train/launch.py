@@ -16,6 +16,7 @@ def main():
     p.add_argument('stage',choices=['init','check-slm','start-slm','check','start']);p.add_argument('--root',type=Path,required=True)
     p.add_argument('--benchmark-root',type=Path);p.add_argument('--reuse-downloads',type=Path)
     p.add_argument('--import-responses-from',type=Path)
+    p.add_argument('--shared-slm-root',type=Path,help='Reuse an already submitted published SLM producer without recomputing features')
     a=p.parse_args();root=a.root.resolve()
     if a.stage=='init':
         if root.exists():raise FileExistsError('Use a fresh immutable run root')
@@ -35,7 +36,18 @@ def main():
             if any(v.get('status')!='complete' for v in receipts.values()):raise ValueError('Downloads incomplete')
             config=read(code/'train/configs'/f'{pair}.json')
             for key in ('slm','llm'):config[key]=receipts[key]['path']
+            if a.shared_slm_root:
+                shared=a.shared_slm_root.resolve();old=read(shared/'runtime.json')
+                if old['benchmark_root']!=runtime['benchmark_root']:raise ValueError('Shared producer benchmark differs')
+                if read(shared/PAIRS[0]/'model_config.json')['slm']!=config['slm']:raise ValueError('Shared producer SLM differs')
+                config['slm_feature_cache']=str(shared/'slm_feature_cache')
+                if pair==PAIRS[0]:
+                    for name in ('corpus','slm_study'):(work/name).symlink_to(shared/PAIRS[0]/name)
             write(work/'downloads.json',receipts);write(work/'model_config.json',config)
+        if a.shared_slm_root:
+            producer=read(a.shared_slm_root/'shared_slm_submitted.json')
+            producer['producer_root']=str(a.shared_slm_root.resolve())
+            write(root/'shared_slm_submitted.json',producer)
         print(json.dumps(runtime));return
     runtime=read(root/'runtime.json')
     # Submit using the exact frozen cluster.py rather than the editable checkout.

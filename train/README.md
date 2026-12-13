@@ -335,3 +335,10 @@ runs first, then a longest-training-shard SLM capacity gate and the four-worker
 pool. Both teacher preparations must match the early encoded training shard hashes
 exactly. Validation features are added once after the shared answers are available.
 All check/start stages require the frozen commit to match published GitHub main.
+
+
+If teacher/evaluator code needs a later repair while the shared SLM producer is
+already running, initialize a fresh run with `--shared-slm-root /work/slm_run`.
+It references the original shared cache, corpus, encoded training shards and job
+receipt; it does not resubmit SLM extraction or modify that frozen producer.
+Both teacher inputs must still match the producer's training shard hashes exactly.

@@ -27,3 +27,13 @@ The Conda recipe has not itself been GPU-qualified; a different wheel/environmen
 must pass the public smoke before full training. The verified Olivia image is
 `/cluster/projects/nn9851k/containers/pytorch2.13_vllm_py3.12_arm_nlpl.sif`
 with `apptainer exec --nv --bind /cluster:/cluster`. Keep all data/cache/output on work.
+
+
+For LiveCodeBench, the NVIDIA container may omit `bwrap` even when Olivia has it.
+`host_tools.sh` copies the host's native-architecture bubblewrap binary to the run's
+work directory, records its SHA256, and prepends that directory inside Apptainer.
+Existing different binaries are rejected. Both diagnostic and final evaluation
+must pass an actual isolated Python/NumPy/psutil/tqdm import preflight. Missing
+libraries or disabled user namespaces remain hard errors; there is no unsandboxed
+code-execution fallback. No root installation or downloaded executable is needed
+when the host already provides bubblewrap.

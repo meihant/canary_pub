@@ -8,6 +8,7 @@ export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4
 export HF_HOME=/cluster/work/projects/nn9851k/mht/smolLM_eval_tmp/hf_home
 export HF_XET_CACHE="$root/cache/xet" XDG_CACHE_HOME="$root/cache" TMPDIR="$root/tmp"
 mkdir -p "$HF_XET_CACHE" "$XDG_CACHE_HOME" "$TMPDIR"
+source "$code/train/environment/host_tools.sh" "$root"
 module --force purge
 module load NRIS/GPU
 container=/cluster/projects/nn9851k/containers/pytorch2.13_vllm_py3.12_amd_nlpl.sif

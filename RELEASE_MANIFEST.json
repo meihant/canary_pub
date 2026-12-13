@@ -1329,8 +1329,8 @@
     },
     {
       "path": "train/README.md",
-      "sha256": "6541a35f12ea0423e8d3500aee16077906e532295130f08c787eb5e7c0ccf0b2",
-      "bytes": 20335
+      "sha256": "7b62753b1e3c86335295480c7cd4f66c04ea3ec0533a87018c41e1205cfe8181",
+      "bytes": 20738
     },
     {
       "path": "train/benchmarks.py",
@@ -1354,8 +1354,8 @@
     },
     {
       "path": "train/cluster.slurm",
-      "sha256": "b5e54a19aa472a1844708632fd402fc774e5e04e0ba14f63457fd5ed8109bb31",
-      "bytes": 1160
+      "sha256": "08986260ab6c29ede6e9fd3639e62aadad167989f0ca230932311d5fb196551a",
+      "bytes": 1215
     },
     {
       "path": "train/code/comb_jellies/__init__.py",
@@ -1499,8 +1499,13 @@
     },
     {
       "path": "train/environment/README.md",
-      "sha256": "567e538e13893018c6d5411d01fffedf184c3375d68cef99bf2a3bca0a0a9294",
-      "bytes": 1620
+      "sha256": "33f89b87bdb0b10229e4e799147396422e4b365e4002e63e02b6af3f8a44b9f8",
+      "bytes": 2236
+    },
+    {
+      "path": "train/environment/host_tools.sh",
+      "sha256": "755e5291811174c84e7ae6747b3d0b532505682e3814e763ea8aa60bcdd47a5e",
+      "bytes": 1007
     },
     {
       "path": "train/evaluate.py",
@@ -1514,8 +1519,8 @@
     },
     {
       "path": "train/launch.py",
-      "sha256": "dbf80cc8d025ff1fb17975a44f3f91978b90fadac68e5aa7352090871fd92bb5",
-      "bytes": 5217
+      "sha256": "35e1b91b48fb516a5d0311b845c8af1a495453e184fad57ed1598edc27c2d9d1",
+      "bytes": 6169
     },
     {
       "path": "train/preprocessing.py",
