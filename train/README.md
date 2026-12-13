@@ -226,3 +226,63 @@ files. Check `submitted.json`, `scheduled.json` and `published.json` in each wor
 folder. A submitted job is not evidence of a passed GPU smoke or completed training.
 
 Environment: [tested versions and minimal Conda setup](environment/README.md).
+
+
+Validation responses are shared by the SLM, independently of the teacher. The
+cache key binds actual SLM/model/tokenizer file hashes, family, context budget,
+frozen question release, generation policy and torch/transformers versions.
+The default cache is `$RUN/../validation_cache`; `--response-cache-root` overrides
+it. Generate with `development-responses --smoke`, then without `--smoke`.
+The first two smoke responses are reused in the full population, not regenerated.
+A second teacher runs `development-responses --cached-only` to verify and link the
+same immutable JSONL without loading a generation model. Missing/changed files,
+question identities or hashes fail closed. Both Qwen pairs use one cache; Gemma
+uses its own cache over exactly the same 200 questions. Optional
+`--import-responses-from /work/previous_run` verifies compatible exact-token
+responses and records original file hashes and generation provenance.
+
+The scheduler uses one single-GPU `development` producer per family. Both Qwen
+prepare jobs depend on the same producer; they retain independent GPU smoke,
+corpus, teacher extraction and router training. All active pairs must pass capacity gates before full extraction. Generation reaching the budget is saved once;
+there is no retry-until-EOS or repetition-based early stopping.
+
+SLM feature tensors and argmax candidates are also shared on the work volume
+(default `$RUN/../slm_feature_cache`, configurable via `slm_feature_cache`). Keys
+bind SLM weight hashes, actual input token IDs, exact sampled positions, extraction
+chunk/top-k, feature code and runtime versions. A per-record file lock serializes
+producers, and checksum/shape/finite checks guard reuse. Pair-local label files
+reference this tensor once instead of copying it. Each teacher independently
+computes margin and disagreement using the shared SLM candidate; 8B and 32B labels
+are never shared. Extraction receipts report SLM cache hits/misses.
+
+Every validation checkpoint retains the overall state-mean soft BCE selection
+objective and additionally reports `by_stop_reason` metrics (`eos`, `length`) and
+`length_response_fraction`. Response-cache receipts report question counts and
+length-limit frequency. Synthetic/manual smoke inputs use a `provided` group.
+
+
+Shared Qwen production layout (set `active_pairs` to `qwen3_06b_8b` and
+`qwen3_06b_32b`, and `shared_qwen_pipeline: true` in the run's runtime.json):
+
+1. One frozen validation-answer producer; both consumers verify the same exact tokens.
+2. Both pairs pass real GPU smoke and longest-production-shard capacity tests.
+   Exact encoded train/validation shard hashes must match across the two pairs.
+3. One **four-GPU** SLM pool produces shared features. Four persistent workers
+   dynamically claim remaining shards, longest estimated attention cost first.
+4. After that pool completes, **two GPUs per teacher** independently generate
+   8B/32B margin labels. These stages strictly require existing SLM features.
+5. Each pair independently runs two concurrent LR-search lanes (one GPU each),
+   validation selection, then one final refit and automatic checkpoint publication.
+   A single final refit uses one GPU; reserving two does not imply DDP training.
+
+`feature_pool.py` invokes the same `train.py` extraction implementation with
+`--mode slm` or `--mode teacher`. Models remain loaded across claimed shards.
+Process-lifetime file locks prevent duplicate claims; worker death releases locks
+without a lease timeout. Completed record files survive an interrupted shard.
+Cache corruption fails explicitly. All data, cache, tensors and logs stay on work.
+The queue follows the historical dynamic-claim approach, replacing timed leases
+with process-lifetime locks; no claim that every workload has been speed-optimal.
+Historical margin semantics remain raw-prefix, fresh teacher top-1, FP32
+`-expm1(logit_slm_candidate - max_logit)`. Unknown teacher outcomes are never
+assumed to have zero margin. Existing two-device CUDA and actual-prefix tests,
+resume tests and no-synthetic-EOS validation checks remain mandatory.

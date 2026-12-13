@@ -42,13 +42,25 @@ def submit(root,pair,phase,dependency=None,array=None):
     runtime=read(root/'runtime.json'); gpu=phase!='download'
     command=['sbatch','--parsable','--nodes=1','--account=nn9851k','--partition='+('accel' if gpu else 'small'),
              '--job-name=nm3-'+pair+'-'+phase,'--cpus-per-task=8','--mem='+('192G' if gpu else '64G'),
-             '--time='+('7-00:00:00' if phase in ('prepare','extract','fit') else '2-00:00:00'),
+             '--time='+('7-00:00:00' if phase in ('development','prepare','extract','slm','teacher','fit') else '2-00:00:00'),
              '--output='+runtime['logs']+'/%x-%A_%a.out','--error='+runtime['logs']+'/%x-%A_%a.err']
-    if gpu:command+=['--gpus-per-node='+('1' if phase=='fit' else '2')]
+    if gpu:command+=['--gpus-per-node='+('4' if phase=='slm' else '1' if phase=='development' else '2')]
     if dependency:command+=['--dependency=afterok:'+dependency,'--kill-on-invalid-dep=yes']
     if array:command+=['--array='+array]
     command += [str(HERE/'cluster.slurm'),str(root),pair,phase]
     return subprocess.check_output(command,text=True).strip().split(';')[0]
+
+
+def submit_development(root,pair,dependency=None):
+    """Schedule one producer per SLM family; each consumer verifies the content binding."""
+    family=read(HERE/'configs'/f'{pair}.json')['family']
+    with (root/'development_submit.lock').open('w') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        path=root/(family+'_development_submitted.json')
+        if path.exists():return read(path)['job']
+        job=submit(root,pair,'development',dependency)
+        write(path,dict(job=job,owner=pair,family=family,commit=read(root/'runtime.json')['commit']))
+        return job
 
 
 def validate_checkpoint(path):
@@ -115,17 +127,27 @@ def publish(root,pair):
 
 def main():
     """Dispatch download, smoke-gated preparation, extraction, refit and publication."""
-    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['submit','download','prepare','schedule','extract','fit','publish'])
+    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['submit','download','development','prepare','schedule','extract','slm','teacher','fit','publish'])
     parser.add_argument('--root',type=Path,required=True);parser.add_argument('--pair',choices=list(NAMES),required=True)
     a=parser.parse_args();root=a.root;work=root/a.pair;runtime=read(root/'runtime.json');study=work/'study'
+    active=runtime.get('active_pairs',list(NAMES))
+    if a.pair not in active:raise ValueError('Pair disabled for this run')
     os.environ['CANARY_CODE_COMMIT']=runtime['commit']
     if a.phase=='submit':
         if (work/'submitted.json').exists():raise FileExistsError('Already submitted; inspect receipt before retry')
-        download=submit(root,a.pair,'download');prepare=submit(root,a.pair,'prepare',download)
-        write(work/'submitted.json',dict(download=download,prepare=prepare,commit=runtime['commit']))
+        download=submit(root,a.pair,'download')
+        development=submit_development(root,a.pair,download)
+        prepare=submit(root,a.pair,'prepare',download+':'+development)
+        write(work/'submitted.json',dict(download=download,development=development,prepare=prepare,commit=runtime['commit']))
         print(a.pair,download,prepare,flush=True)
     elif a.phase=='download':
         call('preprocessing.py','download','--work',work,'--config',work/'requested_config.json')
+    elif a.phase=='development':
+        family=read(work/'model_config.json')['family']
+        source=runtime.get('development_imports',{}).get(family)
+        imports=['--import-responses-from',source] if source else []
+        for smoke_args in (['--smoke'],[]):
+            call('preprocessing.py','development-responses','--work',work,'--benchmark-root',runtime['benchmark_root'],*imports,*smoke_args)
     elif a.phase=='prepare':
         config=read(work/'model_config.json');benchmark=runtime['benchmark_root']
         if not (work/'gpu_smoke/passed.json').exists():call('smoke.py','--config',work/'model_config.json','--work',work/'gpu_smoke')
@@ -134,8 +156,7 @@ def main():
         validate_checkpoint(work/'gpu_smoke/search_study/final_refit/artifacts/d_head.pt')
         if not (work/'preprocessing_smoke/passed.json').exists():
             call('tests/smoke_preprocessing.py','--work',work/'preprocessing_smoke','--benchmark-root',benchmark,'--slm',config['slm'],'--family',config['family'])
-        for smoke_args in (['--smoke'],[]):
-            call('preprocessing.py','development-responses','--work',work,'--benchmark-root',benchmark,*smoke_args)
+        call('preprocessing.py','development-responses','--work',work,'--benchmark-root',benchmark,'--cached-only')
         if not (work/'corpus/manifest.json').exists():call('preprocessing.py','build','--work',work,'--benchmark-root',benchmark)
         if not (study/'plan.json').exists():
             call('preprocessing.py','encode','--work',work,'--study',study,'--development',work/'development_responses/development_messages.jsonl')
@@ -147,34 +168,63 @@ def main():
                 for line in stream:
                     row=json.loads(line);length=len(row['input_ids'])
                     if length>longest[0]:longest=(length,int(path.stem.rsplit('-',1)[1]))
-        call('train.py','extract','--study',study,'--shard',longest[1])
+        for mode in ('slm','teacher'):
+            call('train.py','extract','--study',study,'--shard',longest[1],'--mode',mode,'--llm-device','cuda:0')
         write(work/'capacity_passed.json',dict(status='passed',longest_tokens=longest[0],shard=longest[1],commit=runtime['commit']))
     elif a.phase=='schedule':
         # The last successful preparation job releases all three independent
         # pipelines together. Missing/failed smoke or capacity gates block all.
         with (root/'schedule.lock').open('w') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
-            for pair in NAMES:
+            for pair in active:
                 gate=root/pair/'capacity_passed.json'
                 if not gate.exists():
-                    print('Waiting for all three smoke/capacity gates',flush=True)
+                    print('Waiting for all active smoke/capacity gates',flush=True)
                     return
                 if read(gate)['commit']!=runtime['commit']:raise ValueError('Stale capacity gate')
                 smoke=read(root/pair/'gpu_smoke/passed.json')
                 if smoke['code_commit']!=runtime['commit'] or not smoke['search_and_final_refit']:
                     raise ValueError('Stale GPU smoke gate')
-            for pair in NAMES:
-                pair_work=root/pair
-                if (pair_work/'scheduled.json').exists():continue
-                shards=read(pair_work/'study/plan.json')['extraction_shards']
-                extraction=submit(root,pair,'extract',array=f'0-{shards}%4')
-                fit=submit(root,pair,'fit',extraction)
-                write(pair_work/'scheduled.json',dict(extraction=extraction,fit_and_publish=fit,commit=runtime['commit']))
+            if runtime.get('shared_qwen_pipeline'):
+                # Bind exact training AND validation prefixes before sharing a producer.
+                studies=[root/pair/'study' for pair in active]
+                first=read(studies[0]/'plan.json')
+                for other in studies[1:]:
+                    plan=read(other/'plan.json')
+                    for key in ('slm_feature_cache','feature_dim','extraction_chunk','top_k','extraction_shards'):
+                        if plan[key]!=first[key]:raise ValueError('Shared SLM configuration differs: '+key)
+                    if plan['model_pins']['slm']!=first['model_pins']['slm']:raise ValueError('SLM differs')
+                    left={p.name:digest(p) for p in (studies[0]/'input').glob('extract-*.jsonl')}
+                    right={p.name:digest(p) for p in (other/'input').glob('extract-*.jsonl')}
+                    if left!=right:raise ValueError('Qwen training/validation inputs differ')
+                receipt=root/'shared_slm_submitted.json'
+                if not receipt.exists():
+                    job=submit(root,active[0],'slm')
+                    write(receipt,dict(job=job,commit=runtime['commit'],gpus=4))
+                slm=read(receipt)['job']
+                for pair in active:
+                    pair_work=root/pair
+                    if (pair_work/'scheduled.json').exists():continue
+                    teacher=submit(root,pair,'teacher',slm)
+                    fit=submit(root,pair,'fit',teacher)
+                    write(pair_work/'scheduled.json',dict(shared_slm=slm,teacher=teacher,fit_and_publish=fit,commit=runtime['commit']))
+            else:
+                for pair in active:
+                    pair_work=root/pair
+                    if (pair_work/'scheduled.json').exists():continue
+                    shards=read(pair_work/'study/plan.json')['extraction_shards']
+                    extraction=submit(root,pair,'extract',array=f'0-{shards}%4')
+                    fit=submit(root,pair,'fit',extraction)
+                    write(pair_work/'scheduled.json',dict(extraction=extraction,fit_and_publish=fit,commit=runtime['commit']))
+    elif a.phase in ('slm','teacher'):
+        call('feature_pool.py','--study',study,'--mode',a.phase,'--workers',4 if a.phase=='slm' else 2)
     elif a.phase=='extract':
         index=int(os.environ['SLURM_ARRAY_TASK_ID']);shards=read(study/'plan.json')['extraction_shards']
         call('train.py','extract','--study',study,'--split','validation' if index==shards else 'train','--shard',0 if index==shards else index)
     elif a.phase=='fit':
-        for stage in ('normalize','search','final'):call('train.py',stage,'--study',study)
+        for stage in ('normalize','search','final'):
+            extra=['--search-workers','2'] if stage=='search' else []
+            call('train.py',stage,'--study',study,*extra)
         done=read(study/'final_training_complete.json');path=Path(done['deployment_checkpoint'])
         tensors=validate_checkpoint(path)
         write(work/'publication_ready.json',dict(sha256=digest(path),finite_tensors=tensors,commit=runtime['commit']))

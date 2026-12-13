@@ -230,68 +230,83 @@ def select_development(args):
 
 
 def generate_development(args):
-    """Generate resumable SLM-only native responses for the frozen validation questions."""
+    """Generate once per SLM binding, or verify and bind an existing shared cache."""
+    import fcntl
     import torch
     from transformers import AutoTokenizer
     from scripts.model_pair import load_model
     from scripts.native_corpus import question_group_id
+    from scripts.development_prefix import generation_record, encode_prefix
+    from scripts.validation_cache import cache_binding,model_files,record_path,read_response,write_response,finish,link_work,import_response
     root=resolve_benchmark_root(args.benchmark_root)
     verify_benchmark_release(root)
     config_path=args.config or args.work/'model_config.json'
     config=json.loads(config_path.read_text())
     questions=list(read_jsonl(root/'development_questions.jsonl'))
-    binding=dict(config_sha256=sha256(config_path),release_sha256=sha256(root/'release.json'),
-                 code_sha256=sha256(Path(__file__)),seed=42,do_sample=False,repetition_penalty=1.1,
-                 generation_policy='actual_slm_tokens_eos_or_budget_v1')
-    output=args.work/('development_response_smoke' if args.smoke else 'development_responses')
-    if args.smoke:
-        questions=questions[:2]
-    else:
-        passed=json.loads((args.work/'development_response_smoke/passed.json').read_text())
-        if passed['binding']!=binding:
-            raise ValueError('Run development-responses --smoke with this code/config/release first')
+    if args.smoke:questions=questions[:2]
+    binding=cache_binding(config,model_files(config['slm']),sha256(root/'release.json'))
+    cache_root=args.response_cache_root or args.work.parent/'validation_cache'
+    output=cache_root/object_sha(binding)
     output.mkdir(parents=True,exist_ok=True)
     tokenizer=AutoTokenizer.from_pretrained(config['slm'],local_files_only=True)
-    model=load_model(config['slm'],config.get('slm_revision'),args.device)
-    torch.manual_seed(42)
-    completed=[]
-    for question in questions:
-        identifier=object_sha([question['benchmark'],question['id']])[:24]
-        destination=output/(identifier+'.json')
-        if destination.exists():
-            saved=json.loads(destination.read_text())
-            if saved['binding']!=binding or saved['question_sha256']!=object_sha(question):
-                raise ValueError('Changed validation response inputs')
-            completed.append(saved['record']);continue
-        prompt=question['problem']
-        messages=[dict(role='user',content=prompt)]
-        rendered=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=True)
-        inputs=tokenizer(rendered,add_special_tokens=False,return_tensors='pt').to(args.device)
-        limit=config['context_window']-inputs['input_ids'].shape[1]-8
-        if limit<=0: raise ValueError('Validation prompt exceeds context')
-        with torch.inference_mode():
-            generated=model.generate(**inputs,do_sample=False,repetition_penalty=1.1,max_new_tokens=limit)
-        new=generated[0,inputs['input_ids'].shape[1]:]
-        eos=model.generation_config.eos_token_id
-        eos=[eos] if isinstance(eos,int) else eos or []
-        from scripts.development_prefix import generation_record, encode_prefix
-        generation=generation_record(inputs['input_ids'][0].tolist(),new.tolist(),eos,limit)
-        encode_prefix(generation,config['context_window'],len(tokenizer))
-        prefix=rendered.rsplit('<|im_start|>assistant\n',1)[1] if config['family']=='qwen3' else ''
-        answer=prefix+tokenizer.decode(new,skip_special_tokens=True)
-        if not answer.strip(): raise ValueError('Empty validation response')
-        row=dict(id=identifier,benchmark=question['benchmark'],group_id=question_group_id(prompt),
-                 domain=question['domain'],messages=messages+[dict(role='assistant',content=answer)],
-                 question_id=question['id'],benchmark_release_sha256=binding['release_sha256'],
-                 generation=generation)
-        atomic_json(destination,dict(binding=binding,question_sha256=object_sha(question),record=row))
-        completed.append(row)
-        print(json.dumps(dict(event='development_response',id=identifier,completed=len(completed),
-                              stop_reason=generation['stop_reason'],generated_tokens=len(new))),flush=True)
-    path=output/'development_messages.jsonl'
-    path.write_text(''.join(json.dumps(r)+'\n' for r in completed))
-    atomic_json(output/'passed.json',dict(binding=binding,records=len(completed),messages_sha256=sha256(path),
-        stop_reasons=dict(Counter(row['generation']['stop_reason'] for row in completed))))
+    source_config_hash=None
+    if args.import_responses_from:
+        source_config_path=args.import_responses_from/'model_config.json'
+        source_config=json.loads(source_config_path.read_text())
+        if cache_binding(source_config,model_files(source_config['slm']),binding['release_sha256'])!=binding:
+            raise ValueError('Imported SLM/config does not match cache binding')
+        source_config_hash=sha256(source_config_path)
+    model=None;completed=[]
+    with (output/'generation.lock').open('w') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        receipt=output/('smoke_passed.json' if args.smoke else 'passed.json')
+        if args.cached_only and not receipt.exists():raise FileNotFoundError('Shared validation cache not complete')
+        if not args.smoke and not (output/'smoke_passed.json').exists():
+            raise ValueError('Run development-responses --smoke first')
+        for question in questions:
+            destination=record_path(output,question)
+            if destination.exists():
+                completed.append(read_response(destination,binding,question,len(tokenizer)));continue
+            if args.cached_only or receipt.exists():raise ValueError('Frozen validation response missing')
+            if args.import_responses_from:
+                imported=import_response(args.import_responses_from,question,binding,tokenizer,source_config_hash)
+                if imported is not None:
+                    row,provenance=imported
+                    write_response(destination,binding,question,row,provenance)
+                    completed.append(row)
+                    print(json.dumps(dict(event='development_response_imported',id=row['id'],source=provenance['path'])),flush=True)
+                    continue
+            prompt=question['problem']
+            messages=[dict(role='user',content=prompt)]
+            rendered=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=True)
+            inputs=tokenizer(rendered,add_special_tokens=False,return_tensors='pt').to(args.device)
+            limit=config['context_window']-inputs['input_ids'].shape[1]-8
+            if limit<=0:raise ValueError('Validation prompt exceeds context')
+            if model is None:
+                model=load_model(config['slm'],config.get('slm_revision'),args.device)
+                torch.manual_seed(42)
+            with torch.inference_mode():
+                generated=model.generate(**inputs,do_sample=False,repetition_penalty=1.1,max_new_tokens=limit)
+            new=generated[0,inputs['input_ids'].shape[1]:]
+            eos=model.generation_config.eos_token_id
+            eos=[eos] if isinstance(eos,int) else eos or []
+            generation=generation_record(inputs['input_ids'][0].tolist(),new.tolist(),eos,limit)
+            encode_prefix(generation,config['context_window'],len(tokenizer))
+            prefix=rendered.rsplit('<|im_start|>assistant\n',1)[1] if config['family']=='qwen3' else ''
+            answer=prefix+tokenizer.decode(new,skip_special_tokens=True)
+            if not answer.strip():raise ValueError('Empty validation response')
+            row=dict(id=destination.stem,benchmark=question['benchmark'],group_id=question_group_id(prompt),
+                     domain=question['domain'],messages=messages+[dict(role='assistant',content=answer)],
+                     question_id=question['id'],benchmark_release_sha256=binding['release_sha256'],generation=generation)
+            write_response(destination,binding,question,row,
+                provenance=dict(kind='generated',preprocessing_sha256=sha256(Path(__file__)),code_commit=os.environ.get('CANARY_CODE_COMMIT')))
+            completed.append(row)
+            print(json.dumps(dict(event='development_response',id=row['id'],completed=len(completed),
+                stop_reason=generation['stop_reason'],generated_tokens=len(new))),flush=True)
+        result=finish(output,binding,questions,completed,args.smoke)
+        link_work(args.work,output)
+        print(json.dumps(dict(event='shared_development_ready',path=str(output),cached_only=args.cached_only,
+                              records=result['records'],stop_reasons=result['stop_reasons'])),flush=True)
 
 
 def main():
@@ -308,6 +323,9 @@ def main():
     p.add_argument('--historical-root',type=Path)
     p.add_argument('--smoke',action='store_true')
     p.add_argument('--device',default='cuda:0')
+    p.add_argument('--response-cache-root',type=Path)
+    p.add_argument('--import-responses-from',type=Path,help='Import verified canonical responses from a prior exact-token run')
+    p.add_argument('--cached-only',action='store_true',help='Verify shared responses without generating or loading a model')
     p.add_argument('--benchmark-sources',type=Path,default=HERE/'configs/benchmark_sources.json')
     p.add_argument('--source-root',type=Path,help='Optional shared pinned dataset directory')
     p.add_argument('--heldout',type=Path);p.add_argument('--heldout-manifest',type=Path)

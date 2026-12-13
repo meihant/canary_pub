@@ -1329,8 +1329,8 @@
     },
     {
       "path": "train/README.md",
-      "sha256": "83d40f609072f038799488a54515013f57620a535d51338f5ec191472f217c50",
-      "bytes": 13230
+      "sha256": "d4cc3cdebe46c1bc41baec832e6e92e11fd751bbcaedc8aca885e439b3111123",
+      "bytes": 17312
     },
     {
       "path": "train/benchmarks.py",
@@ -1339,8 +1339,8 @@
     },
     {
       "path": "train/cluster.py",
-      "sha256": "27c137e7343782eee30c161f46732d1bed4533e0d06b2eb9afaf24215a699b4c",
-      "bytes": 10976
+      "sha256": "991c035b03a2f0fd9a35c197a27cd2e13faacc40482fd4e9a778e2377120f627",
+      "bytes": 14252
     },
     {
       "path": "train/cluster.slurm",
@@ -1398,6 +1398,11 @@
       "bytes": 2384
     },
     {
+      "path": "train/code/scripts/dynamic_queue.py",
+      "sha256": "7eb11afeeb9de089b9be80a8b38f9f27f80219c6928613f6bcf43a19ee9b9093",
+      "bytes": 1125
+    },
+    {
       "path": "train/code/scripts/heldout.py",
       "sha256": "3a4f55ba3d3d2f9125c750a1a41aca661e0437e2a4251446e4b25be2c797a15d",
       "bytes": 3642
@@ -1433,9 +1438,19 @@
       "bytes": 1334
     },
     {
+      "path": "train/code/scripts/slm_cache.py",
+      "sha256": "a858ac35154afc269ea29b66e964cd62e289c40a26d0ea866a233da1c84ca1e6",
+      "bytes": 3076
+    },
+    {
       "path": "train/code/scripts/train_margin.py",
-      "sha256": "bb568286f7290796fcbb3cc5e3bcd75bdeb784e97395c75d674754167f901426",
-      "bytes": 20170
+      "sha256": "3c668b451acca5a41c38bc67b792f627a54bdf4785f18e7e1b16e47b17775acd",
+      "bytes": 21047
+    },
+    {
+      "path": "train/code/scripts/validation_cache.py",
+      "sha256": "60a0d3378fe52ec2f4e348d33f3197c93b98f35b55daad145c3e9504409e5431",
+      "bytes": 6001
     },
     {
       "path": "train/configs/benchmark_default.json",
@@ -1478,9 +1493,14 @@
       "bytes": 1620
     },
     {
+      "path": "train/feature_pool.py",
+      "sha256": "76077decf376017dfa39f5ba47bb2caede8564a5cb37dd199bd7ce158efd0845",
+      "bytes": 3038
+    },
+    {
       "path": "train/preprocessing.py",
-      "sha256": "db965eccfe63fa449b07c889acdd82a3fe9b7038df3efeec235987bafeed12ea",
-      "bytes": 20707
+      "sha256": "ec64b5e231d944443e0767fef5c3ed5f3c9dfb5164e299b81e6b0a0cd5b15cac",
+      "bytes": 22268
     },
     {
       "path": "train/requirements.txt",
@@ -1489,8 +1509,8 @@
     },
     {
       "path": "train/smoke.py",
-      "sha256": "84ce2cdf3daa987d3b1624a2874a518a52a7d503154aed980343c5343aafc6ff",
-      "bytes": 7265
+      "sha256": "7e004ee7415b68ab5bee1e616c0758c96720c5a4552352fb2818f62e0dacb64c",
+      "bytes": 7790
     },
     {
       "path": "train/tests/smoke_preprocessing.py",
@@ -1503,6 +1523,11 @@
       "bytes": 2086
     },
     {
+      "path": "train/tests/test_dynamic_queue.py",
+      "sha256": "114f0b4171cabd823c7ec8a818e138d8ad93c6b091cd715ad2759355c386c09d",
+      "bytes": 2432
+    },
+    {
       "path": "train/tests/test_model_pair.py",
       "sha256": "473fc4fe717bacb4681af39752c3ec8e718a7b8bf8cf373879e7bf1d269b62e4",
       "bytes": 3857
@@ -1513,14 +1538,19 @@
       "bytes": 2213
     },
     {
+      "path": "train/tests/test_shared_caches.py",
+      "sha256": "16bbf99998c28d700079d93a1ba7d82d0e4ea2f77da6d59f87d2dbf334b83e3f",
+      "bytes": 10018
+    },
+    {
       "path": "train/tests/test_teacher_margin.py",
       "sha256": "ed815741d1dd910500b4fda0c873b2dc650c83b33b9900e0c011ce2129db1ea9",
       "bytes": 5488
     },
     {
       "path": "train/train.py",
-      "sha256": "c658c5d805b33c47eb90d1ccda5e27cca20b8f524b13074a78e1e5eeae2df228",
-      "bytes": 14640
+      "sha256": "e43bc8ff5125ceaf60f880c993e8a09f81cbb640881a0b45bc51946134b17d3f",
+      "bytes": 17334
     }
   ]
 }

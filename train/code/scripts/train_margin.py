@@ -4,6 +4,7 @@ Loss target: m = 1 - p_teacher(s) / p_teacher(l), where s and l are the raw
 SLM/LLM argmax tokens at the same prefix. Hard token disagreement is retained
 only as a separate diagnostic label. The pipeline may inject load_record().
 """
+from collections import Counter
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -88,6 +89,11 @@ def load_record(study,plan,row):
     data=torch.load(study/f'artifacts/labels/{row["split"]}/{row["id"]}.pt',map_location='cpu',weights_only=True)
     digest=hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     assert data['source_row_sha256']==digest and data['contract']==plan['contract']
+    if 'slm_features' in data:
+        from scripts.slm_cache import read_reference
+        shared=read_reference(data['slm_features'])
+        if not torch.equal(shared['candidates'],data['small_candidates']):raise ValueError('SLM candidate reference mismatch')
+        data['features']=shared['features']
     assert data['features'].shape==(row['response_tokens'],plan['feature_dim'])
     return validate_record(data, plan['feature_dim'])
 
@@ -176,6 +182,8 @@ def validation(study,plan,model):
     domains=plan.get('metric_groups',DOMAINS)
     logits=np.empty(n,dtype=np.float32);soft=np.empty(n,dtype=np.float32)
     truth=np.empty(n,dtype=bool);domain=np.empty(n,dtype=np.int32);offset=0
+    stop=np.empty(n,dtype=np.int32);stop_names=('eos','length','provided')
+    response_counts=Counter(row.get('stop_reason','provided') for row in rows)
     device=next(model.parameters()).device
     model.eval()
     with torch.inference_mode():
@@ -188,11 +196,16 @@ def validation(study,plan,model):
                 logits[offset+start:offset+start+len(chunk)]=model(chunk.to(device)).cpu().numpy()
             soft[offset:offset+width]=data['margin'].numpy()
             truth[offset:offset+width]=data['disagree'].numpy()
+            stop[offset:offset+width]=stop_names.index(row.get('stop_reason','provided'))
             domain[offset:offset+width]=domains.index(row['domain']);offset+=width
     if offset != n:
         raise ValueError('Validation coverage differs from frozen state count')
     per_domain={d:margin_metrics(logits[domain==i],soft[domain==i],truth[domain==i],.15) for i,d in enumerate(domains) if (domain==i).any()}
     aggregate=margin_metrics(logits,soft,truth,.15)
+    aggregate['by_stop_reason']={name:dict(responses=response_counts[name],
+        **margin_metrics(logits[stop==i],soft[stop==i],truth[stop==i],.15))
+        for i,name in enumerate(stop_names) if (stop==i).any()}
+    aggregate['length_response_fraction']=response_counts['length']/len(rows)
     model.train()
     return per_domain,aggregate,n,float(truth.mean())
 

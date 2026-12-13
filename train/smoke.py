@@ -24,6 +24,7 @@ def main():
     if a.work.exists(): raise FileExistsError('Use a new smoke work directory')
     a.work.mkdir(parents=True)
     config=json.loads(a.config.read_text())
+    config.setdefault('slm_feature_cache',str(a.work.parent.parent/'slm_feature_cache'))
     config.pop('development_counts', None)
     config.pop('benchmark_release_sha256', None)
     config.update(learning_rates=[3e-5],matched_final_learning_rate=3e-5,extraction_shards=1,optimization_batch=32,shuffle_buffer_states=128,
@@ -75,8 +76,14 @@ def main():
     train.prepare(args)
     encoded=[json.loads(line) for line in (study/'input/extract-validation-000.jsonl').read_text().splitlines()]
     assert encoded[1]['input_ids']==ids and encoded[1]['positions']==positions
-    for split in ('train','validation'):
-        train.extract(SimpleNamespace(study=study,split=split,shard=0,slm_device='cuda:0',llm_device='cuda:1'))
+    # Exercise the actual persistent dynamic workers, including teacher-only cache reads.
+    import subprocess
+    for mode in ('slm','teacher'):
+        subprocess.run([sys.executable,'-P','-u',str(Path(__file__).parent/'feature_pool.py'),
+                        '--study',str(study),'--mode',mode,'--workers','2'],check=True)
+    for name in ('shard-00','validation'):
+        receipt=json.loads((study/f'extraction/{name}.json').read_text())
+        assert receipt['slm_cache_misses']==0 and receipt['slm_cache_hits']==receipt['records']
     torch.cuda.empty_cache()
     plan=train.verify(study)
     train_margin.normalize(study,plan)
@@ -104,7 +111,7 @@ def main():
         (search_study/'artifacts'/name).unlink()
     search_plan=dict(plan,matched_final_epoch=None,matched_final_learning_rate=None)
     atomic_json(search_study/'plan.json',search_plan)
-    train.search(SimpleNamespace(study=search_study))
+    train.search(SimpleNamespace(study=search_study,search_workers=2))
     train.final_train(SimpleNamespace(study=search_study))
     final_state=torch.load(search_study/'final_refit/artifacts/checkpoints'/f'lr-{lr:.0e}'/'resume.pt',map_location='cpu',weights_only=True)
     chosen=json.loads((search_study/'hyperparameter_search.json').read_text())['selected']
@@ -115,7 +122,7 @@ def main():
         code_commit=plan['code_commit'],code_sha256=plan['code_sha256'],
         devices=[torch.cuda.get_device_name(i) for i in range(2)],
         extracted_states=sum(r['response_tokens'] for r in train_margin.rows_for(study,'train')),
-        exact_model_resume=True,search_and_final_refit=True,training_steps=reference['step'],
+        exact_model_resume=True,search_and_final_refit=True,shared_slm_teacher_only=True,training_steps=reference['step'],
         actual_budget_limited_validation=True,budget_generated_tokens=len(response),
         limitation='Short synthetic conversations; full-context capacity still needs representative long-record extraction'))
 

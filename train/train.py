@@ -56,6 +56,7 @@ def prepare(args):
     config = AutoConfig.from_pretrained(pins['slm']['path'],revision=pins['slm']['revision'])
     text_config = getattr(config,'text_config',config)
     plan.update(model_pins=pins,hidden_dim=text_config.hidden_size,feature_dim=2*text_config.hidden_size+plan['top_k'])
+    plan.setdefault('slm_feature_cache',str(study.parent.parent/'slm_feature_cache'))
     plan['contract'] = dict(decoder={k:pins[v] for k,v in [('small','slm'),('large','llm')]},
         feature_version='small_last_hidden_top100_logits_candidate_embedding_v1',
         label='margin=1-p_teacher(slm_argmax)/p_teacher(llm_argmax); raw logits, FP32 ratio',
@@ -109,6 +110,7 @@ def prepare(args):
                         pos = sample_positions(pos,raw['id'],512,plan['seed'])
                     row = dict(id=object_sha([split,raw['id']]),group_id=raw['group_id'],
                                domain=raw['domain'],split=split,response_tokens=len(pos))
+                    if split=='validation':row['stop_reason']=raw.get('generation',{}).get('stop_reason','provided')
                     if row['id'] in seen: raise ValueError('Duplicate record identity')
                     seen.add(row['id'])
                     groups.add(row['group_id'])
@@ -134,39 +136,64 @@ def prepare(args):
     atomic_json(study/'data_summary.json',stats)
 
 
-def extract(args):
+def extract(args, session=None):
     """Extract fresh model-pair-bound features and continuous teacher labels."""
     import torch
     from scripts.model_pair import load_model, extract_states
     from scripts.train_margin import load_record, validate_record
-    plan = verify(args.study)
+    session = {} if session is None else session
+    if session.get('study') != str(args.study):
+        session.clear(); session.update(study=str(args.study), plan=verify(args.study))
+    plan = session['plan']
+    mode = getattr(args, 'mode', 'combined')
+    if mode not in ('combined','slm','teacher'): raise ValueError('Invalid extraction mode')
     if args.shard<0 or args.shard >= (plan['extraction_shards'] if args.split=='train' else 1):
         raise ValueError('Invalid shard')
-    # Check local artifacts before loading; a moved/modified model is a new run.
-    for pin in plan['model_pins'].values():
-        for name,digest in pin.get('files',{}).items():
-            if sha256(Path(pin['path'])/name)!=digest: raise ValueError('Model artifact changed')
-    models = [load_model(plan['model_pins'][key]['path'],plan['model_pins'][key]['revision'],device)
-              for key,device in [('slm',args.slm_device),('llm',args.llm_device)]]
+    # Persistent workers validate and load each required model only once.
+    models = session.setdefault('models', {})
+    for key,device in [('slm',args.slm_device),('llm',args.llm_device)]:
+        if (mode=='slm' and key=='llm') or (mode=='teacher' and key=='slm'):continue
+        if key not in models:
+            pin=plan['model_pins'][key]
+            for name,digest in pin.get('files',{}).items():
+                if sha256(Path(pin['path'])/name)!=digest:raise ValueError('Model artifact changed')
+            models[key]=load_model(pin['path'],pin['revision'],device)
+    import transformers
+    from scripts.slm_cache import model_identity,get_features
+    identity=model_identity(plan,dict(torch=str(torch.__version__),transformers=str(transformers.__version__),cuda=torch.version.cuda))
+    import time
+    started=time.monotonic()
+    cache_hits=cache_misses=0
     count = states = 0
     for full in read_jsonl(args.study/f'input/extract-{args.split}-{args.shard:03d}.jsonl'):
         row = full['record']
         path = args.study/f'artifacts/labels/{args.split}/{row["id"]}.pt'
-        if path.exists():
+        if path.exists() and mode!='slm':
             data = load_record(args.study,plan,row)
         else:
-            small = extract_states(models[0],full['input_ids'],full['positions'],plan['extraction_chunk'],plan['top_k'])
-            large = extract_states(models[1],full['input_ids'],full['positions'],plan['extraction_chunk'],plan['top_k'],small['candidates'])
+            def compute_small():
+                if mode=='teacher':raise ValueError('Missing shared SLM features; finish producer first')
+                return extract_states(models['slm'],full['input_ids'],full['positions'],plan['extraction_chunk'],plan['top_k'])
+            small,hit=get_features(plan['slm_feature_cache'],identity,full['input_ids'],full['positions'],plan['feature_dim'],
+                compute_small)
+            cache_hits+=int(hit);cache_misses+=int(not hit)
+            if mode=='slm':
+                count+=1;states+=len(full['positions']);continue
+            large = extract_states(models['llm'],full['input_ids'],full['positions'],plan['extraction_chunk'],plan['top_k'],small['candidates'])
             data = dict(id=row['id'],group_id=row['group_id'],source_row_sha256=object_sha(row),
                 contract=plan['contract'],features=small['features'],margin=large['margin'],
                 disagree=small['candidates']!=large['candidates'],small_candidates=small['candidates'],large_candidates=large['candidates'])
             validate_record(data,plan['feature_dim'])
             if not torch.isfinite(data['features']).all(): raise FloatingPointError('Nonfinite features')
-            torch_save(path,data)
+            # Keep the large feature tensor only once; teacher labels stay pair-local.
+            stored={key:value for key,value in data.items() if key!='features'}
+            stored['slm_features']=small['reference']
+            torch_save(path,stored)
         count += 1
         states += len(data['margin'])
     done = f'shard-{args.shard:02d}' if args.split=='train' else 'validation'
-    atomic_json(args.study/f'extraction/{done}.json',dict(status='complete',records=count,states=states))
+    directory='slm_extraction' if mode=='slm' else 'extraction'
+    atomic_json(args.study/f'{directory}/{done}.json',dict(status='complete',records=count,states=states,mode=mode,seconds=time.monotonic()-started,slm_cache_hits=cache_hits,slm_cache_misses=cache_misses))
 
 
 def search(args):
@@ -175,8 +202,18 @@ def search(args):
     plan=verify(args.study)
     if plan.get('matched_final_epoch') is not None:
         raise ValueError('Search requires validation selection, not a fixed deployment epoch')
-    for index in range(len(plan['learning_rates'])):
-        train_margin.fit(args.study,plan,index)
+    workers=getattr(args,'search_workers',1)
+    if workers==1:
+        for index in range(len(plan['learning_rates'])):train_margin.fit(args.study,plan,index)
+    else:
+        from concurrent.futures import ThreadPoolExecutor
+        visible=os.environ.get('CUDA_VISIBLE_DEVICES','0,1').split(',')
+        if workers!=2 or len(visible)<2:raise ValueError('Two visible GPUs required for parallel LR search')
+        def lane(device):
+            env=dict(os.environ,CUDA_VISIBLE_DEVICES=visible[device])
+            for index in range(device,len(plan['learning_rates']),workers):
+                subprocess.run([sys.executable,'-P',str(HERE/'train.py'),'train','--study',str(args.study),'--index',str(index)],env=env,check=True)
+        with ThreadPoolExecutor(max_workers=workers) as pool:list(pool.map(lane,range(workers)))
     train_margin.select(args.study,plan)
     selected=json.loads((args.study/'training_complete.json').read_text())
     atomic_json(args.study/'hyperparameter_search.json',dict(status='complete',
@@ -228,6 +265,8 @@ def main():
     parser.add_argument('--corpus-manifest',type=Path)
     parser.add_argument('--split',choices=['train','validation'],default='train')
     parser.add_argument('--shard',type=int,default=0);parser.add_argument('--index',type=int,default=0)
+    parser.add_argument('--mode',choices=['combined','slm','teacher'],default='combined')
+    parser.add_argument('--search-workers',type=int,default=1)
     parser.add_argument('--slm-device',default='cuda:0');parser.add_argument('--llm-device',default='cuda:1')
     args = parser.parse_args()
     if args.stage=='prepare':
