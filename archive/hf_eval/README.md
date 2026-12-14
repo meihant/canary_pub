@@ -14,8 +14,8 @@ hash-verified default files. Router/entropy preparation automatically requests
 fresh calibration on this split unless an explicit threshold is supplied.
 Explicit `--input-jsonl` remains available for separately identified custom runs.
 ZebraLogic uses authorized official solutions embedded in local verifier records.
-See the training README for downloads, historical snapshot prerequisites and the
-complete train/validation/test generation commands.
+See [preprocessing.py](../../train/preprocessing.py) for the benchmark download,
+assembly and freeze stages.
 
 ## Environment
 

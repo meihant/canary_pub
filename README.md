@@ -18,7 +18,7 @@ and the LLM's preferred token.
 
 Run from the repository root on Linux with one NVIDIA GPU. Set `CANARY_WORK`
 to a work volume with local model weights and the frozen
-[balanced20_v1 release](train/README.md#download-and-preprocess).
+[balanced20_v1 release](train/configs/benchmark_default.json).
 Set the following storage variables before creating either Conda environment.
 
 ```bash
@@ -79,11 +79,10 @@ router training code, SFT and Hugging Face evaluation are in [`archive/`](archiv
 [Shared utilities](tools/canary/) handle data, model pairs and caching.
 [Cluster tools](tools/slurm/) handle multi-GPU checks and scheduling.
 
-Use a separate environment. Follow the [training guide](train/README.md) to
-prepare data with [preprocessing.py](train/preprocessing.py), pass the two-GPU
-smoke and capacity checks, and extract features with [train.py](train/train.py).
-For the example pair use
-[`qwen3_06b_8b.json`](train/configs/qwen3_06b_8b.json).
+Use a separate environment. Prepare data with [preprocessing.py](train/preprocessing.py)
+and the [Qwen3 0.6B → 8B config](train/configs/qwen3_06b_8b.json). Run the
+[two-GPU smoke test](tools/slurm/environment/README.md) and capacity checks
+before extracting features with [train.py](train/train.py).
 
 ```bash
 conda create -y -n canary-train python=3.12 pip

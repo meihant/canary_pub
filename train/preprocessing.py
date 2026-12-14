@@ -7,6 +7,9 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
+# Direct script execution puts train.py ahead of the train namespace package.
+if sys.path and Path(sys.path[0]).resolve() == HERE:
+    sys.path.pop(0)
 sys.path.insert(0,str(HERE.parent))
 from tools.canary.data import read_jsonl, sha256
 from tools.canary.release_io import atomic_json, object_sha

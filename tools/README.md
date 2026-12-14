@@ -10,7 +10,7 @@
 
 Start with [train/preprocessing.py](../train/preprocessing.py) and
 [train/train.py](../train/train.py) from the repository root.
-[The training guide](../train/README.md) covers local and Slurm workflows.
+See the [training commands](../README.md#train) and [Slurm setup](slurm/environment/README.md).
 
 New training snapshots include `train/`, `tools/` and `tests/training/`.
 Always resume an existing study with its original frozen source.

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from tools.canary.validation_cache import cache_binding,write_response,read_response,finish,record_path,link_work
+from tools.canary.validation_cache import cache_binding,write_response,read_response,finish,record_path
 from tools.canary.development_prefix import generation_record
 from tools.canary.slm_cache import model_identity,input_key,get_features,read_reference
 
@@ -64,7 +64,6 @@ class CacheTests(unittest.TestCase):
 
 class EndToEndCacheTests(unittest.TestCase):
     def test_two_teachers_reuse_same_responses_without_loading_generator(self):
-        import sys
         from types import SimpleNamespace
         from unittest.mock import patch
         import torch
@@ -107,15 +106,15 @@ class EndToEndCacheTests(unittest.TestCase):
     def test_grouped_validation_keeps_overall_selection_metric(self):
         from unittest.mock import patch
         import torch
-        from train import train_margin
+        from train import train
         rows=[dict(id='a',response_tokens=2,domain='math',stop_reason='eos'),dict(id='b',response_tokens=1,domain='math',stop_reason='length')]
         data={r['id']:dict(features=torch.ones(r['response_tokens'],1,dtype=torch.float16),
                            margin=torch.full((r['response_tokens'],),0.25),disagree=torch.zeros(r['response_tokens'],dtype=torch.bool)) for r in rows}
         class Model(torch.nn.Module):
             def __init__(self):super().__init__();self.bias=torch.nn.Parameter(torch.zeros(()))
             def forward(self,x):return torch.zeros(len(x))+self.bias
-        with patch.object(train_margin,'rows_for',return_value=rows),patch.object(train_margin,'load_record',side_effect=lambda study,plan,row:data[row['id']]):
-            _,metrics,n,_=train_margin.validation(Path('/unused'),dict(feature_dim=1,metric_groups=['math']),Model())
+        with patch.object(train,'rows_for',return_value=rows),patch.object(train,'load_record',side_effect=lambda study,plan,row:data[row['id']]):
+            _,metrics,n,_=train.validation(Path('/unused'),dict(feature_dim=1,metric_groups=['math']),Model())
         self.assertEqual(n,3);self.assertAlmostEqual(metrics['soft_bce'],0.69314718056)
         self.assertEqual(metrics['by_stop_reason']['eos']['states'],2)
         self.assertEqual(metrics['by_stop_reason']['length']['states'],1)

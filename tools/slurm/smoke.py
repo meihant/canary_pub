@@ -42,8 +42,7 @@ def generate_budget(config, dev, destination):
 def main():
     """Run the public stages on small native conversations, then compare exact resume."""
     import torch
-    from tools.canary.release_io import atomic_json, torch_save, object_sha
-    from train import train_margin
+    from tools.canary.release_io import atomic_json, object_sha
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config',type=Path,required=True)
     p.add_argument('--work',type=Path,required=True)
@@ -118,10 +117,10 @@ def main():
     # epoch and reloads its actual optimizer/model state for the second epoch.
     resumed=a.work/'resumed'
     shutil.copytree(study,resumed)
-    train_margin.fit(study,plan,0)
+    train.fit(study,plan,0)
     first=dict(plan,training_epochs=[1],completion_tag='-smoke-first')
-    train_margin.fit(resumed,first,0)
-    train_margin.fit(resumed,plan,0)
+    train.fit(resumed,first,0)
+    train.fit(resumed,plan,0)
     lr=plan['learning_rates'][0]
     rel=f'artifacts/checkpoints/lr-{lr:.0e}/resume.pt'
     reference=torch.load(study/rel,map_location='cpu',weights_only=True)
@@ -130,7 +129,7 @@ def main():
         torch.testing.assert_close(tensor,restarted['model'][name],rtol=0,atol=0)
     if reference['seen']!=restarted['seen'] or reference['step']!=restarted['step']:
         raise AssertionError('Resume cursor differs')
-    train_margin.select(study,plan)
+    train.select(study,plan)
     chosen=json.loads((search_study/'hyperparameter_search.json').read_text())['selected']
     chosen_lr=chosen['learning_rate']
     final_state=torch.load(search_study/'final_refit/artifacts/checkpoints'/f'lr-{chosen_lr:.0e}'/'resume.pt',map_location='cpu',weights_only=True)
@@ -140,7 +139,7 @@ def main():
     atomic_json(a.work/'passed.json',dict(status='passed',model_pins=plan['model_pins'],
         code_commit=plan['code_commit'],code_sha256=plan['code_sha256'],
         devices=[torch.cuda.get_device_name(i) for i in range(2)],
-        extracted_states=sum(r['response_tokens'] for r in train_margin.rows_for(study,'train')),
+        extracted_states=sum(r['response_tokens'] for r in train.rows_for(study,'train')),
         exact_model_resume=True,search_and_final_refit=True,shared_slm_teacher_only=True,parallel_search_workers=2,training_steps=reference['step'],
         actual_budget_limited_validation=True,budget_generated_tokens=len(response),
         limitation='Short synthetic conversations; full-context capacity still needs representative long-record extraction'))
