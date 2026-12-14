@@ -54,6 +54,27 @@ class InferenceTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 options("--max-new-batch-token", "4096")
 
+    def test_dual_kv_budget_is_split_by_the_engine(self):
+        class Config(SimpleNamespace):
+            __dataclass_fields__ = {"auto_split_kv_cache": None}
+
+            def to_dict(self):
+                return vars(self)
+
+        module = SimpleNamespace(DualModelConfig=Config)
+        with patch.dict(sys.modules, {"vllm_dual.config": module}):
+            total = 23 << 30
+            a = options("--kv-cache-memory-bytes", str(total), "--max-num-seqs", "8")
+            kwargs = inference.engine_options(a)
+            self.assertEqual(kwargs["kv_cache_memory_bytes"], total)
+            dual = kwargs["additional_config"]["dual_model"]
+            self.assertTrue(dual["auto_split_kv_cache"])
+            self.assertNotIn("small_kv_cache_bytes", dual)
+            self.assertNotIn("large_kv_cache_bytes", dual)
+            Config.__dataclass_fields__ = {}
+            with self.assertRaisesRegex(RuntimeError, "vLLM-Duo v1.4"):
+                inference.engine_options(a)
+
     def test_pure_models_have_no_router(self):
         for mode, expected in (("slm", "small"), ("llm", "large")):
             config = inference.engine_options(options("--router", mode))

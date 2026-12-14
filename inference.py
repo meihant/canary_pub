@@ -122,12 +122,11 @@ def engine_options(a):
         from vllm_dual.config import DualModelConfig
 
         span = a.router == "comb_jellies"
-        # Split the cache in proportion to the two Qwen3 layer counts.
-        small = (
-            a.kv_cache_memory_bytes
-            * 28
-            // (28 + (64 if a.router in ("collm", "citer") else 36))
-        )
+        if "auto_split_kv_cache" not in DualModelConfig.__dataclass_fields__:
+            raise RuntimeError(
+                "Update --runtime to the latest vLLM-Duo v1.4 checkout "
+                "with automatic KV cache splitting"
+            )
         dual = DualModelConfig(
             enabled=True,
             large_model=a.large_model,
@@ -141,8 +140,7 @@ def engine_options(a):
             router_source=str(a.router_source.resolve()) if a.router_source else None,
             router_checkpoint=str(a.checkpoint.resolve()) if a.checkpoint else None,
             router_large_threshold=0.5 if span else a.threshold,
-            small_kv_cache_bytes=small,
-            large_kv_cache_bytes=a.kv_cache_memory_bytes - small,
+            auto_split_kv_cache=True,
             trace_path=None,
         )
         options.update(
