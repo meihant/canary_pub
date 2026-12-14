@@ -13,7 +13,9 @@ class ExplicitAnswerTests(unittest.TestCase):
         self.assertEqual(self.score(r"</think>\boxed{\$1,\!234}", "1234")["status"], "correct")
 
     def test_explicit_terminal_field(self):
-        for text in ["<think>work\n#### 42.", "</think>\n#### <answer>\n42\n</answer>",
+        for text in ["<think>Done. #### 42.", "### Final Answer: #### 42",
+                     "Answer follows\n####\n42", "</think>The total is <answer>42</answer>.",
+                     "<think>work\n#### 42.", "</think>\n#### <answer>\n42\n</answer>",
                      "#### 42.", "reasoning\n#### <answer>42</answer> kg.",
                      "</think>Cost is $\\boxed{6}$ per item.\n#### 42"]:
             self.assertEqual(self.score(text)["status"], "correct")

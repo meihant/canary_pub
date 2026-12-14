@@ -4,7 +4,7 @@ from fractions import Fraction
 import re
 
 STRICT_POLICY = "gsm8k-strict-completed-final-exact-number-v3"
-POLICY = "gsm8k-explicit-terminal-markers-v5.1"
+POLICY = "gsm8k-explicit-terminal-markers-v5.2"
 NUMBER = r"[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
 
 
@@ -178,11 +178,16 @@ def _clean_layout(text):
 def _terminal_hash(text):
     """Read an explicit last answer line, including models that omit </think>."""
     text = text.rstrip()
-    m = re.search(r"(?im)^[ \t]*(?:\*\*)?####(?!#)[ \t]*(?:\*\*)?[ \t]*"
-                  r"(?:final answer\s*:\s*(?:####\s*)?)?([^\n]+)\Z", text)
+    # Permit an explicit field inline or on a separate line. A Markdown
+    # heading without a terminal numeric field is not a prediction.
+    m = re.search(
+        r"(?i)(?:(?<!#)####(?!#)\s*(?:\*\*)?\s*"
+        r"(?:final answer\s*:\s*(?:####\s*)?)?([^\n#]+)"
+        r"|(<answer>\s*" + NUMBER + r"\s*</answer>[.!*]*))\Z", text
+    )
     if not m:
         return None
-    value = m.group(1).strip()
+    value = (m.group(1) or m.group(2)).strip()
     if not re.match(r"(?i)^(?:[+\-.$\d*]|<answer>|\\(?:boxed|frac|dfrac|tfrac|\$))", value):
         return None
     if re.match(r"^\d+[.)]\s+\w", value):
@@ -194,7 +199,7 @@ def _terminal_hash(text):
     if predicted is None:
         return None
     preceding = text[:m.start()]
-    prior = re.findall(r"(?im)^[ \t]*(?:\*\*)?####[ \t]+([^\n]+)", preceding)
+    prior = re.findall(r"(?i)(?<!#)####(?!#)\s+([^\n#]+)", preceding)
     if any(flexible_scalar(x) not in (None, predicted) for x in prior):
         return None
     # A standalone box or explicit final label contradicting the last marker
