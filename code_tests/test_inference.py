@@ -11,10 +11,11 @@ import numpy as np
 import torch
 
 import inference
+from baseline import inference as baselines
 
 
-def options(*extra):
-    return inference.args(
+def options(*extra, entry=inference):
+    return entry.args(
         [
             "--runtime",
             ".",
@@ -75,9 +76,19 @@ class InferenceTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "vLLM-Duo v1.4"):
                 inference.engine_options(a)
 
+    def test_separate_entry_points(self):
+        self.assertEqual(options().router, "canary")
+        with contextlib.redirect_stderr(io.StringIO()):
+            for router in ("slm", "llm", "small", "large", *baselines.ROUTERS):
+                with self.assertRaises(SystemExit):
+                    options("--router", router)
+            for extra in ((), ("--router", "canary"), ("--router", "native_margin")):
+                with self.assertRaises(SystemExit):
+                    options(*extra, entry=baselines)
+
     def test_pure_models_have_no_router(self):
         for mode, expected in (("slm", "small"), ("llm", "large")):
-            config = inference.engine_options(options("--router", mode))
+            config = baselines.engine_options(options("--router", mode, entry=baselines))
             self.assertEqual(config["model"], expected)
             self.assertNotIn("additional_config", config)
             self.assertEqual(config["dtype"], "bfloat16")
@@ -160,8 +171,9 @@ class InferenceTests(unittest.TestCase):
                 core = llm.llm_engine.engine_core.engine_core
                 worker = core.model_executor.driver_worker.worker
                 worker.dual_model_config = config
-                with patch.object(inference, "generated_penalty") as fallback:
-                    inference.install_hooks(llm, options("--router", router))
+                entry = inference if router == "canary" else baselines
+                with patch.object(entry, "generated_penalty") as fallback:
+                    entry.install_hooks(llm, options("--router", router, entry=entry))
                 self.assertEqual(fallback.call_count, expected)
 
     def test_span_threshold_keeps_length_head(self):
@@ -182,9 +194,9 @@ class InferenceTests(unittest.TestCase):
                 "--checkpoint",
                 "router.pt",
                 "--threshold",
-                threshold,
+                threshold, entry=baselines,
             )
-            counts = inference.install_hooks(llm, a)
+            counts = baselines.install_hooks(llm, a)
             decision, actual, _ = router.policy.forward_from_features()
             self.assertEqual(decision.argmax().item(), expected)
             self.assertIs(actual, lengths)

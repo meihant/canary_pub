@@ -1,4 +1,39 @@
-# Random and deterministic entropy baselines
+# Inference baselines
+
+Use the [Canary inference environment](../README.md#inference) and run from
+the repository root. For example, evaluate the pure large model with
+
+```bash
+python baseline/inference.py --runtime "$DUO" --router llm \
+  --small-model "$CANARY_WORK/models/Qwen3-0.6B" \
+  --large-model "$CANARY_WORK/models/Qwen3-8B" \
+  --benchmark-root "$CANARY_WORK/benchmarks/balanced20_v1/development" \
+  --dataset gsm8k --output "$CANARY_WORK/outputs/llm-gsm8k.jsonl"
+```
+
+Give each run its own output file. Use the same generation settings, batch
+size and total KV budget for comparisons. The pure models have no private
+queue. The [v1.4 router guide](https://github.com/meihant/vllm-duo/blob/v1.4/docs/supported_routers.md)
+lists the checkpoint and source requirements.
+
+| `--router` | Model or policy | Meaning of `--threshold` |
+|---|---|---|
+| `slm`, `llm` | Pure small or large model | Unused |
+| `r2r` | R2R classifier, requires `--checkpoint` | Classifier score at or above the threshold |
+| `comb_jellies` | Span policy, requires `--checkpoint` and `--router-source` | Large-model probability at span boundaries |
+| `citer` | CITER confidence head, requires `--checkpoint` | Confidence below the threshold |
+| `rstitch` | R-Stitch | Normalized entropy above the threshold defers to the large model. A confident large-model token returns the next step to the small model. |
+| `random` | Random, starts on the small model | Probability of choosing the large model for the next token, seeded by request and step |
+| `collm` | Co-LLM, pass its trained weights as `--small-model` | Defer probability above the threshold |
+| `entropy` | Small-model entropy only | Shannon entropy in nats at or above the threshold |
+
+R-Stitch and Random use the queued token interface and install their policies
+before validation. The summary's `router` records the effective policy.
+The published CITER and Co-LLM assets were prepared for a 32B assistant.
+Using them with 8B is a transfer evaluation. See the [asset registry](../checkpoints/baselines.json).
+
+## Archived Hugging Face evaluation
+
 
 Both entry points use the same decoder, task configuration, ordered shards,
 generation records, graders, and reports as `archive/hf_eval/evaluate.py`. Supply the

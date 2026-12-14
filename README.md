@@ -38,20 +38,21 @@ python -m pip install -r "$DUO/requirements/common.txt" torch==2.9.0 transformer
 cp -asn "$CONDA_PREFIX/lib/python3.12/site-packages/vllm/." "$DUO/vllm/"
 ```
 
-For `--router canary`, [inference.py](inference.py) uses the bundled
+[inference.py](inference.py) runs Canary with the bundled
 [`native_three_margin.pt`](checkpoints/native_three_margin.pt) and
 [vLLM-Duo adapter](tools/vllm_duo/) by default. Omit `--router-source` for this setup.
 
 ```bash
 export VLLM_ENABLE_V1_MULTIPROCESSING=0 VLLM_ATTENTION_BACKEND=FLASH_ATTN
-python inference.py --runtime "$DUO" --router canary \
+python inference.py --runtime "$DUO" \
   --small-model "$CANARY_WORK/models/Qwen3-0.6B" \
   --large-model "$CANARY_WORK/models/Qwen3-8B" \
   --benchmark-root "$CANARY_WORK/benchmarks/balanced20_v1/development" \
   --dataset gsm8k --output "$CANARY_WORK/outputs/canary-gsm8k.jsonl"
 ```
 
-To measure speedup, rerun with `--router llm` and a different output file.
+For a pure LLM run, use [baseline/inference.py](baseline/README.md) with
+`--router llm`, the same settings and a different output file.
 Compare elapsed time and accuracy on the same questions.
 
 See [grading requirements](INFERENCE.md) for math, IFEval and code tasks.

@@ -1,11 +1,13 @@
 # Inference
 
-See [the inference guide](README.md#inference) for the environment, vLLM-Duo
-v1.4 setup, and the GSM8K command. [inference.py](inference.py) handles decoding
-and throughput. [tools/evaluation.py](tools/evaluation.py) verifies the frozen splits, loads
-the router and computes task scores.
+Run the [GSM8K example](README.md#inference) from the repository root.
+The default Canary checkpoint and [adapter](tools/vllm_duo/) are bundled.
+Use [baseline/inference.py](baseline/README.md) for pure models and other routers. See the
+[router guide](https://github.com/meihant/vllm-duo/blob/v1.4/docs/supported_routers.md)
+for other model pairs and checkpoint requirements.
 
-Use the current vLLM-Duo v1.4 checkout for both `vllm` and `vllm_dual`.
+Use the latest vLLM-Duo v1.4 checkout for both `vllm` and `vllm_dual`.
+The tested revision is [1b29066](https://github.com/meihant/vllm-duo/commit/1b29066699eda5e63bf392a05fec86d7092e8af1).
 For dual-model inference, `--kv-cache-memory-bytes` sets a shared budget.
 The engine [splits it between runners](https://github.com/meihant/vllm-duo/blob/v1.4/docs/benchmarking/queued-decoding.md#kv-memory)
 using the two models' KV layouts. The default 56 GiB for Canary assumes
@@ -18,3 +20,45 @@ cover math, IFEval and code tasks. IFEval needs NLTK's English `punkt_tab` data.
 Code grading requires Linux namespaces, bubblewrap and a self-contained Python
 environment supplied through `--grading-env`. Keep authorized code tests under
 `--gold-dir` on the work volume.
+
+For graph limits, batching and queue settings, see the
+[vLLM-Duo v1.4 tuning guide](https://github.com/meihant/vllm-duo/blob/v1.4/docs/benchmarking/queued-decoding.md).
+
+## Per-run measurements
+
+Every non-smoke run writes `<output>.summary.json` and a one-row
+`<output>.summary.csv`. The JSON retains engine options and optional batch
+statistics. The CSV contains scalar fields for comparison. Generation results
+are saved before grading. Only rows with `grading_complete=true` have final
+quality scores. Keep missing measurements empty when combining results.
+
+- **Throughput.** The timer starts after validation warm-up and device
+  synchronization. It includes prompt processing, generation and draining
+  the last requests. It ends after device synchronization, before writing
+  predictions and grading. Use `output_tokens_per_second` for generated
+  tokens/s and `questions_per_second` for completed requests/s. Total tokens/s
+  counts prompt and generated tokens. Lengths are in tokens, including thinking.
+- **Latency.** Request statistics are enabled for vLLM V1. Mean and P95 TTFT
+  include queueing. TPOT is the elapsed time between first and last token
+  divided by the number of tokens after the first, averaged per request.
+  One-token outputs do not contribute to TPOT. The two request counts
+  indicate coverage. Missing timestamps give an empty latency. P95 uses
+  nearest rank. Use the same engine statistics settings on both sides.
+- **GPU memory.** `gpu_memory_peak_gib` is the highest observed NVML memory
+  for this process on its CUDA device, sampled every 100 ms and at the
+  generation boundaries. It includes resident weights, KV cache and runtime
+  allocations. A sample can miss short spikes. NVML requires the optional
+  Python bindings provided by nvidia-ml-py. If unavailable, check `nvml_error`
+  and `nvml_samples`. The exact PyTorch allocator high-water marks are
+  `torch_peak_allocated_gib` for live tensors and `torch_peak_reserved_gib`
+  for the caching allocator. They are reported separately. All three refer
+  to the synchronized generation window after warm-up on a single GPU.
+- **Quality.** Use `metric` and `score` for the task's native metric.
+  Accuracy tasks include counts of correct and unknown answers, unknown
+  rate and correct answers/s. IFEval keeps strict instruction and prompt
+  accuracy. Length-limit counts, truncation rate and large-model token
+  fraction are reported for every task.
+
+For speedup, divide the matching pure LLM duration by the measured duration.
+Match input and prompt hashes, task, GPU, generation settings, concurrency
+and memory budget before comparing.
