@@ -191,10 +191,25 @@ def generated_penalty(runner, public):
 def install_hooks(llm, a):
     worker = llm.llm_engine.engine_core.engine_core.model_executor.driver_worker.worker
     public = worker.model_runner
-    generated_penalty(public, public)
+    runners = [public]
+    if a.router in ROUTERS:
+        runners.append(worker.large_model_runner)
+
+    config = getattr(worker, "dual_model_config", None)
+    if a.router == "canary" and getattr(config, "incremental_penalty", False) is True:
+        from vllm_dual.incremental_penalty import IncrementalPenalty
+
+        # Both runners must penalize the same accepted output, excluding the
+        # original prompt even when the large model catches up later.
+        penalty = IncrementalPenalty(public, a.max_num_seqs, include_prompt=False)
+        for runner in runners:
+            penalty.install(runner)
+    else:
+        for runner in runners:
+            generated_penalty(runner, public)
+
     counts = Counter()
     if a.router in ROUTERS:
-        generated_penalty(worker.large_model_runner, public)
         router = worker.grpo_router
         if a.router == "comb_jellies" and a.threshold != 0.5:
             forward = router.policy.forward_from_features

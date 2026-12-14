@@ -5,7 +5,7 @@ import io
 import sys
 import unittest
 from types import SimpleNamespace
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 import numpy as np
 import torch
@@ -104,6 +104,44 @@ class InferenceTests(unittest.TestCase):
         result = runner.sampler.apply_penalties(logits, None, [[], [], []])
         expected = torch.tensor([[1.0, 1, 2, 3], [1, -1.15, 1.0, 3], [1, 2, 3, 4]])
         torch.testing.assert_close(result, expected)
+
+    def test_canary_shares_incremental_output_only_penalty(self):
+        llm = Mock()
+        core = llm.llm_engine.engine_core.engine_core
+        worker = core.model_executor.driver_worker.worker
+        worker.dual_model_config = SimpleNamespace(incremental_penalty=True)
+        module = Mock()
+        with patch.dict(sys.modules, {"vllm_dual.incremental_penalty": module}), patch.object(
+            inference, "generated_penalty"
+        ) as fallback:
+            counts = inference.install_hooks(llm, options("--max-num-seqs", "32"))
+        fallback.assert_not_called()
+        module.IncrementalPenalty.assert_called_once_with(
+            worker.model_runner, 32, include_prompt=False
+        )
+        self.assertEqual(
+            module.IncrementalPenalty.return_value.install.call_args_list,
+            [call(worker.model_runner), call(worker.large_model_runner)],
+        )
+        worker.grpo_router.commit("r", 0, 1)
+        self.assertEqual(counts["r"], 1)
+
+    def test_legacy_and_disabled_penalties_keep_existing_sampler(self):
+        for router, config, expected in (
+            ("canary", SimpleNamespace(), 2),
+            ("canary", SimpleNamespace(incremental_penalty=False), 2),
+            ("entropy", SimpleNamespace(incremental_penalty=True), 2),
+            ("slm", None, 1),
+            ("llm", None, 1),
+        ):
+            with self.subTest(router=router, config=config):
+                llm = Mock()
+                core = llm.llm_engine.engine_core.engine_core
+                worker = core.model_executor.driver_worker.worker
+                worker.dual_model_config = config
+                with patch.object(inference, "generated_penalty") as fallback:
+                    inference.install_hooks(llm, options("--router", router))
+                self.assertEqual(fallback.call_count, expected)
 
     def test_span_threshold_keeps_length_head(self):
         for threshold, expected in (("0", 1), ("0.2", 1), ("0.5", 0), ("1", 0)):
