@@ -1,20 +1,24 @@
-# Native-three relative-margin router training
+# Native Margin Three
 
-One implementation supports **Qwen3-0.6B → Qwen3-32B** and
-**Gemma 3 1B IT → Gemma 3 27B IT**. Both language models stay frozen.
+This directory trains the three-feature relative-margin router with one shared
+implementation. It supports Qwen3-0.6B → Qwen3-8B, Qwen3-0.6B → Qwen3-32B
+and Gemma 3 1B IT → Gemma 3 27B IT. Both language models stay frozen.
+Shared data and feature utilities live in [tools/canary](../tools/canary/).
+The [cluster tools](../tools/slurm/) run checks and schedule jobs.
+See [the archive](../archive/README.md) for earlier training recipes.
+
 `configs/*.json` selects `slm`, `llm`, and the native conversation family.
 Changing a model pair requires fresh features, margins and normalization.
 Token IDs must have identical meanings within a pair; cross-tokenizer pairs are
 rejected. Gemma uses its native template and official forward/logit softcapping.
 
-The head and bounded-memory optimizer come from `native_three_relative_margin`
-and `train_stratos_margin`. Features are the SLM's final hidden state, sorted
+The [router head](../tools/canary/checkpoint.py) takes the SLM's final hidden state, sorted
 100 largest logits and greedy candidate embedding. The soft target is
 `1 - exp(teacher_logit[small_argmax] - max(teacher_logits))`, computed in FP32.
 All eligible assistant-content and end-of-turn states contribute once per epoch.
 Loss is unweighted soft-target BCE; binary disagreement is diagnostic only.
 Training-only mean/std normalization, AdamW weight decay `1e-4`, effective
-batch `65536` and seed `42` are preserved. Both pairs search learning rates
+batch `65536` and seed `42` are preserved. All three pairs search learning rates
 `1e-5, 3e-5, 1e-4` at epochs `1, 3, 5` (nine candidates). Minimum validation
 state-mean soft BCE selects the final learning rate and epoch; ties prefer fewer
 steps, then lower learning rate. Final training restarts from seed 42 using only
@@ -44,13 +48,13 @@ an authenticated Hugging Face account with access granted by Google; use
 identity with the run. CPU tests are not GPU qualification:
 
 ```bash
-PYTHONPATH=train/code python -P -m unittest discover -s train/tests -v
+PYTHONPATH=. python -P -m unittest discover -s tests/training -v
 ```
 
 ## Download and preprocess
 
 ```bash
-export PAIR=qwen3_06b_32b  # or gemma3_1b_27b
+export PAIR=qwen3_06b_8b  # or qwen3_06b_32b or gemma3_1b_27b
 export RUN="$CANARY_WORK/$PAIR"
 python train/preprocessing.py download --config "train/configs/$PAIR.json" \
   --work "$RUN" --source-root "$CANARY_WORK/sources"
@@ -190,7 +194,7 @@ Before full work, run actual two-device extraction and head
 forward/backward/save/resume using the downloaded models:
 
 ```bash
-python train/smoke.py --config "$RUN/model_config.json" --work "$RUN/smoke"
+python tools/slurm/smoke.py --config "$RUN/model_config.json" --work "$RUN/smoke"
 ```
 
 This requires two CUDA GPUs, compares resumed and uninterrupted model tensors
@@ -207,12 +211,9 @@ from the latest saved boundary. Nonfinite losses or gradients fail closed.
 full configuration. Preserve it with `downloads.json`, corpus manifests, logs
 and the environment version. `hyperparameter_search.json` records all nine candidates and selection.
 `final_training_complete.json` binds the final fit and
-`final_refit/artifacts/d_head.pt`, the router to publish. The two artifact names
-are `native_margin_three_qwen3_0.6b_32b.pt` and
+`final_refit/artifacts/d_head.pt`, the router to publish. The artifact names are
+`native_margin_three_qwen3_0.6b_8b.pt`, `native_margin_three_qwen3_0.6b_32b.pt` and
 `native_margin_three_gemma3_1b_27b.pt`.
-
-Previous Stratos binary-label code is preserved in
-[`archive/stratos_binary`](../archive/stratos_binary/).
 
 The Qwen3-0.6B to Qwen3-8B pair uses `configs/qwen3_06b_8b.json` with the same
 entrypoints and search grid. Its deployment filename is
@@ -220,10 +221,10 @@ entrypoints and search grid. Its deployment filename is
 Completed download receipts may reference shared immutable source/model directories;
 the downloader verifies every recorded file hash before reusing them.
 
-Olivia orchestration is in `cluster.py` and `cluster.slurm`. The work-root
+Olivia orchestration is in [tools/slurm](../tools/slurm/). The work-root
 `runtime.json` pins `code`, Git `commit`, frozen `benchmark_root`, and a small-log
 `logs` directory. Each pair directory contains `requested_config.json` and optional
-verified shared `downloads.json` receipts. Invoke `cluster.py submit --root ROOT
+verified shared `downloads.json` receipts. Invoke `python tools/slurm/cluster.py submit --root ROOT
 --pair PAIR`. The preparation allocation gates full work on actual two-GPU
 save/resume/search/refit smoke, corpus contamination smoke, generation smoke and
 the production shard containing the longest training sequence. Once all three pairs pass their gates, the last preparation job submits all
@@ -233,7 +234,7 @@ Failed stages block downstream work; retries preserve immutable inputs and featu
 files. Check `submitted.json`, `scheduled.json` and `published.json` in each work
 folder. A submitted job is not evidence of a passed GPU smoke or completed training.
 
-Environment: [tested versions and minimal Conda setup](environment/README.md).
+Environment: [tested versions and minimal Conda setup](../tools/slurm/environment/README.md).
 
 
 Validation responses are shared by the SLM, independently of the teacher. The
@@ -299,7 +300,7 @@ resume tests and no-synthetic-EOS validation checks remain mandatory.
 After each Qwen checkpoint is published, a separate two-GPU evaluation job runs
 only GSM8K, LiveCodeBench, BBH and MMLU-Pro from the frozen test release. Two task
 lanes use one GPU each. The published checkpoint is registered by SHA256 and the
-public `hf_eval` code is frozen at that publication commit. Each task first runs
+[archived HF evaluator](../archive/hf_eval/) is frozen at that publication commit. Each task first runs
 the existing 64-token GPU smoke, then uses the user-fixed threshold **0.2** for both routers on all four tasks.
 There is no test-threshold calibration. Full test generation
 keeps the public greedy/repetition-1.1/32768-total-context protocol, followed by
@@ -312,18 +313,18 @@ claimed complete until every selected test record has generated and graded.
 Reproducible cluster launch from the Git checkout (all paths below are on work):
 
 ```bash
-python3.11 train/launch.py init --root /work/new_run \
+python3.11 tools/slurm/launch.py init --root /work/new_run \
   --benchmark-root /work/benchmarks/balanced20_v1/development \
   --reuse-downloads /work/completed_downloads \
   --import-responses-from /work/previous_qwen8_pair
-python3.11 train/launch.py check-slm --root /work/new_run
+python3.11 tools/slurm/launch.py check-slm --root /work/new_run
 # After the independent four-GPU SLM gate passes, release corpus preparation and
 # shared training features immediately, without waiting for teachers/validation.
-python3.11 train/launch.py start-slm --root /work/new_run
-python3.11 train/launch.py check --root /work/new_run
+python3.11 tools/slurm/launch.py start-slm --root /work/new_run
+python3.11 tools/slurm/launch.py check --root /work/new_run
 # Wait for both checked jobs: real GPU extraction/search/resume, public routing
 # smoke, all four test preparations, and isolated code-grading imports.
-python3.11 train/launch.py start --root /work/new_run
+python3.11 tools/slurm/launch.py start --root /work/new_run
 ```
 
 `completed_downloads` contains the two pair directories and their verified

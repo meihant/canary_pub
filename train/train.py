@@ -8,9 +8,9 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE / 'code'))
-from comb_jellies.data import read_jsonl, sha256
-from scripts.release_io import atomic_json, object_sha, torch_save, verify
+sys.path.insert(0, str(HERE.parent))
+from tools.canary.data import read_jsonl, sha256
+from tools.canary.release_io import atomic_json, object_sha, torch_save, verify
 
 
 def model_pin(identifier, revision):
@@ -39,11 +39,13 @@ def check_pair(small, large):
 def prepare(args):
     """Retokenize an audited three-source message corpus using the selected SLM."""
     from transformers import AutoConfig, AutoTokenizer
-    from scripts.model_pair import encode
+    from tools.canary.model_pair import encode
     study = args.study.resolve()
     if (study/'plan.json').exists():
         raise FileExistsError('Prepared studies are immutable; use a new directory')
     plan = json.loads(args.config.read_text())
+    if plan.get('include_entropy') or plan.get('continuation') or plan.get('projection_dim') is None:
+        raise ValueError('Expected the Native Margin Three recipe. See archive/ for earlier variants.')
     train_only=getattr(args,'train_only',False)
     plan['train_only']=train_only
     for key in ('slm','llm'):
@@ -70,7 +72,11 @@ def prepare(args):
     except subprocess.CalledProcessError:
         commit = os.environ.get("CANARY_CODE_COMMIT")
     plan['code_commit'] = commit
-    plan['code_sha256'] = {str(p.relative_to(HERE)):sha256(p) for p in sorted(HERE.rglob('*.py'))}
+    plan['code_sha256'] = {
+        str(p.relative_to(HERE.parent)): sha256(p)
+        for folder in (HERE, HERE.parent / 'tools/canary', HERE.parent / 'tools/slurm')
+        for p in sorted(folder.rglob('*.py'))
+    }
     plan['source_sha256'] = {str(p.resolve()):sha256(p) for p in (args.corpus,args.development,args.corpus_manifest) if p is not None}
     manifest = json.loads(args.corpus_manifest.read_text())
     if manifest['train_sha256'] != sha256(args.corpus):
@@ -101,7 +107,7 @@ def prepare(args):
                 for raw in read_jsonl(path):
                     if split=='train': sources.add(raw['source_key'])
                     if split=='validation' and 'generation' in raw:
-                        from scripts.development_prefix import encode_prefix
+                        from tools.canary.development_prefix import encode_prefix
                         ids,pos,encoding = encode_prefix(raw['generation'],plan['context_window'],len(tokenizers[0]))
                     else:
                         ids,pos,encoding = encode(tokenizers[0],raw['messages'],plan['family'],plan['context_window'])
@@ -110,7 +116,7 @@ def prepare(args):
                         skipped += 1
                         continue
                     if split=='validation':
-                        from comb_jellies.dolci_sampling import sample_positions
+                        from tools.canary.native_sampling import sample_positions
                         pos = sample_positions(pos,raw['id'],512,plan['seed'])
                     row = dict(id=object_sha([split,raw['id']]),group_id=raw['group_id'],
                                domain=raw['domain'],split=split,response_tokens=len(pos))
@@ -143,8 +149,8 @@ def prepare(args):
 def extract(args, session=None):
     """Extract fresh model-pair-bound features and continuous teacher labels."""
     import torch
-    from scripts.model_pair import load_model, extract_states
-    from scripts.train_margin import load_record, validate_record
+    from tools.canary.model_pair import load_model, extract_states
+    from train.train_margin import load_record, validate_record
     session = {} if session is None else session
     if session.get('study') != str(args.study):
         session.clear(); session.update(study=str(args.study), plan=verify(args.study))
@@ -163,7 +169,7 @@ def extract(args, session=None):
                 if sha256(Path(pin['path'])/name)!=digest:raise ValueError('Model artifact changed')
             models[key]=load_model(pin['path'],pin['revision'],device)
     import transformers
-    from scripts.slm_cache import model_identity,get_features
+    from tools.canary.slm_cache import model_identity,get_features
     identity=model_identity(plan,dict(torch=str(torch.__version__),transformers=str(transformers.__version__),cuda=torch.version.cuda))
     import time
     started=time.monotonic()
@@ -202,7 +208,7 @@ def extract(args, session=None):
 
 def search(args):
     """Fit the configured LR grid and select only by held-out validation soft BCE."""
-    from scripts import train_margin
+    from train import train_margin
     plan=verify(args.study)
     if plan.get('matched_final_epoch') is not None:
         raise ValueError('Search requires validation selection, not a fixed deployment epoch')
@@ -229,7 +235,7 @@ def search(args):
 
 def final_train(args):
     """Refit the selected configuration from the fixed seed on training data only."""
-    from scripts import train_margin
+    from train import train_margin
     plan=verify(args.study)
     result=json.loads((args.study/'hyperparameter_search.json').read_text())
     if result['status']!='complete' or result['plan_sha256']!=sha256(args.study/'plan.json'):
@@ -282,7 +288,7 @@ def main():
     elif args.stage=='search': search(args)
     elif args.stage=='final': final_train(args)
     else:
-        from scripts import train_margin
+        from train import train_margin
         plan = verify(args.study)
         if args.stage=='normalize': train_margin.normalize(args.study,plan)
         elif args.stage=='train': train_margin.fit(args.study,plan,args.index)

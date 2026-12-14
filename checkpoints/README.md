@@ -33,7 +33,7 @@ uses `bhheo/nvidia_open_reasoning_balanced_100k` and `OpenDataArena/ODA-Mixture-
 Official fine-tuning variants use the public R2R router training labels.
 
 `bespoken-e2e` fine-tunes the Bespoke-Stratos router on the
-[60-question end-to-end annotations](../sft/sft_data/bespoken-e2e-60/):
+[60-question end-to-end annotations](../archive/sft/sft_data/bespoken-e2e-60/):
 84,513 disagreement states from 20 math, 20 code and 20 general-reasoning
 questions. A positive label means replacing one SLM token with the recorded
 LLM token made the SLM continuation deterministically correct; incorrect and
@@ -53,7 +53,7 @@ states. The wide variant uses hidden widths 2048 and 1024. The entropy variant a
 raw full-vocabulary entropy in nats as a fourth input feature. Architecture and feature
 contracts are embedded in each checkpoint; do not interchange their input layouts.
 
-Load with `comb_jellies.r2r_disagreement_head.load` from `train/code`. The model returns
+Load with [`evaluation.load_checkpoint`](../evaluation.py) from the repository root. The model returns
 a logit; apply sigmoid for its score. Each router applies its own mean/std internally.
 Do not standardize the input a second time. `normalization.pt` belongs only to the
 default Stratos standardized router.
@@ -68,7 +68,7 @@ No task-specific deployment threshold has been calibrated for this variant.
 The standard loader also works directly:
 
 ```python
-from comb_jellies.r2r_disagreement_head import load  # train/code on PYTHONPATH
+from evaluation import load_checkpoint as load
 
 head, metadata = load("checkpoints/bespoken-e2e.pt", device="cpu")
 # x: hidden state (1024), raw top-100 logits, raw candidate embedding (1024).
@@ -76,9 +76,9 @@ logits = head(x)
 use_llm = logits >= 0
 ```
 
-`e2e` uses the same router architecture with random initialization and trains on the [2026-11-25 completed E2E snapshot](../sft/sft_data/bespoken-e2e-330/snapshots/20261125/). The snapshot contains 257,463 intervention states across 201 questions. It includes the original 60-question set and only completed, deterministically graded new continuations. Pending continuations are excluded. Correct=1; incorrect/context_limit=0. Mean/std are fitted only on these training features; the SLM stays frozen. The fixed schedule is five epochs, learning rate 3e-4 and batch 4096, with no test-based selection. Load `checkpoints/e2e.pt` with the standard loader. No deployment threshold has been calibrated.
+`e2e` uses the same router architecture with random initialization and trains on the [2026-11-25 completed E2E snapshot](../archive/sft/sft_data/bespoken-e2e-330/snapshots/20261125/). The snapshot contains 257,463 intervention states across 201 questions. It includes the original 60-question set and only completed, deterministically graded new continuations. Pending continuations are excluded. Correct=1; incorrect/context_limit=0. Mean/std are fitted only on these training features; the SLM stays frozen. The fixed schedule is five epochs, learning rate 3e-4 and batch 4096, with no test-based selection. Load `checkpoints/e2e.pt` with the standard loader. No deployment threshold has been calibrated.
 
-`native_three_margin_e2e300` continues `native_three_margin.pt` on 300 questions from the [complete 330-question E2E annotations](../sft/sft_data/bespoken-e2e-330/), using all 398,005 disagreement states in those questions. Each domain (math, code, general_reasoning) contributes 100 training questions; the remaining 10 per domain are held out. Within each domain, sort the hexadecimal SHA256 digest of `42:domain:question_id` and select the first 100; selection does not use outcomes. Only a deterministically correct full continuation is positive; incorrect and context_limit are negative. The parent mean/std and SLM stay frozen. The fixed training schedule is five epochs, learning rate 3e-5, batch 4096 and unweighted BCE, with no heldout-based checkpoint or threshold selection. The parent may have seen these questions during pretraining. Load `checkpoints/native_three_margin_e2e300.pt` with the standard loader; sigmoid of its logit estimates final correctness after the recorded one-token LLM intervention. No deployment threshold is calibrated.
+`native_three_margin_e2e300` continues `native_three_margin.pt` on 300 questions from the [complete 330-question E2E annotations](../archive/sft/sft_data/bespoken-e2e-330/), using all 398,005 disagreement states in those questions. Each domain (math, code, general_reasoning) contributes 100 training questions; the remaining 10 per domain are held out. Within each domain, sort the hexadecimal SHA256 digest of `42:domain:question_id` and select the first 100; selection does not use outcomes. Only a deterministically correct full continuation is positive; incorrect and context_limit are negative. The parent mean/std and SLM stay frozen. The fixed training schedule is five epochs, learning rate 3e-5, batch 4096 and unweighted BCE, with no heldout-based checkpoint or threshold selection. The parent may have seen these questions during pretraining. Load `checkpoints/native_three_margin_e2e300.pt` with the standard loader; sigmoid of its logit estimates final correctness after the recorded one-token LLM intervention. No deployment threshold is calibrated.
 
 `native_three_margin_r2r300` continues `native_three_margin.pt` on 300 complete questions from the [official R2R training split](https://huggingface.co/datasets/nics-efc/R2R_Router_Training_Qwen3-0.6B_Qwen3-8B/tree/58a7c00d384bdd4dadd9e98b601b4b50d4959f12), using all 2,179,390 eligible states (`mask == 1`, binary `divergent`). Choose the first 300 groups ranked by SHA256 of `42:prompt_hash` from the existing 2,408-group training partition; the 200 internal validation groups remain excluded from optimization. Training-question selection does not use outcomes. Exact official-test prompt matches are excluded; parent pretraining exposure is not removed. The parent mean/std and SLM stay frozen. Search learning rates 1e-5, 3e-5 and 1e-4 at epochs 1, 3 and 5, using batch 4096 and unweighted BCE. Select by AP, then ROC-AUC on raw token disagreements of the 200 held-out training questions. The selected learning rate is 0.0001 at epoch 3. The official test is never used for checkpoint or threshold selection. This router predicts official semantic divergence. Load `checkpoints/native_three_margin_r2r300.pt` with the standard loader. No deployment threshold is calibrated.
 

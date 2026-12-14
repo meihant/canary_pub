@@ -12,8 +12,13 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-EVAL = ROOT / "hf_eval"
-DATA = json.loads((ROOT / "train/configs/benchmark_default.json").read_text())
+if __name__ == "__main__" and str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from evaluation import DATA, grade, inputs
+from tools.canary.data import sha256 as sha
+from tools.canary.release_io import atomic_json as save
+
 ROUTERS = ("canary", "entropy", "r2r", "citer", "collm", "comb_jellies")
 ALIASES = {
     "small": "slm",
@@ -82,7 +87,7 @@ def args(argv=None):
     if a.checkpoint and a.router in ("slm", "llm", "collm", "entropy"):
         p.error(f"{a.router} does not use a router checkpoint")
     if a.router == "canary":
-        a.router_source = a.router_source or ROOT
+        a.router_source = a.router_source or ROOT / "tools/vllm_duo"
         a.checkpoint = a.checkpoint or ROOT / "checkpoints/native_three_margin.pt"
     if a.router in ("r2r", "citer", "comb_jellies") and not a.checkpoint:
         p.error(f"{a.router} needs --checkpoint")
@@ -93,23 +98,6 @@ def args(argv=None):
     if a.kv_cache_memory_bytes <= 0:
         p.error("KV cache budget must be positive")
     return a
-
-
-def inputs(a):
-    sys.path.insert(0, str(EVAL))
-    from default_data import apply_defaults
-    from evaluate import rows
-
-    a.task = a.dataset
-    a.policy = a.router
-    a.input_jsonl = a.calibration_jsonl = None
-    apply_defaults(a)
-    test = rows(a.input_jsonl)
-    if len(test) != DATA["counts"][a.task]["test"] or len(
-        {r["id"] for r in test}
-    ) != len(test):
-        raise ValueError("Unexpected test membership")
-    return rows(a.calibration_jsonl), test[: a.limit]
 
 
 def engine_options(a):
@@ -265,7 +253,6 @@ def run(a, validation, test):
     import torch
     import vllm
     import vllm_dual
-    from evaluate import save, sha
     from transformers import AutoTokenizer
 
     for module in (vllm, vllm_dual):
@@ -362,53 +349,6 @@ def run(a, validation, test):
         summary["correct_per_second"] = summary["correct"] / seconds
     save(path, summary)
     print(json.dumps(summary, indent=2))
-
-
-def grade(a, test, records):
-    from evaluate import code_gold, load_code, read, sha
-
-    load_code(EVAL, read(EVAL / "configs/tasks.json")["tasks"][a.dataset])
-    from scripts import cross_task_grading, stratos_grading
-
-    stratos_grading.STUDY = a.output.resolve().parent
-    stratos_grading.DATA = EVAL / "third_party"
-    stratos_grading.ENV = a.grading_env.expanduser().resolve()
-    grader = (
-        cross_task_grading.grade
-        if a.dataset in ("gsm8k", "ifeval")
-        else stratos_grading.grade_row
-    )
-    grades = []
-    with Path(str(a.output) + ".grades.jsonl").open("w") as out:
-        for row, record in zip(test, records, strict=True):
-            if row["id"] != record["id"]:
-                raise ValueError("Mismatched example ID")
-            if row.get("verifier", {}).get("gold_file"):
-                gold = code_gold({"gold_dir": a.gold_dir}, row)
-                if sha(gold) != row["verifier"]["gold_sha256"]:
-                    raise ValueError("Code-test asset hash mismatch")
-                row = dict(row, verifier=dict(row["verifier"], gold_file=str(gold)))
-            result = grader(row, record["output"], record["finish_reason"])
-            result.pop("gold", None)
-            grades.append(result)
-            print(json.dumps({"id": row["id"], "grade": result}), file=out)
-    if a.dataset == "ifeval":
-        flags = [flag for g in grades for flag in g["strict_instructions"]]
-        return {
-            "metric": "strict_instruction_accuracy",
-            "score": sum(flags) / len(flags),
-            "strict_instruction_accuracy": sum(flags) / len(flags),
-            "strict_prompt_accuracy": sum(g["strict_prompt"] for g in grades)
-            / len(grades),
-        }
-    correct = sum(g["status"] == "correct" for g in grades)
-    return {
-        "metric": "accuracy",
-        "correct": correct,
-        "unknown": sum(g["status"] == "unknown" for g in grades),
-        "score": correct / len(grades),
-        "accuracy": correct / len(grades),
-    }
 
 
 if __name__ == "__main__":

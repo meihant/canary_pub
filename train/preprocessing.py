@@ -7,9 +7,9 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE/'code'))
-from comb_jellies.data import read_jsonl, sha256
-from scripts.release_io import atomic_json, object_sha
+sys.path.insert(0,str(HERE.parent))
+from tools.canary.data import read_jsonl, sha256
+from tools.canary.release_io import atomic_json, object_sha
 
 
 def resolve_benchmark_root(path=None):
@@ -86,9 +86,9 @@ def build(args):
     """Normalize native traces, filter full lengths, deduplicate, then exclude test overlap."""
     import pyarrow.parquet as pq
     from transformers import AutoTokenizer
-    from scripts.model_pair import encode
-    from scripts.native_corpus import raw_pair, normalize_training_response, question_group_id
-    from scripts.heldout import ProtectedMatcher
+    from tools.canary.model_pair import encode
+    from tools.canary.native_corpus import raw_pair, normalize_training_response, question_group_id
+    from tools.canary.heldout import ProtectedMatcher
     config = json.loads((args.work/'model_config.json').read_text())
     downloads = json.loads((args.work/'downloads.json').read_text())
     sources = json.loads(args.sources.read_text())['sources']
@@ -242,10 +242,10 @@ def generate_development(args):
     import fcntl
     import torch
     from transformers import AutoTokenizer
-    from scripts.model_pair import load_model
-    from scripts.native_corpus import question_group_id
-    from scripts.development_prefix import generation_record, encode_prefix
-    from scripts.validation_cache import cache_binding,model_files,record_path,read_response,write_response,finish,link_work,import_response
+    from tools.canary.model_pair import load_model
+    from tools.canary.native_corpus import question_group_id
+    from tools.canary.development_prefix import generation_record, encode_prefix
+    from tools.canary.validation_cache import cache_binding,model_files,record_path,read_response,write_response,finish,link_work,import_response
     root=resolve_benchmark_root(args.benchmark_root)
     verify_benchmark_release(root)
     config_path=args.config or args.work/'model_config.json'
@@ -350,8 +350,7 @@ def main():
     temporary=a.work.parent/'tmp';temporary.mkdir(parents=True,exist_ok=True)
     os.environ.setdefault('TMPDIR',str(temporary))
     if a.stage.startswith('benchmarks-'):
-        sys.path.insert(0,str(HERE))
-        import benchmarks
+        from tools.canary import benchmarks
         a.sources=a.benchmark_sources
         if a.stage=='benchmarks-download' and a.historical_root is None: p.error('--historical-root required')
         getattr(benchmarks,a.stage.split('-',1)[1])(a,json.loads(a.sources.read_text()))
@@ -367,8 +366,7 @@ def main():
         build(a)
     else:
         if not a.development or not a.study: p.error('--development and --study required')
-        sys.path.insert(0, str(HERE))
-        import train
+        from train import train
         a.config=a.work/'model_config.json';a.corpus=a.work/'corpus/train.jsonl'
         a.corpus_manifest=a.work/'corpus/manifest.json';a.slm=a.llm=None
         train.prepare(a)

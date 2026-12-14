@@ -1,7 +1,7 @@
 # Random and deterministic entropy baselines
 
 Both entry points use the same decoder, task configuration, ordered shards,
-generation records, graders, and reports as `hf_eval/evaluate.py`. Supply the
+generation records, graders, and reports as `archive/hf_eval/evaluate.py`. Supply the
 same normalized inputs and prompts, with a separate run directory per policy.
 No benchmark data or historical evaluation results are distributed here.
 
@@ -34,6 +34,6 @@ python baseline/entropy.py report --task gsm8k --study "$CANARY_WORK/gsm-entropy
 ```
 
 Both commands accept `--small`, `--large`, `--index`, `--gold-dir`,
-`--grading-env`, and `--harmbench-judge` as described in `hf_eval/README.md`.
+`--grading-env`, and `--harmbench-judge` as described in `archive/hf_eval/README.md`.
 Model directories may instead be set through `CANARY_SMALL_MODEL` and
 `CANARY_LARGE_MODEL`. Neither baseline requires router checkpoint weights.

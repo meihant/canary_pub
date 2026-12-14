@@ -66,8 +66,15 @@ for model pairs, checkpoints and source directories. Set `--threshold` between
 ten datasets. Decoding uses BF16, greedy sampling, thinking mode, an 8,192-token
 window and a generated-token repetition penalty of 1.15. Each run writes
 predictions, per-question grades and a summary of quality and throughput.
+[evaluation.py](evaluation.py) verifies the frozen splits, loads Canary
+checkpoints and scores predictions with the [task graders](tools/grading/).
 
 ## Train
+
+[`train/`](train/) contains the **Native Margin Three** recipe. Earlier
+router training code, SFT and Hugging Face evaluation are in [`archive/`](archive/README.md).
+[Shared utilities](tools/canary/) handle data, model pairs and caching.
+[Cluster tools](tools/slurm/) handle multi-GPU checks and scheduling.
 
 Use a separate environment. Follow the [training guide](train/README.md) to
 prepare the data, pass the two-GPU smoke and capacity checks, and extract all
@@ -93,4 +100,4 @@ python train/train.py final --study "$STUDY"
 The final router is saved to `$STUDY/final_refit/artifacts/d_head.pt`.
 Pass it to `inference.py` with `--checkpoint`.
 
-[Checkpoints](checkpoints/) · [Evaluation](hf_eval/) · [Baselines](baseline/) · [SFT](sft/) · [Attribution](NOTICE.md)
+[Checkpoints](checkpoints/) · [Evaluation](evaluation.py) · [Baselines](baseline/) · [Archive](archive/) · [Attribution](NOTICE.md)
