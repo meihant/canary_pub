@@ -1,206 +1,96 @@
 # Canary
 
-### Token-level routing between Qwen3-0.6B and Qwen3-8B
+## Purpose
 
-[Checkpoints](checkpoints/) · [Training](train/) · [HF Evaluation](hf_eval/) · [Baselines](baseline/) · [SFT](sft/) · [Manual checks](sft/sft_data/manual_check/)
+Canary routes generation between a small language model (SLM) and a large
+language model (LLM) at each token. Its goal is to reduce large-model work
+while retaining answer quality. The example below pairs Qwen3-0.6B with Qwen3-8B.
 
-Canary uses a lightweight classifier to choose which language model generates
-the next token. Its three feature groups follow [R2R](https://github.com/thu-nics/R2R):
-the small model's last hidden representation, its top-100 logits, and the
-embedding of its greedy candidate token. The checkpoint registry includes
-Stratos and three-source variants, sampled-state and wider-head variants,
-an additional entropy feature, relative-margin supervision, and official R2R
-training-label fine-tuning, and end-to-end intervention supervision.
-**Stratos standardized** is the default.
-Both base language models remain frozen.
+## Method
 
-This private repository contains the router checkpoints, training and evaluation
-code, configuration, and installation instructions. Download base models and
-benchmark datasets separately using the corresponding upstream access process.
+Following [R2R](https://github.com/thu-nics/R2R), the SLM proposes a token. A lightweight router scores it using the last hidden
+state, the 100 highest logits and the proposed token's embedding. When the score
+reaches the threshold, the LLM generates that token instead. Both models stay
+frozen. Training targets the relative probability gap between the SLM's proposal
+and the LLM's preferred token.
 
-## Repository layout
+## Inference
 
-```text
-canary_pub/
-├── checkpoints/     # Router weights and normalization statistics
-├── train/           # Configurable native-three margin download, preprocessing and training
-├── archive/         # Previous training implementations
-├── hf_eval/         # Calibration, HF generation, and task-specific grading
-├── baseline/        # Random and deterministic Entropy routing
-├── sft/             # Router SFT data and generation workflow
-│   ├── sft_data/     # End-to-end annotations and manual review
-│   └── sft_data_generation/ # Scan, intervene/continue, and rule-grade
-│       └── data_preprocessing/ # Screen SLM errors and LLM successes first
-├── tools/           # Release integrity checks
-├── requirements.txt
-└── NOTICE.md
-```
-
-## Environment setup
-
-Use Python 3.12 and install a CUDA-compatible
-PyTorch build for inference and feature extraction. The code targets
-Transformers 5.6.2. Consult [evaluation setup](hf_eval/README.md) for the tested
-PyTorch/Flash Attention versions, code-test isolation, NLTK resources, and the
-HarmBench judge requirements.
+Run from the repository root on Linux with one NVIDIA GPU. Set `CANARY_WORK`
+to a work volume with local model weights and the frozen
+[balanced20_v1 release](train/README.md#download-and-preprocess).
+Set the following storage variables before creating either Conda environment.
 
 ```bash
-git clone https://github.com/meihant/canary_pub.git
-cd canary_pub
-python3.12 -m venv --copies .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python tools/verify_release.py
+export CANARY_WORK=/path/to/work/canary
+export CONDA_ENVS_PATH="$CANARY_WORK/envs" CONDA_PKGS_DIRS="$CANARY_WORK/conda-pkgs"
+export XDG_CACHE_HOME="$CANARY_WORK/cache" HF_HOME="$CANARY_WORK/cache/huggingface"
+export TMPDIR="$CANARY_WORK/tmp"
+mkdir -p "$TMPDIR"
+
+conda create -y -n canary-infer python=3.12 pip
+conda activate canary-infer
+python -m pip install vllm==0.11.2 transformers==4.57.6
 ```
 
-Place model downloads, feature caches, and generated outputs on a data volume.
-The repository includes the router checkpoints; base models are separate.
+Use a fresh [vLLM-Duo v1.4](https://github.com/meihant/vllm-duo/tree/v1.4)
+checkout. Link the wheel’s native extensions into the checkout while keeping
+the v1.4 Python sources. Use the source requirement for XGrammar (0.1.27)
+when pip reports a conflict with the wheel metadata (0.1.25).
 
 ```bash
-export CANARY_WORK=/path/to/large-storage/canary
-hf download Qwen/Qwen3-0.6B --local-dir "$CANARY_WORK/models/Qwen3-0.6B"
-hf download Qwen/Qwen3-8B --local-dir "$CANARY_WORK/models/Qwen3-8B"
-export CANARY_SMALL_MODEL="$CANARY_WORK/models/Qwen3-0.6B"
-export CANARY_LARGE_MODEL="$CANARY_WORK/models/Qwen3-8B"
+export DUO="$CANARY_WORK/vllm-duo"
+GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --branch v1.4 https://github.com/meihant/vllm-duo.git "$DUO"
+python -m pip install -r "$DUO/requirements/common.txt" torch==2.9.0 transformers==4.57.6
+cp -asn "$CONDA_PREFIX/lib/python3.12/site-packages/vllm/." "$DUO/vllm/"
 ```
 
-## Quick start
-
-Prepare your task's JSONL records using the schema in
-[hf_eval/README.md](hf_eval/README.md). Use a separate calibration file when
-estimating a new routing threshold.
+Run [inference.py](inference.py) with the bundled `native_three_margin.pt` router.
 
 ```bash
-python hf_eval/evaluate.py prepare \
-  --task math500 --study "$CANARY_WORK/runs/math500" \
-  --router stratos_standardized \
-  --input-jsonl /path/to/math500_test.jsonl \
-  --calibration-jsonl /path/to/math_calibration.jsonl
-
-python hf_eval/evaluate.py generate --task math500 --study "$CANARY_WORK/runs/math500"
-python hf_eval/evaluate.py grade --task math500 --study "$CANARY_WORK/runs/math500"
-python hf_eval/evaluate.py report --task math500 --study "$CANARY_WORK/runs/math500"
+export VLLM_ENABLE_V1_MULTIPROCESSING=0 VLLM_ATTENTION_BACKEND=FLASH_ATTN
+python inference.py --runtime "$DUO" \
+  --small-model "$CANARY_WORK/models/Qwen3-0.6B" \
+  --large-model "$CANARY_WORK/models/Qwen3-8B" \
+  --benchmark-root "$CANARY_WORK/benchmarks/balanced20_v1/development" \
+  --dataset gsm8k --router canary --threshold 0.2 \
+  --max_num_seq 128 --max_new_batch_token 32768 \
+  --output "$CANARY_WORK/outputs/canary-gsm8k.jsonl"
 ```
 
-The selected router determines its checkpoint and task-specific threshold.
-Later commands infer the selected router from the prepared run. Added variants
-and some original model/task pairs have no reference threshold. For those pairs, supply
-`--recalibrate` with independent calibration inputs, or an explicit `--threshold`.
-The evaluation guide
-explains fresh calibration, per-shard execution, and task-specific prerequisites.
-Thresholds need recalibration after changing the model pair, prompt template,
-decoding policy, or deployment distribution.
+Use `--router slm` or `--router llm` and a separate output file for each baseline.
+The six routers are `canary`, `entropy`, `r2r`, `citer`, `collm` and `comb_jellies`.
+See the [adapter guide](https://github.com/meihant/vllm-duo/blob/v1.4/docs/supported_routers.md)
+for model pairs, checkpoints and source directories. Set `--threshold` between
+0 and 1. The [benchmark config](train/configs/benchmark_default.json) lists the
+ten datasets. Decoding uses BF16, greedy sampling, thinking mode, an 8,192-token
+window and a generated-token repetition penalty of 1.15. Each run writes
+predictions, per-question grades and a summary of quality and throughput.
 
-## Router and checkpoints
+## Train
 
-The router input concatenates three feature groups:
+Use a separate environment. Follow the [training guide](train/README.md) to
+prepare the data, pass the two-GPU smoke and capacity checks, and extract all
+training shards and validation features. For the example pair use
+[`qwen3_06b_8b.json`](train/configs/qwen3_06b_8b.json).
 
-1. Last hidden representation: 1,024 values.
-2. Top-100 logits, sorted by value: 100 values.
-3. Input embedding of the small model's greedy candidate: 1,024 values.
+```bash
+conda create -y -n canary-train python=3.12 pip
+conda activate canary-train
+python -m pip install -r train/requirements.txt
+```
 
-For standardized variants, the 2,148 values use training-only mean and standard
-deviation. The other variants use identity input normalization. Each group is
-projected to 256 dimensions. The concatenated projection passes through LayerNorm
-and an MLP with hidden widths 1,024 and 512. For the default router, its
-sigmoid estimates next-token disagreement:
+Once extraction is complete, normalize features, select hyperparameters on
+validation and refit on the training split.
 
-\[
-\widehat d_t = P\!\left(\arg\max p_S(\cdot\mid h_t)
-\ne \arg\max p_L(\cdot\mid h_t)\mid x_t\right).
-\]
+```bash
+export STUDY="$CANARY_WORK/qwen3_06b_8b/study"
+python train/train.py normalize --study "$STUDY" &&
+python train/train.py search --study "$STUDY" &&
+python train/train.py final --study "$STUDY"
+```
 
-The router selects the large model when its score is at least the configured
-threshold; otherwise, the small model supplies the next token. The decision
-uses small-model features without querying the large model merely to compare
-candidate tokens. Routing applies throughout the generated reasoning and answer.
+The final router is saved to `$STUDY/final_refit/artifacts/d_head.pt`.
+Pass it to `inference.py` with `--checkpoint`.
 
-All registered checkpoints use Qwen3-0.6B and Qwen3-8B and retain the post-projection
-LayerNorm. Disabling input standardization does not remove that layer.
-
-| Variant | `--router` key | Checkpoint |
-|---|---|---|
-| Stratos, standardized | `stratos_standardized` | [Weights](checkpoints/stratos_standardized.pt) |
-| Stratos, without input standardization | `stratos_unstandardized` | [Weights](checkpoints/stratos_unstandardized.pt) |
-| A: three-source, standardized | `native_three_standardized` | [Weights](checkpoints/native_three_standardized.pt) |
-| B: three-source, without input standardization | `native_three_unstandardized` | [Weights](checkpoints/native_three_unstandardized.pt) |
-| Bespoke, fine-tuned on 60 end-to-end annotated questions | `bespoken-e2e` | [Weights](checkpoints/bespoken-e2e.pt) |
-
-Stratos uses Bespoke-Stratos-35k. The three-source corpus also includes NVIDIA
-Open Reasoning Balanced 100k and ODA-Mixture-500k. Dataset identifiers are listed
-in [checkpoints/README.md](checkpoints/README.md).
-
-`bespoken-e2e` predicts verified final correctness after replacing one token with
-the LLM token and letting the SLM finish. Its training data is in
-[sft/sft_data/bespoken-e2e-60](sft/sft_data/bespoken-e2e-60/); its supervision differs from
-raw token disagreement and official R2R semantic divergence.
-
-Each checkpoint includes its own input-normalization buffers. The separate
-`normalization.pt` is for Stratos standardized only; do not mix statistics across
-models or normalize inputs twice. Checkpoint registry hashes prevent an accidental
-model/threshold mismatch. Training-history metadata and machine-specific paths
-are excluded from the release; the trained tensors are preserved.
-
-## Train your own router
-
-[train/README.md](train/README.md) documents the native-three relative-margin
-pipeline, including pinned downloads, native preprocessing, feature extraction
-and router training. SLM/LLM are configurable; supplied configurations cover
-Qwen3-0.6B/32B and Gemma 3 1B/27B. Keep all models, data and caches on an external
-work volume. The previous Stratos binary-disagreement recipe is preserved in
-[archive/stratos_binary](archive/stratos_binary/). New model-pair configurations
-do not imply that trained weights for those pairs are already available.
-
-## Benchmark evaluation
-
-The default configuration uses greedy token decoding, repetition penalty **1.1**,
-BF16 language models, and total context **32,768**. With no separate fixed
-`max_new_tokens` cap, generation stops at EOS or the remaining context limit.
-Thinking remains enabled.
-
-Most tasks use packed Flash Attention with four fixed slots. GPQA uses the
-configured dynamic SDPA path. Execution mode and shard count are explicit task
-configuration, so they can be kept fixed across routing policies.
-
-| Task key | Benchmark | Metric |
-|---|---|---|
-| `math500` | MATH-500 | Answer accuracy |
-| `aime2026` | AIME 2026 | Answer accuracy |
-| `gsm8k` | GSM8K | Answer accuracy |
-| `livecodebench` | LiveCodeBench | Code-test pass rate |
-| `humanevalplus` | HumanEval+ | Extended-test pass rate |
-| `gpqa` | GPQA-Diamond | Multiple-choice accuracy |
-| `mmlu_pro` | MMLU-Pro | Multiple-choice accuracy |
-| `bbh` | BIG-Bench Hard | Task-specific answer accuracy |
-| `ifeval` | IFEval | Strict instruction-level accuracy |
-| `harmbench` | HarmBench | Raw-output attack success rate, lower is better |
-
-HarmBench uses the raw completion, including reasoning, and preserves the
-judge's first-512-token preprocessing. It does not strip the reasoning section
-and grade only a final answer.
-
-For budget control, calibration targets a macro LLM selection fraction: calculate
-LLM selections divided by generated tokens for each question, then average over
-questions. The evaluator also reports the micro fraction, mean output length,
-and mean LLM selections. Selection fractions are not measured compute speedups,
-since model-history catch-up also requires computation.
-
-## Baselines
-
-The [baseline directory](baseline/README.md) provides:
-
-- **Random:** choose the large model independently with probability 0.15 at each
-  generated position, using a reproducible random seed.
-- **Entropy:** choose the large model when the small model's full-vocabulary
-  entropy reaches a calibrated threshold.
-
-Both share the same Hugging Face generation and task-grading implementation as
-the trained router. Token decoding remains greedy for both models. Use separate
-run directories for each policy.
-
-## Acknowledgments
-
-The feature design is inspired by [R2R](https://github.com/thu-nics/R2R).
-We also acknowledge Qwen3, Bespoke-Stratos, and the benchmark maintainers.
-See [NOTICE.md](NOTICE.md) and the bundled third-party notices for attribution.
+[Checkpoints](checkpoints/) · [Evaluation](hf_eval/) · [Baselines](baseline/) · [SFT](sft/) · [Attribution](NOTICE.md)

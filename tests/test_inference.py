@@ -1,0 +1,137 @@
+"""CPU checks for Canary's vLLM-only inference entry point."""
+
+import contextlib
+import io
+import sys
+import unittest
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+import numpy as np
+import torch
+
+import inference
+
+
+def options(*extra):
+    return inference.args(
+        [
+            "--runtime",
+            ".",
+            "--small-model",
+            "small",
+            "--large-model",
+            "large",
+            "--output",
+            "unused.jsonl",
+            *extra,
+        ]
+    )
+
+
+class InferenceTests(unittest.TestCase):
+    def test_concurrency_and_thresholds(self):
+        for task in inference.DATA["counts"]:
+            for threshold in ("0", "0.2", "1"):
+                a = options(
+                    "--dataset",
+                    task,
+                    "--max_num_seq",
+                    "32",
+                    "--max_new_batch_token",
+                    "16384",
+                    "--threshold",
+                    threshold,
+                )
+                self.assertEqual(
+                    (a.max_num_seqs, a.max_num_batched_tokens), (32, 16384)
+                )
+                self.assertEqual(a.threshold, float(threshold))
+        with contextlib.redirect_stderr(io.StringIO()):
+            for invalid in ("-0.1", "1.1", "nan", "inf"):
+                with self.assertRaises(SystemExit):
+                    options("--threshold", invalid)
+            with self.assertRaises(SystemExit):
+                options("--max-new-batch-token", "4096")
+
+    def test_pure_models_have_no_router(self):
+        for mode, expected in (("slm", "small"), ("llm", "large")):
+            config = inference.engine_options(options("--router", mode))
+            self.assertEqual(config["model"], expected)
+            self.assertNotIn("additional_config", config)
+            self.assertEqual(config["dtype"], "bfloat16")
+            self.assertEqual(config["max_model_len"], 8192)
+
+    def test_decoding_budget(self):
+        tokenizer = Mock()
+        tokenizer.apply_chat_template.return_value = [3, 2, 1]
+        with patch.dict(
+            sys.modules, {"vllm": SimpleNamespace(SamplingParams=SimpleNamespace)}
+        ):
+            prompts, params = inference.prepare([{"problem": "Q"}], tokenizer)
+            self.assertEqual(prompts[0]["prompt_token_ids"], [3, 2, 1])
+            self.assertTrue(
+                tokenizer.apply_chat_template.call_args.kwargs["enable_thinking"]
+            )
+            self.assertEqual(params[0].max_tokens, 8189)
+            self.assertEqual(params[0].repetition_penalty, 1.15)
+            self.assertEqual(params[0].temperature, 0)
+            tokenizer.apply_chat_template.return_value = [1] * 8192
+            with self.assertRaises(ValueError):
+                inference.prepare([{"id": "test", "problem": "Q"}], tokenizer)
+
+    def test_penalty_uses_accepted_history_only(self):
+        public = SimpleNamespace(
+            requests={
+                "a": SimpleNamespace(
+                    prompt_token_ids=[3, 0], output_token_ids=[1, 2, 1]
+                ),
+                "b": SimpleNamespace(prompt_token_ids=[1], output_token_ids=[]),
+                "c": SimpleNamespace(prompt_token_ids=[2], output_token_ids=[0]),
+            }
+        )
+        runner = SimpleNamespace(
+            sampler=SimpleNamespace(),
+            input_batch=SimpleNamespace(
+                req_ids=["c", "a", "b"],
+                token_ids_cpu=np.array(
+                    [[2, 0, 0, 0, 0], [3, 0, 1, 2, 1], [1, 0, 0, 0, 0]]
+                ),
+            ),
+        )
+        inference.generated_penalty(runner, public)
+        logits = torch.tensor([[1.15, 1, 2, 3], [1, -1, 1.15, 3], [1, 2, 3, 4]])
+        result = runner.sampler.apply_penalties(logits, None, [[], [], []])
+        expected = torch.tensor([[1.0, 1, 2, 3], [1, -1.15, 1.0, 3], [1, 2, 3, 4]])
+        torch.testing.assert_close(result, expected)
+
+    def test_span_threshold_keeps_length_head(self):
+        for threshold, expected in (("0", 1), ("0.2", 1), ("0.5", 0), ("1", 0)):
+            llm = Mock()
+            router = llm.llm_engine.engine_core.engine_core.model_executor.driver_worker.worker.grpo_router
+            lengths = torch.tensor([3])
+            router.policy.forward_from_features.return_value = (
+                torch.tensor([[1.0, 0.0]]),
+                lengths,
+                None,
+            )
+            a = options(
+                "--router",
+                "comb_jellies",
+                "--router-source",
+                ".",
+                "--checkpoint",
+                "router.pt",
+                "--threshold",
+                threshold,
+            )
+            counts = inference.install_hooks(llm, a)
+            decision, actual, _ = router.policy.forward_from_features()
+            self.assertEqual(decision.argmax().item(), expected)
+            self.assertIs(actual, lengths)
+            router.commit("r", 0, expected)
+            self.assertEqual(counts["r"], expected)
+
+
+if __name__ == "__main__":
+    unittest.main()
