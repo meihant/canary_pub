@@ -130,8 +130,20 @@ def grade(a, test, records):
             "strict_prompt_accuracy": sum(g["strict_prompt"] for g in grades)
             / len(grades),
         }
+    details = {}
+    if a.dataset == "gsm8k":
+        from collections import Counter
+        from tools.grading.gsm8k import POLICY
+        details["grading_policy"] = POLICY
+        details["unknown_reasons"] = dict(Counter(
+            g.get("reason", "unspecified") for g in grades if g["status"] == "unknown"
+        ))
+        details["correct_truncated"] = sum(
+            g["finish_reason"] == "length" and g["status"] == "correct" for g in grades
+        )
     correct = sum(g["status"] == "correct" for g in grades)
     return {
+        **details,
         "metric": "accuracy",
         "correct": correct,
         "unknown": sum(g["status"] == "unknown" for g in grades),

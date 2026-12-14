@@ -4,7 +4,7 @@ from fractions import Fraction
 import re
 
 STRICT_POLICY = "gsm8k-strict-completed-final-exact-number-v3"
-POLICY = "gsm8k-flexible-final-truncated-last-number-v4"
+POLICY = "gsm8k-explicit-terminal-markers-v5"
 NUMBER = r"[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
 
 
@@ -161,6 +161,57 @@ def flexible_scalar(text):
     return values[0] if len(values) == 1 else None
 
 
+def _clean_layout(text):
+    # Ignore spacing commands between thousands groups, not decimal digits.
+    text = re.sub(r"(?<=\d),\s*(?:\\[!,;:]\s*)+(?=\d{3}(?!\d))", ",", text)
+    # Markdown headings like "#### 3. Add the totals" are not GSM8K answers.
+    return re.sub(
+        r"(?im)^[ \t]*#{4,}[ \t]*(?:\*\*)?(?:step[ \t]+)?\d+[.)：:]"
+        r"[ \t]+(?:\*\*)?[a-z][^\n]*$", "", text
+    )
+
+
+def _terminal_hash(text):
+    """Read an explicit last answer line, including models that omit </think>."""
+    text = text.rstrip()
+    m = re.search(r"(?im)^[ \t]*(?:\*\*)?####(?!#)[ \t]*(?:\*\*)?[ \t]*"
+                  r"(?:final answer\s*:\s*(?:####\s*)?)?([^\n]+)\Z", text)
+    if not m:
+        return None
+    value = m.group(1).strip()
+    if not re.match(r"(?i)^(?:[+\-.$\d*]|<answer>|\\(?:boxed|frac|dfrac|tfrac|\$))", value):
+        return None
+    if re.match(r"^\d+[.)]\s+\w", value):
+        return None
+    # A trailing explanation with a different numeral must not change the answer.
+    if any(x in value.lower() for x in ("?", "=", "^", " or ", " and ", "…")):
+        return None
+    predicted = flexible_scalar(value)
+    if predicted is None:
+        return None
+    preceding = text[:m.start()]
+    prior = re.findall(r"(?im)^[ \t]*(?:\*\*)?####[ \t]+([^\n]+)", preceding)
+    if any(flexible_scalar(x) not in (None, predicted) for x in prior):
+        return None
+    # A standalone box or explicit final label contradicting the last marker
+    # is ambiguous. Inline boxes used during calculations are intermediate.
+    for line in preceding.splitlines():
+        stripped = line.strip(" \t*$")
+        if (re.match(r"(?i)^(?:\\boxed|(?:the )?(?:final )?answer\b)", stripped)
+                or re.search(r"(?i)\bfinal answer\b", stripped)):
+            prior_value = flexible_scalar(stripped)
+            if prior_value is not None and prior_value != predicted:
+                return None
+    return predicted
+
+
+def _completed_result(result, prediction, origin):
+    correct = prediction == result["gold"]
+    return dict(result, prediction=prediction, status="correct" if correct else "incorrect",
+                reason="exact_numeric_match" if correct else "numeric_mismatch",
+                extraction=origin)
+
+
 def grade(text, reference, finish_reason):
     gold = gold_answer(reference)
     result = dict(
@@ -176,6 +227,13 @@ def grade(text, reference, finish_reason):
         prediction = scalar(numbers[-1]) if numbers else None
         extraction = "truncated_last_number"
     elif finish_reason == "stop":
+        text = _clean_layout(text)
+        count = text.count("</think>")
+        final = text.rsplit("</think>", 1)[-1].strip()
+        if count <= 1 and "<think>" not in final:
+            terminal = _terminal_hash(final)
+            if terminal is not None:
+                return _completed_result(result, terminal, "terminal_hash")
         strict = strict_grade(text, reference, finish_reason)
         if strict["status"] != "unknown":
             return dict(strict, policy=POLICY, finish_reason=finish_reason)
@@ -218,6 +276,13 @@ def grade(text, reference, finish_reason):
             ]
             prediction = flexible_scalar(lines[-1]) if lines else None
             extraction = "final_numeric_line"
+            if prediction is None and lines:
+                # GSM8K calculation annotation followed by its explicit result.
+                annotated = re.search(r"<<[^<>\n]+>>\s*(" + NUMBER + r")"
+                                      r"(?:[ \t]+[A-Za-z]+){0,3}[.!$* \t]*$", lines[-1])
+                if annotated:
+                    prediction = scalar(annotated.group(1))
+                    extraction = "annotated_result"
     else:
         return dict(result, reason="unsupported_finish_reason")
     if prediction is None:
