@@ -45,7 +45,9 @@ python -m pip install -r "$DUO/requirements/common.txt" torch==2.9.0 transformer
 cp -asn "$CONDA_PREFIX/lib/python3.12/site-packages/vllm/." "$DUO/vllm/"
 ```
 
-Run [inference.py](inference.py) with the bundled `native_three_margin.pt` router.
+For `--router canary`, [inference.py](inference.py) uses the bundled
+[`native_three_margin.pt`](checkpoints/native_three_margin.pt) and
+[vLLM-Duo adapter](tools/vllm_duo/) by default. Omit `--router-source` for this setup.
 
 ```bash
 export VLLM_ENABLE_V1_MULTIPROCESSING=0 VLLM_ATTENTION_BACKEND=FLASH_ATTN
@@ -68,6 +70,7 @@ window and a generated-token repetition penalty of 1.15. Each run writes
 predictions, per-question grades and a summary of quality and throughput.
 [evaluation.py](evaluation.py) verifies the frozen splits, loads Canary
 checkpoints and scores predictions with the [task graders](tools/grading/).
+See [grading requirements](INFERENCE.md) for math, IFEval and code tasks.
 
 ## Train
 
@@ -77,8 +80,9 @@ router training code, SFT and Hugging Face evaluation are in [`archive/`](archiv
 [Cluster tools](tools/slurm/) handle multi-GPU checks and scheduling.
 
 Use a separate environment. Follow the [training guide](train/README.md) to
-prepare the data, pass the two-GPU smoke and capacity checks, and extract all
-training shards and validation features. For the example pair use
+prepare data with [preprocessing.py](train/preprocessing.py), pass the two-GPU
+smoke and capacity checks, and extract features with [train.py](train/train.py).
+For the example pair use
 [`qwen3_06b_8b.json`](train/configs/qwen3_06b_8b.json).
 
 ```bash
