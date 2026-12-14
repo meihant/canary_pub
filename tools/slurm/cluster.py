@@ -158,15 +158,16 @@ def main():
     elif a.phase=='corpus':
         call('tools/canary/audit_formats.py','--work',work)
         config=read(work/'model_config.json')
-        call('tests/training/smoke_preprocessing.py','--work',work/'preprocessing_smoke','--benchmark-root',runtime['benchmark_root'],'--slm',config['slm'],'--family',config['family'])
+        call('code_tests/smoke_preprocessing.py','--work',work/'preprocessing_smoke','--benchmark-root',runtime['benchmark_root'],'--slm',config['slm'],'--family',config['family'])
         call('train/preprocessing.py','build','--work',work,'--benchmark-root',runtime['benchmark_root'])
         call('train/train.py','prepare','--train-only','--study',work/'slm_study','--config',work/'model_config.json',
              '--corpus',work/'corpus/train.jsonl','--corpus-manifest',work/'corpus/manifest.json')
     elif a.phase=='check-slm':
         call('tools/slurm/check_slm.py','--config',work/'model_config.json','--work',work/'slm_smoke')
     elif a.phase=='check':
-        for directory in (REPO/'tests/training',REPO/'archive/hf_eval/tests'):
-            subprocess.run([sys.executable,'-m','unittest','discover','-s',str(directory),'-p','test_*.py','-v'],
+        for directory, pattern in ((REPO/'code_tests', 'test_train_*.py'),
+                                   (REPO/'archive/hf_eval/tests', 'test_*.py')):
+            subprocess.run([sys.executable,'-m','unittest','discover','-s',str(directory),'-p',pattern,'-v'],
                            env=dict(os.environ,PYTHONPATH=str(REPO)),check=True)
         call('tools/slurm/smoke.py','--config',work/'model_config.json','--work',work/'gpu_smoke')
         call('tools/slurm/check_evaluation.py','--root',root,'--pair',a.pair)
@@ -183,7 +184,7 @@ def main():
         if smoke['code_commit']!=runtime['commit'] or not smoke['search_and_final_refit']:raise ValueError('Stale GPU smoke')
         validate_checkpoint(work/'gpu_smoke/search_study/final_refit/artifacts/d_head.pt')
         if not (work/'preprocessing_smoke/passed.json').exists():
-            call('tests/training/smoke_preprocessing.py','--work',work/'preprocessing_smoke','--benchmark-root',benchmark,'--slm',config['slm'],'--family',config['family'])
+            call('code_tests/smoke_preprocessing.py','--work',work/'preprocessing_smoke','--benchmark-root',benchmark,'--slm',config['slm'],'--family',config['family'])
         call('train/preprocessing.py','development-responses','--work',work,'--benchmark-root',benchmark,'--cached-only')
         if runtime.get('early_slm') and a.pair!=active[0]:
             shared=root/active[0]/'corpus'

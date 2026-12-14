@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 if __name__ == "__main__" and str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from evaluation import DATA, grade, inputs
+from tools.evaluation import DATA, grade, inputs
 from tools.canary.data import sha256 as sha
 from tools.canary.release_io import atomic_json as save
 

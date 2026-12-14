@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-import evaluation
+from tools import evaluation
 
 
 class EvaluationTests(unittest.TestCase):

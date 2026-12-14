@@ -2,7 +2,7 @@
 
 See [the inference guide](README.md#inference) for the environment, vLLM-Duo
 v1.4 setup, and the GSM8K command. [inference.py](inference.py) handles decoding
-and throughput. [evaluation.py](evaluation.py) verifies the frozen splits, loads
+and throughput. [tools/evaluation.py](tools/evaluation.py) verifies the frozen splits, loads
 the router and computes task scores.
 
 The example uses GSM8K. The [additional grading dependencies](tools/grading/requirements.txt)

@@ -9,8 +9,8 @@
     },
     {
       "path": "INFERENCE.md",
-      "sha256": "bd06f56d255cf22afca6d8c70b8a90b078dad85a7fef10276c9f8fcffcc8cd9b",
-      "bytes": 656
+      "sha256": "ea147dedbadca033dece821e2ba487ba80072e3645af187d21e35eb0e13775fc",
+      "bytes": 668
     },
     {
       "path": "NOTICE.md",
@@ -19,13 +19,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "70bbcfcdb5a3bd42d490ad8368e2a1e809bac45a4d18786bf5a4a902db7e3578",
-      "bytes": 4861
+      "sha256": "efac999a80afca3f6071da5d5212f94f110b10d08ea8b1be6d53babe6db0c0f0",
+      "bytes": 5005
     },
     {
       "path": "archive/README.md",
-      "sha256": "dc764f41573f13d7b653394ab4c04dda7d29ac5cadb4dc2c28f88093c513bc67",
-      "bytes": 1983
+      "sha256": "d59dcc9d91bc0791c5e24b7d45b5743de76703ca9e7e514e1ef4885ddca588cd",
+      "bytes": 1995
     },
     {
       "path": "archive/hf_eval/README.md",
@@ -839,8 +839,8 @@
     },
     {
       "path": "checkpoints/README.md",
-      "sha256": "ff171656259d03b8f50684d4d73ebb5b8b40ade3c641c9e188e7d4165980affd",
-      "bytes": 11118
+      "sha256": "9b2f857ac93f9ebe1aa154daedeeed29a771e26d0abfe208626deb76542d26d8",
+      "bytes": 11136
     },
     {
       "path": "checkpoints/bespoken-e2e.pt",
@@ -938,14 +938,64 @@
       "bytes": 7482739
     },
     {
-      "path": "evaluation.py",
-      "sha256": "1e21a42d4a465b10e490b9991268f4317889cf5b119032ee75c41f219f1c41b6",
-      "bytes": 4819
+      "path": "code_tests/__init__.py",
+      "sha256": "c2dc81875e8c64f8b8d833ff47914ccf256c299993ea3d59284426e97b986e1b",
+      "bytes": 58
+    },
+    {
+      "path": "code_tests/smoke_preprocessing.py",
+      "sha256": "3d253ee2bf5513fc1b15cc7d8e629089d8ef12ed2b8c582b5ef829d887ea3f23",
+      "bytes": 4545
+    },
+    {
+      "path": "code_tests/test_evaluation.py",
+      "sha256": "acee71161a46e8bb1d694b0f9c5ca97b96131b559b931dbb5d549b9632dc3875",
+      "bytes": 3169
+    },
+    {
+      "path": "code_tests/test_inference.py",
+      "sha256": "20046d0423088187b72c185044c169a97705ec85e10149e069774aaee1282d77",
+      "bytes": 5071
+    },
+    {
+      "path": "code_tests/test_native_margin_three.py",
+      "sha256": "633198e1870b6e799f479fb1e7cfb610f1b08021dd30579d6a65bfea6bef6cc7",
+      "bytes": 2638
+    },
+    {
+      "path": "code_tests/test_train_development_prefix.py",
+      "sha256": "2d33a021955907e789f24b2ec87bc7cb5cc78e65fd51540c3f2a055e23f2927b",
+      "bytes": 2091
+    },
+    {
+      "path": "code_tests/test_train_dynamic_queue.py",
+      "sha256": "39738b744ec1a936dc503e0bfbba61b9394d93dc4d28357e4102b4dab54d633f",
+      "bytes": 3269
+    },
+    {
+      "path": "code_tests/test_train_model_pair.py",
+      "sha256": "c2640dd704285613ac99cdab7b28c581f6c8b2764699bb0dec5cb8757154d1b8",
+      "bytes": 3862
+    },
+    {
+      "path": "code_tests/test_train_preprocessing.py",
+      "sha256": "c811d6e580b2d4e2bb988102a8c2a0aad084288b39f924dc51fca80eb2130d79",
+      "bytes": 3609
+    },
+    {
+      "path": "code_tests/test_train_shared_caches.py",
+      "sha256": "cbfd1f0dee2fe5bf6881307ff0cdca93d0c31256e4f5d89059a03f351573d314",
+      "bytes": 9937
+    },
+    {
+      "path": "code_tests/test_train_teacher_margin.py",
+      "sha256": "d55e07ea9627879652c5fbda70a06c7d54380a2186613f5cefd964a790c9e679",
+      "bytes": 5488
     },
     {
       "path": "inference.py",
-      "sha256": "81f4f897dd8941cd9eb6a3a7f5944e71f3f082ed5c9c2ec0762510a3b9e80d96",
-      "bytes": 13208
+      "sha256": "9065d07bffea6e4854180641c845c846f7f467c1912cfb24739b27a8fdcab56e",
+      "bytes": 13214
     },
     {
       "path": "requirements.txt",
@@ -953,59 +1003,9 @@
       "bytes": 139
     },
     {
-      "path": "tests/test_evaluation.py",
-      "sha256": "13d54c182e3fe7696ad96316dccae0fb65c52fdbd50a51c38951ff87c8890dc1",
-      "bytes": 3158
-    },
-    {
-      "path": "tests/test_native_margin_three.py",
-      "sha256": "2ab022bc05ec8921b3bc4e5f02d06ed7093be5f8009e8eed4b735d980f8fca3d",
-      "bytes": 2632
-    },
-    {
-      "path": "tests/training/__init__.py",
-      "sha256": "f23789d47aa7223138acd9083e47ce4d6707f26d76b4fd5145d265bcd8b8fcf0",
-      "bytes": 44
-    },
-    {
-      "path": "tests/training/smoke_preprocessing.py",
-      "sha256": "b4726cd7273273c23de9b00d9f5f93e82d5eeb2870d3aeb903fb021f1b06f54c",
-      "bytes": 4545
-    },
-    {
-      "path": "tests/training/test_development_prefix.py",
-      "sha256": "2d33a021955907e789f24b2ec87bc7cb5cc78e65fd51540c3f2a055e23f2927b",
-      "bytes": 2091
-    },
-    {
-      "path": "tests/training/test_dynamic_queue.py",
-      "sha256": "6213a508b1546307db4d54ca31ee5ab1efd73e953dc38a76df535d0828a74806",
-      "bytes": 3269
-    },
-    {
-      "path": "tests/training/test_model_pair.py",
-      "sha256": "c2640dd704285613ac99cdab7b28c581f6c8b2764699bb0dec5cb8757154d1b8",
-      "bytes": 3862
-    },
-    {
-      "path": "tests/training/test_preprocessing.py",
-      "sha256": "c811d6e580b2d4e2bb988102a8c2a0aad084288b39f924dc51fca80eb2130d79",
-      "bytes": 3609
-    },
-    {
-      "path": "tests/training/test_shared_caches.py",
-      "sha256": "cbfd1f0dee2fe5bf6881307ff0cdca93d0c31256e4f5d89059a03f351573d314",
-      "bytes": 9937
-    },
-    {
-      "path": "tests/training/test_teacher_margin.py",
-      "sha256": "d55e07ea9627879652c5fbda70a06c7d54380a2186613f5cefd964a790c9e679",
-      "bytes": 5488
-    },
-    {
       "path": "tools/README.md",
-      "sha256": "add7a386d52d5943381af93fe9043286a23a63aee057fb77361acc1218e6617a",
-      "bytes": 1112
+      "sha256": "e95ae9c304487eba263756ae8f2f4148ad160554c67d5cb87c672c3156d00dff",
+      "bytes": 1160
     },
     {
       "path": "tools/__init__.py",
@@ -1106,6 +1106,11 @@
       "path": "tools/canary/validation_cache.py",
       "sha256": "ca2dbe3445359a63d9e4cf227b51242400ecb191931dd33a117ba8eae02f772b",
       "bytes": 6011
+    },
+    {
+      "path": "tools/evaluation.py",
+      "sha256": "4e61521519863d9e1140a7d60ee87975da4ff28665eb1a93b645cc9d040c0341",
+      "bytes": 4823
     },
     {
       "path": "tools/grading/__init__.py",
@@ -1509,8 +1514,8 @@
     },
     {
       "path": "tools/slurm/cluster.py",
-      "sha256": "0abae48c620ba0242fd1092d60a823f53a3ea063eae83e1bdea3cf70e091f041",
-      "bytes": 19084
+      "sha256": "805596a586241671e1b5d8301d758e5cd5c12f04f5c29aaaf494f59b0ea98b12",
+      "bytes": 19149
     },
     {
       "path": "tools/slurm/cluster.slurm",
@@ -1544,8 +1549,8 @@
     },
     {
       "path": "tools/slurm/launch.py",
-      "sha256": "a9b29748208a72affe2acce78955ce347c45a0aef94398286b810a4cf1584888",
-      "bytes": 7282
+      "sha256": "1cf5ff8f9dd0dc89c31a7ccc253b9ad182b85332a4c4df49440349949d7db664",
+      "bytes": 7330
     },
     {
       "path": "tools/slurm/smoke.py",
@@ -1559,8 +1564,8 @@
     },
     {
       "path": "tools/vllm_duo/hf_eval/code/all_states/comb_jellies/r2r_disagreement_head.py",
-      "sha256": "67bdb649b1d2e47a4d268f9599cdc8c01d421268186bb0c1b8094f5eb1179be9",
-      "bytes": 281
+      "sha256": "bc70a792c010911b9e376a2488330f93f31a7572b4f9b18fd978cecd505ae517",
+      "bytes": 287
     },
     {
       "path": "train/configs/benchmark_default.json",

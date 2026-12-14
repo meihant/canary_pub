@@ -15,7 +15,7 @@ Relative commands beginning with `sft/` in those historical instructions assume
 `archive/` as the working directory.
 
 [Hugging Face evaluation](hf_eval/) contains the legacy decoder and frozen
-scoring snapshots. Current vLLM inference uses [evaluation.py](../evaluation.py)
+scoring snapshots. Current vLLM inference uses [tools/evaluation.py](../tools/evaluation.py)
 and [shared grading tools](../tools/grading/).
 
 The two evaluation snapshots previously held identical copies of the archived

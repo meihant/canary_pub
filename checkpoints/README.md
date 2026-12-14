@@ -53,7 +53,7 @@ states. The wide variant uses hidden widths 2048 and 1024. The entropy variant a
 raw full-vocabulary entropy in nats as a fourth input feature. Architecture and feature
 contracts are embedded in each checkpoint; do not interchange their input layouts.
 
-Load with [`evaluation.load_checkpoint`](../evaluation.py) from the repository root. The model returns
+Load with [`tools.evaluation.load_checkpoint`](../tools/evaluation.py) from the repository root. The model returns
 a logit; apply sigmoid for its score. Each router applies its own mean/std internally.
 Do not standardize the input a second time. `normalization.pt` belongs only to the
 default Stratos standardized router.
@@ -68,7 +68,7 @@ No task-specific deployment threshold has been calibrated for this variant.
 The standard loader also works directly:
 
 ```python
-from evaluation import load_checkpoint as load
+from tools.evaluation import load_checkpoint as load
 
 head, metadata = load("checkpoints/bespoken-e2e.pt", device="cpu")
 # x: hidden state (1024), raw top-100 logits, raw candidate embedding (1024).

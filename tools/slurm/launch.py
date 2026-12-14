@@ -24,7 +24,7 @@ def main():
         if not a.benchmark_root or not a.reuse_downloads:p.error('init requires --benchmark-root and --reuse-downloads')
         commit=subprocess.check_output(['git','-C',str(REPO),'rev-parse','HEAD'],text=True).strip()
         root.mkdir(parents=True);(root/'logs').mkdir();code=root/('code_'+commit[:8]);code.mkdir()
-        archive=subprocess.Popen(['git','-C',str(REPO),'archive',commit,'train','tools','tests/training','archive/hf_eval','checkpoints/routers.json','baseline'],stdout=subprocess.PIPE)
+        archive=subprocess.Popen(['git','-C',str(REPO),'archive',commit,'train','tools','code_tests/test_train_*.py','code_tests/smoke_preprocessing.py','archive/hf_eval','checkpoints/routers.json','baseline'],stdout=subprocess.PIPE)
         subprocess.run(['tar','-x','-C',str(code)],stdin=archive.stdout,check=True)
         if archive.wait():raise RuntimeError('git archive failed')
         runtime=dict(code=str(code),commit=commit,benchmark_root=str(a.benchmark_root.resolve()),logs=str(root/'logs'),

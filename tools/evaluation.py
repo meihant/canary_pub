@@ -9,7 +9,7 @@ from pathlib import Path
 from tools.canary.data import read_jsonl, sha256 as sha
 from tools.grading.tasks import grade as grade_row
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "train/configs"
 DATA = json.loads((CONFIG / "benchmark_default.json").read_text())
 

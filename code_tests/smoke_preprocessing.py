@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-TRAIN=Path(__file__).resolve().parents[2]/'train'
+TRAIN=Path(__file__).resolve().parents[1]/'train'
 sys.path.insert(0,str(TRAIN.parent))
 from tools.canary.release_io import atomic_json
 from tools.canary.data import sha256,read_jsonl

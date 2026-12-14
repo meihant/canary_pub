@@ -7,7 +7,7 @@ from pathlib import Path
 
 import torch
 
-from evaluation import load_checkpoint
+from tools.evaluation import load_checkpoint
 from tools.canary.checkpoint import CanaryHead, save
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -7,6 +7,6 @@ root = str(Path(__file__).resolve().parents[6])
 if root not in sys.path:
     sys.path.insert(0, root)
 
-from evaluation import load_checkpoint as load
+from tools.evaluation import load_checkpoint as load
 
 __all__ = ["load"]

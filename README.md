@@ -68,7 +68,7 @@ for model pairs, checkpoints and source directories. Set `--threshold` between
 ten datasets. Decoding uses BF16, greedy sampling, thinking mode, an 8,192-token
 window and a generated-token repetition penalty of 1.15. Each run writes
 predictions, per-question grades and a summary of quality and throughput.
-[evaluation.py](evaluation.py) verifies the frozen splits, loads Canary
+[tools/evaluation.py](tools/evaluation.py) verifies the frozen splits, loads Canary
 checkpoints and scores predictions with the [task graders](tools/grading/).
 See [grading requirements](INFERENCE.md) for math, IFEval and code tasks.
 
@@ -103,4 +103,7 @@ python train/train.py final --study "$STUDY"
 The final router is saved to `$STUDY/final_refit/artifacts/d_head.pt`.
 Pass it to `inference.py` with `--checkpoint`.
 
-[Checkpoints](checkpoints/) · [Evaluation](evaluation.py) · [Baselines](baseline/) · [Archive](archive/) · [Attribution](NOTICE.md)
+[code_tests/](code_tests/) contains unit tests, regression tests and smoke checks.
+Benchmark inputs stay on the work volume.
+
+[Checkpoints](checkpoints/) · [Evaluation](tools/evaluation.py) · [Baselines](baseline/) · [Archive](archive/) · [Attribution](NOTICE.md)

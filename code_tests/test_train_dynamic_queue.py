@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 from tools.canary.dynamic_queue import claim,complete
 
-REPO=Path(__file__).resolve().parents[2]
+REPO=Path(__file__).resolve().parents[1]
 HERE=REPO/'tools/slurm'
 spec=importlib.util.spec_from_file_location('nm_cluster',HERE/'cluster.py')
 cluster=importlib.util.module_from_spec(spec);spec.loader.exec_module(cluster)
