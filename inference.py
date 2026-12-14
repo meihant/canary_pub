@@ -53,8 +53,6 @@ def args(argv=None):
         a.threshold = 0.2
     a.router_source = a.router_source or ROOT / "tools/vllm_duo"
     a.checkpoint = a.checkpoint or ROOT / "checkpoints/native_three_margin.pt"
-    if a.kv_cache_memory_bytes is None:
-        a.kv_cache_memory_bytes = 56 << 30
     return decoding.validate(p, a)
 
 

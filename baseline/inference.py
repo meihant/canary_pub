@@ -38,15 +38,13 @@ def args(argv=None):
     if a.incremental_penalty and a.router in ROUTERS:
         p.error("Incremental penalties support only single-model baselines")
     if a.threshold is None:
-        a.threshold = 0.5 if a.router == "comb_jellies" else 0.2
+        a.threshold = 0.2
     if a.checkpoint and a.router in ("slm", "llm", "collm", "entropy", *LOCAL_POLICIES):
         p.error(f"{a.router} does not use a router checkpoint")
     if a.router in ("r2r", "citer", "comb_jellies") and not a.checkpoint:
         p.error(f"{a.router} needs --checkpoint")
     if a.router == "comb_jellies" and not a.router_source:
         p.error("comb_jellies needs --router-source")
-    if a.kv_cache_memory_bytes is None:
-        a.kv_cache_memory_bytes = (12 if a.router in ("citer", "collm") else 56) << 30
     return decoding.validate(p, a)
 
 

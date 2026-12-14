@@ -8,12 +8,17 @@ for other model pairs and checkpoint requirements.
 
 Use the latest vLLM-Duo v1.4 checkout for both `vllm` and `vllm_dual`.
 The tested revision is [1b29066](https://github.com/meihant/vllm-duo/commit/1b29066699eda5e63bf392a05fec86d7092e8af1).
-For dual-model inference, `--kv-cache-memory-bytes` sets a shared budget.
-The engine [splits it between runners](https://github.com/meihant/vllm-duo/blob/v1.4/docs/benchmarking/queued-decoding.md#kv-memory)
-using the two models' KV layouts. The default 56 GiB for Canary assumes
-the 0.6B and 8B pair. For 0.6B and 32B, use a matching router checkpoint
-and set a budget that fits alongside both models. For example,
-`--max-num-seqs 8 --kv-cache-memory-bytes 24696061952` sets 23 GiB.
+Both entry points default to 16 concurrent requests. For BF16 inference
+they read the local safetensors headers of both models and set the total KV
+budget to 90% of visible GPU memory minus both weights, rounded down to
+whole GiB. Tied input and output weights count once. The pure model runs
+use the same pair budget. For example, the 0.6B and 8B pair receives 69 GiB
+on a device with 97,871 MiB visible memory.
+
+Use `--kv-cache-memory-bytes` for a fixed total or other checkpoint formats.
+The engine [splits the total between runners](https://github.com/meihant/vllm-duo/blob/v1.4/docs/benchmarking/queued-decoding.md#kv-memory)
+using the loaded KV layouts. Activations, CUDA Graphs and runtime buffers also
+consume memory. The budget does not guarantee a fixed amount of free memory.
 
 The example uses GSM8K. The [additional grading dependencies](tools/grading/requirements.txt)
 cover math, IFEval and code tasks. IFEval needs NLTK's English `punkt_tab` data.

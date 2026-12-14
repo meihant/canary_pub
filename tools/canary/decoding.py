@@ -10,8 +10,13 @@ import sys
 from collections import Counter
 from pathlib import Path
 from tools.evaluation import DATA, grade
+from tools.canary.kv_budget import resolve_budget
 from tools.canary.data import sha256 as sha
-from tools.canary.inference_metrics import generation_stats, measure_generation, save_summary
+from tools.canary.inference_metrics import (
+    generation_stats,
+    measure_generation,
+    save_summary,
+)
 
 CONTEXT = 8192
 PENALTY = 1.15
@@ -43,7 +48,7 @@ def parser(description):
         "--max_num_seq",
         "--max_num_seqs",
         type=int,
-        default=128,
+        default=16,
     )
     p.add_argument(
         "--max-num-batched-tokens",
@@ -52,7 +57,11 @@ def parser(description):
         type=int,
         default=32768,
     )
-    p.add_argument("--kv-cache-memory-bytes", type=int)
+    p.add_argument(
+        "--kv-cache-memory-bytes",
+        type=int,
+        help="Override the default pair budget (90%% of device memory less both BF16 weights, rounded down to GiB)",
+    )
     p.add_argument("--limit", type=int)
     p.add_argument(
         "--smoke", action="store_true", help="Only run the untimed validation warmup"
@@ -121,7 +130,7 @@ def validate(p, a):
         )
     if a.limit is not None and a.limit < 1:
         p.error("--limit must be positive")
-    if a.kv_cache_memory_bytes <= 0:
+    if a.kv_cache_memory_bytes is not None and a.kv_cache_memory_bytes <= 0:
         p.error("KV cache budget must be positive")
     return a
 
@@ -341,6 +350,8 @@ def run(
             raise RuntimeError(f"Wrong runtime: {module.__file__}")
     tokenizer = AutoTokenizer.from_pretrained(a.small_model, local_files_only=True)
     warm = prepare(validation[: a.max_num_seqs], tokenizer, 64)
+    budget = resolve_budget(a)
+    print("KV budget", budget, flush=True)
     options = engine_options(a)
     llm = vllm.LLM(**options)
     counts = install_hooks(llm, a)
@@ -404,6 +415,7 @@ def run(
         "max_cudagraph_capture_size": a.max_cudagraph_capture_size,
         "queued_flush_positions": a.queued_flush_positions,
         "queued_wait_rounds": a.queued_wait_rounds,
+        "kv_budget": budget,
         "kv_cache_gib": a.kv_cache_memory_bytes / 2**30,
         "large_batch_stats_enabled": a.large_batch_stats,
         **{name: getattr(a, name) for name in getattr(a, "duo_switches", ())},
