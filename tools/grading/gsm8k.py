@@ -4,7 +4,7 @@ from fractions import Fraction
 import re
 
 STRICT_POLICY = "gsm8k-strict-completed-final-exact-number-v3"
-POLICY = "gsm8k-explicit-terminal-markers-v5"
+POLICY = "gsm8k-explicit-terminal-markers-v5.1"
 NUMBER = r"[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
 
 
@@ -165,6 +165,10 @@ def _clean_layout(text):
     # Ignore spacing commands between thousands groups, not decimal digits.
     text = re.sub(r"(?<=\d),\s*(?:\\[!,;:]\s*)+(?=\d{3}(?!\d))", ",", text)
     # Markdown headings like "#### 3. Add the totals" are not GSM8K answers.
+    text = re.sub(
+        r"(?im)^[ \t]*####[ \t]*<answer>\s*(" + NUMBER + r")\s*(?:</answer>)?[. \t]*\Z",
+        r"#### \1", text.rstrip()
+    )
     return re.sub(
         r"(?im)^[ \t]*#{4,}[ \t]*(?:\*\*)?(?:step[ \t]+)?\d+[.)：:]"
         r"[ \t]+(?:\*\*)?[a-z][^\n]*$", "", text
@@ -230,8 +234,12 @@ def grade(text, reference, finish_reason):
         text = _clean_layout(text)
         count = text.count("</think>")
         final = text.rsplit("</think>", 1)[-1].strip()
-        if count <= 1 and "<think>" not in final:
-            terminal = _terminal_hash(final)
+        # A Qwen completion may itself begin with <think>. Permit an
+        # explicit terminal GSM8K field without treating the reasoning as
+        # a final answer. Reject nested or repeated thinking sections.
+        terminal_text = final.removeprefix("<think>").lstrip() if count == 0 else final
+        if count <= 1 and "<think>" not in terminal_text:
+            terminal = _terminal_hash(terminal_text)
             if terminal is not None:
                 return _completed_result(result, terminal, "terminal_hash")
         strict = strict_grade(text, reference, finish_reason)
