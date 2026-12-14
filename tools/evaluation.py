@@ -66,7 +66,12 @@ def inputs(a):
     validation, test = split("validation"), split("test")
     a.input_jsonl = root / f"tasks/{task}/test.jsonl"
     a.gold_dir = a.gold_dir or root.parent / "gold"
-    return validation, test[: a.limit]
+    rows = test[: a.limit]
+    count = getattr(a, "num_shards", 1)
+    index = getattr(a, "shard_index", 0)
+    if not 0 <= index < count <= len(rows):
+        raise ValueError("Invalid or empty test shard")
+    return validation, rows[index::count]
 
 
 def code_gold(gold_dir, row):
@@ -80,26 +85,42 @@ def code_gold(gold_dir, row):
     return path
 
 
+def _grade_one(args):
+    row, text, reason, study, env, gold_dir = args
+    if row.get("verifier", {}).get("gold_file"):
+        gold = code_gold(gold_dir, row)
+        if sha(gold) != row["verifier"]["gold_sha256"]:
+            raise ValueError("Code-test asset hash mismatch")
+        row = dict(row, verifier=dict(row["verifier"], gold_file=str(gold)))
+    result = grade_row(row, text, reason, study, env)
+    result.pop("gold", None)
+    return result
+
+
 def grade(a, test, records):
-    """Write per-example grades without gold and return the benchmark metric."""
+    """Grade in input order and publish only a complete grade file."""
+    from concurrent.futures import ProcessPoolExecutor
+    from contextlib import ExitStack
+
     study = a.output.resolve().parent
     env = a.grading_env.expanduser().resolve()
-    grades = []
-    with Path(str(a.output) + ".grades.jsonl").open("w") as out:
-        for row, record in zip(test, records, strict=True):
-            if row["id"] != record["id"]:
-                raise ValueError("Mismatched example ID")
-            if row.get("verifier", {}).get("gold_file"):
-                gold = code_gold(a.gold_dir, row)
-                if sha(gold) != row["verifier"]["gold_sha256"]:
-                    raise ValueError("Code-test asset hash mismatch")
-                row = dict(row, verifier=dict(row["verifier"], gold_file=str(gold)))
-            result = grade_row(
-                row, record["output"], record["finish_reason"], study, env
-            )
-            result.pop("gold", None)
-            grades.append(result)
+    work = []
+    for row, record in zip(test, records, strict=True):
+        if row["id"] != record["id"]:
+            raise ValueError("Mismatched example ID")
+        work.append((row, record["output"], record["finish_reason"], study, env, a.gold_dir))
+    workers = getattr(a, "grading_workers", 1)
+    with ExitStack() as stack:
+        mapper = map
+        if workers > 1:
+            mapper = stack.enter_context(ProcessPoolExecutor(max_workers=workers)).map
+        grades = list(mapper(_grade_one, work))
+    destination = Path(str(a.output) + ".grades.jsonl")
+    tmp = destination.with_suffix(".jsonl.tmp")
+    with tmp.open("w") as out:
+        for row, result in zip(test, grades, strict=True):
             print(json.dumps({"id": row["id"], "grade": result}), file=out)
+    tmp.replace(destination)
     if a.dataset == "ifeval":
         flags = [flag for g in grades for flag in g["strict_instructions"]]
         return {

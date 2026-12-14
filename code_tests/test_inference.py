@@ -55,6 +55,17 @@ class InferenceTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 options("--max-new-batch-token", "4096")
 
+    def test_shard_and_grade_options(self):
+        for entry, flags in ((inference, []), (baselines, ["--router", "llm"])):
+            a = options(*flags, "--num-shards", "4", "--shard-index", "3",
+                        "--defer-grading", entry=entry)
+            self.assertEqual((a.num_shards, a.shard_index, a.defer_grading), (4, 3, True))
+            with contextlib.redirect_stderr(io.StringIO()):
+                for bad in (["--shard-index", "1"], ["--num-shards", "0"],
+                            ["--grade-only", "--defer-grading"], ["--grading-workers", "2"]):
+                    with self.assertRaises(SystemExit):
+                        options(*flags, *bad, entry=entry)
+
     def test_dual_kv_budget_is_split_by_the_engine(self):
         class Config(SimpleNamespace):
             __dataclass_fields__ = {"auto_split_kv_cache": None}

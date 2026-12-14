@@ -63,6 +63,12 @@ def parser(description):
         help="Override the default pair budget (90%% of device memory less both BF16 weights, rounded down to GiB)",
     )
     p.add_argument("--limit", type=int)
+    p.add_argument("--num-shards", type=int, default=1, help="Interleave test examples across this many independent jobs")
+    p.add_argument("--shard-index", type=int, default=0, help="Zero-based job index. Use a separate --output for each shard")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--defer-grading", action="store_true", help="Save generations and timing for a later CPU grading job")
+    mode.add_argument("--grade-only", action="store_true", help="Verify and grade a saved run without loading models")
+    p.add_argument("--grading-workers", type=int, default=1, help="CPU processes for --grade-only")
     p.add_argument(
         "--smoke", action="store_true", help="Only run the untimed validation warmup"
     )
@@ -128,6 +134,12 @@ def validate(p, a):
         p.error(
             "batch token budget must cover both the context (8192) and max_num_seqs"
         )
+    if not 0 <= a.shard_index < a.num_shards:
+        p.error("Require 0 <= --shard-index < --num-shards")
+    if a.grading_workers < 1 or (a.grading_workers > 1 and not a.grade_only):
+        p.error("Multiple grading workers require --grade-only and a positive count")
+    if a.smoke and (a.grade_only or a.defer_grading):
+        p.error("--smoke cannot be combined with deferred or standalone grading")
     if a.limit is not None and a.limit < 1:
         p.error("--limit must be positive")
     if a.kv_cache_memory_bytes is not None and a.kv_cache_memory_bytes <= 0:
@@ -338,6 +350,8 @@ def prepare(rows, tokenizer, cap=None):
 def run(
     a, validation, test, engine_options, install_hooks, *, dual=True, large_only=False
 ):
+    if a.grade_only:
+        return grade_saved(a, test)
     os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
     sys.path.insert(0, str(a.runtime.resolve()))
     import torch
@@ -422,6 +436,9 @@ def run(
         "dataset": a.dataset,
         "release": DATA["version"],
         "test_sha256": sha(a.input_jsonl),
+        "num_shards": a.num_shards,
+        "shard_index": a.shard_index,
+        "output_sha256": sha(a.output),
         "prompt_sha256": hashlib.sha256(json.dumps(prompts).encode()).hexdigest(),
         "router": a.router,
         "threshold": a.threshold if dual else None,
@@ -443,6 +460,37 @@ def run(
         stats.save(Path(str(a.output) + ".large_batches.csv"))
     summary["grading_complete"] = False
     save_summary(a.output, summary)
+    if a.defer_grading:
+        print(json.dumps(summary, indent=2))
+        return
+    return finish_grading(a, test, records, summary)
+
+
+def grade_saved(a, test):
+    """Check saved provenance before invoking any grader, including code tests."""
+    summary = json.loads(Path(str(a.output) + ".summary.json").read_text())
+    expected = {
+        "release": DATA["version"],
+        "dataset": a.dataset,
+        "router": a.router,
+        "threshold": None if a.router in ("slm", "llm") else a.threshold,
+        "test_sha256": sha(a.input_jsonl),
+        "num_shards": a.num_shards,
+        "shard_index": a.shard_index,
+        "questions": len(test),
+        "output_sha256": sha(a.output),
+    }
+    for key, value in expected.items():
+        if key not in summary or summary[key] != value:
+            raise ValueError(f"Saved run differs at {key}")
+    with a.output.open() as stream:
+        records = [json.loads(line) for line in stream]
+    if [r["id"] for r in records] != [row["id"] for row in test]:
+        raise ValueError("Saved output IDs do not match the requested split")
+    return finish_grading(a, test, records, summary)
+
+
+def finish_grading(a, test, records, summary):
     summary.update(grade(a, test, records))
     if "correct" in summary:
         summary["correct_per_second"] = summary["correct"] / summary["seconds"]
