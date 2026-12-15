@@ -6,6 +6,7 @@ import random
 import re
 import sys
 
+from . import mmlu
 from .short import bbh_answer, bbh_category, short_answer, POLICY as SHORT_POLICY
 
 POLICY = "cross-task-final-section-mathverify-humaneval-ifeval-v1"
@@ -34,6 +35,8 @@ def last_box(text):
 
 def extract_answer(final, choices="ABCD"):
     """Read a single explicit option letter from the final response."""
+    if choices == "ABCDEFGHIJ":
+        return mmlu.parse(final)
     from .short import AMBIGUOUS, FIELD, clean
 
     # A box can contain the label itself and arbitrary nested option math.
@@ -67,17 +70,6 @@ def extract_answer(final, choices="ABCD"):
                         return None
                     return match[1].upper()
     answer = short_answer(final, True)
-    if not answer and choices == "ABCDEFGHIJ":
-        # An explicit option followed by its description is still one choice.
-        # Do not infer a letter from the description or a placeholder alone.
-        from .short import field
-
-        match = re.fullmatch(r"(?i)([A-J])\s+\(([^()]+)\)", field(final))
-        if match and not re.match(
-            r"(?i)^(?:[a-j]$|(?:or|and)\b|[a-j]\s*(?:,|/|\bor\b|\band\b))",
-            match[2].strip(),
-        ):
-            answer = match[1].upper()
     return answer if answer and answer in choices else None
 
 
@@ -227,8 +219,14 @@ def grade(row, text, finish_reason, study, env):
             )
         return result
     if task in ("mmlu_pro", "bbh"):
+        details = {}
         if task == "mmlu_pro":
-            prediction = extract_answer(final, "ABCDEFGHIJ")
+            prediction = mmlu.parse(final)
+            if prediction and prediction not in mmlu.options(
+                row.get("problem", ""), row.get("question", "")
+            ):
+                details["invalid_option"] = prediction
+                prediction = None
         else:
             prediction = bbh_answer(final, bbh_category(row))
         correct = prediction is not None and (
@@ -237,7 +235,8 @@ def grade(row, text, finish_reason, study, env):
         return dict(
             status="correct" if correct else "incorrect",
             prediction=prediction,
-            policy="mmlu-pro-explicit-box-v3" if task == "mmlu_pro" else SHORT_POLICY,
+            policy=mmlu.POLICY if task == "mmlu_pro" else SHORT_POLICY,
+            **details,
             finish_reason=finish_reason,
             final_present=bool(final),
             reason=None if prediction else "missing_or_ambiguous_final_answer",
