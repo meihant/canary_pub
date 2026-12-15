@@ -958,6 +958,11 @@
       "bytes": 3169
     },
     {
+      "path": "code_tests/test_gpqa_fields.py",
+      "sha256": "13b1ba7ae3a0583d32f889b626eb95aebb2e45677f1414ec1eaa9cdd0cd7fde7",
+      "bytes": 1442
+    },
+    {
       "path": "code_tests/test_inference.py",
       "sha256": "20046d0423088187b72c185044c169a97705ec85e10149e069774aaee1282d77",
       "bytes": 5071
@@ -1179,8 +1184,8 @@
     },
     {
       "path": "tools/grading/tasks.py",
-      "sha256": "3a24dc5481597bad38fb86dcb16ea14e2c3148b7f3d90c7542ad2e1e783f96f0",
-      "bytes": 8091
+      "sha256": "a4c201df6571675dee046e6dbbacf9d8c028f13b313d920bb7cca6c78d00eab0",
+      "bytes": 9568
     },
     {
       "path": "tools/grading/third_party/evalplus/LICENSE",

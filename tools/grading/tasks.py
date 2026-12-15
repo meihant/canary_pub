@@ -34,6 +34,38 @@ def last_box(text):
 
 def extract_answer(final):
     """Read a single explicit GPQA choice from the final response."""
+    from .short import AMBIGUOUS, FIELD, clean
+
+    # A box can contain the label itself and arbitrary nested option math.
+    # Extract only a leading choice, keeping any competing alternatives visible.
+    text = clean(final)
+    boxes = list(re.finditer(r"\\(?:boxed|fbox)\s*\{", text))
+    if boxes:
+        before = text[: boxes[-1].start()].rstrip()
+        body = text[boxes[-1].end() :]
+        fields = list(FIELD.finditer(body))
+        if not fields or fields[-1].start() == len(body) - len(body.lstrip()):
+            leading = FIELD.sub("", body, count=1) if fields else body
+            match = re.match(r"(?i)^\s*(?:option\s+)?\(?([A-D])(?=\b)", leading)
+            if match:
+                rest = leading[match.end() :].lstrip(" )}\t")
+                if (
+                    AMBIGUOUS.match(rest)
+                    or re.search(r"(?i)(?:\bor|\band|[,/])\s*$", before)
+                    and re.search(r"(?i)\b[A-D]\b", before[-24:])
+                ):
+                    return None
+                if (
+                    not rest
+                    or re.match(r"^[.,:)]", rest)
+                    or rest.startswith(("\\", "~"))
+                    or leading[match.end() :].startswith((")", "}"))
+                ):
+                    if re.match(
+                        r"(?i)^(?:\s*(?:or\b|and\b|[,/])\s*)\\(?:boxed|fbox)", rest
+                    ):
+                        return None
+                    return match[1].upper()
     answer = short_answer(final, True)
     return answer if answer in ("A", "B", "C", "D") else None
 
@@ -117,7 +149,7 @@ def grade(row, text, finish_reason, study, env):
             base,
             status="correct" if answer == row["verifier"]["answer"] else "incorrect",
             prediction=answer,
-            policy=SHORT_POLICY,
+            policy="gpqa-explicit-box-v3",
             finish_reason=finish_reason,
             final_present=bool(final),
             reason=None if answer else "missing_or_ambiguous_final_answer",
