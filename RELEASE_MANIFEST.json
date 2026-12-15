@@ -948,6 +948,11 @@
       "bytes": 4545
     },
     {
+      "path": "code_tests/test_cross_grading.py",
+      "sha256": "1af1cbc0a1108031c6e44c8c87a223c1b6344204c21b1f5a4a7e62e593fa0a9f",
+      "bytes": 4654
+    },
+    {
       "path": "code_tests/test_evaluation.py",
       "sha256": "acee71161a46e8bb1d694b0f9c5ca97b96131b559b931dbb5d549b9632dc3875",
       "bytes": 3169
@@ -1149,8 +1154,8 @@
     },
     {
       "path": "tools/grading/code.py",
-      "sha256": "c301b9a1178dba614f9568af161b7bebd7a4a0d03605eedaab5337c66ff7b439",
-      "bytes": 5692
+      "sha256": "b1acdeb83b3307ed9dfe0910152e75e1aff124f31e116d6389d8e990b8894c9f",
+      "bytes": 6262
     },
     {
       "path": "tools/grading/code_worker.py",
@@ -1168,9 +1173,14 @@
       "bytes": 183
     },
     {
+      "path": "tools/grading/short.py",
+      "sha256": "a3b92f590c53981d71ac3198765e544f37c0ac43d6857c20d279543605c410e0",
+      "bytes": 4206
+    },
+    {
       "path": "tools/grading/tasks.py",
-      "sha256": "5e9f63e616925db65ad972c9d7203285d1ac5c299269e2ec3d3f2c0db82c9816",
-      "bytes": 9562
+      "sha256": "3a24dc5481597bad38fb86dcb16ea14e2c3148b7f3d90c7542ad2e1e783f96f0",
+      "bytes": 8091
     },
     {
       "path": "tools/grading/third_party/evalplus/LICENSE",

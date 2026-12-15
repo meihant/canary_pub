@@ -151,6 +151,14 @@ def code_grade(task, code, gold, study, env):
 
 def grade(row, final, study, env):
     v = row["verifier"]
+    if row["task"] == "livecodebench" and "```" in final:
+        # Match the last fenced block convention of the pinned LCB extractor.
+        # Do not fall back to an earlier draft if the last block is incomplete.
+        lines = final.splitlines()
+        fences = [i for i, line in enumerate(lines) if line.lstrip().startswith("```")]
+        if len(fences) < 2 or len(fences) % 2 or lines[fences[-1]].strip() != "```":
+            return dict(status="incorrect", reason="missing_or_invalid_final_code")
+        final = "\n".join(lines[fences[-2] + 1 : fences[-1]])
     code = solution(final, v.get("prompt"), v.get("entry_point"))
     if code is None:
         return dict(status="incorrect", reason="missing_or_invalid_final_code")

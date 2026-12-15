@@ -6,6 +6,8 @@ import random
 import re
 import sys
 
+from .short import bbh_category, short_answer, POLICY as SHORT_POLICY
+
 POLICY = "cross-task-final-section-mathverify-humaneval-ifeval-v1"
 
 
@@ -31,34 +33,9 @@ def last_box(text):
 
 
 def extract_answer(final):
-    """Read explicit final choices, including Markdown and LaTeX formatting.
-
-    Callers pass only text after </think>. No inference from the gold answer,
-    option descriptions, or an arbitrary last letter. Latest explicit choice wins.
-    """
-    text = re.sub(r"\\(?:textbf|mathbf|text|mathrm)\s*\{([^{}]*)\}", r"\1", final)
-    # Also allow an option description or a missing closing brace after an
-    # otherwise explicit boxed choice (a common malformed-LaTeX response).
-    text = re.sub(
-        r"\\(?:boxed|fbox)\s*\{\s*\(?([A-D])\)?(?=\s|[}).,]|$)",
-        r" Answer: \1 ",
-        text,
-        flags=re.I,
-    )
-    text = text.replace("**", "").replace("`", "").replace("$", "")
-    matches = list(
-        re.finditer(r"(?i)\b(?:final\s+)?answer\s*(?::|is\b)\s*\(?([A-D])\)?\b", text)
-    )
-    if matches:
-        match = matches[-1]
-        # A list of possible choices is not a final decision.
-        if re.match(
-            r"\s*(?:,|/|\bor\b|\band\b)\s*[A-D]\b", text[match.end() :], flags=re.I
-        ):
-            return None
-        return match.group(1).upper()
-    match = re.fullmatch(r"\s*\(?([A-D])\)?[.!]?\s*", text, flags=re.I)
-    return match.group(1).upper() if match else None
+    """Read a single explicit GPQA choice from the final response."""
+    answer = short_answer(final, True)
+    return answer if answer in ("A", "B", "C", "D") else None
 
 
 def zebra_grade(text, solution, parse):
@@ -90,30 +67,6 @@ def zebra_grade(text, solution, parse):
         final_present=bool(final),
         parsed=isinstance(pred, dict),
         policy="official_grid_comparison_final_section_v1",
-    )
-
-
-def short_answer(final, multiple_choice=False):
-    boxed = last_box(final)
-    if multiple_choice:
-        pattern = r"(?i)\b(?:final\s+)?answer\s*(?::|is\b)\s*\(?([A-J])\)?\b"
-        found = list(re.finditer(pattern, final.replace("**", "").replace("$", "")))
-        if found:
-            return found[-1].group(1).upper()
-        if boxed and re.fullmatch(r"\(?[A-J]\)?", boxed.strip(), re.I):
-            return boxed.strip("() ").upper()
-        single = re.fullmatch(r"\s*\(?([A-J])\)?[.!]?\s*", final, re.I)
-        return single.group(1).upper() if single else None
-    found = list(
-        re.finditer(
-            r"(?im)(?:^|\b)(?:final\s+)?answer\s*(?::|is\b)\s*([^\n]+)",
-            final.replace("**", ""),
-        )
-    )
-    return (
-        found[-1].group(1).strip()
-        if found
-        else boxed or (final.strip() if "\n" not in final.strip() else None)
     )
 
 
@@ -164,7 +117,10 @@ def grade(row, text, finish_reason, study, env):
             base,
             status="correct" if answer == row["verifier"]["answer"] else "incorrect",
             prediction=answer,
-            reason=None if answer else "missing_final_answer_marker",
+            policy=SHORT_POLICY,
+            finish_reason=finish_reason,
+            final_present=bool(final),
+            reason=None if answer else "missing_or_ambiguous_final_answer",
         )
     if row["task"] == "math500":
         from math_verify import LatexExtractionConfig, parse, verify
@@ -219,22 +175,26 @@ def grade(row, text, finish_reason, study, env):
     if task in ("humanevalplus", "livecodebench"):
         from .code import grade as grade_code
 
-        return grade_code(row, final, study, env)
-    if task == "mmlu_pro":
-        prediction = short_answer(final, True)
-        return dict(
-            status="correct"
-            if prediction == row["verifier"]["answer"]
-            else "incorrect",
-            prediction=prediction,
+        result = grade_code(row, final, study, env)
+        if task == "livecodebench":
+            result.update(
+                policy="lcb-last-block-v2",
+                finish_reason=finish_reason,
+                final_present=bool(final),
+            )
+        return result
+    if task in ("mmlu_pro", "bbh"):
+        prediction = short_answer(final, task == "mmlu_pro", bbh_category(row))
+        correct = prediction is not None and (
+            normalize_short(prediction) == normalize_short(row["verifier"]["answer"])
         )
-    if task == "bbh":
-        prediction = short_answer(final)
         return dict(
-            status="correct"
-            if normalize_short(prediction) == normalize_short(row["verifier"]["answer"])
-            else "incorrect",
+            status="correct" if correct else "incorrect",
             prediction=prediction,
+            policy=SHORT_POLICY,
+            finish_reason=finish_reason,
+            final_present=bool(final),
+            reason=None if prediction else "missing_or_ambiguous_final_answer",
         )
     if task == "zebralogic":
         solution_gold = row["verifier"].get("solution")
