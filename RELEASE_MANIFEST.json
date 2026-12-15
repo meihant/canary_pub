@@ -973,6 +973,11 @@
       "bytes": 3076
     },
     {
+      "path": "code_tests/test_shared_normalization.py",
+      "sha256": "8f8b01a75a97ef336c00e01f1af5b39e45cedc77357b8982ba11c0bc99557b5e",
+      "bytes": 2884
+    },
+    {
       "path": "code_tests/test_teacher_activation.py",
       "sha256": "274ba942209e82fdde49c090288ff9dece8cf4db5f4051e67e510b207c3ae038",
       "bytes": 4354
@@ -1584,13 +1589,13 @@
     },
     {
       "path": "tools/slurm/original_pool.py",
-      "sha256": "9d1b32766b1a8fe0fc3b6cf7c4df6054a351af9ecdfbd66b67bffba757156e28",
-      "bytes": 7156
+      "sha256": "c4db10a5afda856717b0395dc3a24771b519b196664037133926cefda5531fbe",
+      "bytes": 7234
     },
     {
       "path": "tools/slurm/original_pool.slurm",
-      "sha256": "5f393b5081c697bf68a67b09635066d153ff6113809bba84027e8f19d410fce9",
-      "bytes": 2351
+      "sha256": "a5ca549666d526038de1461545e3823cfe11d1273df3a5828971b6b26c936e10",
+      "bytes": 2835
     },
     {
       "path": "tools/slurm/paired_teacher.py",
@@ -1611,6 +1616,11 @@
       "path": "tools/slurm/scale_teacher.slurm",
       "sha256": "db8ddeef0f4ade7942736591395af55cf9c0d6bc8d2f6957d83075dcdf03c4a8",
       "bytes": 1166
+    },
+    {
+      "path": "tools/slurm/shared_normalization.py",
+      "sha256": "178e89d7c257a37467a7b96256e201648f3958a574c5bfc7bbd193779813d664",
+      "bytes": 6874
     },
     {
       "path": "tools/slurm/smoke.py",
@@ -1639,8 +1649,8 @@
     },
     {
       "path": "train/ORIGINAL_POOL.md",
-      "sha256": "73ab8eb32b1cf3410b14eda518f179fd07c558c38da1102f7b49f103227d7d2e",
-      "bytes": 1835
+      "sha256": "ba29f6ee9bd7fddb1e575c476cb60bce8f7ef2522972e990b9423978172631a5",
+      "bytes": 2257
     },
     {
       "path": "train/TEACHER_SPEED.md",

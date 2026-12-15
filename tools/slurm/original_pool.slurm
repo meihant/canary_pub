@@ -16,6 +16,14 @@ if [ "$phase" = publish ]; then
 fi
 module --force purge
 module load NRIS/GPU
+if [ "$phase" = normalize ] && [ "$pair" = qwen3_06b_32b ]; then
+    cpu_image=/cluster/projects/nn9851k/containers/pytorch2.13_vllm_py3.12_amd_nlpl.sif
+    if [ "$(uname -m)" = aarch64 ]; then
+        cpu_image=/cluster/projects/nn9851k/containers/pytorch2.13_vllm_py3.12_arm_nlpl.sif
+    fi
+    export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+    exec apptainer exec --bind /cluster:/cluster "$cpu_image" python3 -P -u "$launch/shared_normalization.py" "$root"
+fi
 container=/cluster/projects/nn9851k/containers/pytorch2.13_vllm_py3.12_arm_nlpl.sif
 gpu=(apptainer exec --nv --bind /cluster:/cluster "$container" python3 -P -u)
 trainer=("${gpu[@]}" "$frozen/train/train.py")

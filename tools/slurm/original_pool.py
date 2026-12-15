@@ -55,6 +55,8 @@ def schedule(root,pair,run):
                 training_commit=runtime['commit'],plan_sha256=digest(study/'plan.json'),
                 checkpoint='checkpoints/native_margin_three_'+NAMES[pair]+'.pt',jobs={})
     for phase,(gpus,cores,mem,hours) in RESOURCES.items():
+        if phase=='normalize' and pair=='qwen3_06b_32b':
+            gpus = 0
         hours = hours or TEACHER_HOURS[pair]
         cmd = ['sbatch','--parsable','--account=nn9851k','--nodes=1',
                '--partition='+('accel' if gpus else 'small'),
