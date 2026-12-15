@@ -42,6 +42,9 @@ def parser(description):
     p.add_argument("--router-source", "--adapter-dir", type=Path)
     p.add_argument("--checkpoint", type=Path)
     p.add_argument("--threshold", type=float)
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--calibrate-deciles", action="store_true", help="Write validation-only P10 to P90 cutoffs to --output")
+    group.add_argument("--deciles", type=Path, help="Use frozen router cutoffs with --threshold 0.1 to 0.9")
     p.add_argument(
         "--max-num-seqs",
         "--max-num-seq",
@@ -144,6 +147,9 @@ def validate(p, a):
         p.error("--limit must be positive")
     if a.kv_cache_memory_bytes is not None and a.kv_cache_memory_bytes <= 0:
         p.error("KV cache budget must be positive")
+    if a.deciles or a.calibrate_deciles:
+        from tools.canary.deciles import validate as validate_deciles
+        validate_deciles(p, a)
     return a
 
 
@@ -455,6 +461,8 @@ def run(
         "thinking": True,
         "temperature": 0,
     }
+    if getattr(a, "deciles", None):
+        summary["deciles"] = a.decile_info
     if a.large_batch_stats:
         summary["large_batch_stats"] = stats.summary(summary["output_tokens"])
         stats.save(Path(str(a.output) + ".large_batches.csv"))
@@ -480,6 +488,8 @@ def grade_saved(a, test):
         "questions": len(test),
         "output_sha256": sha(a.output),
     }
+    if summary.get("deciles") != getattr(a, "decile_info", None):
+        raise ValueError("Saved run differs at deciles")
     for key, value in expected.items():
         if key not in summary or summary[key] != value:
             raise ValueError(f"Saved run differs at {key}")

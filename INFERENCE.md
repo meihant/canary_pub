@@ -67,3 +67,29 @@ quality scores. Keep missing measurements empty when combining results.
 For speedup, divide the matching pure LLM duration by the measured duration.
 Match input and prompt hashes, task, GPU, generation settings, concurrency
 and memory budget before comparing.
+
+## Validation deciles
+
+Both inference entry points support optional score calibration. Use the same
+model paths, router options and runtime for both commands. For example, with
+Bash array `args` containing the usual model, benchmark and scheduler flags:
+
+```bash
+python inference.py "${args[@]}" --calibrate-deciles --threshold 0.2 --output canary.json
+python inference.py "${args[@]}" --deciles canary.json --threshold 0.8 --output p80.jsonl
+```
+
+Calibration reads the 200 frozen validation prompts across ten tasks, without test
+inputs or grades. The first threshold controls the reference rollout. Warmup is
+excluded. Each free decision has equal weight. The JSON contains linear P10–P90
+quantiles and a digest of the saved score array. With `--deciles`, the second
+threshold selects a percentile. An ordinary token goes to the large model when
+its score strictly exceeds the cutoff. Repeated values can yield identical cutoffs.
+Without these flags the original threshold semantics are unchanged.
+
+Scores use the Canary and R2R logits, negative CITER confidence logit, Co-LLM
+defer logit, and the Comb-Jellies large minus small logit at each span start.
+The learned span lengths remain in effect. R-Stitch calibrates on free small-model
+entropy decisions and uses the same cutoff to continue on the large model.
+Random uses the exact uniform quantiles with its original first-token rule.
+The realized large-token share and speed depend on the generated trajectory.

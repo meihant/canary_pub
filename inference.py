@@ -78,6 +78,9 @@ def install_hooks(llm, a):
     decoding.install_penalties(
         worker, a, generated_penalty, dual=True, use_native=native
     )
+    if getattr(a, "deciles", None):
+        from tools.canary.deciles import install
+        install(worker.grpo_router, a)
     return decoding.count_routes(worker.grpo_router)
 
 
@@ -87,4 +90,8 @@ def run(a, validation, test):
 
 if __name__ == "__main__":
     a = args()
-    run(a, *inputs(a))
+    if a.calibrate_deciles:
+        from tools.canary.deciles import calibrate
+        calibrate(a, engine_options, install_hooks)
+    else:
+        run(a, *inputs(a))

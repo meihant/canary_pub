@@ -75,7 +75,15 @@ def install_hooks(llm, a):
         worker.grpo_router = RStitchRouter(worker.model_runner, a.threshold)
         worker.grpo_router.attach(worker.large_model_runner)
     router = worker.grpo_router
-    if a.router == "comb_jellies" and a.threshold != 0.5:
+    if getattr(a, "deciles", None) or (getattr(a, "calibrate_deciles", False) and a.router == "comb_jellies"):
+        from tools.canary.deciles import install
+        if a.calibrate_deciles:
+            import math
+            if not 0 < a.threshold < 1:
+                raise ValueError("Span calibration requires an interior reference threshold")
+            a.raw_cutoff = math.log(a.threshold) - math.log1p(-a.threshold)
+        install(router, a)
+    elif a.router == "comb_jellies" and a.threshold != 0.5:
         forward = router.policy.forward_from_features
 
         def thresholded(*args, **kwargs):
@@ -104,4 +112,8 @@ def run(a, validation, test):
 
 if __name__ == "__main__":
     a = args()
-    run(a, *inputs(a))
+    if a.calibrate_deciles:
+        from tools.canary.deciles import calibrate
+        calibrate(a, engine_options, install_hooks)
+    else:
+        run(a, *inputs(a))
