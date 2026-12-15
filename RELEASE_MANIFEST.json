@@ -963,6 +963,11 @@
       "bytes": 2638
     },
     {
+      "path": "code_tests/test_original_pool.py",
+      "sha256": "4a4f62c1ea583f53a23f2c1993928a3eabc6c627567738795c85c61ab20f5eaa",
+      "bytes": 4928
+    },
+    {
       "path": "code_tests/test_paired_teacher.py",
       "sha256": "4bcb8f1f7ec1dca1fd69af004b6ee35f26177a6e29da74140d142427e67d9ea8",
       "bytes": 3076
@@ -1539,8 +1544,8 @@
     },
     {
       "path": "tools/slurm/cluster.py",
-      "sha256": "805596a586241671e1b5d8301d758e5cd5c12f04f5c29aaaf494f59b0ea98b12",
-      "bytes": 19149
+      "sha256": "2ba515c30ba8a72ed5a658b9012aff568a6aabc3148f63c259c01231d7e92620",
+      "bytes": 19649
     },
     {
       "path": "tools/slurm/cluster.slurm",
@@ -1576,6 +1581,16 @@
       "path": "tools/slurm/launch.py",
       "sha256": "1cf5ff8f9dd0dc89c31a7ccc253b9ad182b85332a4c4df49440349949d7db664",
       "bytes": 7330
+    },
+    {
+      "path": "tools/slurm/original_pool.py",
+      "sha256": "3ec44c2e84918f77ce67dd58e5f49b57b03ad72f0928592e6c0fc8aadfbeb835",
+      "bytes": 7147
+    },
+    {
+      "path": "tools/slurm/original_pool.slurm",
+      "sha256": "f62e308fbf0d80ade9082763992dda117962d0027daf0966e43577e62a03fd8a",
+      "bytes": 2545
     },
     {
       "path": "tools/slurm/paired_teacher.py",
@@ -1621,6 +1636,11 @@
       "path": "tools/vllm_duo/hf_eval/code/all_states/comb_jellies/r2r_disagreement_head.py",
       "sha256": "bc70a792c010911b9e376a2488330f93f31a7572b4f9b18fd978cecd505ae517",
       "bytes": 287
+    },
+    {
+      "path": "train/ORIGINAL_POOL.md",
+      "sha256": "6e0a8de506625a6000282394dd9efad14c370d542e11bc45f281769f2fa65679",
+      "bytes": 1810
     },
     {
       "path": "train/TEACHER_SPEED.md",

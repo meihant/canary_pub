@@ -11,7 +11,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-NAMES = {'qwen3_06b_8b':'qwen3_0.6b_8b', 'qwen3_06b_32b':'qwen3_0.6b_32b', 'gemma3_1b_27b':'gemma3_1b_27b'}
+NAMES = {'qwen3_06b_8b':'0.6_8B', 'qwen3_06b_32b':'0.6_32B', 'gemma3_1b_27b':'gemma3_1b_27b'}
 
 
 def read(path):
@@ -38,14 +38,21 @@ def call(script,*args):
     subprocess.run([sys.executable,'-P','-u',str(REPO/script),*map(str,args)],check=True)
 
 
+def pool_size(pair,phase):
+    if phase in ('slm','check-slm') or (phase=='teacher' and pair.startswith('qwen3_06b_')):
+        return 4
+    return 1 if phase in ('development','slm-validation') else 2
+
+
 def submit(root,pair,phase,dependency=None,array=None):
     """Submit one bounded stage and return its Slurm job identifier."""
     runtime=read(root/'runtime.json'); gpu=phase not in ('download','corpus')
+    cards=pool_size(pair,phase) if gpu else 0
     command=['sbatch','--parsable','--nodes=1','--account=nn9851k','--partition='+('accel' if gpu else 'small'),
-             '--job-name=nm3-'+pair+'-'+phase,'--cpus-per-task='+('16' if phase in ('slm','corpus') else '8'),'--mem='+('192G' if gpu or phase=='corpus' else '64G'),
+             '--job-name=nm3-'+pair+'-'+phase,'--cpus-per-task='+('16' if cards==4 or phase=='corpus' else '8'),'--mem='+('384G' if phase=='teacher' and cards==4 else '192G' if gpu or phase=='corpus' else '64G'),
              '--time='+('7-00:00:00' if phase in ('corpus','development','prepare','extract','slm','teacher','fit','evaluate') else '2-00:00:00'),
              '--output='+runtime['logs']+'/%x-%A_%a.out','--error='+runtime['logs']+'/%x-%A_%a.err']
-    if gpu:command+=['--gpus-per-node='+('4' if phase in ('slm','check-slm') else '1' if phase in ('development','slm-validation') else '2')]
+    if gpu:command+=['--gpus-per-node='+str(cards)]
     if dependency:command+=['--dependency=afterok:'+dependency,'--kill-on-invalid-dep=yes']
     if array:command+=['--array='+array]
     command += [str(HERE/'cluster.slurm'),str(root),pair,phase]
@@ -93,9 +100,13 @@ def publish(root,pair):
         raise ValueError('Unverified deployment checkpoint')
     if read(work/'gpu_smoke/passed.json')['code_commit']!=runtime['commit']:raise ValueError('Wrong smoke version')
     name='native_margin_three_'+NAMES[pair]
+    if verified.get('commit') != runtime['commit'] or done['search_sha256'] != digest(study/'hyperparameter_search.json'):
+        raise ValueError('Final checkpoint does not match its search or source')
     provenance=dict(code_commit=runtime['commit'],checkpoint_sha256=digest(source),
                     benchmark_release_sha256=read(work/'model_config.json')['benchmark_release_sha256'],
                     final_training=done,search=read(study/'hyperparameter_search.json'))
+    if 'launcher_commit' in verified:
+        provenance['launcher_commit']=verified['launcher_commit']
     with (root/'publication.lock').open('w') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         repo=work/'publication_checkout'
@@ -274,7 +285,7 @@ def main():
                     if len(row['input_ids'])>longest[0]:longest=(len(row['input_ids']),int(path.stem.rsplit('-',1)[1]))
             call('train/train.py','extract','--study',study,'--mode','slm','--shard',longest[1])
             write(work/'slm_capacity_passed.json',dict(status='passed',commit=runtime['commit'],longest_tokens=longest[0],shard=longest[1]))
-        call('tools/slurm/feature_pool.py','--study',study,'--mode',a.phase,'--workers',4 if a.phase=='slm' else 2)
+        call('tools/slurm/feature_pool.py','--study',study,'--mode',a.phase,'--workers',pool_size(a.pair,a.phase))
     elif a.phase=='extract':
         index=int(os.environ['SLURM_ARRAY_TASK_ID']);shards=read(study/'plan.json')['extraction_shards']
         call('train/train.py','extract','--study',study,'--split','validation' if index==shards else 'train','--shard',0 if index==shards else index)
