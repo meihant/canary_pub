@@ -968,6 +968,11 @@
       "bytes": 5071
     },
     {
+      "path": "code_tests/test_mmlu_fields.py",
+      "sha256": "29ffd8092b04792565a9df735e76ac02a455192b42a416fa9112d0ce56651f40",
+      "bytes": 1425
+    },
+    {
       "path": "code_tests/test_native_margin_three.py",
       "sha256": "633198e1870b6e799f479fb1e7cfb610f1b08021dd30579d6a65bfea6bef6cc7",
       "bytes": 2638
@@ -1184,8 +1189,8 @@
     },
     {
       "path": "tools/grading/tasks.py",
-      "sha256": "a4c201df6571675dee046e6dbbacf9d8c028f13b313d920bb7cca6c78d00eab0",
-      "bytes": 9568
+      "sha256": "c568a7d474abc567ed47bd388b14cd88a51c7109b04e98d9e7720dabd09decd9",
+      "bytes": 10269
     },
     {
       "path": "tools/grading/third_party/evalplus/LICENSE",

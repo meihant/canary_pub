@@ -32,8 +32,8 @@ def last_box(text):
     return None
 
 
-def extract_answer(final):
-    """Read a single explicit GPQA choice from the final response."""
+def extract_answer(final, choices="ABCD"):
+    """Read a single explicit option letter from the final response."""
     from .short import AMBIGUOUS, FIELD, clean
 
     # A box can contain the label itself and arbitrary nested option math.
@@ -46,13 +46,13 @@ def extract_answer(final):
         fields = list(FIELD.finditer(body))
         if not fields or fields[-1].start() == len(body) - len(body.lstrip()):
             leading = FIELD.sub("", body, count=1) if fields else body
-            match = re.match(r"(?i)^\s*(?:option\s+)?\(?([A-D])(?=\b)", leading)
-            if match:
+            match = re.match(r"(?i)^\s*(?:option\s+)?\(?([A-J])(?=\b)", leading)
+            if match and match[1].upper() in choices:
                 rest = leading[match.end() :].lstrip(" )}\t")
                 if (
                     AMBIGUOUS.match(rest)
                     or re.search(r"(?i)(?:\bor|\band|[,/])\s*$", before)
-                    and re.search(r"(?i)\b[A-D]\b", before[-24:])
+                    and re.search(r"(?i)\b[A-J]\b", before[-24:])
                 ):
                     return None
                 if (
@@ -67,7 +67,18 @@ def extract_answer(final):
                         return None
                     return match[1].upper()
     answer = short_answer(final, True)
-    return answer if answer in ("A", "B", "C", "D") else None
+    if not answer and choices == "ABCDEFGHIJ":
+        # An explicit option followed by its description is still one choice.
+        # Do not infer a letter from the description or a placeholder alone.
+        from .short import field
+
+        match = re.fullmatch(r"(?i)([A-J])\s+\(([^()]+)\)", field(final))
+        if match and not re.match(
+            r"(?i)^(?:[a-j]$|(?:or|and)\b|[a-j]\s*(?:,|/|\bor\b|\band\b))",
+            match[2].strip(),
+        ):
+            answer = match[1].upper()
+    return answer if answer and answer in choices else None
 
 
 def zebra_grade(text, solution, parse):
@@ -216,14 +227,17 @@ def grade(row, text, finish_reason, study, env):
             )
         return result
     if task in ("mmlu_pro", "bbh"):
-        prediction = short_answer(final, task == "mmlu_pro", bbh_category(row))
+        if task == "mmlu_pro":
+            prediction = extract_answer(final, "ABCDEFGHIJ")
+        else:
+            prediction = short_answer(final, category=bbh_category(row))
         correct = prediction is not None and (
             normalize_short(prediction) == normalize_short(row["verifier"]["answer"])
         )
         return dict(
             status="correct" if correct else "incorrect",
             prediction=prediction,
-            policy=SHORT_POLICY,
+            policy="mmlu-pro-explicit-box-v3" if task == "mmlu_pro" else SHORT_POLICY,
             finish_reason=finish_reason,
             final_present=bool(final),
             reason=None if prediction else "missing_or_ambiguous_final_answer",
