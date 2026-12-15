@@ -963,6 +963,11 @@
       "bytes": 2638
     },
     {
+      "path": "code_tests/test_paired_teacher.py",
+      "sha256": "4bcb8f1f7ec1dca1fd69af004b6ee35f26177a6e29da74140d142427e67d9ea8",
+      "bytes": 3076
+    },
+    {
       "path": "code_tests/test_teacher_activation.py",
       "sha256": "274ba942209e82fdde49c090288ff9dece8cf4db5f4051e67e510b207c3ae038",
       "bytes": 4354
@@ -1573,6 +1578,26 @@
       "bytes": 7330
     },
     {
+      "path": "tools/slurm/paired_teacher.py",
+      "sha256": "259c8d0273264fe826f32d9726d3231a5d69bb2c56c6079099e52e6872c0376c",
+      "bytes": 5511
+    },
+    {
+      "path": "tools/slurm/paired_teacher.slurm",
+      "sha256": "e3e5799b6148e7c6add683743fe5baef323ac59af416a3e9fba68c7150db7b7e",
+      "bytes": 1033
+    },
+    {
+      "path": "tools/slurm/scale_teacher.py",
+      "sha256": "38d5cd9abae4ccb358497e0ce5ff1616fff196ee7741517e1146c4d1bcce167e",
+      "bytes": 5840
+    },
+    {
+      "path": "tools/slurm/scale_teacher.slurm",
+      "sha256": "db8ddeef0f4ade7942736591395af55cf9c0d6bc8d2f6957d83075dcdf03c4a8",
+      "bytes": 1166
+    },
+    {
       "path": "tools/slurm/smoke.py",
       "sha256": "9cdb0c2d7c623aa3e352698da71a655e0c8a7d4b64b31accb689e28a0ef3df93",
       "bytes": 8960
@@ -1599,8 +1624,8 @@
     },
     {
       "path": "train/TEACHER_SPEED.md",
-      "sha256": "5ded6b462fcd2c8ccacadb2e9237782688376c70c1216f410690d38f59a91b34",
-      "bytes": 1632
+      "sha256": "446b6ad2a69e8d0d03bd583d345da9f3ef6ae2ce83bf3d9da66aca9734126ebb",
+      "bytes": 3067
     },
     {
       "path": "train/configs/benchmark_default.json",
