@@ -963,6 +963,11 @@
       "bytes": 2638
     },
     {
+      "path": "code_tests/test_teacher_activation.py",
+      "sha256": "274ba942209e82fdde49c090288ff9dece8cf4db5f4051e67e510b207c3ae038",
+      "bytes": 4354
+    },
+    {
       "path": "code_tests/test_teacher_fast.py",
       "sha256": "b18831c62263ef2e26d53b4bd346d90e91c4aaa1ccef8aad3b00e512ae7f7a99",
       "bytes": 1868
@@ -1511,6 +1516,11 @@
       "path": "tools/grading/third_party/lcb_official/source.json",
       "sha256": "1522b2a2398542f6ff4635ba299db65b4f72a53e9e4a814325112f6864ed58ef",
       "bytes": 108
+    },
+    {
+      "path": "tools/slurm/activate_teacher_speed.py",
+      "sha256": "120629d0692377fe4da80efbdbaac0e3386b39a939f9feb5bf85a2d17da23766",
+      "bytes": 5177
     },
     {
       "path": "tools/slurm/check_evaluation.py",
