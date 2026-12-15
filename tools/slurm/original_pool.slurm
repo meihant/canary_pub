@@ -14,9 +14,6 @@ mkdir -p "$HF_XET_CACHE" "$XDG_CACHE_HOME" "$TMPDIR"
 if [ "$phase" = publish ]; then
     exec python3.11 "$launch/cluster.py" publish --root "$root" --pair "$pair"
 fi
-if [ "$phase" = evaluate ]; then
-    source "$frozen/train/environment/host_tools.sh" "$root"
-fi
 module --force purge
 module load NRIS/GPU
 container=/cluster/projects/nn9851k/containers/pytorch2.13_vllm_py3.12_arm_nlpl.sif
@@ -54,9 +51,6 @@ case "$phase" in
         "${trainer[@]}" search --study "$study" --search-workers 1
         "${trainer[@]}" final --study "$study"
         "${gpu[@]}" "$launch/original_pool.py" verify-final "$root" "$pair" "$run"
-        ;;
-    evaluate)
-        "${gpu[@]}" "$launch/evaluate.py" --root "$root" --pair "$pair"
         ;;
     *) exit 2 ;;
 esac

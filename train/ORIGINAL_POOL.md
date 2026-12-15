@@ -25,10 +25,10 @@ a requeue with the same job ID if extraction is still incomplete.
 | qwen3_06b_8b | 30 hours | native_margin_three_0.6_8B.pt |
 | qwen3_06b_32b | 60 hours | native_margin_three_0.6_32B.pt |
 
-Normalization uses one GPU. Each learning rate trains on one GPU, with at most
-two concurrent trials per pair. The final job runs the same search entrypoint,
+Normalization uses one GPU. The three learning rates train concurrently on
+one GPU each, with a cap of four trials for larger grids. The final job runs the same search entrypoint,
 which reuses completed trials and selects by validation soft BCE. It then
 refits on one GPU. A CPU job publishes the validated final head, metadata,
 registry and manifest, verifies the remote SHA256, and writes published.json.
-Two evaluation lanes then use the registered head on GSM8K, LiveCodeBench,
-BBH and MMLU-Pro with threshold 0.2.
+The workflow ends after remote verification. The validation split is used
+for model selection. No test set is run.

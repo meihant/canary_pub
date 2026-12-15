@@ -29,15 +29,16 @@ class OriginalPoolTests(unittest.TestCase):
             pool.write(work/'gpu_smoke/passed.json',dict(code_commit='trainer'))
             pool.write(study/'plan.json',dict(learning_rates=[1e-5,3e-5,1e-4]))
             with patch.object(pool,'verify_queue'),patch.object(pool.subprocess,'check_output',
-                    side_effect=['10','11','12','13','14','15']):
+                    side_effect=['10','11','12','13','14']):
                 pool.schedule(root,pair,run)
             jobs = pool.read(run/pair/'chain.json')['jobs']
-            self.assertEqual([job['gpus'] for job in jobs.values()],[4,1,1,1,0,2])
+            self.assertEqual([job['gpus'] for job in jobs.values()],[4,1,1,1,0])
+            self.assertEqual(list(jobs),['teacher','normalize','trial','final','publish'])
             self.assertIn('--hold',jobs['teacher']['command'])
             self.assertIn('--signal=B:USR1@300',jobs['teacher']['command'])
             self.assertIn('--time=30:00:00',jobs['teacher']['command'])
-            self.assertIn('--array=0-2%2',jobs['trial']['command'])
-            for stage,job in zip(list(jobs.values())[1:],range(10,15)):
+            self.assertIn('--array=0-2%3',jobs['trial']['command'])
+            for stage,job in zip(list(jobs.values())[1:],range(10,14)):
                 self.assertIn('--dependency=afterok:'+str(job),stage['command'])
 
     def test_publish_both_names_with_remote_hashes(self):

@@ -14,7 +14,7 @@ from cluster import NAMES, digest, read, write, validate_checkpoint
 RESOURCES = {
     'teacher': (4,16,384,None), 'normalize': (1,8,96,36),
     'trial': (1,8,96,168), 'final': (1,8,96,168),
-    'publish': (0,2,16,2), 'evaluate': (2,8,192,168),
+    'publish': (0,2,16,2),
 }
 
 
@@ -69,7 +69,8 @@ def schedule(root,pair,run):
         else:
             cmd.extend(['--dependency=afterok:'+previous,'--kill-on-invalid-dep=yes'])
         if phase=='trial':
-            cmd.append('--array=0-'+str(len(plan['learning_rates'])-1)+'%2')
+            trials = len(plan['learning_rates'])
+            cmd.append(f'--array=0-{trials-1}%{min(trials,4)}')
         cmd += [str(HERE/'original_pool.slurm'),str(root),pair,str(run),phase]
         previous = subprocess.check_output(cmd,text=True).strip().split(';')[0]
         data['jobs'][phase] = dict(job=previous,command=cmd,gpus=gpus,hours=hours)
