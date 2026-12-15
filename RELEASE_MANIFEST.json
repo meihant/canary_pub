@@ -963,6 +963,11 @@
       "bytes": 2638
     },
     {
+      "path": "code_tests/test_teacher_fast.py",
+      "sha256": "b18831c62263ef2e26d53b4bd346d90e91c4aaa1ccef8aad3b00e512ae7f7a99",
+      "bytes": 1868
+    },
+    {
       "path": "code_tests/test_train_development_prefix.py",
       "sha256": "2d33a021955907e789f24b2ec87bc7cb5cc78e65fd51540c3f2a055e23f2927b",
       "bytes": 2091
@@ -1096,6 +1101,11 @@
       "path": "tools/canary/slm_cache.py",
       "sha256": "691565b99f4b4d04a56278eeb0feeadd43d8cef33b34bc14ec9cd811779a633d",
       "bytes": 3081
+    },
+    {
+      "path": "tools/canary/teacher_fast.py",
+      "sha256": "5a29da758200932c41eeb5df14305b213b93e94a4c1de37a180b8218f4355dfe",
+      "bytes": 2666
     },
     {
       "path": "tools/canary/teacher_margin.py",
@@ -1558,6 +1568,16 @@
       "bytes": 8960
     },
     {
+      "path": "tools/slurm/teacher_speed.py",
+      "sha256": "63a1b33bb41be96cf335051741159bc2231f2ec240c70cba0ee64b93f2542ac3",
+      "bytes": 6600
+    },
+    {
+      "path": "tools/slurm/teacher_speed.slurm",
+      "sha256": "d1fcf4ed1d77ef9fd78e4197cf6794688637bc20976ac6c6616079f29613fbe7",
+      "bytes": 846
+    },
+    {
       "path": "tools/verify_release.py",
       "sha256": "0bd4ebfd3789a205f0adc43c16be7565e1cf9fdbf008b67491dbde30b41f206a",
       "bytes": 4601
@@ -1566,6 +1586,11 @@
       "path": "tools/vllm_duo/hf_eval/code/all_states/comb_jellies/r2r_disagreement_head.py",
       "sha256": "bc70a792c010911b9e376a2488330f93f31a7572b4f9b18fd978cecd505ae517",
       "bytes": 287
+    },
+    {
+      "path": "train/TEACHER_SPEED.md",
+      "sha256": "5ded6b462fcd2c8ccacadb2e9237782688376c70c1216f410690d38f59a91b34",
+      "bytes": 1632
     },
     {
       "path": "train/configs/benchmark_default.json",
