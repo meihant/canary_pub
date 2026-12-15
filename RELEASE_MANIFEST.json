@@ -948,6 +948,11 @@
       "bytes": 4545
     },
     {
+      "path": "code_tests/test_bbh_fields.py",
+      "sha256": "a6f80758ed779a48d983f6b903ea06b748f5f22c849303bea30ee13e2c0c3141",
+      "bytes": 1255
+    },
+    {
       "path": "code_tests/test_cross_grading.py",
       "sha256": "1af1cbc0a1108031c6e44c8c87a223c1b6344204c21b1f5a4a7e62e593fa0a9f",
       "bytes": 4654
@@ -1184,13 +1189,13 @@
     },
     {
       "path": "tools/grading/short.py",
-      "sha256": "a3b92f590c53981d71ac3198765e544f37c0ac43d6857c20d279543605c410e0",
-      "bytes": 4206
+      "sha256": "bf580bb46e0519706a8a811e6fcf02185e85b40523566476c412006f88255375",
+      "bytes": 5895
     },
     {
       "path": "tools/grading/tasks.py",
-      "sha256": "c568a7d474abc567ed47bd388b14cd88a51c7109b04e98d9e7720dabd09decd9",
-      "bytes": 10269
+      "sha256": "2709eb97402cc7f389f2f7cccd9dbe43f320fc89c9ac762ccd045512b2a98b40",
+      "bytes": 10270
     },
     {
       "path": "tools/grading/third_party/evalplus/LICENSE",

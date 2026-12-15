@@ -2,7 +2,7 @@
 
 import re
 
-POLICY = "explicit-short-v2"
+POLICY = "bbh-explicit-fields-v3"
 FIELD = re.compile(r"(?i)\b(?:final\s+)?answer\s*(?:is\b\s*[:：]?|[:：])\s*\.?\s*")
 WRAP = re.compile(r"\\(?:textbf|mathbf|mathrm|text|mathsf|operatorname)\s*\{([^{}]*)\}")
 BOX = re.compile(r"\\(?:boxed|fbox)\s*\{([^{}]*)\}")
@@ -113,3 +113,44 @@ def bbh_category(row):
     }:
         return "choice"
     return group
+
+
+def bbh_answer(final, category):
+    """Accept explicit fields with explanatory suffixes, never infer a choice."""
+    value = short_answer(final, category=category)
+    if value is not None:
+        return value
+    text = field(final, category == "dyck_languages")
+    if category == "choice":
+        # The option letter can be followed by a parenthesized description.
+        match = re.fullmatch(r"([A-Z])\s+\(([^()]{2,})\)", text)
+        if match and not re.search(
+            r"(?i)(?:^|\b(?:or|and)\s+)[A-Z]\b(?:$|\s+(?:or|and)\b|[,/])", match[2]
+        ):
+            if not re.match(r"(?i)^(?:or|and)\b", match[2]):
+                return match[1]
+    if category in {
+        "boolean_expressions",
+        "formal_fallacies",
+        "causal_judgement",
+        "navigate",
+        "sports_understanding",
+        "web_of_lies",
+    }:
+        # Never accept "Yes, no", "Yes, or no", or an empty final field.
+        text = re.sub(r"^(?:✅|[-•])\s*", "", text)
+        terms = r"(?:yes|no|true|false|valid|invalid)"
+        match = re.match(rf"(?i)^({terms})(?:$|[,;:]\s+)", text)
+        if match and not re.search(rf"(?i)\b{terms}\b", text[match.end() :]):
+            return match[1]
+    if category == "dyck_languages":
+        # Keep the literal braces of a Dyck answer, including escaped braces.
+        text = clean(final, dyck=True)
+        marks = list(FIELD.finditer(text))
+        tail = text[marks[-1].end() :] if marks else text
+        match = re.search(
+            r"(?m)^[ \t]*(\\(?:boxed|fbox)\{[][❵❴(){}<> \t]*\})[ \t]*[.!]?\s*$", tail
+        )
+        if match:
+            return short_answer(match[1], category=category)
+    return None

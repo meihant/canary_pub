@@ -6,7 +6,7 @@ import random
 import re
 import sys
 
-from .short import bbh_category, short_answer, POLICY as SHORT_POLICY
+from .short import bbh_answer, bbh_category, short_answer, POLICY as SHORT_POLICY
 
 POLICY = "cross-task-final-section-mathverify-humaneval-ifeval-v1"
 
@@ -230,7 +230,7 @@ def grade(row, text, finish_reason, study, env):
         if task == "mmlu_pro":
             prediction = extract_answer(final, "ABCDEFGHIJ")
         else:
-            prediction = short_answer(final, category=bbh_category(row))
+            prediction = bbh_answer(final, bbh_category(row))
         correct = prediction is not None and (
             normalize_short(prediction) == normalize_short(row["verifier"]["answer"])
         )
