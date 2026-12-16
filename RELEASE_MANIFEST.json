@@ -9,8 +9,8 @@
     },
     {
       "path": "INFERENCE.md",
-      "sha256": "ea147dedbadca033dece821e2ba487ba80072e3645af187d21e35eb0e13775fc",
-      "bytes": 668
+      "sha256": "0631c29e04fffcb73622bbae258bb19fb8c4597e51700a1540bed60320bb7dc8",
+      "bytes": 6127
     },
     {
       "path": "NOTICE.md",
@@ -953,6 +953,11 @@
       "bytes": 1255
     },
     {
+      "path": "code_tests/test_context_window.py",
+      "sha256": "aef9d3c6d9337dafbe5a2560d727d70b8f2d6d00417ba750732f01a6d5dd9c92",
+      "bytes": 2728
+    },
+    {
       "path": "code_tests/test_cross_grading.py",
       "sha256": "1af1cbc0a1108031c6e44c8c87a223c1b6344204c21b1f5a4a7e62e593fa0a9f",
       "bytes": 4654
@@ -1081,6 +1086,16 @@
       "path": "tools/canary/data.py",
       "sha256": "128c2c3403a120018784fbba64d0450f077c2da32410fd83ca9ceb0741b617b6",
       "bytes": 614
+    },
+    {
+      "path": "tools/canary/deciles.py",
+      "sha256": "eb6b9d15c6c313c75a8a3cb8547aa4e656705e8d3bcf7033a6ee9d2f52a737f1",
+      "bytes": 10305
+    },
+    {
+      "path": "tools/canary/decoding.py",
+      "sha256": "16204c73f9bec578e8419b6c81fb739bcc257cf136c22c9f64a0fc85523b3721",
+      "bytes": 20168
     },
     {
       "path": "tools/canary/development_prefix.py",

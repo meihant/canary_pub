@@ -65,6 +65,10 @@ def parser(description):
         type=int,
         help="Override the default pair budget (90%% of device memory less both BF16 weights, rounded down to GiB)",
     )
+    p.add_argument(
+        "--context-window", type=int, default=CONTEXT,
+        help="Maximum tokens per request including the prompt and thinking (default: 8192)",
+    )
     p.add_argument("--limit", type=int)
     p.add_argument("--num-shards", type=int, default=1, help="Interleave test examples across this many independent jobs")
     p.add_argument("--shard-index", type=int, default=0, help="Zero-based job index. Use a separate --output for each shard")
@@ -132,10 +136,10 @@ def validate(p, a):
         p.error("--threshold must be in [0,1]")
     if (
         not 1 <= a.max_num_seqs <= a.max_num_batched_tokens
-        or a.max_num_batched_tokens < CONTEXT
+        or not 1 <= a.context_window <= a.max_num_batched_tokens
     ):
         p.error(
-            "batch token budget must cover both the context (8192) and max_num_seqs"
+            "context window and max_num_seqs must be positive and fit the batch token budget"
         )
     if not 0 <= a.shard_index < a.num_shards:
         p.error("Require 0 <= --shard-index < --num-shards")
@@ -160,7 +164,7 @@ def engine_options(a, model, *, router_type=None, span=False, overrides=None):
         "seed": 42,
         "tensor_parallel_size": 1,
         "block_size": 16,
-        "max_model_len": CONTEXT,
+        "max_model_len": a.context_window,
         "max_num_seqs": a.max_num_seqs,
         "max_num_batched_tokens": a.max_num_batched_tokens,
         "kv_cache_memory_bytes": a.kv_cache_memory_bytes,
@@ -215,14 +219,14 @@ def engine_options(a, model, *, router_type=None, span=False, overrides=None):
     return options
 
 
-def generated_penalty(runner, public, capacity=None):
+def generated_penalty(runner, public, capacity=None, *, context_window=CONTEXT):
     """Penalize only accepted output, including tokens before the first LLM call."""
     import numpy as np
     import torch
 
     # Synchronous sampling consumes this transfer before the next batch.
     # Keep separate buffers for the public and private sampler.
-    storage = np.empty(capacity * (CONTEXT + 1), dtype=np.int64) if capacity else None
+    storage = np.empty(capacity * (context_window + 1), dtype=np.int64) if capacity else None
     factor = None
 
     def apply(logits, sampling_metadata, output_token_ids):
@@ -309,7 +313,7 @@ def install_penalties(worker, a, fallback, *, dual, use_native=False):
             penalty.install(runner)
     else:
         for runner in runners:
-            fallback(runner, public, capacity)
+            fallback(runner, public, capacity, context_window=getattr(a, "context_window", CONTEXT))
 
 
 def count_routes(router):
@@ -324,7 +328,7 @@ def count_routes(router):
     return counts
 
 
-def prepare(rows, tokenizer, cap=None):
+def prepare(rows, tokenizer, cap=None, *, context_window=CONTEXT):
     from vllm import SamplingParams
 
     prompts, params = [], []
@@ -335,7 +339,7 @@ def prepare(rows, tokenizer, cap=None):
             add_generation_prompt=True,
             enable_thinking=True,
         )
-        budget = CONTEXT - len(ids)
+        budget = context_window - len(ids)
         if budget <= 0:
             raise ValueError(f"Prompt {row['id']} exceeds Canary's context window")
         prompts.append({"prompt_token_ids": list(ids)})
@@ -369,7 +373,7 @@ def run(
         if not Path(module.__file__).resolve().is_relative_to(a.runtime.resolve()):
             raise RuntimeError(f"Wrong runtime: {module.__file__}")
     tokenizer = AutoTokenizer.from_pretrained(a.small_model, local_files_only=True)
-    warm = prepare(validation[: a.max_num_seqs], tokenizer, 64)
+    warm = prepare(validation[: a.max_num_seqs], tokenizer, 64, context_window=a.context_window)
     budget = resolve_budget(a)
     print("KV budget", budget, flush=True)
     options = engine_options(a)
@@ -393,7 +397,7 @@ def run(
     )
     if a.smoke:
         return
-    prompts, params = prepare(test, tokenizer)
+    prompts, params = prepare(test, tokenizer, context_window=a.context_window)
     counts.clear()
     if a.large_batch_stats:
         from tools.canary.large_batch_stats import LargeBatchStats
@@ -457,7 +461,7 @@ def run(
         "reuse_penalty_buffer": a.reuse_penalty_buffer,
         "incremental_penalty": a.incremental_penalty,
         "b128_optimized": a.b128_optimized,
-        "context_window": CONTEXT,
+        "context_window": a.context_window,
         "thinking": True,
         "temperature": 0,
     }
@@ -488,6 +492,8 @@ def grade_saved(a, test):
         "questions": len(test),
         "output_sha256": sha(a.output),
     }
+    if summary.get("context_window", CONTEXT) != getattr(a, "context_window", CONTEXT):
+        raise ValueError("Saved run differs at context_window")
     if summary.get("deciles") != getattr(a, "decile_info", None):
         raise ValueError("Saved run differs at deciles")
     for key, value in expected.items():

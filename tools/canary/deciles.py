@@ -242,11 +242,11 @@ def calibrate(a, engine_options, install_hooks):
                 raise RuntimeError(f"Wrong runtime: {module.__file__}")
         tokenizer = AutoTokenizer.from_pretrained(a.small_model, local_files_only=True)
         meta["budget"] = decoding.resolve_budget(a)
-        prompts, params = decoding.prepare(rows, tokenizer)
+        prompts, params = decoding.prepare(rows, tokenizer, context_window=a.context_window)
         llm = vllm.LLM(**engine_options(a))
         counts = install_hooks(llm, a)
         warm = llm.generate(
-            *decoding.prepare(rows[: a.max_num_seqs], tokenizer, 64), use_tqdm=False
+            *decoding.prepare(rows[: a.max_num_seqs], tokenizer, 64, context_window=a.context_window), use_tqdm=False
         )
         if (
             len(warm) != min(len(rows), a.max_num_seqs)

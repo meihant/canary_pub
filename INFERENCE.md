@@ -6,6 +6,11 @@ Use [baseline/inference.py](baseline/README.md) for pure models and other router
 [router guide](https://github.com/meihant/vllm-duo/blob/v1.4/docs/supported_routers.md)
 for other model pairs and checkpoint requirements.
 
+Both entry points default to an 8,192-token context including the prompt,
+thinking and final answer. For a 32K run on compatible models, pass
+`--context-window 32768 --max-num-batched-tokens 32768`. The batch budget
+must cover the context window. Use the same window for `--grade-only`.
+
 Use the latest vLLM-Duo v1.4 checkout for both `vllm` and `vllm_dual`.
 The tested revision is [1b29066](https://github.com/meihant/vllm-duo/commit/1b29066699eda5e63bf392a05fec86d7092e8af1).
 Both entry points default to 16 concurrent requests. For BF16 inference
