@@ -1,5 +1,6 @@
 """Resume original GitHub teacher pools, with separate Slurm resources per stage."""
 import argparse
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -13,7 +14,7 @@ from cluster import NAMES, digest, read, write, validate_checkpoint
 # training features five times. The scheduler releases each GPU on completion.
 RESOURCES = {
     'teacher': (4,16,384,None), 'normalize': (1,8,96,36),
-    'trial': (1,8,96,168), 'final': (1,8,96,168),
+    'trial': (1,8,96,168),
     'publish': (0,2,16,2),
 }
 
@@ -117,7 +118,7 @@ def handoff(work,run,chain):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('phase',choices=['schedule','check','handoff','verify-final'])
+    p.add_argument('phase',choices=['schedule','check','handoff','select-best'])
     p.add_argument('root',type=Path)
     p.add_argument('pair',choices=list(NAMES))
     p.add_argument('run',type=Path)
@@ -148,13 +149,66 @@ def main():
                 raise ValueError('Teacher weights changed')
         print('Verified original code, study, model, queue and four GPUs',flush=True)
     else:
-        done = read(study/'final_training_complete.json')
-        checkpoint = Path(done['deployment_checkpoint'])
-        count = validate_checkpoint(checkpoint)
-        if done['deployment_checkpoint_sha256']!=digest(checkpoint):
-            raise ValueError('Changed deployment head')
-        write(work/'publication_ready.json',dict(sha256=digest(checkpoint),finite_tensors=count,
-              commit=runtime['commit'],launcher_commit=chain['launcher_commit']))
+        sys.path.insert(0,str(Path(runtime['code'])/'train'))
+        import train
+        plan = train.verify(study)
+        if hasattr(train,'select'):
+            select = train.select
+        else:
+            from scripts.train_margin import select
+        select_best(work,plan,chain,select)
+
+
+def checked_grid(study,plan):
+    """Require every scheduled checkpoint from every completed trial."""
+    if plan.get('matched_final_epoch') is not None:
+        raise ValueError('Fixed-epoch studies cannot publish the search winner')
+    rows = []
+    for lr in plan['learning_rates']:
+        trial = read(study/f'training/lr-{lr:.0e}.json')
+        schedule = read(study/f'training/schedule-lr-{lr:.0e}.json')['checkpoints']
+        if (trial['status']!='complete' or [s['epoch'] for s in schedule]!=plan['training_epochs']
+                or len(trial['candidates'])!=len(schedule)):
+            raise ValueError('Incomplete validation grid')
+        for candidate,slot in zip(trial['candidates'],schedule):
+            step = slot['step']
+            expected = study/f'artifacts/checkpoints/lr-{lr:.0e}/step-{step:05d}.pt'
+            bce = candidate['validation']['soft_bce']
+            if (candidate['learning_rate']!=lr or candidate['step']!=step
+                    or candidate['epoch']!=slot['epoch'] or candidate['contract']!=plan['contract']
+                    or candidate['validation_states']<=0 or not math.isfinite(bce) or bce<0
+                    or candidate['selection_score']!=-bce or Path(candidate['checkpoint'])!=expected
+                    or digest(expected)!=candidate['checkpoint_sha256']):
+                raise ValueError(f'Invalid validation candidate at {expected}')
+            rows.append(candidate)
+    if not rows or len({(r['learning_rate'],r['epoch']) for r in rows})!=len(rows):
+        raise ValueError('Empty or duplicate validation grid')
+    return rows
+
+
+def select_best(work,plan,chain,select):
+    """Run only the pinned selector and verify the exact checkpoint it copied."""
+    study = work/'study'
+    rows = checked_grid(study,plan)
+    best = min(rows,key=lambda r:(r['validation']['soft_bce'],r['step'],r['learning_rate']))
+    select(study,plan)
+    done = read(study/'training_complete.json')
+    checkpoint = study/'artifacts/d_head.pt'
+    if (done['status']!='complete' or done['selected']!=best or done['candidates']!=rows
+            or Path(done['deployment_checkpoint'])!=checkpoint
+            or done['deployment_checkpoint_sha256']!=best['checkpoint_sha256']
+            or digest(checkpoint)!=best['checkpoint_sha256']):
+        raise ValueError('Deployment head differs from the validation winner')
+    count = validate_checkpoint(checkpoint,expected=best)
+    search = study/'hyperparameter_search.json'
+    write(search,dict(status='complete',learning_rates=plan['learning_rates'],
+          epochs=plan['training_epochs'],seed=plan['seed'],metric='minimum validation state-mean soft BCE',
+          selected=best,candidates=rows,test_used=False,validation_merged_into_train=False,
+          plan_sha256=chain['plan_sha256']))
+    write(work/'publication_ready.json',dict(mode='search_best',sha256=best['checkpoint_sha256'],
+          finite_tensors=count,commit=chain['training_commit'],launcher_commit=chain['launcher_commit'],
+          search_sha256=digest(search)))
+    print('Selected',best['learning_rate'],best['epoch'],best['validation']['soft_bce'],best['checkpoint_sha256'])
 
 
 if __name__=='__main__':

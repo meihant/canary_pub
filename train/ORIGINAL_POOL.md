@@ -32,10 +32,20 @@ deviation, counting 32B disagreements from its own labels. If those statistics
 are unavailable or the inputs differ, the CPU job computes them independently.
 Neither pair waits for the other.
 
-The three learning rates train concurrently on
-one GPU each, with a cap of four trials for larger grids. The final job runs the same search entrypoint,
-which reuses completed trials and selects by validation soft BCE. It then
-refits on one GPU. A CPU job publishes the validated final head, metadata,
-registry and manifest, verifies the remote SHA256, and writes published.json.
-The workflow ends after remote verification. The validation split is used
-for model selection. No test set is run.
+Three learning rates run concurrently on one GPU each, with a cap of four
+trials for larger grids. After all trials succeed, a CPU job checks the complete
+grid and selects the lowest mean validation soft BCE. Ties favor the earlier
+step, then the lower learning rate. The job verifies the selected checkpoint's
+metadata, finite tensors and SHA256 and publishes those exact bytes with the
+search record, registry and manifest. It verifies the remote SHA256 and writes
+`published.json`. There is no refit or test evaluation.
+
+To select from existing trials, use the same RUN layout with the original
+training commit, plan SHA256 and new launcher commit recorded in
+`RUN/PAIR/chain.json`. Submit only the CPU publication job after the trial array.
+
+```bash
+sbatch --account=nn9851k --partition=small --nodes=1 --cpus-per-task=2 --mem=16G --time=02:00:00 \
+  --dependency="afterok:$TRIAL_ARRAY_ID" --kill-on-invalid-dep=yes \
+  "$RUN/repository/tools/slurm/original_pool.slurm" "$ROOT" "$PAIR" "$RUN" publish
+```

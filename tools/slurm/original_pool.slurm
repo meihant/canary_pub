@@ -11,17 +11,18 @@ export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=4
 export HF_HOME=/cluster/work/projects/nn9851k/mht/smolLM_eval_tmp/hf_home
 export HF_XET_CACHE="$root/cache/xet" XDG_CACHE_HOME="$root/cache" TMPDIR="$root/tmp"
 mkdir -p "$HF_XET_CACHE" "$XDG_CACHE_HOME" "$TMPDIR"
-if [ "$phase" = publish ]; then
-    exec python3.11 "$launch/cluster.py" publish --root "$root" --pair "$pair"
-fi
 module --force purge
 module load NRIS/GPU
-if [ "$phase" = normalize ] && [ "$pair" = qwen3_06b_32b ]; then
+if [ "$phase" = publish ] || { [ "$phase" = normalize ] && [ "$pair" = qwen3_06b_32b ]; }; then
     cpu_image=/cluster/projects/nn9851k/containers/pytorch2.13_vllm_py3.12_amd_nlpl.sif
     if [ "$(uname -m)" = aarch64 ]; then
         cpu_image=/cluster/projects/nn9851k/containers/pytorch2.13_vllm_py3.12_arm_nlpl.sif
     fi
     export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+    if [ "$phase" = publish ]; then
+        apptainer exec --bind /cluster:/cluster "$cpu_image" python3 -P -u "$launch/original_pool.py" select-best "$root" "$pair" "$run"
+        exec python3.11 "$launch/cluster.py" publish --root "$root" --pair "$pair"
+    fi
     exec apptainer exec --bind /cluster:/cluster "$cpu_image" python3 -P -u "$launch/shared_normalization.py" "$root"
 fi
 container=/cluster/projects/nn9851k/containers/pytorch2.13_vllm_py3.12_arm_nlpl.sif
@@ -53,12 +54,6 @@ case "$phase" in
         ;;
     trial)
         "${trainer[@]}" train --study "$study" --index "$SLURM_ARRAY_TASK_ID"
-        ;;
-    final)
-        # Completed LR trials are reused by the original search entrypoint.
-        "${trainer[@]}" search --study "$study" --search-workers 1
-        "${trainer[@]}" final --study "$study"
-        "${gpu[@]}" "$launch/original_pool.py" verify-final "$root" "$pair" "$run"
         ;;
     *) exit 2 ;;
 esac

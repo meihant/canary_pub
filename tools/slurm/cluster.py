@@ -71,10 +71,14 @@ def submit_development(root,pair,dependency=None):
         return job
 
 
-def validate_checkpoint(path):
+def validate_checkpoint(path,expected=None):
     """Require a nonempty loadable checkpoint with only finite floating tensors."""
     import torch
     value=torch.load(path,map_location='cpu',weights_only=False)
+    if expected is not None:
+        for key in ('contract','learning_rate','epoch','step','selection_score','validation'):
+            if value['metadata'][key]!=expected[key]:
+                raise ValueError('Mismatched checkpoint metadata: '+key)
     count=0
     def visit(item):
         """Recursively validate checkpoint tensor values."""
@@ -94,17 +98,28 @@ def validate_checkpoint(path):
 def publish(root,pair):
     """Publish only the validated head and provenance, serializing concurrent pushes."""
     work=root/pair;study=work/'study';runtime=read(root/'runtime.json')
-    done=read(study/'final_training_complete.json');verified=read(work/'publication_ready.json')
+    verified=read(work/'publication_ready.json')
+    direct=verified.get('mode')=='search_best'
+    done=read(study/('training_complete.json' if direct else 'final_training_complete.json'))
+    search=read(study/'hyperparameter_search.json')
+    if direct and (search['status']!='complete' or search['selected']!=done['selected']
+                   or search['selected']['checkpoint_sha256']!=verified['sha256']
+                   or search['plan_sha256']!=digest(study/'plan.json')):
+        raise ValueError('Search winner mismatch')
     source=Path(done['deployment_checkpoint'])
     if done['status']!='complete' or digest(source)!=done['deployment_checkpoint_sha256'] or verified['sha256']!=digest(source):
         raise ValueError('Unverified deployment checkpoint')
     if read(work/'gpu_smoke/passed.json')['code_commit']!=runtime['commit']:raise ValueError('Wrong smoke version')
     name='native_margin_three_'+NAMES[pair]
-    if verified.get('commit') != runtime['commit'] or done['search_sha256'] != digest(study/'hyperparameter_search.json'):
+    if verified.get('commit') != runtime['commit'] or (verified if direct else done)['search_sha256'] != digest(study/'hyperparameter_search.json'):
         raise ValueError('Final checkpoint does not match its search or source')
     provenance=dict(code_commit=runtime['commit'],checkpoint_sha256=digest(source),
                     benchmark_release_sha256=read(work/'model_config.json')['benchmark_release_sha256'],
-                    final_training=done,search=read(study/'hyperparameter_search.json'))
+                    search=search)
+    if direct:
+        provenance.update(selection='search_best',refit=False)
+    else:
+        provenance['final_training']=done
     if 'launcher_commit' in verified:
         provenance['launcher_commit']=verified['launcher_commit']
     with (root/'publication.lock').open('w') as lock:
@@ -119,6 +134,7 @@ def publish(root,pair):
         for key,field in [('user.name','%an'),('user.email','%ae')]:
             git('config',key,git('log','-1','--format='+field))
         checkpoint=repo/'checkpoints'/(name+'.pt');shutil.copy2(source,checkpoint)
+        if digest(checkpoint)!=verified['sha256']:raise ValueError('Checkpoint changed during publication')
         receipt=checkpoint.with_suffix('.json');write(receipt,provenance)
         # Register the new model with an exact hash; thresholds must be calibrated
         # on the fixed validation split, never inherited from the historical router.
@@ -137,7 +153,7 @@ def publish(root,pair):
             relative=str(path.relative_to(repo));entries[relative]=dict(path=relative,sha256=digest(path),bytes=path.stat().st_size)
         manifest['files']=sorted(entries.values(),key=lambda r:r['path']);write(repo/'RELEASE_MANIFEST.json',manifest)
         git('add','--',str(checkpoint.relative_to(repo)),str(receipt.relative_to(repo)),str(registry_path.relative_to(repo)),str(threshold_path.relative_to(repo)),'RELEASE_MANIFEST.json')
-        if git('diff','--cached','--name-only'):git('-c','core.hooksPath=/dev/null','-c','commit.gpgsign=false','commit','-m','Publish '+name+' after validation search and final training')
+        if git('diff','--cached','--name-only'):git('-c','core.hooksPath=/dev/null','-c','commit.gpgsign=false','commit','-m','Publish '+name+' after validation search')
         for attempt in range(3):
             try:git('push','origin','HEAD:main');break
             except subprocess.CalledProcessError:
@@ -145,7 +161,7 @@ def publish(root,pair):
                 git('pull','--rebase','origin','main')
         git('fetch','origin','main')
         remote=subprocess.check_output(['git','-C',str(repo),'show','origin/main:checkpoints/'+name+'.pt'])
-        if hashlib.sha256(remote).hexdigest()!=digest(source):raise ValueError('Remote checkpoint hash mismatch')
+        if hashlib.sha256(remote).hexdigest()!=verified['sha256']:raise ValueError('Remote checkpoint hash mismatch')
         write(work/'published.json',dict(status='complete',commit=git('rev-parse','origin/main'),checkpoint='checkpoints/'+name+'.pt',sha256=digest(source)))
 
 
