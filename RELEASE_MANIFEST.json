@@ -968,6 +968,11 @@
       "bytes": 3169
     },
     {
+      "path": "code_tests/test_explicit_grids.py",
+      "sha256": "792128cb7e553bdee452736225d5b85a76e4e1f92fead9afe54eadfd07787c66",
+      "bytes": 2184
+    },
+    {
       "path": "code_tests/test_gpqa_fields.py",
       "sha256": "13b1ba7ae3a0583d32f889b626eb95aebb2e45677f1414ec1eaa9cdd0cd7fde7",
       "bytes": 1442
@@ -1214,8 +1219,8 @@
     },
     {
       "path": "tools/grading/tasks.py",
-      "sha256": "749e405afa082e40bbad0eaf4935e1e50cc6f1b6daceda6625ab3d7516fee550",
-      "bytes": 10095
+      "sha256": "47b3ff2cb74f350fcb271142bfe37efef046ca3fadc09875036eed583d95a9b8",
+      "bytes": 7040
     },
     {
       "path": "tools/grading/third_party/evalplus/LICENSE",
@@ -1576,6 +1581,11 @@
       "path": "tools/grading/third_party/lcb_official/source.json",
       "sha256": "1522b2a2398542f6ff4635ba299db65b4f72a53e9e4a814325112f6864ed58ef",
       "bytes": 108
+    },
+    {
+      "path": "tools/grading/zebra.py",
+      "sha256": "b098a3d240b39d18e8dbc133028e4db2405473719095353d1ac33ef5a6d42cc3",
+      "bytes": 2073
     },
     {
       "path": "tools/slurm/activate_teacher_speed.py",

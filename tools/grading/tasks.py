@@ -1,13 +1,12 @@
 """Score a single model completion with the original Canary task policies."""
 
-import json
 from pathlib import Path
 import random
 import re
 import sys
 
-from . import mmlu
-from .short import bbh_answer, bbh_category, short_answer, POLICY as SHORT_POLICY
+from . import mmlu, zebra
+from .short import bbh_answer, bbh_category, POLICY as SHORT_POLICY
 
 POLICY = "cross-task-final-section-mathverify-humaneval-ifeval-v1"
 
@@ -35,74 +34,10 @@ def last_box(text):
 
 def extract_answer(final, choices="ABCD"):
     """Read a single explicit option letter from the final response."""
-    if choices == "ABCDEFGHIJ":
-        return mmlu.parse(final)
-    from .short import AMBIGUOUS, FIELD, clean
-
-    # A box can contain the label itself and arbitrary nested option math.
-    # Extract only a leading choice, keeping any competing alternatives visible.
-    text = clean(final)
-    boxes = list(re.finditer(r"\\(?:boxed|fbox)\s*\{", text))
-    if boxes:
-        before = text[: boxes[-1].start()].rstrip()
-        body = text[boxes[-1].end() :]
-        fields = list(FIELD.finditer(body))
-        if not fields or fields[-1].start() == len(body) - len(body.lstrip()):
-            leading = FIELD.sub("", body, count=1) if fields else body
-            match = re.match(r"(?i)^\s*(?:option\s+)?\(?([A-J])(?=\b)", leading)
-            if match and match[1].upper() in choices:
-                rest = leading[match.end() :].lstrip(" )}\t")
-                if (
-                    AMBIGUOUS.match(rest)
-                    or re.search(r"(?i)(?:\bor|\band|[,/])\s*$", before)
-                    and re.search(r"(?i)\b[A-J]\b", before[-24:])
-                ):
-                    return None
-                if (
-                    not rest
-                    or re.match(r"^[.,:)]", rest)
-                    or rest.startswith(("\\", "~"))
-                    or leading[match.end() :].startswith((")", "}"))
-                ):
-                    if re.match(
-                        r"(?i)^(?:\s*(?:or\b|and\b|[,/])\s*)\\(?:boxed|fbox)", rest
-                    ):
-                        return None
-                    return match[1].upper()
-    answer = short_answer(final, True)
-    return answer if answer and answer in choices else None
-
-
-def zebra_grade(text, solution, parse):
-    final = final_section(text)
-    obj = parse(final)
-    pred = obj.get("solution") if isinstance(obj, dict) else None
-    correct = 0
-    total = len(solution["rows"]) * (len(solution["header"]) - 1)
-    assert total > 0
-    for i, row in enumerate(solution["rows"]):
-        for j, key in enumerate(solution["header"][1:], 1):
-            value = (
-                pred.get(f"House {i + 1}", {}).get(key)
-                if isinstance(pred, dict)
-                and isinstance(pred.get(f"House {i + 1}", {}), dict)
-                else None
-            )
-            if isinstance(value, list):
-                value = value[0] if value else None
-            if (
-                isinstance(value, str)
-                and value.lower().strip() == row[j].lower().strip()
-            ):
-                correct += 1
-    return dict(
-        status="correct" if correct == total else "incorrect",
-        correct_cells=correct,
-        total_cells=total,
-        final_present=bool(final),
-        parsed=isinstance(pred, dict),
-        policy="official_grid_comparison_final_section_v1",
-    )
+    # Use the same field and conflict checks as MMLU-Pro. A GPQA answer
+    # must be a single A-D label, independent of the reference choice.
+    letter = mmlu.parse(final)
+    return letter if letter and letter in choices else None
 
 
 def normalize_short(value):
@@ -152,7 +87,7 @@ def grade(row, text, finish_reason, study, env):
             base,
             status="correct" if answer == row["verifier"]["answer"] else "incorrect",
             prediction=answer,
-            policy="gpqa-explicit-box-v3",
+            policy="gpqa-explicit-choice-v4",
             finish_reason=finish_reason,
             final_present=bool(final),
             reason=None if answer else "missing_or_ambiguous_final_answer",
@@ -250,18 +185,5 @@ def grade(row, text, finish_reason, study, env):
         if any(value == "___" for values in solution_gold["rows"] for value in values):
             raise ValueError("ZebraLogic public placeholders are not gold answers")
 
-        def parse(text):
-            decoder = json.JSONDecoder()
-            result = None
-            for index, char in enumerate(text):
-                if char == "{":
-                    try:
-                        value, _ = decoder.raw_decode(text[index:])
-                        if isinstance(value, dict) and "solution" in value:
-                            result = value
-                    except ValueError:
-                        pass
-            return result
-
-        return zebra_grade(text, solution_gold, parse)
+        return zebra.grade(final, solution_gold, finish_reason)
     raise ValueError(task)
