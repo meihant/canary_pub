@@ -334,6 +334,23 @@
         ]
       },
       "output_target": "official_r2r_semantic_divergence"
+    },
+    {
+      "name": "native_margin_three_0.6_8B",
+      "file": "native_margin_three_0.6_8B.pt",
+      "sha256": "96d8f9cd6187146b1b55bdb9cfd396d4272e3e49d5abe92c45bd3824957a4c4c",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "output_target": "relative_teacher_probability_margin",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      }
     }
   ]
 }
