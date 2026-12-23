@@ -351,6 +351,23 @@
           512
         ]
       }
+    },
+    {
+      "name": "native_margin_three_0.6_32B",
+      "file": "native_margin_three_0.6_32B.pt",
+      "sha256": "769b8ba1610c871ae7985eca4a16cd1023f93da7f9d8cf0f60d47524a5829f92",
+      "standardization": true,
+      "feature_version": "small_last_hidden_top100_logits_candidate_embedding_v1",
+      "output_target": "relative_teacher_probability_margin",
+      "config": {
+        "hidden_dim": 1024,
+        "top_k": 100,
+        "projection_dim": 256,
+        "widths": [
+          1024,
+          512
+        ]
+      }
     }
   ]
 }

@@ -599,8 +599,8 @@
     },
     {
       "path": "archive/hf_eval/configs/router_thresholds.json",
-      "sha256": "28bd7d589b0488862d6d6d95174feef0b92102220166405aa68a130655e5e427",
-      "bytes": 7056
+      "sha256": "5f42b9d92d92241d066129c8814638bf0726fd4356968fa3d2a47f1ae87da1be",
+      "bytes": 7336
     },
     {
       "path": "archive/hf_eval/configs/tasks.json",
@@ -848,6 +848,16 @@
       "bytes": 7483489
     },
     {
+      "path": "checkpoints/native_margin_three_0.6_32B.json",
+      "sha256": "391872a25f89a915d15693b99468ecaaafac512d86ff2fad17614a775ddb9cb9",
+      "bytes": 328050
+    },
+    {
+      "path": "checkpoints/native_margin_three_0.6_32B.pt",
+      "sha256": "769b8ba1610c871ae7985eca4a16cd1023f93da7f9d8cf0f60d47524a5829f92",
+      "bytes": 7496523
+    },
+    {
       "path": "checkpoints/native_margin_three_0.6_8B.json",
       "sha256": "409521cf873f55e6b2a834b5ad663ac98c70109a190c8d225830f3b0783ec03a",
       "bytes": 314082
@@ -894,8 +904,8 @@
     },
     {
       "path": "checkpoints/routers.json",
-      "sha256": "22cdaf7b896438cef08f97416205cbd3fdede1d57aeaf3f263519e1f30e3253e",
-      "bytes": 11273
+      "sha256": "510826ef9e25df5c3b79c7c1a7e80da9071824a84c67bc174904d2428f6aff10",
+      "bytes": 11806
     },
     {
       "path": "checkpoints/stratos_512.pt",

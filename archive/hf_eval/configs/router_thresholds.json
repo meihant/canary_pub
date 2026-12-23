@@ -275,6 +275,18 @@
       "gsm8k": null,
       "ifeval": null,
       "zebralogic": null
+    },
+    "native_margin_three_0.6_32B": {
+      "math500": null,
+      "aime2026": null,
+      "livecodebench": null,
+      "humanevalplus": null,
+      "gpqa": null,
+      "mmlu_pro": null,
+      "bbh": null,
+      "gsm8k": null,
+      "ifeval": null,
+      "zebralogic": null
     }
   },
   "note": "Historical thresholds are reference-only. Default balanced20 runs recalibrate on their frozen 20-question validation."
