@@ -11,7 +11,7 @@ thinking and final answer. For a 32K run on compatible models, pass
 `--context-window 32768 --max-num-batched-tokens 32768`. The batch budget
 must cover the context window. Use the same window for `--grade-only`.
 
-Use the latest vLLM-Duo v1.4 checkout for both `vllm` and `vllm_dual`.
+Use the [container installer](install_container.sh) to pin both `vllm` and `vllm_dual` to the same vLLM-Duo v1.4 checkout.
 The tested revision is [1b29066](https://github.com/meihant/vllm-duo/commit/1b29066699eda5e63bf392a05fec86d7092e8af1).
 Both entry points default to 16 concurrent requests. For BF16 inference
 they read the local safetensors headers of both models and set the total KV

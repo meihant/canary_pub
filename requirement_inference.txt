@@ -1,0 +1,2 @@
+# Retain vLLM, Torch, XGrammar and CUDA libraries from vllm-openai:v0.12.0.
+transformers==4.57.6
