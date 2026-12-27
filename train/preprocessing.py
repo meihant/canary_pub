@@ -323,7 +323,7 @@ def generate_development(args):
 def main():
     """Expose downloads, corpus rebuilding and model-specific encoding."""
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage',choices=['download','build','encode','development','benchmarks-download','benchmarks-assemble','benchmarks-freeze','development-responses'])
+    p.add_argument('stage',choices=['download','build','encode','development','inference-data','benchmarks-download','benchmarks-assemble','benchmarks-freeze','development-responses'])
     p.add_argument('--work',type=Path,required=True)
     p.add_argument('--config',type=Path)
     p.add_argument('--benchmark-root',type=Path)
@@ -352,7 +352,10 @@ def main():
     os.environ.setdefault('XDG_CACHE_HOME',str(cache))
     temporary=a.work.parent/'tmp';temporary.mkdir(parents=True,exist_ok=True)
     os.environ.setdefault('TMPDIR',str(temporary))
-    if a.stage.startswith('benchmarks-'):
+    if a.stage == "inference-data":
+        from tools.canary.inference_data import prepare
+        prepare(a.work)
+    elif a.stage.startswith('benchmarks-'):
         from tools.canary import benchmarks
         a.sources=a.benchmark_sources
         if a.stage=='benchmarks-download' and a.historical_root is None: p.error('--historical-root required')

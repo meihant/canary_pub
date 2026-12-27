@@ -35,7 +35,11 @@ if [[ ${1:-} == --prepare-only ]]; then exit 0; fi
 # This part runs on the target architecture, with no network access required.
 apptainer exec "${BIND[@]}" "$SIF" bash -seu -- "$VENV" "$DUO" <<'CONTAINER'
 if [[ ! -f "$1/pyvenv.cfg" ]]; then
-    python3 -m venv --system-site-packages "$1"
+    python3.12 -m venv --system-site-packages "$1"
+fi
+# Older venvs point at /usr/bin/python3 via /etc/alternatives, outside the grading sandbox.
+if [[ -L "$1/bin/python3" && $(readlink "$1/bin/python3") == /usr/bin/python3 ]]; then
+    ln -sfn "$(readlink -f /usr/bin/python3)" "$1/bin/python3"
 fi
 source "$1/bin/activate"
 python -m pip install --no-index --find-links "$CANARY_WORK/wheels" -r requirement_inference.txt

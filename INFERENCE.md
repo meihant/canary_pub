@@ -1,7 +1,7 @@
 # Inference
 
-Run the [GSM8K example](README.md#inference) from the repository root.
-The default Canary checkpoint and [adapter](tools/vllm_duo/) are bundled.
+Run the [Canary examples](README.md#canary-router) from the repository root.
+The default [Qwen3-0.6B → 8B checkpoint](checkpoints/native_margin_three_0.6_8B.pt) and [adapter](tools/vllm_duo/) are bundled.
 Use [baseline/inference.py](baseline/README.md) for pure models and other routers. See the
 [router guide](https://github.com/meihant/vllm-duo/blob/v1.4/docs/supported_routers.md)
 for other model pairs and checkpoint requirements.
@@ -25,11 +25,27 @@ The engine [splits the total between runners](https://github.com/meihant/vllm-du
 using the loaded KV layouts. Activations, CUDA Graphs and runtime buffers also
 consume memory. The budget does not guarantee a fixed amount of free memory.
 
-The example uses GSM8K. The [additional grading dependencies](tools/grading/requirements.txt)
-cover math, IFEval and code tasks. IFEval needs NLTK's English `punkt_tab` data.
-Code grading requires Linux namespaces, bubblewrap and a self-contained Python
-environment supplied through `--grading-env`. Keep authorized code tests under
-`--gold-dir` on the work volume.
+[download.sh](download.sh) rebuilds only the four evaluation tasks in the README.
+It checks the eight split files against the [frozen release manifest](train/configs/balanced20_v1.json)
+and verifies the 164 HumanEval+ grading files. The other tasks and combined files
+used for training require the full benchmark release.
+
+| Dataset flag | Validation source (20 questions each) | Test questions |
+|---|---|---:|
+| `gsm8k` | GSM8K train | 1,319 |
+| `bbh` | BBH demonstrations | 6,511 |
+| `humanevalplus` | MBPP validation | 164 |
+| `gpqa` | GPQA Main excluding Diamond | 198 |
+
+Each run warms up on 16 validation questions. Use `--smoke` to stop after warm-up
+or `--limit 4` to grade four test questions. Use a separate output path per run.
+
+HumanEval+ requires bubblewrap and Linux user namespaces. [run.sh](run.sh) makes
+the host's bubblewrap available inside Apptainer. Code grading runs in an isolated
+worker. The default grading environment is the active virtual environment.
+Use `--grading-env` to override it and `--gold-dir` to override the local tests
+directory. See [grading dependencies](tools/grading/requirements.txt) for additional
+tasks. IFEval needs NLTK's English `punkt_tab` data.
 
 For graph limits, batching and queue settings, see the
 [vLLM-Duo v1.4 tuning guide](https://github.com/meihant/vllm-duo/blob/v1.4/docs/benchmarking/queued-decoding.md).

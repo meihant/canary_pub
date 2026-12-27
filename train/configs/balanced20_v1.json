@@ -1,0 +1,86 @@
+{
+  "version": "balanced20_v1",
+  "seed": 42,
+  "status": "complete",
+  "counts": {
+    "math500": {
+      "validation": 20,
+      "test": 500
+    },
+    "aime2026": {
+      "validation": 20,
+      "test": 30
+    },
+    "gsm8k": {
+      "validation": 20,
+      "test": 1319
+    },
+    "livecodebench": {
+      "validation": 20,
+      "test": 1055
+    },
+    "humanevalplus": {
+      "validation": 20,
+      "test": 164
+    },
+    "gpqa": {
+      "validation": 20,
+      "test": 198
+    },
+    "mmlu_pro": {
+      "validation": 20,
+      "test": 12032
+    },
+    "bbh": {
+      "validation": 20,
+      "test": 6511
+    },
+    "zebralogic": {
+      "validation": 20,
+      "test": 980
+    },
+    "ifeval": {
+      "validation": 20,
+      "test": 521
+    }
+  },
+  "validation_records": 200,
+  "test_records": 23310,
+  "sources_sha256": "d379ad15be61e76feaa9126393e30eabaebe5844e71e8592690a413cadade6a1",
+  "zebra_gold_source": {
+    "repository": "allenai/ZebraLogicBench-private",
+    "revision": "9f39ef490ae924437376657205025f26c0bd1af3",
+    "sha256": "545cd5cce9c54575c7f74769b8f1250b8bb94f5745519c83b99b8db01f95924d"
+  },
+  "policy_sha256": "e5d3761206739cf2ee2cbeab0bcee777f7b0e8ffbc45cb005c1dc967a75725d6",
+  "files": {
+    "tasks/math500/validation.jsonl": "f9377908251aa5dfb23dc730ab51e6b8ef4d58f68cdac9db879988b8b7e4b319",
+    "tasks/math500/test.jsonl": "36d980331160d7f1dc455929acb65562fb23ea8a6fd32e2d451de5e27b7b4e49",
+    "tasks/aime2026/validation.jsonl": "f54806c44e39f6e86322c56eb28b8cc249b21f99aeb89a8671971c09f4e1f776",
+    "tasks/aime2026/test.jsonl": "cd9dcbcf02ebb82824fbe719001cafe8bd418d50887c1a7cff935fe7e29e3135",
+    "tasks/gsm8k/validation.jsonl": "91b7bfa41be81ca7a83d8d7cfe6f54a272c797796534a2598e7a457699f3d8b9",
+    "tasks/gsm8k/test.jsonl": "4d8dd8d9686b3da8933ba1b2fec49a572504c74e91140bd196263d2e41893590",
+    "tasks/livecodebench/validation.jsonl": "7a49193c6be24f9ca591ce8b3f381a75292ddee5e0f1437df805009bee597e60",
+    "tasks/livecodebench/test.jsonl": "cc1530048979a6ef9d72b625b5c534de9b7b112df36ce970b83f7007e9cd5952",
+    "tasks/humanevalplus/validation.jsonl": "dd2d5c822263ddb5f25e3fc13bcf589c1eb3739d8970fd702a21dd61b7151256",
+    "tasks/humanevalplus/test.jsonl": "5dfca54f31231e6492ac90d0d42a3de9899acbb78e73a331251165694c5c4446",
+    "tasks/gpqa/validation.jsonl": "8c3bcd0cdbbef821d0c0f474063b61f38fc43b29a56891bd397682a70438903b",
+    "tasks/gpqa/test.jsonl": "5a1e7ae72821970e6a8863a8dae67fd4aa726b99beaa2e903a651cb24b972398",
+    "tasks/mmlu_pro/validation.jsonl": "3a74546164f3bed7438c54e5579a4fe8dbc77026f5c9c201648c651ab93ea0d4",
+    "tasks/mmlu_pro/test.jsonl": "bff123d6d88a1d265ca7812642fb8bc5eba7b1f7577811f0c343400ef2d6963e",
+    "tasks/bbh/validation.jsonl": "310c950a67f2d960e5b7108415e5cf96825c58448e582730094590b07f275bce",
+    "tasks/bbh/test.jsonl": "a2a15c8896c56217a05cae25ce5dff7edd1d28035e16098f1cc81cc18099ae2a",
+    "tasks/zebralogic/validation.jsonl": "ca5c6d409f4e902210fcf4b4e9ec50ef13effce4dc8b9e7dbd257042fd58afd8",
+    "tasks/zebralogic/test.jsonl": "43a0b843f7624e0973bb0a1b4abf768d85ab0c16cbe53dd1ecf0cf6d96f732b3",
+    "tasks/ifeval/validation.jsonl": "f02632796570c5aa433d8c865f85ce0fd6d502e38d988d9224ff1d349a3127b6",
+    "tasks/ifeval/test.jsonl": "0319c894f1e3d901c9b984fa45b95fd2bf18755ba88ad5d28910b98c84d4b265",
+    "development_questions.jsonl": "a9a659981f112d8cee8a41924cae9626232ba7666a6f3e4b8bb3cb388c739fc2",
+    "test_questions.jsonl": "dec79979d975396149e2e589ef511399e1090ffc7dbcb13e78f3f875e88d1449",
+    "test_inventory.json": "e319cc03338b8cc2eda32ed33091954c24f7e5701cd946b2bbc246f716865cdb",
+    "manifest.json": "931821c732c6fa228a7fcaff588a745e0bf53954d3a3c6fa728fa7f21c3e73d4"
+  },
+  "code_sha256": {
+    "benchmarks.py": "187755ecd90ae65106da7ced25bd71f7cdf8baaded8d55831ea6b6e918d62477",
+    "preprocessing.py": "342c6f3a017b69c457db963eac251c1ad9b1ff3aad8c4faaae5c8e5cc74b5567"
+  }
+}

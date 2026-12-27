@@ -52,7 +52,7 @@ def args(argv=None):
     if a.threshold is None:
         a.threshold = 0.2
     a.router_source = a.router_source or ROOT / "tools/vllm_duo"
-    a.checkpoint = a.checkpoint or ROOT / "checkpoints/native_three_margin.pt"
+    a.checkpoint = a.checkpoint or ROOT / "checkpoints/native_margin_three_0.6_8B.pt"
     return decoding.validate(p, a)
 
 

@@ -73,6 +73,32 @@ def download(args, config):
     atomic_json(args.work/'sources.json', dict(config=config, config_sha256=sha256(args.sources), files=files))
 
 
+def record(task, key, question, problem=None, verifier=None, **extra):
+    """Create a stable question identity with a complete evaluation prompt."""
+    return dict(id=object_sha([task,str(key)])[:24], source_id=str(key), heldout_id=str(key),
+                benchmark=task, task=task, split='test', question=question,
+                raw_problem=question, problem=problem or question, verifier=verifier or {}, **extra)
+
+
+def existing(task, rows):
+    """Normalize preserved prompts without discarding evaluator metadata."""
+    for row in rows:
+        yield dict(row, benchmark=task, task=task, split='test',
+                   heldout_id=str(row.get('source_id',row['id'])),
+                   question=row.get('raw_problem',row['problem']))
+
+
+def humaneval_rows(archive, gold_root, smoke=False):
+    """Materialize the local EvalPlus tests and return their hash-bound prompts."""
+    with gzip.open(archive,'rt') as stream:
+        for i,row in enumerate(map(json.loads,stream)):
+            if smoke and i>=2: break
+            key=row['task_id'];gold=gold_root/'humanevalplus'/(key.replace('/','-')+'.json');atomic_json(gold,row)
+            prompt='Complete the following Python function according to its specification. Return the complete implementation in a single Python code block, including any required imports.\n\n```python\n'+row['prompt']+'\n```'
+            yield record('humanevalplus',key,row['prompt'],prompt,
+                                dict(gold_file=str(gold.relative_to(gold_root)),gold_sha256=sha256(gold),entry_point=row['entry_point'],prompt=row['prompt']))
+
+
 def assemble(args, config):
     """Build full evaluable test records and historical calibration candidates."""
     import pyarrow as pa
@@ -100,17 +126,6 @@ def assemble(args, config):
     def historical(key):
         """Read a pinned historical JSONL snapshot."""
         return list(read_jsonl(source/'historical'/(key+'.jsonl')))
-    def record(task, key, question, problem=None, verifier=None, **extra):
-        """Create a stable question identity with a complete evaluation prompt."""
-        return dict(id=object_sha([task,str(key)])[:24], source_id=str(key), heldout_id=str(key),
-                    benchmark=task, task=task, split='test', question=question,
-                    raw_problem=question, problem=problem or question, verifier=verifier or {}, **extra)
-    def existing(task, rows):
-        """Normalize preserved prompts without discarding evaluator metadata."""
-        for row in rows:
-            yield dict(row, benchmark=task, task=task, split='test',
-                       heldout_id=str(row.get('source_id',row['id'])),
-                       question=row.get('raw_problem',row['problem']))
     for task in ('aime2026','gsm8k','gpqa'):
         tests.extend(existing(task, historical(task+'_test')))
     for row in historical('math500_test'):
@@ -145,13 +160,7 @@ def assemble(args, config):
             prompt+='\nReturn your solution in a single code block.'
             tests.append(record('livecodebench',key,row['question_content'],prompt,
                                 dict(gold_file=str(gold.relative_to(args.work/'gold')),gold_sha256=sha256(gold)),category=row['difficulty']))
-    with gzip.open(source/'humanevalplus.jsonl.gz','rt') as stream:
-        for i,row in enumerate(map(json.loads,stream)):
-            if args.smoke and i>=2: break
-            key=row['task_id'];gold=args.work/'gold/humanevalplus'/(key.replace('/','-')+'.json');atomic_json(gold,row)
-            prompt='Complete the following Python function according to its specification. Return the complete implementation in a single Python code block, including any required imports.\n\n```python\n'+row['prompt']+'\n```'
-            tests.append(record('humanevalplus',key,row['prompt'],prompt,
-                                dict(gold_file=str(gold.relative_to(args.work/'gold')),gold_sha256=sha256(gold),entry_point=row['entry_point'],prompt=row['prompt'])))
+    tests.extend(humaneval_rows(source/'humanevalplus.jsonl.gz', args.work/'gold', args.smoke))
     template=None
     for node in ast.parse((source/'zebra_template.py').read_text()).body:
         if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='ZEBRA_GRID' for t in node.targets):

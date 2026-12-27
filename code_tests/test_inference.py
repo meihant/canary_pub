@@ -31,6 +31,12 @@ def options(*extra, entry=inference):
 
 
 class InferenceTests(unittest.TestCase):
+    def test_canary_checkpoint(self):
+        self.assertEqual(
+            options().checkpoint, inference.ROOT / "checkpoints/native_margin_three_0.6_8B.pt"
+        )
+        self.assertEqual(str(options("--checkpoint", "custom.pt").checkpoint), "custom.pt")
+
     def test_concurrency_and_thresholds(self):
         for task in inference.DATA["counts"]:
             for threshold in ("0", "0.2", "1"):

@@ -10,6 +10,13 @@ export APPTAINERENV_VLLM_ENABLE_V1_MULTIPROCESSING=0 APPTAINERENV_VLLM_ATTENTION
 export APPTAINERENV_VLLM_NO_USAGE_STATS=1 APPTAINERENV_HF_HUB_OFFLINE=1
 export APPTAINERENV_TOKENIZERS_PARALLELISM=false APPTAINERENV_OMP_NUM_THREADS=6
 export APPTAINERENV_TRITON_CACHE_DIR="$WORK/cache/triton" APPTAINERENV_CUDA_CACHE_PATH="$WORK/cache/cuda"
+# HumanEval+ grades generated code only inside the existing bubblewrap sandbox.
+for arg in "$@"; do
+    if [[ "$arg" == humanevalplus || "$arg" == --dataset=humanevalplus ]]; then
+        source "$REPO/tools/slurm/environment/host_tools.sh" "$WORK"
+        break
+    fi
+done
 exec apptainer exec --nv "${BIND[@]}" "$SIF" bash -c '
     source "$1/bin/activate" || exit 1
     shift
