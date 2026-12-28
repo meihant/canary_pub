@@ -1,4 +1,4 @@
-"""Score Qwen3-0.6B on the exact prefixes of saved pure Qwen3-8B runs."""
+"""Score Qwen3-0.6B on the exact prefixes of saved Qwen3 LLM generations."""
 import argparse
 import csv
 import hashlib
@@ -65,7 +65,10 @@ def count(model, rows, chunk=1536):
     hidden = model.model(input_ids=x, use_cache=False).last_hidden_state
     steps = torch.arange(width, device=device, dtype=torch.int32)
     first = steps.new_full((len(rows), model.config.vocab_size), width)
-    first.scatter_reduce_(1, x, steps.expand_as(x), reduce="amin")
+    # Canary's generated_penalty excludes the original prompt.
+    starts = steps.new_tensor([p for p, _ in rows])[:, None]
+    positions = torch.where(steps >= starts, steps, width)
+    first.scatter_reduce_(1, x, positions, reduce="amin")
     totals = torch.zeros(3, dtype=torch.long, device=device)
     tokens = 0
     for i, (p, ids) in enumerate(rows):
