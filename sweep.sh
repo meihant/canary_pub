@@ -7,16 +7,34 @@ read -ra pairs <<< "${SWEEP_PAIRS:-qwen8 qwen32 gemma27}"
 thresholds=(0.05 0.2 0.4 0.6 0.8 0.95)
 repeats=3
 max_parallel=20
+max_num_seq=${MAX_NUM_SEQS:-16}
 capture_size=1024
 bbh_time=24:00:00
 other_time=12:00:00
 validation_repeats=1
 eagle_tokens=(1 2 3 4 5)
 suffix_tokens=(4 8 16 24)
+# The selected concurrency follows the array workers via sbatch --export=ALL.
+case "${2:-}" in
+    --max-num-seqs|--max-num-seq|--max_num_seq|--max_num_seqs)
+        max_num_seq=${3:-}
+        [[ $# == 3 ]] || { echo "Expected one batch size" >&2; exit 2; }
+        ;;
+    "") ;;
+    *) [[ -n ${SLURM_ARRAY_TASK_ID:-} && $1 == run && $# == 2 ]] ||
+        { echo "Unknown option $2" >&2; exit 2; } ;;
+esac
+if [[ ! $max_num_seq =~ ^[1-9][0-9]{0,4}$ ]] || (( max_num_seq > 32768 )); then
+    echo "max_num_seqs must be an integer from 1 to 32768" >&2
+    exit 2
+fi
+export MAX_NUM_SEQS="$max_num_seq"
 export CANARY_WORK="${CANARY_WORK:-/cluster/work/projects/ec403/canary-inference}"
 work="$CANARY_WORK"
 benchmark="${CANARY_BENCHMARK_ROOT:-$work/benchmarks/balanced20_v1/development}"
 output="${SWEEP_DIR:-$work/outputs/sweep_32k_shared}"
+# Preserve existing B16 runs. Other sizes have independent validation and test results.
+if (( max_num_seq != 16 )); then output="$output/b$max_num_seq"; fi
 declare -A methods small_models large_models weights router_source
 methods[qwen8]="canary r2r suffix eagle3"
 small_models[qwen8]="$work/models/Qwen3-0.6B"
@@ -41,7 +59,7 @@ large_models[gemma27]="$work/models/gemma-3-27b-it"
 weights[gemma27,canary]="checkpoints/native_margin_three_gemma3_1b_27b.pt"
 
 common_args=(--runtime "$work/vllm-duo" --benchmark-root "$benchmark"
-  --context-window 32768 --max-num-seqs 16 --max-num-batched-tokens 32768
+  --context-window 32768 --max-num-seqs "$max_num_seq" --max-num-batched-tokens 32768
   --max-cudagraph-capture-size "$capture_size")
 router_args=(--queued-flush-positions 256 --queued-wait-rounds 4
   --incremental-penalty --incremental-blocks --reuse-packed-history --compact-steps --overlap-sampling)
@@ -170,7 +188,7 @@ submit() {
     unset TMPDIR APPTAINER_TMPDIR APPTAINER_CACHEDIR
     job=$(sbatch --parsable --account=ec403 --partition=accel --gpus=a100_80:1 \
       --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=64G --hold --time="$bbh_time" \
-      --job-name=canary --array="0-$((count - 1))%$max_parallel" \
+      --job-name="canary-b$max_num_seq" --array="0-$((count - 1))%$max_parallel" \
       --chdir="$PWD" --output="$cycle/%A_%a.log" --export=ALL \
       "$cycle/sweep.sh" run "$plan")
     job=${job%%;*}
@@ -180,7 +198,7 @@ submit() {
         exit 1
     fi
     scontrol release "$job"
-    echo "Array $job | $count tasks | $plan"
+    echo "Array $job | B$max_num_seq | $count tasks | $plan"
 }
 
 if [[ -n ${SLURM_ARRAY_TASK_ID:-} && ${1:-} == run && $# == 2 ]]; then
@@ -193,6 +211,6 @@ else
         plan) results plan ;;
         check) check_inputs ;;
         report) mkdir -p "$output"; results report ;;
-        *) echo "Usage: bash sweep.sh {plan|check|run|report}" >&2; exit 1 ;;
+        *) echo "Usage: bash sweep.sh {plan|check|run|report} [--max-num-seqs N]" >&2; exit 1 ;;
     esac
 fi

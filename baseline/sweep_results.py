@@ -1,5 +1,6 @@
 """Plan, resume and report the Fox sweep without importing the GPU runtime."""
 
+import os
 import sys
 from pathlib import Path
 
@@ -20,6 +21,7 @@ FLAGS = (
     "overlap_sampling",
 )
 PURE = ("slm", "llm")
+MAX_NUM_SEQS = int(os.environ.get("MAX_NUM_SEQS", "16"))
 
 
 def digest(path):
@@ -45,7 +47,7 @@ def read(file, split, method, point):
             return None
         if (
             row["max_cudagraph_capture_size"] != capture_size
-            or row["max_num_seqs"] != 16
+            or row["max_num_seqs"] != MAX_NUM_SEQS
             or row["max_num_batched_tokens"] != 32768
             or row["num_shards"] != 1
         ):
@@ -214,6 +216,9 @@ def process(mode):
                     )
     if mode == "report":
         for name, table in (("summary.csv", report), ("validation.csv", tuning)):
+            table[0].append("max_num_seqs")
+            for row in table[1:]:
+                row.append(MAX_NUM_SEQS)
             with (root / name).open("w", newline="", encoding="utf-8") as f:
                 csv.writer(f).writerows(table)
         for line in report:

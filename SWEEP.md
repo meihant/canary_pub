@@ -84,7 +84,24 @@ bash sweep.sh run
 bash sweep.sh report
 ```
 
-Both scripts call `baseline/inference.py` with B16, 32,768 context and batch
+Set `MAX_NUM_SEQS` for the entire sweep or pass `--max-num-seqs N` after
+any action. The command-line setting takes precedence.
+
+```bash
+export MAX_NUM_SEQS=32
+bash sweep.sh plan
+bash sweep.sh run
+bash sweep.sh report
+```
+
+The default B16 keeps the original output directory. Other sizes use a
+subdirectory such as `b32/` inside the same root, including when using
+`SWEEP_DIR`. Each size tunes its own draft lengths and uses its own LLM
+baseline. Both CSVs include `max_num_seqs`. This is a concurrency cap. Memory
+and available requests can reduce the actual batch size. The fixed
+`gsm8k_b16.py` comparison always uses 16.
+
+Both scripts call `baseline/inference.py` with 32,768 context and batch
 tokens, and graph cap 1,024. Queued routers use 256 positions, four wait
 rounds, incremental penalties, incremental blocks, packed history reuse,
 compact steps and overlapped sampling. Gemma's hybrid attention uses the

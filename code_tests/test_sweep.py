@@ -165,6 +165,7 @@ def test_timing_selection_uses_only_complete_verified_runs(tmp_path, monkeypatch
     meta = dict(files={"bbh": "hash"}, counts={"bbh": 49}, sources={"bbh": "demo"})
     (timing / "manifest.json").write_text(json.dumps(meta))
     folder = tmp_path / "bbh" / "suffix"
+    monkeypatch.setattr(sweep, "MAX_NUM_SEQS", 16)
     monkeypatch.setattr(sweep, "bench", bench, raising=False)
     monkeypatch.setattr(sweep, "nv", 1, raising=False)
     monkeypatch.setattr(sweep, "capture_size", 1024, raising=False)
@@ -195,8 +196,34 @@ def test_timing_selection_uses_only_complete_verified_runs(tmp_path, monkeypatch
         if k == 8:
             assert sweep.best(folder, "suffix") is None
     assert sweep.best(folder, "suffix") == "k4"
+    monkeypatch.setattr(sweep, "MAX_NUM_SEQS", 32)
+    assert sweep.best(folder, "suffix") is None
+    monkeypatch.setattr(sweep, "MAX_NUM_SEQS", 16)
     summary.write_text(json.dumps(dict(row, verified_draft_tokens=0)))
     assert sweep.best(folder, "suffix") is None
     summary.write_text(json.dumps(row))
     file.write_text("truncated")
     assert sweep.best(folder, "suffix") is None
+
+def test_sweep_batch_size(tmp_path):
+    import csv
+    import os
+    from pathlib import Path
+    import subprocess
+
+    out = tmp_path / "sweep"
+    env = dict(os.environ, CANARY_WORK=str(tmp_path), SWEEP_DIR=str(out),
+               SWEEP_PAIRS="qwen32", MAX_NUM_SEQS="32")
+
+    def invoke(*args):
+        return subprocess.run(["bash", "sweep.sh", *args], cwd=Path(__file__).resolve().parents[1],
+                              env=env, capture_output=True, text=True)
+
+    for size, options, folder in ((32, [], "b32"), (128, ["--max_num_seq", "128"], "b128"),
+                                  (16, ["--max-num-seqs", "16"], "")):
+        assert invoke("report", *options).returncode == 0
+        for name in ("summary.csv", "validation.csv"):
+            with (out / folder / name).open() as f:
+                assert {row["max_num_seqs"] for row in csv.DictReader(f)} == {str(size)}
+    for invalid in ("0", "3.5", "-1", "32769", "abc"):
+        assert invoke("plan", "--max-num-seqs", invalid).returncode == 2
