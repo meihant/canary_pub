@@ -113,9 +113,7 @@ threshold selects a percentile. An ordinary token goes to the large model when
 its score strictly exceeds the cutoff. Repeated values can yield identical cutoffs.
 Without these flags the original threshold semantics are unchanged.
 
-Scores use the Canary and R2R logits, negative CITER confidence logit, Co-LLM
-defer logit, and the Comb-Jellies large minus small logit at each span start.
-The learned span lengths remain in effect. R-Stitch calibrates on free small-model
-entropy decisions and uses the same cutoff to continue on the large model.
+Scores use the Canary and R2R logits, negative CITER confidence logit
+and Co-LLM defer logit.
 Random uses the exact uniform quantiles with its original first-token rule.
 The realized large-token share and speed depend on the generated trajectory.

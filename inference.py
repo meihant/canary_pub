@@ -43,11 +43,6 @@ def args(argv=None):
     a = p.parse_args(argv)
     a.router = "canary"
     a.duo_switches = tuple(DUO_SWITCHES)
-    if a.b128_optimized:
-        if a.max_num_seqs != 128:
-            p.error("--b128-optimized requires 128 sequences")
-        a.incremental_penalty = True
-        a.incremental_blocks = True
     engine_defaults(a, True)
     if a.threshold is None:
         a.threshold = 0.2
@@ -57,12 +52,7 @@ def args(argv=None):
 
 
 def engine_options(a):
-    overrides = {name: True for name in DUO_SWITCHES if getattr(a, name, False)}
-    if a.reuse_penalty_buffer:
-        overrides["incremental_penalty"] = False
-    return decoding.engine_options(
-        a, a.small_model, router_type="canary_native_three_margin", overrides=overrides
-    )
+    return decoding.engine_options(a, a.small_model, router_type="canary_native_three_margin")
 
 
 def install_hooks(llm, a):

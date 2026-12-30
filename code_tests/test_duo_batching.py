@@ -148,21 +148,13 @@ class TestCanaryFastPaths(unittest.TestCase):
             inference.install_hooks(llm, options("--reuse-penalty-buffer"))
         self.assertEqual(packed.call_count, 2)
 
-    def test_b128_optimized(self):
-        for router in ("canary", "native_margin", "slm", "llm"):
-            common = ("--max-num-seqs", "128", "--router", router)
-            preset = options(*common, "--b128-optimized")
-            flags = ["--incremental-penalty"]
-            if preset.router == "canary":
-                flags.append("--incremental-blocks")
-            explicit = options(*common, *flags)
-            self.assertEqual(vars(preset), dict(vars(explicit), b128_optimized=True))
-        for extra in ((), ("--max-num-seqs", "128", "--router", "suffix"),
-                      ("--max-num-seqs", "128", "--reuse-penalty-buffer")):
-            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
-                options(*extra, "--b128-optimized")
+    def test_batch_size_does_not_select_penalties(self):
+        for router in ("canary", "slm", "llm"):
+            a = options("--max-num-seqs", "128", "--router", router)
+            self.assertFalse(a.incremental_penalty)
+            self.assertEqual(a.max_cudagraph_capture_size, 1024)
 
-    def test_fast_paths_are_opt_in_and_independent(self):
+    def test_explicit_fast_path_flags_are_independent(self):
         class Config(SimpleNamespace):
             __dataclass_fields__ = dict.fromkeys(["auto_split_kv_cache", "queued_flush_positions", "queued_wait_rounds", *inference.DUO_SWITCHES])
 
@@ -186,6 +178,5 @@ class TestCanaryFastPaths(unittest.TestCase):
     def test_incremental_penalty(self):
         for router in ("slm", "llm", "canary"):
             self.assertTrue(options("--router", router, "--incremental-penalty").incremental_penalty)
-        for args in (("--reuse-penalty-buffer",), ("--router", "comb_jellies")):
-            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
-                options("--incremental-penalty", *args)
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            options("--incremental-penalty", "--reuse-penalty-buffer")

@@ -191,36 +191,17 @@ class InferenceTests(unittest.TestCase):
                 worker = core.model_executor.driver_worker.worker
                 worker.dual_model_config = config
                 entry = inference if router == "canary" else baselines
-                with patch.object(entry, "generated_penalty") as fallback:
+                hooks = baselines if router in ("slm", "llm") else inference
+                with patch.object(hooks, "generated_penalty") as fallback:
                     entry.install_hooks(llm, options("--router", router, entry=entry))
                 self.assertEqual(fallback.call_count, expected)
 
-    def test_span_threshold_keeps_length_head(self):
-        for threshold, expected in (("0", 1), ("0.2", 1), ("0.5", 0), ("1", 0)):
-            llm = Mock()
-            router = llm.llm_engine.engine_core.engine_core.model_executor.driver_worker.worker.grpo_router
-            lengths = torch.tensor([3])
-            router.policy.forward_from_features.return_value = (
-                torch.tensor([[1.0, 0.0]]),
-                lengths,
-                None,
-            )
-            a = options(
-                "--router",
-                "comb_jellies",
-                "--router-source",
-                ".",
-                "--checkpoint",
-                "router.pt",
-                "--threshold",
-                threshold, entry=baselines,
-            )
-            counts = baselines.install_hooks(llm, a)
-            decision, actual, _ = router.policy.forward_from_features()
-            self.assertEqual(decision.argmax().item(), expected)
-            self.assertIs(actual, lengths)
-            router.commit("r", 0, expected)
-            self.assertEqual(counts["r"], expected)
+    def test_removed_baseline_routers(self):
+        with contextlib.redirect_stderr(io.StringIO()):
+            for router in ("rstitch", "comb_jellies"):
+                with self.assertRaises(SystemExit):
+                    options("--router", router, "--router-source", ".", "--checkpoint",
+                            "router.pt", entry=baselines)
 
 
 if __name__ == "__main__":

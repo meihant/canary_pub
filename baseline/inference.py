@@ -11,7 +11,6 @@ if __name__ == "__main__":
 
 from collections import Counter
 import inference as canary
-from baseline.policies import RStitchRouter
 from tools.evaluation import inputs
 from tools.canary import decoding
 from tools.canary.decoding import generated_penalty
@@ -20,21 +19,14 @@ SPECULATIVE = ("eagle3", "suffix")
 LARGE_ONLY = ("llm", *SPECULATIVE)
 ROUTERS = {
     "canary": "canary_native_three_margin",
-    "rstitch": "entropy",
-    **{
-        k: k
-        for k in (
-            "entropy",
-            "random",
-            "force_slm",
-            "force_llm",
-            "r2r",
-            "citer",
-            "collm",
-            "comb_jellies",
-            "grpo",
-        )
-    },
+    "r2r": "r2r",
+    "citer": "citer",
+    "collm": "collm",
+    "entropy": "entropy",
+    "random": "random",
+    "force_slm": "force_slm",
+    "force_llm": "force_llm",
+    "grpo": "grpo",
 }
 ALIASES = {"small": "slm", "large": "llm"}
 
@@ -75,7 +67,7 @@ def args(argv=None):
         if a.router == "eagle3" and not a.grade_only:
             if not a.draft_model or not (a.draft_model / "config.json").is_file():
                 p.error("eagle3 requires --draft-model DIR containing config.json")
-        if a.incremental_penalty or a.reuse_penalty_buffer or a.b128_optimized:
+        if a.incremental_penalty or a.reuse_penalty_buffer:
             p.error("Speculative sampling requires draft-aware penalties")
     if not dual and (
         a.queued_flush_positions is not None
@@ -86,22 +78,14 @@ def args(argv=None):
         or any(getattr(a, name) for name in canary.DUO_SWITCHES)
     ):
         p.error("Duo options and thresholds require a dual-model router")
-    needs_head = ("r2r", "citer", "comb_jellies", "grpo")
+    needs_head = ("r2r", "citer", "grpo")
     if a.checkpoint and a.router not in (*needs_head, "canary"):
         p.error(f"{a.router} does not use a router checkpoint")
     if a.router in needs_head and not a.checkpoint:
         p.error(f"{a.router} needs --checkpoint")
-    if a.router == "comb_jellies" and not a.router_source:
-        p.error("comb_jellies needs --router-source")
     if a.router == "canary":
         a.router_source = a.router_source or canary.ROOT / "tools/vllm_duo"
         a.checkpoint = a.checkpoint or canary.ROOT / "checkpoints/native_margin_three_0.6_8B.pt"
-    if a.b128_optimized:
-        if a.max_num_seqs != 128:
-            p.error("--b128-optimized requires 128 sequences")
-        a.incremental_penalty = True
-        if dual:
-            a.incremental_blocks = True
     canary.engine_defaults(a, dual)
     if a.threshold is None:
         a.threshold = 0.2
@@ -112,24 +96,11 @@ def args(argv=None):
 
 
 def engine_options(a):
-    if a.router in ROUTERS:
-        overrides = {name: True for name in a.duo_switches if getattr(a, name)}
-        if a.reuse_penalty_buffer:
-            overrides["incremental_penalty"] = False
-        if a.incremental_penalty:
-            overrides["incremental_penalty"] = True
-        return decoding.engine_options(
-            a,
-            a.small_model,
-            router_type=ROUTERS[a.router],
-            span=a.router == "comb_jellies",
-            overrides=overrides,
-        )
     model = a.large_model if a.router in LARGE_ONLY else a.small_model
-    options = decoding.engine_options(a, model)
+    options = decoding.engine_options(a, model, router_type=ROUTERS.get(a.router))
     if a.router in SPECULATIVE:
-        spec = dict(method=a.router, num_speculative_tokens=a.draft_tokens)
-        if a.router == "eagle3":
+        spec = {"method": a.router, "num_speculative_tokens": a.draft_tokens}
+        if a.draft_model:
             spec["model"] = str(a.draft_model.resolve())
         options["speculative_config"] = spec
     return options
@@ -155,50 +126,14 @@ def speculative_penalties(runner):
 
 
 def install_hooks(llm, a):
-    dual = a.router in ROUTERS
-    worker = decoding.worker_for(llm, dual)
+    if a.router in ROUTERS:
+        return canary.install_hooks(llm, a)
+    worker = decoding.worker_for(llm, dual=False)
     if a.router in SPECULATIVE:
         speculative_penalties(worker.model_runner)
-        return Counter()
-    config = getattr(worker, "dual_model_config", None)
-    for name in a.duo_switches:
-        if getattr(config, name, None) is True:
-            setattr(a, name, True)
-    native = (
-        dual and not a.reuse_penalty_buffer and getattr(config, "incremental_penalty", None) is True
-    )
-    decoding.install_penalties(worker, a, generated_penalty, dual=dual, use_native=native)
-    if not dual:
-        return Counter()
-    if a.router == "rstitch":
-        worker.grpo_router = RStitchRouter(worker.model_runner, a.threshold)
-        worker.grpo_router.attach(worker.large_model_runner)
-    router = worker.grpo_router
-    if getattr(a, "deciles", None) or (
-        getattr(a, "calibrate_deciles", False) and a.router == "comb_jellies"
-    ):
-        from tools.canary.deciles import install
-
-        if a.calibrate_deciles:
-            import math
-
-            if not 0 < a.threshold < 1:
-                raise ValueError("Span calibration requires an interior reference threshold")
-            a.raw_cutoff = math.log(a.threshold) - math.log1p(-a.threshold)
-        install(router, a)
-    elif a.router == "comb_jellies" and a.threshold != 0.5:
-        forward = router.policy.forward_from_features
-
-        def thresholded(*args, **kwargs):
-            logits, lengths, features = forward(*args, **kwargs)
-            # Keep the original conditional length head and span state.
-            probs = logits.softmax(-1)
-            scores = probs.clone()
-            scores[:, 0] = a.threshold
-            return scores, lengths, features
-
-        router.policy.forward_from_features = thresholded
-    return decoding.count_routes(router)
+    else:
+        decoding.install_penalties(worker, a, generated_penalty, dual=False)
+    return Counter()
 
 
 def run(a, validation, test):

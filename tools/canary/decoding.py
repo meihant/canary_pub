@@ -111,11 +111,6 @@ def parser(description, *, context_window=CONTEXT):
         action="store_true",
         help="Track generated token membership on the GPU (synchronous greedy)",
     )
-    p.add_argument(
-        "--b128-optimized",
-        action="store_true",
-        help="Enable the optimized B128 preset",
-    )
     return p
 
 
@@ -158,7 +153,7 @@ def validate(p, a):
     return a
 
 
-def engine_options(a, model, *, router_type=None, span=False, overrides=None):
+def engine_options(a, model, *, router_type=None):
     options = {
         "model": model,
         "dtype": "bfloat16",
@@ -183,11 +178,12 @@ def engine_options(a, model, *, router_type=None, span=False, overrides=None):
         from vllm_dual.config import DualModelConfig
 
         queue = {
-            name: getattr(a, name)
-            for name in ("queued_flush_positions", "queued_wait_rounds")
-            if getattr(a, name) is not None
+            "queued_flush_positions": a.queued_flush_positions,
+            "queued_wait_rounds": a.queued_wait_rounds,
         }
-        queue.update(overrides or {})
+        queue.update({name: True for name in a.duo_switches if getattr(a, name)})
+        if a.reuse_penalty_buffer or a.incremental_penalty:
+            queue["incremental_penalty"] = a.incremental_penalty
         if "auto_split_kv_cache" not in DualModelConfig.__dataclass_fields__:
             raise RuntimeError(
                 "Update --runtime to the latest vLLM-Duo v1.4 checkout "
@@ -203,11 +199,11 @@ def engine_options(a, model, *, router_type=None, span=False, overrides=None):
             mode="lazy",
             sync_forward_enabled=True,
             queue_large=True,
-            merge_route_readback=not span,
+            merge_route_readback=True,
             router_type=router_type,
             router_source=str(a.router_source.resolve()) if a.router_source else None,
             router_checkpoint=str(a.checkpoint.resolve()) if a.checkpoint else None,
-            router_large_threshold=0.5 if span else a.threshold,
+            router_large_threshold=a.threshold,
             auto_split_kv_cache=True,
             trace_path=None,
             **queue,
@@ -492,7 +488,6 @@ def run(
         "repetition_penalty": PENALTY,
         "reuse_penalty_buffer": a.reuse_penalty_buffer,
         "incremental_penalty": a.incremental_penalty,
-        "b128_optimized": a.b128_optimized,
         "context_window": a.context_window,
         "thinking": True,
         "temperature": 0,

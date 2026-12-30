@@ -23,9 +23,7 @@ lists the checkpoint and source requirements.
 | `eagle3`, `suffix` | Large model with `--draft-tokens`. EAGLE-3 also needs `--draft-model` | Unused |
 | `force_slm`, `force_llm` | Keep both runners loaded and route every token to one model | Unused |
 | `r2r` | R2R classifier, requires `--checkpoint` | Classifier score at or above the threshold |
-| `comb_jellies` | Span policy, requires `--checkpoint` and `--router-source` | Large-model probability at span boundaries |
 | `citer` | CITER confidence head, requires `--checkpoint` | Confidence below the threshold |
-| `rstitch` | R-Stitch | Normalized entropy above the threshold defers to the large model. A confident large-model token returns the next step to the small model. |
 | `random` | Random, starts on the small model | Probability of choosing the large model for the next token, seeded by request and step |
 | `collm` | Co-LLM, pass its trained weights as `--small-model` | Defer probability above the threshold |
 | `entropy` | Small-model entropy only | Normalized entropy `H / log(\|V\|)` at or above the threshold |
