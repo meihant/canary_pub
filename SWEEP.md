@@ -118,7 +118,7 @@ NVML process samples and PyTorch allocation and reservation peaks in GiB.
 The default grid runs Qwen3 0.6B → 32B at B32 once per setting on the
 full GSM8K, BBH, HumanEval+ and GPQA Diamond test sets. Each dataset gets
 36 router tests and two speculative tests. A fresh run submits 152 single-GPU
-tasks with a concurrency limit of 20.
+tasks with a concurrency limit of 10.
 
 | Methods | Settings |
 |---|---|

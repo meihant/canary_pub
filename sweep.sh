@@ -22,7 +22,7 @@ datasets=(gsm8k bbh humanevalplus gpqa)
 read -ra pairs <<< "${SWEEP_PAIRS:-qwen32}"
 thresholds=(0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9)
 repeats=1
-max_parallel=20
+max_parallel=10
 max_num_seq=${MAX_NUM_SEQS:-32}
 capture_size=1024
 bbh_time=${SWEEP_TIME:-24:00:00}
