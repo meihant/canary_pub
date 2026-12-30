@@ -9,13 +9,13 @@ repository root and keep work on shared storage.
 ```bash
 export CANARY_WORK=/cluster/work/projects/ec403/canary-inference
 export CANARY_ARCH=amd64
-export SWEEP_PAIRS="qwen8 qwen32 gemma27"
+export SWEEP_PAIRS=qwen32
 bash download.sh
 bash install_container.sh
 bash sweep.sh check
 ```
 
-For the fixed comparison alone set `export SWEEP_PAIRS=qwen32` before setup.
+To prepare all pairs, set `export SWEEP_PAIRS="qwen8 qwen32 gemma27"` before setup.
 Gemma requires model access and an authenticated Hugging Face download host
 (`HF_TOKEN`). A missing final Canary checkpoint stops the check. Rerun
 `download.sh` after publication. Keep existing snapshots as symlinks under
@@ -34,7 +34,7 @@ vLLM-Duo checkout directly.
 | qwen32 | Qwen3-0.6B, Qwen3-32B | native_margin_three_0.6_32B.pt | R2R, CITER, Co-LLM, Suffix, EAGLE-3 |
 | gemma27 | gemma-3-1b-it, gemma-3-27b-it | native_margin_three_gemma3_1b_27b.pt | Suffix |
 
-All pairs include pure SLM and LLM. Co-LLM uses its trained small model.
+The qwen8 and gemma27 grids also run pure SLM and LLM. Co-LLM uses its trained small model.
 R2R uses separate heads for 8B and 32B. EAGLE-3 uses the matching
 `Qwen3-8B-speculator.eagle3` or `Qwen3-32B-speculator.eagle3` directory.
 
@@ -115,44 +115,45 @@ NVML process samples and PyTorch allocation and reservation peaks in GiB.
 
 ## Four-task sweep
 
+The default grid runs Qwen3 0.6B → 32B at B32 once per setting on the
+full GSM8K, BBH, HumanEval+ and GPQA Diamond test sets. Each dataset gets
+36 router tests and two speculative tests. A fresh run submits 152 single-GPU
+tasks with a concurrency limit of 20.
+
+| Methods | Settings |
+|---|---|
+| Canary, CITER, Co-LLM, R2R | Raw thresholds 0.1 through 0.9 in steps of 0.1 |
+| EAGLE-3 | 3 draft tokens |
+| Suffix | Up to 24 draft tokens |
+
 ```bash
+bash sweep.sh check
 bash sweep.sh plan
 bash sweep.sh run
 bash sweep.sh report
 ```
 
-Set `MAX_NUM_SEQS` for the entire sweep or pass `--max-num-seqs N` after
-any action. The command-line setting takes precedence.
+The grid stores `summary.csv` under
+`$CANARY_WORK/outputs/sweep_32k_shared/b32/`. The Tokens/s column uses all
+generated test tokens divided by measured generation time, including the
+final requests. Warmup and grading are excluded. Speedup is NA without a
+matching pure LLM run. The grid saves each expanded command beside its
+output as `*.command.sh`. After jobs exit, rerun `run` to submit missing
+settings. Use a fresh `SWEEP_DIR` when changing models, checkpoints or runtime.
 
-```bash
-export MAX_NUM_SEQS=32
-bash sweep.sh plan
-bash sweep.sh run
-bash sweep.sh report
-```
+Set `MAX_NUM_SEQS` or pass `--max-num-seqs N` after any action. The flag takes
+precedence. B16 keeps the original output root. Other sizes use `bN/`
+subdirectories. The separate `fixed` command still defaults to B16.
+Set `SWEEP_ACCOUNT`, `SWEEP_GPUS` and `SWEEP_MEM` for other clusters.
+`SWEEP_TIME` overrides both the BBH and other task time limits.
 
-The default B16 keeps the original output directory. Other sizes use a
-subdirectory such as `b32/` inside the same root, including when using
-`SWEEP_DIR`. Each size tunes its own draft lengths and uses its own LLM
-baseline. Both CSVs include `max_num_seqs`. This is a concurrency cap. Memory
-and available requests can reduce the actual batch size. The fixed
-comparison defaults to 16 and takes an explicit `--max-num-seqs`.
+Both modes use a 32,768-token context and batch budget with graph cap 1,024.
+Queued routers use 256 positions, four wait rounds, incremental penalties,
+incremental blocks, packed history reuse, compact steps and overlapped sampling.
+Gemma uses full block-table refresh where incremental updates are unsupported.
 
-Both sweep modes call `baseline/inference.py` with 32,768 context and batch
-tokens, and graph cap 1,024. Queued routers use 256 positions, four wait
-rounds, incremental penalties, incremental blocks, packed history reuse,
-compact steps and overlapped sampling. Gemma's hybrid attention uses the
-runtime's full block-table refresh where incremental updates are unsupported.
-
-The full grid schedules 212 tasks with up to 20 concurrent GPUs. Each runs
-three tests per setting on GSM8K, BBH, HumanEval+ or GPQA Diamond. Raw router
-thresholds are 0.05, 0.2, 0.4, 0.6, 0.8 and 0.95. Each speculative task first
-times EAGLE-3 lengths 1–5 or Suffix lengths 4, 8, 16 and 24 on separate prompts.
-The highest validation tokens/s wins, with ties going to shorter drafts.
-[baseline/validation.py](baseline/validation.py) prepares the timing sets. They exclude warmup and test prompts and contain 200, 49, 70
-and 200 questions respectively in the task order above.
-
-The grid saves each expanded command beside the output as `*.command.sh`.
-Rerun `run` after unfinished jobs exit. The report writes `summary.csv` and
-`validation.csv` under `$CANARY_WORK/outputs/sweep_32k_shared`. Use a fresh
-`SWEEP_DIR` when changing models, checkpoints or runtime.
+Each speculative method skips validation when its draft length list has one
+entry. To tune a method, put multiple lengths in its `eagle_tokens` or
+`suffix_tokens` array in `sweep.sh`. The highest validation throughput wins,
+with ties going to shorter drafts. Only tuned methods have rows in
+`validation.csv`. The timing prompts exclude warmup and test questions.

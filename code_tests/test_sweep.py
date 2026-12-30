@@ -142,27 +142,42 @@ def test_fixed_commands(batch, monkeypatch, tmp_path):
             assert (a.queued_flush_positions, a.queued_wait_rounds) == (256, 4)
 
 
-def test_sweep_plan(tmp_path):
-    import os
+def test_sweep_plan(tmp_path, monkeypatch):
+    import csv
     from pathlib import Path
     import subprocess
 
-    plan = subprocess.check_output(
-        ["bash", "sweep.sh", "plan"],
-        cwd=Path(__file__).resolve().parents[1],
-        env=dict(
-            os.environ,
-            CANARY_WORK=str(tmp_path),
-            SWEEP_DIR=str(tmp_path / "out"),
-            SWEEP_PAIRS="qwen8 qwen32 gemma27",
-        ),
-        text=True,
-    ).splitlines()
-    assert len(set(plan)) == len(plan) == 212
-    assert "qwen32 bbh collm 0.4" in plan
-    assert "gemma27 gpqa suffix tune" in plan
-    assert "qwen8 gsm8k eagle3 tune" in plan
-    assert not any("rstitch" in line for line in plan)
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.setenv("CANARY_WORK", str(tmp_path))
+    monkeypatch.setenv("SWEEP_DIR", str(tmp_path / "out"))
+    monkeypatch.delenv("SWEEP_PAIRS", raising=False)
+    monkeypatch.delenv("MAX_NUM_SEQS", raising=False)
+
+    def invoke(action):
+        return subprocess.check_output(["bash", "sweep.sh", action], cwd=root, text=True)
+
+    plan = invoke("plan").splitlines()
+    expected = set()
+    for task in ("gsm8k", "bbh", "humanevalplus", "gpqa"):
+        for method in ("canary", "citer", "collm", "r2r"):
+            expected.update(f"qwen32 {task} {method} 0.{i}" for i in range(1, 10))
+        expected.add(f"qwen32 {task} eagle3 k3")
+        expected.add(f"qwen32 {task} suffix k24")
+    assert len(plan) == 152 and set(plan) == expected
+    invoke("report")
+    with (tmp_path / "out/b32/summary.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 152
+    assert all(r["Runs"] == "0/1" and r["max_num_seqs"] == "32" for r in rows)
+    assert {(r["Method"], r["Draft tokens"]) for r in rows if r["Draft tokens"]} == {
+        ("eagle3", "3"), ("suffix", "24")
+    }
+
+    monkeypatch.setenv("SWEEP_PAIRS", "qwen8 qwen32 gemma27")
+    plan = invoke("plan").splitlines()
+    assert len(set(plan)) == len(plan) == 288
+    assert "gemma27 gpqa suffix k24" in plan
+    assert "qwen8 gsm8k eagle3 k3" in plan
 
 
 def test_timing_selection_uses_only_complete_verified_runs(tmp_path, monkeypatch):
@@ -232,9 +247,10 @@ def test_sweep_batch_size(tmp_path):
     for size, options, folder in ((32, [], "b32"), (128, ["--max_num_seq", "128"], "b128"),
                                   (16, ["--max-num-seqs", "16"], "")):
         assert invoke("report", *options).returncode == 0
-        for name in ("summary.csv", "validation.csv"):
-            with (out / folder / name).open() as f:
-                assert {row["max_num_seqs"] for row in csv.DictReader(f)} == {str(size)}
+        with (out / folder / "summary.csv").open() as f:
+            assert {row["max_num_seqs"] for row in csv.DictReader(f)} == {str(size)}
+        with (out / folder / "validation.csv").open() as f:
+            assert not list(csv.DictReader(f))
     for invalid in ("0", "3.5", "-1", "32769", "abc"):
         assert invoke("plan", "--max-num-seqs", invalid).returncode == 2
 

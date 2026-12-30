@@ -19,17 +19,18 @@ fi
 
 # bash sweep.sh run submits the missing cells on Fox. Use plan or report offline.
 datasets=(gsm8k bbh humanevalplus gpqa)
-read -ra pairs <<< "${SWEEP_PAIRS:-qwen8 qwen32 gemma27}"
-thresholds=(0.05 0.2 0.4 0.6 0.8 0.95)
-repeats=3
+read -ra pairs <<< "${SWEEP_PAIRS:-qwen32}"
+thresholds=(0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9)
+repeats=1
 max_parallel=20
-max_num_seq=${MAX_NUM_SEQS:-16}
+max_num_seq=${MAX_NUM_SEQS:-32}
 capture_size=1024
-bbh_time=24:00:00
-other_time=12:00:00
+bbh_time=${SWEEP_TIME:-24:00:00}
+other_time=${SWEEP_TIME:-12:00:00}
 validation_repeats=1
-eagle_tokens=(1 2 3 4 5)
-suffix_tokens=(4 8 16 24)
+# A single draft length goes straight to test. Multiple lengths enable validation.
+eagle_tokens=(3)
+suffix_tokens=(24)
 # The selected concurrency follows the array workers via sbatch --export=ALL.
 case "${2:-}" in
     --max-num-seqs|--max-num-seq|--max_num_seq|--max_num_seqs)
@@ -59,7 +60,7 @@ weights[qwen8,canary]="checkpoints/native_margin_three_0.6_8B.pt"
 weights[qwen8,r2r]="${BASELINE_ASSETS:-$work/baseline_assets/gsm8k_06b_8b}/r2r/default_router.pt"
 weights[qwen8,eagle3]="$work/models/Qwen3-8B-speculator.eagle3"
 
-methods[qwen32]="llm slm canary citer collm r2r suffix eagle3"
+methods[qwen32]="canary citer collm r2r eagle3 suffix"
 small_models[qwen32]="$work/models/Qwen3-0.6B"
 large_models[qwen32]="$work/models/Qwen3-32B"
 assets32="$work/baseline_assets/gsm8k_06b_32b"
@@ -77,7 +78,7 @@ weights[gemma27,canary]="checkpoints/native_margin_three_gemma3_1b_27b.pt"
 common_args=(--runtime "$work/vllm-duo" --benchmark-root "$benchmark"
   --context-window 32768 --max-num-seqs "$max_num_seq" --max-num-batched-tokens 32768
   --max-cudagraph-capture-size "$capture_size")
-router_args=(--queued-flush-positions 256 --queued-wait-rounds 4
+router_args=(--large-batch-stats --queued-flush-positions 256 --queued-wait-rounds 4
   --incremental-penalty --incremental-blocks --reuse-packed-history --compact-steps --overlap-sampling)
 entry=baseline/inference.py
 
@@ -127,7 +128,10 @@ check_inputs() {
             configure_method "$method"
             require_path "$small_model/config.json"
             if [[ -n "${weights[$pair,$method]:-}" ]]; then require_path "${weights[$pair,$method]}"; fi
-            if [[ "$method" == eagle3 || "$method" == suffix ]]; then need_validation=1; fi
+            if [[ "$method" == eagle3 && ${#eagle_tokens[@]} -gt 1 ]] ||
+               [[ "$method" == suffix && ${#suffix_tokens[@]} -gt 1 ]]; then
+                need_validation=1
+            fi
             if [[ "$method" == eagle3 ]]; then require_path "${weights[$pair,$method]}/config.json"; fi
             if [[ -n "${router_source[$pair,$method]:-}" ]]; then require_path "${router_source[$pair,$method]}"; fi
         done
@@ -173,7 +177,9 @@ run_task() {
     read -r pair dataset method point <<< "$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$1")"
     configure_method "$method"
     dir="$output/$pair/$dataset/$method"
-    if [[ "$point" == tune ]]; then
+    if [[ "$point" == k* ]]; then
+        extra=(--draft-tokens "${point#k}")
+    elif [[ "$point" == tune ]]; then
         candidates=("${suffix_tokens[@]}")
         if [[ "$method" == eagle3 ]]; then candidates=("${eagle_tokens[@]}"); fi
         for k in "${candidates[@]}"; do
@@ -197,6 +203,7 @@ submit() {
     check_inputs
     mkdir -p "$output/logs"
     local cycle plan count job short_ids
+    local -a hold=()
     cycle=$(mktemp -d "$output/logs/sweep.XXXXXX")
     cp "$source_file" "$cycle/sweep.sh"
     plan="$cycle/tasks.txt"
@@ -204,18 +211,21 @@ submit() {
     count=$(wc -l < "$plan")
     if (( count == 0 )); then echo "Complete"; return; fi
     unset TMPDIR APPTAINER_TMPDIR APPTAINER_CACHEDIR
-    job=$(sbatch --parsable --account=ec403 --partition=accel --gpus=a100_80:1 \
-      --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=64G --hold --time="$bbh_time" \
+    if [[ "$bbh_time" != "$other_time" ]]; then hold=(--hold); fi
+    job=$(sbatch --parsable --account="${SWEEP_ACCOUNT:-ec403}" --partition=accel --gpus="${SWEEP_GPUS:-a100_80:1}" \
+      --nodes=1 --ntasks=1 --cpus-per-task=8 --mem="${SWEEP_MEM:-64G}" "${hold[@]}" --time="$bbh_time" \
       --job-name="canary-b$max_num_seq" --array="0-$((count - 1))%$max_parallel" \
       --chdir="$PWD" --output="$cycle/%A_%a.log" --export=ALL \
       "$cycle/sweep.sh" run "$plan")
     job=${job%%;*}
-    short_ids=$(awk -v job="$job" '$2!="bbh" {printf "%s%s_%d", sep,job,NR-1; sep=","}' "$plan")
-    if [[ -n "$short_ids" ]] && ! scontrol update JobId="$short_ids" TimeLimit="$other_time"; then
-        scancel "$job"
-        exit 1
+    if [[ ${#hold[@]} -gt 0 ]]; then
+        short_ids=$(awk -v job="$job" '$2!="bbh" {printf "%s%s_%d", sep,job,NR-1; sep=","}' "$plan")
+        if [[ -n "$short_ids" ]] && ! scontrol update JobId="$short_ids" TimeLimit="$other_time"; then
+            scancel "$job"
+            exit 1
+        fi
+        scontrol release "$job"
     fi
-    scontrol release "$job"
     echo "Array $job | B$max_num_seq | $count tasks | $plan"
 }
 

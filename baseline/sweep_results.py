@@ -21,7 +21,7 @@ FLAGS = (
     "overlap_sampling",
 )
 PURE = ("slm", "llm")
-MAX_NUM_SEQS = int(os.environ.get("MAX_NUM_SEQS", "16"))
+MAX_NUM_SEQS = int(os.environ.get("MAX_NUM_SEQS", "32"))
 
 
 def digest(path):
@@ -163,7 +163,10 @@ def process(mode):
             for method in dict.fromkeys(methods.split()):
                 folder = base / method
                 points = ["fixed"] if method in PURE else thresholds.split()
-                if method in grids:
+                tune = method in grids and len(grids[method]) > 1
+                if method in grids and not tune:
+                    points = ["k" + grids[method][0]]
+                elif tune:
                     point = best(folder, method)
                     points = [point] if point else []
                     if mode == "plan" and not point:
@@ -197,7 +200,7 @@ def process(mode):
                     rows = runs(folder, "test", method, point)
                     if mode == "plan":
                         if len(rows) < n:
-                            print(pair, task, method, "tune" if method in grids else point)
+                            print(pair, task, method, "tune" if tune else point)
                         continue
                     report.append(
                         [
