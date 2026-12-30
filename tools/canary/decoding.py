@@ -460,7 +460,10 @@ def run(
     summary = {
         "split": getattr(a, "split", "test"),
         **getattr(a, "validation_info", {}),
-        **generation_stats(prompts, results, records, timing),
+        **generation_stats(
+            prompts, results, records, timing,
+            latency_path=Path(str(a.output) + ".latencies.csv"),
+        ),
         "max_num_seqs": a.max_num_seqs,
         "max_num_batched_tokens": a.max_num_batched_tokens,
         "max_cudagraph_capture_size": a.max_cudagraph_capture_size,

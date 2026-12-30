@@ -160,6 +160,23 @@ def result(method):
     return row
 
 
+def performance(row):
+    """Keep request latency separate from batch throughput."""
+    keys = (
+        "questions_per_second", "correct_per_second", "mean_input_tokens",
+        "mean_output_tokens", "p95_output_tokens", "truncation_rate",
+        "aggregate_ms_per_output_token", "gpu_memory_peak_gib",
+        "torch_peak_allocated_gib", "torch_peak_reserved_gib",
+    )
+    values = {key: row.get(key) for key in keys}
+    for metric in ("ttft", "tpot", "ttpt", "e2e", "queue", "prefill", "prefill_per_input_token", "decode"):
+        values[f"{metric}_requests"] = row[f"{metric}_requests"]
+        for stat in ("mean", "p50", "p95", "p99"):
+            key = f"{stat}_{metric}_ms"
+            values[key] = row[key]
+    return {k: round(v, 6) if isinstance(v, float) else v for k, v in values.items()}
+
+
 def report():
     rows = {m: result(m) for m in METHODS}
     base = rows["llm"]
@@ -204,6 +221,7 @@ def report():
                 "forwards_per_1k_tokens": round(stats.get("forwards_per_1k_output", 0), 3),
                 "retention_pct": round(100 * row["correct"] / base["correct"], 3),
                 "q90": 10 * row["correct"] >= 9 * base["correct"],
+                **performance(row),
             }
         )
     with (OUTPUT / "comparison.csv").open("w", newline="") as f:

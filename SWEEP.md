@@ -58,6 +58,24 @@ for positions per forward. The LLM ratio counts generated tokens selected from
 the LLM. Speedup uses the measured pure 32B output tokens/s. Q90 means at
 least 90% of the pure 32B correct count.
 
+The report includes mean, median, P95, P99 and valid request counts for
+latencies in milliseconds. Each `*.latencies.csv` keeps the underlying rows.
+
+| Metric | Per-request definition |
+|---|---|
+| TTFT | Arrival to first token, including queue time |
+| TPOT | First to last token divided by output length minus one, for multi-token answers |
+| E2E | TTFT plus elapsed time from first to last token |
+| TTPT | E2E divided by output length, including queue and prefill |
+| Queue | Enqueue to first scheduling |
+| Prefill | First scheduling to first token, also reported per input token |
+| Decode | First to last token |
+
+All 1,319 questions enter one offline batch. Later requests can wait behind many
+others. TTFT and TTPT reflect that wait. `aggregate_ms_per_output_token` uses
+wall time divided by total output tokens across the batch. Peak memory includes
+NVML process samples and PyTorch allocation and reservation peaks in GiB.
+
 ## Four-task sweep
 
 ```bash

@@ -76,6 +76,34 @@ class TestMetrics(unittest.TestCase):
         with self.assertRaises(ValueError):
             generation_stats(prompts, results, records, {"seconds": 2})
 
+    def test_latency_report_includes_queue_and_handles_single_tokens(self):
+        from gsm8k_b16 import performance
+
+        prompts = [{"prompt_token_ids": [3, 1]}] * 2
+        results = [NS(metrics=NS(queued_ts=1, scheduled_ts=1.25, first_token_ts=1.5,
+                                 last_token_ts=2, first_token_latency=.5)),
+                   NS(metrics=NS(first_token_latency=.25))]
+        records = [dict(id="q1", output_token_ids=[1, 2, 3], large_tokens=1, finish_reason="stop"),
+                   dict(id="q2", output_token_ids=[0], large_tokens=0, finish_reason="stop")]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "latencies.csv"
+            stats = generation_stats(prompts, results, records, {"seconds": 2}, latency_path=path)
+            with path.open() as stream:
+                a, b = list(csv.DictReader(stream))
+        self.assertEqual(a["id"], "q1")
+        self.assertAlmostEqual(float(a["ttpt_ms"]), 1000 / 3)
+        self.assertEqual(b["tpot_ms"], "")
+        report = performance(stats)
+        self.assertEqual(report["p95_ttft_ms"], 500)
+        self.assertEqual(report["mean_tpot_ms"], 250)
+        self.assertEqual(report["tpot_requests"], 1)
+        self.assertEqual(report["ttpt_requests"], 2)
+        self.assertEqual(report["p99_e2e_ms"], 1000)
+        self.assertEqual(report["mean_queue_ms"], 250)
+        self.assertEqual(report["mean_prefill_per_input_token_ms"], 125)
+        self.assertAlmostEqual(report["mean_ttpt_ms"], (1000 / 3 + 250) / 2, places=5)
+        self.assertEqual(report["aggregate_ms_per_output_token"], 500)
+
     def test_csv_and_json_preserve_ifeval(self):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root) / "rows.jsonl"
