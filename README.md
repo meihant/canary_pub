@@ -22,7 +22,7 @@ bash install_container.sh
 ```
 
 [install_container.sh](install_container.sh) pairs `vllm/vllm-openai:v0.12.0`
-with [vLLM-Duo v1.4](https://github.com/meihant/vllm-duo/commit/e3bfb655f9e1291ac7f72611790dbfab0b97399e).
+with [vLLM-Duo v1.4](https://github.com/meihant/vllm-duo/commit/c7ed93e1acac18f400b466ec46fd8c568c1b3830).
 [download.sh](download.sh) prepares the four [balanced20_v1](train/configs/benchmark_default.json)
 tasks, grading files, timing prompts, model weights, routers and offline wheels.
 The example selects Qwen3 0.6B → 8B. See [SWEEP.md](SWEEP.md) for all three

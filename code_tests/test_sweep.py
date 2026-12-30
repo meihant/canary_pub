@@ -116,17 +116,24 @@ def test_penalty_excludes_prompt_and_keeps_draft_history():
     assert m.prompt_token_ids.shape == (2, 4)
 
 
-@pytest.mark.parametrize("batch", [16, 32])
-def test_fixed_commands(batch, monkeypatch):
+@pytest.mark.parametrize("batch", [16, 32, 64])
+def test_fixed_commands(batch, monkeypatch, tmp_path):
     import gsm8k_b16 as fixed
 
     monkeypatch.delenv("GSM8K_OUTPUT", raising=False)
     assert fixed.output_dir(16) != fixed.output_dir(32)
-    assert fixed.METHODS == ("llm", "slm", "canary", "citer", "collm", "r2r")
+    monkeypatch.setattr(fixed, "DRAFT_MODEL", tmp_path)
+    (tmp_path / "config.json").write_text("{}")
+    assert fixed.METHODS == ("llm", "slm", "canary", "citer", "collm", "r2r", "eagle3", "suffix")
     for method in fixed.METHODS:
         a = entry.args(fixed.command(method, batch)[1:])
         assert a.threshold == fixed.THRESHOLDS.get(method)
-        assert a.incremental_penalty and a.large_batch_stats == (method != "slm")
+        if method in ("eagle3", "suffix"):
+            assert a.draft_tokens == {"eagle3": 3, "suffix": 24}[method]
+            assert not a.incremental_penalty and not a.large_batch_stats
+            assert entry.engine_options(a)["model"] == a.large_model
+        else:
+            assert a.incremental_penalty and a.large_batch_stats == (method != "slm")
         assert a.max_num_seqs == batch and a.context_window == a.max_num_batched_tokens == 32768
         assert a.max_cudagraph_capture_size == 1024 and "Qwen3-32B" in a.large_model
         assert ("CoLLM" in a.small_model) == (method == "collm")
@@ -232,20 +239,95 @@ def test_sweep_batch_size(tmp_path):
         assert invoke("plan", "--max-num-seqs", invalid).returncode == 2
 
 
-def test_llm_allocator_respects_explicit_settings(monkeypatch):
+@pytest.mark.parametrize("method", ["llm", "eagle3", "suffix"])
+def test_large_model_allocator(monkeypatch, tmp_path, method):
     import os
 
-    monkeypatch.delenv("PYTORCH_CUDA_ALLOC_CONF", raising=False)
-    monkeypatch.delenv("PYTORCH_ALLOC_CONF", raising=False)
+    (tmp_path / "config.json").write_text("{}")
+    extra = ["--draft-model", str(tmp_path)] if method == "eagle3" else []
+    a = cli(method, *extra)
     monkeypatch.setattr(entry.decoding, "run", lambda *args, **kwargs: None)
+    cuda = "PYTORCH_CUDA_ALLOC_CONF"
+    monkeypatch.delenv(cuda, raising=False)
+    monkeypatch.delenv("PYTORCH_ALLOC_CONF", raising=False)
     entry.run(cli("slm"), [], [])
-    assert "PYTORCH_ALLOC_CONF" not in os.environ
-    monkeypatch.setenv("PYTORCH_CUDA_ALLOC_CONF", "backend:cudaMallocAsync")
-    entry.run(cli("llm"), [], [])
-    assert "PYTORCH_ALLOC_CONF" not in os.environ
-    monkeypatch.delenv("PYTORCH_CUDA_ALLOC_CONF")
-    entry.run(cli("llm"), [], [])
-    assert os.environ["PYTORCH_ALLOC_CONF"] == "expandable_segments:True"
-    monkeypatch.setenv("PYTORCH_ALLOC_CONF", "backend:cudaMallocAsync")
-    entry.run(cli("llm"), [], [])
-    assert os.environ["PYTORCH_ALLOC_CONF"] == "backend:cudaMallocAsync"
+    entry.run(cli("canary"), [], [])
+    entry.run(cli("llm", "--grade-only"), [], [])
+    assert cuda not in os.environ
+    entry.run(a, [], [])
+    assert os.environ[cuda] == "expandable_segments:True"
+    monkeypatch.delenv(cuda)
+    monkeypatch.setenv("PYTORCH_ALLOC_CONF", "max_split_size_mb:128")
+    entry.run(a, [], [])
+    assert os.environ[cuda] == "max_split_size_mb:128"
+    monkeypatch.setenv(cuda, "backend:cudaMallocAsync")
+    entry.run(a, [], [])
+    assert os.environ[cuda] == "backend:cudaMallocAsync"
+
+
+def test_fixed_plan_and_command_log(tmp_path, monkeypatch):
+    import os
+    import runpy
+    import shlex
+    import subprocess
+    import sys
+    from pathlib import Path
+    import gsm8k_b16 as fixed
+
+    root = Path(fixed.__file__).parent
+    monkeypatch.setenv("SWEEP_PYTHON", sys.executable)
+    monkeypatch.setenv("CANARY_WORK", str(tmp_path / "work with spaces"))
+    monkeypatch.delenv("GSM8K_OUTPUT", raising=False)
+    for b in ("16", "32", "64"):
+        lines = subprocess.check_output(
+            ["bash", "sweep.sh", "fixed", "plan", "--max-num-seqs", b], cwd=root, text=True
+        ).splitlines()
+        assert lines == [
+            f"bash sweep.sh fixed run {m} --max-num-seqs {b}" for m in fixed.METHODS
+        ]
+    monkeypatch.chdir(root)
+    monkeypatch.setattr(sys, "argv", ["gsm8k_b16.py", "smoke", "suffix", "--max-num-seqs", "64"])
+    spy = []
+    monkeypatch.setattr(subprocess, "run", lambda args, **kwargs: spy.append(args))
+    app = runpy.run_path(fixed.__file__)
+    app["main"].__globals__["check"] = lambda *_: None
+    app["main"]()
+    replay = (app["output_dir"](64) / "suffix.smoke.sh").read_text().splitlines()
+    assert shlex.split(replay[0])[1] == "CANARY_WORK=" + os.environ["CANARY_WORK"]
+    assert replay[2] == "bash sweep.sh fixed smoke suffix --max-num-seqs 64"
+    assert shlex.split(replay[3][2:])[1:] == spy[0][1:]
+    assert spy[0][-1] == "--smoke"
+
+
+def test_sweep_container_settings(tmp_path):
+    import os
+    from pathlib import Path
+    import subprocess
+
+    root = Path(__file__).resolve().parents[1]
+    for name in ("images/vllm-0.12.0-arm64.sif", "envs/inference-0.12.0-arm64/bin/activate",
+                 "vllm-duo/vllm_dual/__init__.py"):
+        target = tmp_path / name
+        target.parent.mkdir(parents=True)
+        target.touch()
+    stub = tmp_path / "apptainer"
+    stub.write_text(
+        '#!/bin/bash\necho "$APPTAINERENV_VLLM_ENABLE_FLASHINFER_AUTOTUNE" '
+        '"${APPTAINERENV_PYTORCH_CUDA_ALLOC_CONF-unset}" '
+        '"${APPTAINERENV_PYTORCH_ALLOC_CONF-unset}"\n'
+    )
+    stub.chmod(0o755)
+    env = dict(CANARY_WORK=str(tmp_path), CANARY_ARCH="arm64",
+               PATH=str(tmp_path) + os.pathsep + os.environ["PATH"])
+
+    def invoke():
+        return subprocess.check_output(
+            ["bash", "sweep.sh", "fixed", "run", "llm"], cwd=root, env=env, text=True
+        ).strip()
+
+    assert invoke() == "0 unset unset"
+    env.update(VLLM_ENABLE_FLASHINFER_AUTOTUNE="1", PYTORCH_CUDA_ALLOC_CONF="a",
+               PYTORCH_ALLOC_CONF="b")
+    assert invoke() == "1 a b"
+    env.update(APPTAINERENV_PYTORCH_CUDA_ALLOC_CONF="c")
+    assert invoke() == "1 c b"

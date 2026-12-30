@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -18,7 +19,9 @@ LARGE = WORK / "models/Qwen3-32B"
 SMALL = WORK / "models/Qwen3-0.6B"
 COLLM = ASSETS / "collm/CoLLM_Qwen3_0_6B"
 THRESHOLDS = {"canary": 0.45, "citer": 0.915, "collm": 0.55, "r2r": 0.83}
-METHODS = ("llm", "slm", *THRESHOLDS)
+DRAFTS = {"eagle3": 3, "suffix": 24}
+DRAFT_MODEL = WORK / "models/Qwen3-32B-speculator.eagle3"
+METHODS = ("llm", "slm", *THRESHOLDS, *DRAFTS)
 HEADS = {
     "canary": ROOT / "checkpoints/native_margin_three_0.6_32B.pt",
     "citer": ASSETS / "citer/confidence_model.pth",
@@ -68,12 +71,17 @@ def command(method, batch=16):
         32768,
         "--max-cudagraph-capture-size",
         1024,
-        "--incremental-penalty",
         "--output",
         output_dir(batch) / f"{method}.jsonl",
     ]
-    if method != "slm":
-        args.append("--large-batch-stats")
+    if method in DRAFTS:
+        args.extend(["--draft-tokens", DRAFTS[method]])
+        if method == "eagle3":
+            args.extend(["--draft-model", DRAFT_MODEL])
+    else:
+        args.append("--incremental-penalty")
+        if method != "slm":
+            args.append("--large-batch-stats")
     if method in THRESHOLDS:
         args.extend(
             [
@@ -106,6 +114,12 @@ def check(method, batch):
     if a.checkpoint and not a.checkpoint.is_file():
         raise FileNotFoundError(a.checkpoint)
     options = inference.engine_options(a)
+    if method in DRAFTS:
+        spec = options["speculative_config"]
+        if spec["method"] != method or spec["num_speculative_tokens"] != DRAFTS[method]:
+            raise ValueError(f"Invalid draft settings for {method}")
+        if method == "eagle3" and not (DRAFT_MODEL / "model.safetensors").is_file():
+            raise FileNotFoundError(DRAFT_MODEL / "model.safetensors")
     if method in THRESHOLDS:
         cfg = DualModelConfig.from_additional_config(options["additional_config"])
         if cfg.router_large_threshold != THRESHOLDS[method] or not all(
@@ -127,7 +141,7 @@ def result(method, batch):
         or row["threshold"] != THRESHOLDS.get(method)
         or row["test_sha256"] != digest(DATA / "tasks/gsm8k/test.jsonl")
         or row["output_sha256"] != digest(path)
-        or not row["incremental_penalty"]
+        or row["incremental_penalty"] != (method not in DRAFTS)
         or (
             row["max_num_seqs"],
             row["max_num_batched_tokens"],
@@ -138,7 +152,16 @@ def result(method, batch):
     ):
         raise ValueError(f"Incomplete or incompatible run for {method}")
     engine = row["engine"]
-    expected = {"llm": LARGE, "collm": COLLM}.get(method, SMALL)
+    expected = LARGE if method == "llm" or method in DRAFTS else SMALL
+    if method == "collm":
+        expected = COLLM
+    if method in DRAFTS:
+        spec = engine["speculative_config"]
+        if (spec["method"] != method or spec["num_speculative_tokens"] != DRAFTS[method]
+                or row["verified_draft_tokens"] <= 0):
+            raise ValueError(f"Invalid verified drafts for {method}")
+        if method == "eagle3" and Path(spec["model"]).resolve() != DRAFT_MODEL.resolve():
+            raise ValueError("Wrong EAGLE-3 draft model")
     if Path(engine["model"]).resolve() != expected.resolve():
         raise ValueError(f"Wrong primary model for {method}")
     if method in THRESHOLDS:
@@ -152,7 +175,7 @@ def result(method, batch):
         or not all(row[name] for name in FLAGS)
     ):
         raise ValueError(f"Queue settings changed for {method}")
-    if method != "slm":
+    if method == "llm" or method in THRESHOLDS:
         stats = row["large_batch_stats"]
         if (
             stats["capture_limit"] != 1024
@@ -208,6 +231,8 @@ def report(batch):
                 "method": method,
                 "max_num_seqs": batch,
                 "threshold": row["threshold"],
+                "draft_tokens": DRAFTS.get(method),
+                "verified_draft_tokens": row.get("verified_draft_tokens"),
                 "correct": row["correct"],
                 "accuracy_pct": round(100 * row["score"], 3),
                 "tokens_per_second": round(row["output_tokens_per_second"], 2),
@@ -216,13 +241,13 @@ def report(batch):
                 ),
                 "seconds": round(row["seconds"], 2),
                 "output_tokens": row["output_tokens"],
-                "llm_pct": round(100 * row["large_token_ratio"], 3),
-                "llm_tokens": row["large_tokens"],
-                "llm_forward_calls": stats.get("forwards", 0),
-                "llm_positions": stats.get("positions", 0),
+                "llm_pct": None if method in DRAFTS else round(100 * row["large_token_ratio"], 3),
+                "llm_tokens": None if method in DRAFTS else row["large_tokens"],
+                "llm_forward_calls": None if method in DRAFTS else stats.get("forwards", 0),
+                "llm_positions": None if method in DRAFTS else stats.get("positions", 0),
                 "llm_positions_per_forward": round(stats["mean_positions"], 3) if stats else None,
                 "llm_requests_per_forward": round(stats["mean_requests"], 3) if stats else None,
-                "forwards_per_1k_tokens": round(stats.get("forwards_per_1k_output", 0), 3),
+                "forwards_per_1k_tokens": None if method in DRAFTS else round(stats.get("forwards_per_1k_output", 0), 3),
                 "retention_pct": round(100 * row["correct"] / base["correct"], 3),
                 "q90": 10 * row["correct"] >= 9 * base["correct"],
                 **performance(row),
@@ -237,7 +262,7 @@ def report(batch):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["check", "run", "submit", "report"])
+    parser.add_argument("action", choices=["check", "plan", "run", "smoke", "submit", "report"])
     parser.add_argument("method", nargs="?", choices=METHODS)
     parser.add_argument("--max-num-seqs", "--max_num_seq", type=int, default=16)
     a = parser.parse_args()
@@ -245,47 +270,77 @@ def main():
     if not 1 <= batch <= 32768:
         parser.error("--max-num-seqs must be between 1 and 32768")
     os.chdir(ROOT)
+    sys.path.insert(0, str(WORK / "vllm-duo"))
+    if a.action == "plan":
+        for method in [a.method] if a.method else METHODS:
+            print(shlex.join(["bash", "sweep.sh", "fixed", "run", method, "--max-num-seqs", str(batch)]))
+        return
     if a.action == "report":
         return report(batch)
     if a.action == "submit":
         if a.method:
-            parser.error("submit schedules the six-method comparison")
+            parser.error("submit schedules the full comparison")
         output_dir(batch).mkdir(parents=True, exist_ok=True)
         subprocess.run(
-            ["bash", "run.sh", "gsm8k_b16.py", "check", "--max-num-seqs", str(batch)],
+            ["bash", "sweep.sh", "fixed", "check", "--max-num-seqs", str(batch)],
             check=True,
         )
         cmd = [
             "sbatch",
             "--parsable",
-            "--account=ec403",
+            "--account=" + os.environ.get("SWEEP_ACCOUNT", "ec403"),
             "--partition=accel",
-            "--gpus=a100_80:1",
+            "--gpus=" + os.environ.get("SWEEP_GPUS", "a100_80:1"),
             "--nodes=1",
             "--ntasks=1",
             "--cpus-per-task=8",
-            "--mem=64G",
-            "--time=12:00:00",
+            "--mem=" + os.environ.get("SWEEP_MEM", "64G"),
+            "--time=" + os.environ.get("SWEEP_TIME", "12:00:00"),
             f"--job-name=gsm8k32-b{batch}",
-            "--array=0-5",
+            f"--array=0-{len(METHODS)-1}",
             f"--output={output_dir(batch)}/%A_%a.log",
             "--wrap",
-            f"bash run.sh gsm8k_b16.py run --max-num-seqs {batch}",
+            f"bash sweep.sh fixed run --max-num-seqs {batch}",
         ]
-        print(subprocess.check_output(cmd).decode().strip())
+        print(shlex.join(cmd), flush=True)
+        job = subprocess.check_output(cmd, text=True).strip().split(";")[0]
+        (output_dir(batch) / f"submit-{job}.sh").write_text(shlex.join(cmd) + "\n")
+        print(job)
         return
     if a.action == "check":
         for method in [a.method] if a.method else METHODS:
             check(method, batch)
         return
+    if not a.method and "SLURM_ARRAY_TASK_ID" not in os.environ:
+        parser.error("Select a method outside a Slurm array")
     method = a.method or METHODS[int(os.environ["SLURM_ARRAY_TASK_ID"])]
     check(method, batch)
     path = output_dir(batch) / f"{method}.jsonl"
     summary = Path(str(path) + ".summary.json")
-    if not path.exists():
-        subprocess.run([sys.executable, "-u", *command(method, batch)], check=True)
-    elif summary.is_file() and not json.loads(summary.read_text())["grading_complete"]:
-        subprocess.run([sys.executable, "-u", *command(method, batch), "--grade-only"], check=True)
+    args = command(method, batch)
+    if a.action == "smoke":
+        args.append("--smoke")
+    elif path.exists():
+        if not summary.is_file():
+            raise ValueError(f"Incomplete output without a summary: {path}")
+        if not json.loads(summary.read_text())["grading_complete"]:
+            args.append("--grade-only")
+        else:
+            result(method, batch)
+            print("Already verified", path)
+            return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    replay = ["bash", "sweep.sh", "fixed", a.action, method, "--max-num-seqs", str(batch)]
+    record = path.with_suffix(f".{a.action}.sh" if "--grade-only" not in args else ".grade.sh")
+    record.write_text(
+        f"export CANARY_WORK={shlex.quote(str(WORK))}\n"
+        f"export GSM8K_OUTPUT={shlex.quote(str(path.parent))}\n"
+        + shlex.join(replay) + "\n# " + shlex.join(["python", "-u", *args]) + "\n"
+    )
+    print(record.read_text(), flush=True)
+    subprocess.run([sys.executable, "-u", *args], check=True)
+    if a.action == "smoke":
+        return
     row = result(method, batch)
     print(method, row["score"], row["output_tokens_per_second"], row.get("large_batch_stats"))
 

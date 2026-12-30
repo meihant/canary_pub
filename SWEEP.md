@@ -40,21 +40,54 @@ R2R uses separate heads for 8B and 32B. EAGLE-3 uses the matching
 
 ## Fixed Qwen3 0.6B → 32B comparison
 
-```bash
-python3 gsm8k_b16.py submit
-python3 gsm8k_b16.py report
+Set `CANARY_WORK` as above. Each batch size runs all 1,319 GSM8K test prompts
+once per method with natural stopping. Use a fresh work directory for a new
+comparison or a separate `GSM8K_OUTPUT` per batch size.
 
-python3 gsm8k_b16.py submit --max-num-seqs 32
-python3 gsm8k_b16.py report --max-num-seqs 32
+```bash
+for b in 16 32 64; do
+    bash sweep.sh fixed plan --max-num-seqs "$b"
+    bash sweep.sh fixed check --max-num-seqs "$b"
+    bash sweep.sh fixed submit --max-num-seqs "$b"
+done
 ```
 
-Run each report after its six jobs finish. For one GPU use
-`bash run.sh gsm8k_b16.py run canary`. Each method runs all 1,319 GSM8K test
-questions once with natural stopping. Raw thresholds are Canary 0.45,
-CITER 0.915, Co-LLM 0.55 and R2R 0.83. The two pure models use incremental
-repetition penalties. The report writes `comparison.csv` under
-`$CANARY_WORK/outputs/gsm8k_b16_32b` or `$CANARY_WORK/outputs/gsm8k_b32_32b`.
-If overriding `GSM8K_OUTPUT`, use a separate directory for each size.
+Each submission requests eight single-GPU tasks. The defaults target Fox.
+On Olivia set `SWEEP_ACCOUNT=nn9851k`, `SWEEP_GPUS=1`, `SWEEP_MEM=128G`
+and `SWEEP_TIME=04:00:00` in the exported environment. Use a Python 3.11+
+interpreter for planning and reporting (`SWEEP_PYTHON` overrides discovery).
+On an allocated GPU, run one method or a warmup check directly.
+
+```bash
+bash sweep.sh fixed smoke llm --max-num-seqs 32
+bash sweep.sh fixed run canary --max-num-seqs 64
+```
+
+| Method | Fixed setting |
+|---|---|
+| llm, slm | Incremental repetition penalty |
+| canary | 0.45 |
+| citer | 0.915 |
+| collm | 0.55 |
+| r2r | 0.83 |
+| eagle3 | 3 draft tokens with the Qwen3-32B speculator |
+| suffix | Up to 24 draft tokens |
+
+The fixed comparison skips draft selection. Both speculative methods use
+draft-aware penalties and must verify drafts during generation. Their reports
+leave routing and LLM forward counters blank. After the arrays finish, run
+
+```bash
+for b in 16 32 64; do
+    bash sweep.sh fixed report --max-num-seqs "$b"
+done
+```
+
+Each `$CANARY_WORK/outputs/gsm8k_b${b}_32b/` directory contains
+`comparison.csv`, per-method summaries and the exact submission and run
+commands. Each `METHOD.run.sh` records the sweep command and expanded Python
+arguments. Replay it from the repository root. A completed, verified output
+is reused. A smoke run only warms the engine and writes a separate command log.
 
 LLM calls count measured forward passes after warmup. Positions include prefill,
 catch-up and decode, excluding graph padding. Divide total positions by calls
@@ -103,9 +136,9 @@ subdirectory such as `b32/` inside the same root, including when using
 `SWEEP_DIR`. Each size tunes its own draft lengths and uses its own LLM
 baseline. Both CSVs include `max_num_seqs`. This is a concurrency cap. Memory
 and available requests can reduce the actual batch size. The fixed
-`gsm8k_b16.py` comparison defaults to 16 and takes an explicit `--max-num-seqs`.
+comparison defaults to 16 and takes an explicit `--max-num-seqs`.
 
-Both scripts call `baseline/inference.py` with 32,768 context and batch
+Both sweep modes call `baseline/inference.py` with 32,768 context and batch
 tokens, and graph cap 1,024. Queued routers use 256 positions, four wait
 rounds, incremental penalties, incremental blocks, packed history reuse,
 compact steps and overlapped sampling. Gemma's hybrid attention uses the
@@ -119,6 +152,7 @@ The highest validation tokens/s wins, with ties going to shorter drafts.
 [baseline/validation.py](baseline/validation.py) prepares the timing sets. They exclude warmup and test prompts and contain 200, 49, 70
 and 200 questions respectively in the task order above.
 
+The grid saves each expanded command beside the output as `*.command.sh`.
 Rerun `run` after unfinished jobs exit. The report writes `summary.csv` and
 `validation.csv` under `$CANARY_WORK/outputs/sweep_32k_shared`. Use a fresh
 `SWEEP_DIR` when changing models, checkpoints or runtime.

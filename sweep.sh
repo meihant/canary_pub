@@ -1,6 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+python_bin=${SWEEP_PYTHON:-python3}
+if [[ -z ${SWEEP_PYTHON:-} ]] && command -v python3.11 >/dev/null; then
+    python_bin=python3.11
+fi
+
+# The fixed GSM8K comparison uses the same public inference CLI as the grid.
+if [[ ${1:-} == fixed ]]; then
+    cd "$(dirname -- "$0")"
+    shift
+    case "${1:-}" in
+        run|smoke) exec bash run.sh gsm8k_b16.py "$@" ;;
+        plan|check|submit|report) exec "$python_bin" gsm8k_b16.py "$@" ;;
+        *) echo "Usage: bash sweep.sh fixed {plan|check|smoke|submit|run|report} [method] [--max-num-seqs N]" >&2; exit 2 ;;
+    esac
+fi
+
 # bash sweep.sh run submits the missing cells on Fox. Use plan or report offline.
 datasets=(gsm8k bbh humanevalplus gpqa)
 read -ra pairs <<< "${SWEEP_PAIRS:-qwen8 qwen32 gemma27}"
@@ -131,7 +147,7 @@ check_inputs() {
 results() {
     local pair configs=()
     for pair in "${pairs[@]}"; do configs+=("$pair" "${methods[$pair]}"); done
-    python3 baseline/sweep_results.py "$output" "$benchmark" "$repeats" "$validation_repeats" \
+    "$python_bin" baseline/sweep_results.py "$output" "$benchmark" "$repeats" "$validation_repeats" \
       "$capture_size" "${datasets[*]}" "${thresholds[*]}" "${eagle_tokens[*]}" "${suffix_tokens[*]}" "${configs[@]}" -- "$@"
 }
 
@@ -144,8 +160,10 @@ infer() {
         if [[ -e "$old" ]]; then mv "$old" "$old.partial.$SLURM_JOB_ID.$(date +%s)"; fi
     done
     echo "$pair $dataset $method $split $point $file"
-    bash run.sh "$entry" "${common_args[@]}" --large-model "$large" --small-model "$small_model" \
-        "${method_args[@]}" --dataset "$dataset" --router "$method" --split "$split" "$@" --output "$file"
+    local -a cmd=(bash run.sh "$entry" "${common_args[@]}" --large-model "$large" --small-model "$small_model"
+        "${method_args[@]}" --dataset "$dataset" --router "$method" --split "$split" "$@" --output "$file")
+    { printf '%q ' "${cmd[@]}"; printf '\n'; } | tee "$file.command.sh"
+    "${cmd[@]}"
     results check "$file" "$split" "$method" "$point"
 }
 

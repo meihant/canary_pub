@@ -138,10 +138,13 @@ def install_hooks(llm, a):
 
 
 def run(a, validation, test):
-    # The 32K autotune pass can fragment memory before CUDA graph capture.
-    # Configure the allocator before decoding imports PyTorch.
-    if a.router == "llm" and not a.grade_only and "PYTORCH_CUDA_ALLOC_CONF" not in os.environ:
-        os.environ.setdefault("PYTORCH_ALLOC_CONF", "expandable_segments:True")
+    # The pinned CUDA build ignores PYTORCH_ALLOC_CONF for expandable
+    # segments. Use the CUDA key before torch loads, preserving overrides.
+    if a.router in LARGE_ONLY and not a.grade_only:
+        os.environ.setdefault(
+            "PYTORCH_CUDA_ALLOC_CONF",
+            os.environ.get("PYTORCH_ALLOC_CONF", "expandable_segments:True"),
+        )
     if a.split == "validation":
         from baseline.validation import timing_inputs
 

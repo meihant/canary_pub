@@ -13,7 +13,7 @@ To set either explicitly, pass
 must cover the context window. Use the same window for `--grade-only`.
 
 Use the [container installer](install_container.sh) to pin both `vllm` and `vllm_dual` to the same vLLM-Duo v1.4 checkout.
-The tested revision is [e3bfb65](https://github.com/meihant/vllm-duo/commit/e3bfb655f9e1291ac7f72611790dbfab0b97399e).
+The tested revision is [c7ed93e](https://github.com/meihant/vllm-duo/commit/c7ed93e1acac18f400b466ec46fd8c568c1b3830).
 Both entry points default to 16 concurrent requests. For BF16 inference
 they read the local safetensors headers of both models and set the total KV
 budget to 90% of visible GPU memory minus both weights, rounded down to
@@ -23,9 +23,19 @@ uses at least 12 GiB for both KV pools and their reserved blocks. The Gemma3
 use the same pair budget. For example, the 0.6B and 8B pair receives 69 GiB
 on a device with 97,871 MiB visible memory.
 
-The pure LLM CLI defaults to `PYTORCH_ALLOC_CONF=expandable_segments:True` to
-reduce memory fragmentation during kernel autotuning at 32K. An explicit
-PyTorch allocator setting takes precedence.
+For pure LLM, EAGLE-3 and Suffix, the CLI sets
+`PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` before loading PyTorch.
+On the tested GH200 image (PyTorch 2.9.0+cu129), setting only
+`PYTORCH_ALLOC_CONF` left expandable segments disabled. The CUDA-specific
+variable enabled them during 32K startup. Explicit allocator settings
+take precedence, with the CUDA-specific variable first. The container
+launcher forwards both variables. This does not reduce the KV budget.
+
+The container selects FlashAttention for these dense BF16 models and sets
+`VLLM_ENABLE_FLASHINFER_AUTOTUNE=0`. This skips the optional FlashInfer
+profiling pass at the maximum token budget after KV allocation. CUDA graph
+capture and the benchmark warmup still run. Set
+`VLLM_ENABLE_FLASHINFER_AUTOTUNE=1` before invoking `sweep.sh` to opt back in.
 
 Use `--kv-cache-memory-bytes` for a fixed total or other checkpoint formats.
 The engine [splits the total between runners](https://github.com/meihant/vllm-duo/blob/v1.4/docs/benchmarking/queued-decoding.md#kv-memory)
