@@ -116,15 +116,18 @@ def test_penalty_excludes_prompt_and_keeps_draft_history():
     assert m.prompt_token_ids.shape == (2, 4)
 
 
-def test_fixed_commands():
+@pytest.mark.parametrize("batch", [16, 32])
+def test_fixed_commands(batch, monkeypatch):
     import gsm8k_b16 as fixed
 
+    monkeypatch.delenv("GSM8K_OUTPUT", raising=False)
+    assert fixed.output_dir(16) != fixed.output_dir(32)
     assert fixed.METHODS == ("llm", "slm", "canary", "citer", "collm", "r2r")
     for method in fixed.METHODS:
-        a = entry.args(fixed.command(method)[1:])
+        a = entry.args(fixed.command(method, batch)[1:])
         assert a.threshold == fixed.THRESHOLDS.get(method)
         assert a.incremental_penalty and a.large_batch_stats == (method != "slm")
-        assert a.max_num_seqs == 16 and a.context_window == a.max_num_batched_tokens == 32768
+        assert a.max_num_seqs == batch and a.context_window == a.max_num_batched_tokens == 32768
         assert a.max_cudagraph_capture_size == 1024 and "Qwen3-32B" in a.large_model
         assert ("CoLLM" in a.small_model) == (method == "collm")
         if method in fixed.THRESHOLDS:

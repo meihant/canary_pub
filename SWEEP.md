@@ -43,14 +43,18 @@ R2R uses separate heads for 8B and 32B. EAGLE-3 uses the matching
 ```bash
 python3 gsm8k_b16.py submit
 python3 gsm8k_b16.py report
+
+python3 gsm8k_b16.py submit --max-num-seqs 32
+python3 gsm8k_b16.py report --max-num-seqs 32
 ```
 
-Run the report after the six jobs finish. For one GPU use
+Run each report after its six jobs finish. For one GPU use
 `bash run.sh gsm8k_b16.py run canary`. Each method runs all 1,319 GSM8K test
 questions once with natural stopping. Raw thresholds are Canary 0.45,
 CITER 0.915, Co-LLM 0.55 and R2R 0.83. The two pure models use incremental
 repetition penalties. The report writes `comparison.csv` under
-`$CANARY_WORK/outputs/gsm8k_b16_32b`. Use a fresh `GSM8K_OUTPUT` for new runs.
+`$CANARY_WORK/outputs/gsm8k_b16_32b` or `$CANARY_WORK/outputs/gsm8k_b32_32b`.
+If overriding `GSM8K_OUTPUT`, use a separate directory for each size.
 
 LLM calls count measured forward passes after warmup. Positions include prefill,
 catch-up and decode, excluding graph padding. Divide total positions by calls
@@ -99,7 +103,7 @@ subdirectory such as `b32/` inside the same root, including when using
 `SWEEP_DIR`. Each size tunes its own draft lengths and uses its own LLM
 baseline. Both CSVs include `max_num_seqs`. This is a concurrency cap. Memory
 and available requests can reduce the actual batch size. The fixed
-`gsm8k_b16.py` comparison always uses 16.
+`gsm8k_b16.py` comparison defaults to 16 and takes an explicit `--max-num-seqs`.
 
 Both scripts call `baseline/inference.py` with 32,768 context and batch
 tokens, and graph cap 1,024. Queued routers use 256 positions, four wait

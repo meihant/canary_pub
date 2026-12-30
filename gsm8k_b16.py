@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parent
 WORK = Path(os.environ.get("CANARY_WORK", ROOT / "work")).resolve()
 DATA = WORK / "benchmarks/balanced20_v1/development"
 ASSETS = WORK / "baseline_assets/gsm8k_06b_32b"
-OUTPUT = Path(os.environ.get("GSM8K_OUTPUT", WORK / "outputs/gsm8k_b16_32b"))
 LARGE = WORK / "models/Qwen3-32B"
 SMALL = WORK / "models/Qwen3-0.6B"
 COLLM = ASSETS / "collm/CoLLM_Qwen3_0_6B"
@@ -42,7 +41,11 @@ def digest(path):
     return h.hexdigest()
 
 
-def command(method):
+def output_dir(batch):
+    return Path(os.environ.get("GSM8K_OUTPUT", WORK / f"outputs/gsm8k_b{batch}_32b"))
+
+
+def command(method, batch=16):
     args = [
         "baseline/inference.py",
         "--router",
@@ -58,7 +61,7 @@ def command(method):
         "--large-model",
         LARGE,
         "--max-num-seqs",
-        16,
+        batch,
         "--context-window",
         32768,
         "--max-num-batched-tokens",
@@ -67,7 +70,7 @@ def command(method):
         1024,
         "--incremental-penalty",
         "--output",
-        OUTPUT / f"{method}.jsonl",
+        output_dir(batch) / f"{method}.jsonl",
     ]
     if method != "slm":
         args.append("--large-batch-stats")
@@ -88,12 +91,12 @@ def command(method):
     return list(map(str, args))
 
 
-def check(method):
+def check(method, batch):
     from baseline import inference
     from tools.evaluation import inputs
     from vllm_dual.config import DualModelConfig
 
-    a = inference.args(command(method)[1:])
+    a = inference.args(command(method, batch)[1:])
     validation, test = inputs(a)
     if (len(validation), len(test)) != (20, 1319):
         raise ValueError("Incomplete GSM8K release")
@@ -109,11 +112,11 @@ def check(method):
             getattr(cfg, k) for k in FLAGS
         ):
             raise ValueError(f"Invalid routing options for {method}")
-    print(method, "ready", flush=True)
+    print(method, f"B{batch}", "ready", flush=True)
 
 
-def result(method):
-    path = OUTPUT / f"{method}.jsonl"
+def result(method, batch):
+    path = output_dir(batch) / f"{method}.jsonl"
     row = json.loads(Path(str(path) + ".summary.json").read_text())
     if (
         row["dataset"] != "gsm8k"
@@ -131,7 +134,7 @@ def result(method):
             row["context_window"],
             row["max_cudagraph_capture_size"],
         )
-        != (16, 32768, 32768, 1024)
+        != (batch, 32768, 32768, 1024)
     ):
         raise ValueError(f"Incomplete or incompatible run for {method}")
     engine = row["engine"]
@@ -177,8 +180,8 @@ def performance(row):
     return {k: round(v, 6) if isinstance(v, float) else v for k, v in values.items()}
 
 
-def report():
-    rows = {m: result(m) for m in METHODS}
+def report(batch):
+    rows = {m: result(m, batch) for m in METHODS}
     base = rows["llm"]
     table = []
     for method, row in rows.items():
@@ -203,6 +206,7 @@ def report():
         table.append(
             {
                 "method": method,
+                "max_num_seqs": batch,
                 "threshold": row["threshold"],
                 "correct": row["correct"],
                 "accuracy_pct": round(100 * row["score"], 3),
@@ -224,26 +228,33 @@ def report():
                 **performance(row),
             }
         )
-    with (OUTPUT / "comparison.csv").open("w", newline="") as f:
+    with (output_dir(batch) / "comparison.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(table[0]))
         writer.writeheader()
         writer.writerows(table)
-    print((OUTPUT / "comparison.csv").read_text())
+    print((output_dir(batch) / "comparison.csv").read_text())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["check", "run", "submit", "report"])
     parser.add_argument("method", nargs="?", choices=METHODS)
+    parser.add_argument("--max-num-seqs", "--max_num_seq", type=int, default=16)
     a = parser.parse_args()
+    batch = a.max_num_seqs
+    if not 1 <= batch <= 32768:
+        parser.error("--max-num-seqs must be between 1 and 32768")
     os.chdir(ROOT)
     if a.action == "report":
-        return report()
+        return report(batch)
     if a.action == "submit":
         if a.method:
             parser.error("submit schedules the six-method comparison")
-        OUTPUT.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["bash", "run.sh", "gsm8k_b16.py", "check"], check=True)
+        output_dir(batch).mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            ["bash", "run.sh", "gsm8k_b16.py", "check", "--max-num-seqs", str(batch)],
+            check=True,
+        )
         cmd = [
             "sbatch",
             "--parsable",
@@ -255,27 +266,27 @@ def main():
             "--cpus-per-task=8",
             "--mem=64G",
             "--time=12:00:00",
-            "--job-name=gsm8k32",
+            f"--job-name=gsm8k32-b{batch}",
             "--array=0-5",
-            f"--output={OUTPUT}/%A_%a.log",
+            f"--output={output_dir(batch)}/%A_%a.log",
             "--wrap",
-            "bash run.sh gsm8k_b16.py run",
+            f"bash run.sh gsm8k_b16.py run --max-num-seqs {batch}",
         ]
         print(subprocess.check_output(cmd).decode().strip())
         return
     if a.action == "check":
         for method in [a.method] if a.method else METHODS:
-            check(method)
+            check(method, batch)
         return
     method = a.method or METHODS[int(os.environ["SLURM_ARRAY_TASK_ID"])]
-    check(method)
-    path = OUTPUT / f"{method}.jsonl"
+    check(method, batch)
+    path = output_dir(batch) / f"{method}.jsonl"
     summary = Path(str(path) + ".summary.json")
     if not path.exists():
-        subprocess.run([sys.executable, "-u", *command(method)], check=True)
+        subprocess.run([sys.executable, "-u", *command(method, batch)], check=True)
     elif summary.is_file() and not json.loads(summary.read_text())["grading_complete"]:
-        subprocess.run([sys.executable, "-u", *command(method), "--grade-only"], check=True)
-    row = result(method)
+        subprocess.run([sys.executable, "-u", *command(method, batch), "--grade-only"], check=True)
+    row = result(method, batch)
     print(method, row["score"], row["output_tokens_per_second"], row.get("large_batch_stats"))
 
 
