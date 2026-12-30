@@ -230,3 +230,22 @@ def test_sweep_batch_size(tmp_path):
                 assert {row["max_num_seqs"] for row in csv.DictReader(f)} == {str(size)}
     for invalid in ("0", "3.5", "-1", "32769", "abc"):
         assert invoke("plan", "--max-num-seqs", invalid).returncode == 2
+
+
+def test_llm_allocator_respects_explicit_settings(monkeypatch):
+    import os
+
+    monkeypatch.delenv("PYTORCH_CUDA_ALLOC_CONF", raising=False)
+    monkeypatch.delenv("PYTORCH_ALLOC_CONF", raising=False)
+    monkeypatch.setattr(entry.decoding, "run", lambda *args, **kwargs: None)
+    entry.run(cli("slm"), [], [])
+    assert "PYTORCH_ALLOC_CONF" not in os.environ
+    monkeypatch.setenv("PYTORCH_CUDA_ALLOC_CONF", "backend:cudaMallocAsync")
+    entry.run(cli("llm"), [], [])
+    assert "PYTORCH_ALLOC_CONF" not in os.environ
+    monkeypatch.delenv("PYTORCH_CUDA_ALLOC_CONF")
+    entry.run(cli("llm"), [], [])
+    assert os.environ["PYTORCH_ALLOC_CONF"] == "expandable_segments:True"
+    monkeypatch.setenv("PYTORCH_ALLOC_CONF", "backend:cudaMallocAsync")
+    entry.run(cli("llm"), [], [])
+    assert os.environ["PYTORCH_ALLOC_CONF"] == "backend:cudaMallocAsync"

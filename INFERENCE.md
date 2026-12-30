@@ -23,6 +23,10 @@ uses at least 12 GiB for both KV pools and their reserved blocks. The Gemma3
 use the same pair budget. For example, the 0.6B and 8B pair receives 69 GiB
 on a device with 97,871 MiB visible memory.
 
+The pure LLM CLI defaults to `PYTORCH_ALLOC_CONF=expandable_segments:True` to
+reduce memory fragmentation during kernel autotuning at 32K. An explicit
+PyTorch allocator setting takes precedence.
+
 Use `--kv-cache-memory-bytes` for a fixed total or other checkpoint formats.
 The engine [splits the total between runners](https://github.com/meihant/vllm-duo/blob/v1.4/docs/benchmarking/queued-decoding.md#kv-memory)
 using the loaded KV layouts. Activations, CUDA Graphs and runtime buffers also
