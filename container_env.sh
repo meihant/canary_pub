@@ -10,7 +10,7 @@ case "${CANARY_ARCH:-$(uname -m)}" in
 esac
 
 VERSION=0.12.0
-REVISION=1b29066699eda5e63bf392a05fec86d7092e8af1
+REVISION=e3bfb655f9e1291ac7f72611790dbfab0b97399e
 SIF="$WORK/images/vllm-$VERSION-$ARCH.sif"
 VENV="$WORK/envs/inference-$VERSION-$ARCH"
 DUO="$WORK/vllm-duo"

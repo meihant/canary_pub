@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import torch
 from safetensors.torch import save_file
-from tools.canary.kv_budget import GIB, pair_budget, resolve_budget, weight_bytes
+from tools.canary.kv_budget import GIB, pair_budget, context_budget, resolve_budget, weight_bytes
 
 
 class BudgetTests(unittest.TestCase):
@@ -36,6 +36,25 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(pair_budget(10 * GIB, 2 * GIB, 2 * GIB + 1), 4 * GIB)
         with self.assertRaises(ValueError):
             pair_budget(10 * GIB, 2 * GIB, 8 * GIB)
+
+    def test_32k_context_floor(self):
+        with tempfile.TemporaryDirectory() as folder:
+            models = [Path(folder) / name for name in ("small", "large")]
+            for path, layers in zip(models, (28, 64)):
+                path.mkdir()
+                config = dict(model_type="qwen3", num_hidden_layers=layers,
+                              num_key_value_heads=8, head_dim=128)
+                (path / "config.json").write_text(json.dumps(config))
+            self.assertEqual(context_budget(models, 32768), 12 * GIB)
+            (models[1] / "config.json").write_text('{"model_type":"gemma3"}')
+            self.assertEqual(context_budget(models, 32768), 0)
+
+            for path, layers in zip(models, (26, 62)):
+                cfg = dict(model_type="gemma3_text", num_hidden_layers=layers)
+                if layers == 62:
+                    cfg = dict(model_type="gemma3", text_config=cfg)
+                (path / "config.json").write_text(json.dumps(cfg))
+            self.assertEqual(context_budget(models, 32768), 18 * GIB)
 
     def test_explicit_needs_no_model_or_gpu(self):
         a = SimpleNamespace(kv_cache_memory_bytes=12345)

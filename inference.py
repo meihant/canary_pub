@@ -7,16 +7,21 @@ from tools.canary import decoding
 from tools.canary.decoding import CONTEXT, PENALTY, generated_penalty, prepare
 
 ROOT = Path(__file__).resolve().parent
-CANARY_B128_DEFAULTS = {
-    "max_cudagraph_capture_size": 1024,
-    "queued_flush_positions": 1024,
-    "queued_wait_rounds": 2,
-}
+
+
+def engine_defaults(a, dual):
+    if not a.eager and a.max_cudagraph_capture_size is None:
+        a.max_cudagraph_capture_size = min(1024, a.max_num_batched_tokens)
+    if dual:
+        if a.queued_flush_positions is None:
+            a.queued_flush_positions = 256
+        if a.queued_wait_rounds is None:
+            a.queued_wait_rounds = 4
+
+
 DUO_SWITCHES = {
     "incremental_blocks": "Reuse private full-attention page IDs between allocations",
     "reuse_packed_history": "Reuse packed token prefixes on private batch re-entry",
-    "adaptive_flush": "Scale queue thresholds down when draining the last requests",
-    "reuse_topk": "Use the first sorted top-k index for the router embedding",
     "compact_steps": "Avoid copying immutable provisional metadata and flush inputs",
     "overlap_sampling": "Plan CPU steps while GPU sampling is in flight",
 }
@@ -43,12 +48,7 @@ def args(argv=None):
             p.error("--b128-optimized requires 128 sequences")
         a.incremental_penalty = True
         a.incremental_blocks = True
-    if a.max_num_seqs == 128:
-        for key, value in CANARY_B128_DEFAULTS.items():
-            if key == "max_cudagraph_capture_size" and a.eager:
-                continue
-            if getattr(a, key) is None:
-                setattr(a, key, value)
+    engine_defaults(a, True)
     if a.threshold is None:
         a.threshold = 0.2
     a.router_source = a.router_source or ROOT / "tools/vllm_duo"

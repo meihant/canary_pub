@@ -4,7 +4,7 @@ Use the [Canary inference environment](../README.md#inference) and run from
 the repository root. For example, evaluate the pure large model with
 
 ```bash
-python baseline/inference.py --runtime "$DUO" --router llm \
+bash run.sh baseline/inference.py --runtime "$CANARY_WORK/vllm-duo" --router llm --incremental-penalty \
   --small-model "$CANARY_WORK/models/Qwen3-0.6B" \
   --large-model "$CANARY_WORK/models/Qwen3-8B" \
   --benchmark-root "$CANARY_WORK/benchmarks/balanced20_v1/development" \
@@ -19,16 +19,20 @@ lists the checkpoint and source requirements.
 | `--router` | Model or policy | Meaning of `--threshold` |
 |---|---|---|
 | `slm`, `llm` | Pure small or large model | Unused |
+| `canary` | Canary adapter in `tools/vllm_duo`, use a pair-specific checkpoint | Large-model probability at or above the threshold |
+| `eagle3`, `suffix` | Large model with `--draft-tokens`. EAGLE-3 also needs `--draft-model` | Unused |
+| `force_slm`, `force_llm` | Keep both runners loaded and route every token to one model | Unused |
 | `r2r` | R2R classifier, requires `--checkpoint` | Classifier score at or above the threshold |
 | `comb_jellies` | Span policy, requires `--checkpoint` and `--router-source` | Large-model probability at span boundaries |
 | `citer` | CITER confidence head, requires `--checkpoint` | Confidence below the threshold |
 | `rstitch` | R-Stitch | Normalized entropy above the threshold defers to the large model. A confident large-model token returns the next step to the small model. |
 | `random` | Random, starts on the small model | Probability of choosing the large model for the next token, seeded by request and step |
 | `collm` | Co-LLM, pass its trained weights as `--small-model` | Defer probability above the threshold |
-| `entropy` | Small-model entropy only | Shannon entropy in nats at or above the threshold |
+| `entropy` | Small-model entropy only | Normalized entropy `H / log(\|V\|)` at or above the threshold |
 
-R-Stitch and Random use the queued token interface and install their policies
-before validation. The summary's `router` records the effective policy.
+See [the sweep guide](../SWEEP.md) for the exact pair matrix. Queued routers
+default to all five optimizations, a 256-position flush and four wait rounds.
+The summary records the policy and settings.
 The published CITER and Co-LLM assets were prepared for a 32B assistant.
 Using them with 8B is a transfer evaluation. See the [asset registry](../checkpoints/baselines.json).
 

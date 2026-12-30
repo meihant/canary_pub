@@ -1,4 +1,4 @@
-"""Optional CPU-only counters for the synchronous vLLM-Duo private runner."""
+"""Optional CPU-only counters for the synchronous large-model runner."""
 
 import csv
 from collections import Counter
@@ -36,6 +36,7 @@ class LargeBatchStats:
         return {
             "capture_limit": self.capture_limit,
             "forwards": calls,
+            "positions": sum(row[1] for row in self.rows),
             "forwards_per_1k_output": 1000 * calls / output_tokens,
             "mean_requests": sum(row[0] for row in self.rows) / calls if calls else None,
             "mean_positions": sum(row[1] for row in self.rows) / calls if calls else None,

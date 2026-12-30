@@ -74,7 +74,7 @@ class InferenceTests(unittest.TestCase):
 
     def test_dual_kv_budget_is_split_by_the_engine(self):
         class Config(SimpleNamespace):
-            __dataclass_fields__ = {"auto_split_kv_cache": None}
+            __dataclass_fields__ = dict.fromkeys(("auto_split_kv_cache", "queued_flush_positions", "queued_wait_rounds"))
 
             def to_dict(self):
                 return vars(self)
@@ -93,13 +93,15 @@ class InferenceTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "vLLM-Duo v1.4"):
                 inference.engine_options(a)
 
-    def test_separate_entry_points(self):
+    def test_shared_entry_point(self):
         self.assertEqual(options().router, "canary")
         with contextlib.redirect_stderr(io.StringIO()):
             for router in ("slm", "llm", "small", "large", *baselines.ROUTERS):
-                with self.assertRaises(SystemExit):
-                    options("--router", router)
-            for extra in ((), ("--router", "canary"), ("--router", "native_margin")):
+                if router != "canary":
+                    with self.assertRaises(SystemExit):
+                        options("--router", router)
+            self.assertEqual(options("--router", "canary", entry=baselines).router, "canary")
+            for extra in ((), ("--router", "native_margin")):
                 with self.assertRaises(SystemExit):
                     options(*extra, entry=baselines)
 
@@ -109,7 +111,7 @@ class InferenceTests(unittest.TestCase):
             self.assertEqual(config["model"], expected)
             self.assertNotIn("additional_config", config)
             self.assertEqual(config["dtype"], "bfloat16")
-            self.assertEqual(config["max_model_len"], 8192)
+            self.assertEqual(config["max_model_len"], 32768)
 
     def test_decoding_budget(self):
         tokenizer = Mock()
@@ -179,7 +181,7 @@ class InferenceTests(unittest.TestCase):
         for router, config, expected in (
             ("canary", SimpleNamespace(), 2),
             ("canary", SimpleNamespace(incremental_penalty=False), 2),
-            ("entropy", SimpleNamespace(incremental_penalty=True), 2),
+            ("entropy", SimpleNamespace(incremental_penalty=False), 2),
             ("slm", None, 1),
             ("llm", None, 1),
         ):

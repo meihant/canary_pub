@@ -17,13 +17,18 @@ if [[ ! -e "$DUO" ]]; then
     git -C "$staging" checkout --detach "$REVISION"
     mv -T "$staging" "$DUO"
 fi
-if [[ $(git -C "$DUO" rev-parse HEAD) != "$REVISION" || ! -f "$DUO/vllm_dual/__init__.py" ]]; then
-    echo "Expected vLLM-Duo $REVISION at $DUO. Use a fresh CANARY_WORK." >&2
-    exit 1
+if [[ $(git -C "$DUO" rev-parse HEAD) != "$REVISION" ]]; then
+    if ! git -C "$DUO" diff --quiet HEAD -- || [[ $(git -C "$DUO" remote get-url origin) != https://github.com/meihant/vllm-duo.git ]]; then
+        echo "Preserve local edits and install the pinned Duo revision $REVISION in $DUO." >&2
+        exit 1
+    fi
+    git -C "$DUO" cat-file -e "$REVISION^{commit}" 2>/dev/null ||
+        git -C "$DUO" fetch --depth 1 --filter=blob:none origin "$REVISION"
+    git -C "$DUO" checkout --detach "$REVISION"
 fi
-if [[ ! -f "$WORK/wheels/transformers-4.57.6-py3-none-any.whl" ]]; then
-    "${PYTHON:-python3}" -m pip download --no-deps --only-binary=:all: --python-version 3.12 \
-        -r "$REPO/requirement_inference.txt" -d "$WORK/wheels"
+test -s "$DUO/vllm_dual/routers.py"
+if [[ ! -f "$WORK/wheels/suffix-v1-$ARCH.ready" ]]; then
+    bash "$REPO/tools/canary/prepare_wheels.sh"
 fi
 if [[ ! -e "$SIF" ]]; then
     apptainer build --arch "$ARCH" --mksquashfs-args "-processors 4" "$SIF" "docker://vllm/vllm-openai:v$VERSION"
@@ -44,6 +49,13 @@ fi
 source "$1/bin/activate"
 python -m pip install --no-index --find-links "$CANARY_WORK/wheels" -r requirement_inference.txt
 
+site_dir=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+if [[ ! -f "$site_dir/arctic_inference/.suffix-0.1.1" ]] ||
+    ! python -c 'from arctic_inference.suffix_decoding import SuffixDecodingCache' 2>/dev/null; then
+    bash tools/canary/build_suffix.sh "$CANARY_WORK/wheels" "$site_dir"
+    touch "$site_dir/arctic_inference/.suffix-0.1.1"
+fi
+
 # Keep Duo's Python code and supply missing compiled modules and generated files.
 base=$(python -c 'from importlib.metadata import distribution; print(distribution("vllm").locate_file("vllm"))')
 for src in "$base"/*.so "$base"/{_version.py,vllm_flash_attn,third_party/triton_kernels}; do
@@ -58,6 +70,15 @@ import importlib.metadata as metadata
 from pathlib import Path
 import os
 import vllm, vllm_dual
+from arctic_inference.suffix_decoding import SuffixDecodingCache
+from vllm_dual.config import DualModelConfig
+from vllm_dual.token_routers import RandomRouter, ForceSLMRouter, ForceLLMRouter
+from tools.vllm_duo.router import load_router
+cfg = DualModelConfig(enabled=True, mode="lazy", sync_forward_enabled=True,
+                      queue_large=True, router_type="entropy")
+assert (cfg.queued_flush_positions, cfg.queued_wait_rounds) == (256, 4)
+assert all((cfg.incremental_penalty, cfg.incremental_blocks, cfg.reuse_packed_history,
+            cfg.compact_steps, cfg.overlap_sampling))
 root = Path(os.environ["CANARY_WORK"]) / "vllm-duo"
 for module in (vllm, vllm_dual):
     assert Path(module.__file__).resolve().is_relative_to(root), module.__file__

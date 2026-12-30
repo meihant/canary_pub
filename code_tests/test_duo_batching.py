@@ -36,12 +36,12 @@ class TestDuoBatching(unittest.TestCase):
 
         with patch.dict(sys.modules, {"vllm_dual.config": SimpleNamespace(DualModelConfig=config)}):
             default = inference.engine_options(options())
-            self.assertNotIn("max_cudagraph_capture_size", default)
-            self.assertNotIn("queued_wait_rounds", default["additional_config"]["dual_model"])
+            self.assertEqual(default["max_cudagraph_capture_size"], 1024)
+            self.assertEqual(default["additional_config"]["dual_model"]["queued_wait_rounds"], 4)
             b128 = inference.engine_options(options("--max-num-seqs", "128"))
             dual = b128["additional_config"]["dual_model"]
             self.assertEqual(b128["max_cudagraph_capture_size"], 1024)
-            self.assertEqual((dual["queued_flush_positions"], dual["queued_wait_rounds"]), (1024, 2))
+            self.assertEqual((dual["queued_flush_positions"], dual["queued_wait_rounds"]), (256, 4))
             cfg = inference.engine_options(options(
                 "--max-cudagraph-capture-size", "256", "--queued-flush-positions", "128",
                 "--queued-wait-rounds", "3",
@@ -55,19 +55,20 @@ class TestDuoBatching(unittest.TestCase):
             a = options("--max_num_seq", "128", *extra)
             return a.max_cudagraph_capture_size, a.queued_flush_positions, a.queued_wait_rounds
 
-        self.assertEqual(profile("--router", "native_margin"), (1024, 1024, 2))
-        self.assertEqual(profile("--queued-flush-positions", "64"), (1024, 64, 2))
-        self.assertEqual(profile("--eager"), (None, 1024, 2))
+        self.assertEqual(profile("--router", "native_margin"), (1024, 256, 4))
+        self.assertEqual(profile("--queued-flush-positions", "64"), (1024, 64, 4))
+        self.assertEqual(profile("--eager"), (None, 256, 4))
         self.assertEqual(profile("--max-cudagraph-capture-size", "512",
-                                 "--queued-wait-rounds", "3"), (512, 1024, 3))
-        for router in ("slm", "llm", "entropy"):
-            self.assertEqual(profile("--router", router), (None, None, None))
+                                 "--queued-wait-rounds", "3"), (512, 256, 3))
+        self.assertEqual(profile("--router", "entropy"), (1024, 256, 4))
+        for router in ("slm", "llm"):
+            self.assertEqual(profile("--router", router), (1024, None, None))
 
     def test_invalid_options(self):
         for args in (
             ("--queued-flush-positions", "0"), ("--queued-wait-rounds", "-1"),
             ("--eager", "--max-cudagraph-capture-size", "128"),
-            ("--router", "llm", "--large-batch-stats"),
+            ("--router", "slm", "--large-batch-stats"),
         ):
             with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                 options(*args)
@@ -142,7 +143,7 @@ class TestCanaryFastPaths(unittest.TestCase):
         )
         self.assertEqual(module.IncrementalPenalty.return_value.install.call_count, 2)
         self.assertTrue(a.incremental_penalty and a.incremental_blocks and a.overlap_sampling)
-        self.assertFalse(a.adaptive_flush)
+        self.assertFalse(a.compact_steps)
         with patch.object(inference, "generated_penalty") as packed:
             inference.install_hooks(llm, options("--reuse-penalty-buffer"))
         self.assertEqual(packed.call_count, 2)
@@ -156,14 +157,14 @@ class TestCanaryFastPaths(unittest.TestCase):
                 flags.append("--incremental-blocks")
             explicit = options(*common, *flags)
             self.assertEqual(vars(preset), dict(vars(explicit), b128_optimized=True))
-        for extra in ((), ("--max-num-seqs", "128", "--router", "entropy"),
+        for extra in ((), ("--max-num-seqs", "128", "--router", "suffix"),
                       ("--max-num-seqs", "128", "--reuse-penalty-buffer")):
             with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                 options(*extra, "--b128-optimized")
 
     def test_fast_paths_are_opt_in_and_independent(self):
         class Config(SimpleNamespace):
-            __dataclass_fields__ = dict.fromkeys(["auto_split_kv_cache", *inference.DUO_SWITCHES])
+            __dataclass_fields__ = dict.fromkeys(["auto_split_kv_cache", "queued_flush_positions", "queued_wait_rounds", *inference.DUO_SWITCHES])
 
             def to_dict(self):
                 return vars(self)
@@ -178,9 +179,9 @@ class TestCanaryFastPaths(unittest.TestCase):
                 self.assertEqual(dual["router_large_threshold"], 0.2)
                 with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                     options(flag, "--router", "llm")
-            Config.__dataclass_fields__ = {}
-            with self.assertRaisesRegex(ValueError, "adaptive_flush"):
-                inference.engine_options(options("--adaptive-flush"))
+            Config.__dataclass_fields__ = {"auto_split_kv_cache": None}
+            with self.assertRaisesRegex(ValueError, "compact_steps"):
+                inference.engine_options(options("--compact-steps"))
 
     def test_incremental_penalty(self):
         for router in ("slm", "llm", "canary"):

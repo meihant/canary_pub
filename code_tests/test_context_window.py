@@ -25,7 +25,7 @@ def test_context_option(router):
     flags = ["--router", router]
     if router == "r2r":
         flags += ["--checkpoint", "r2r.pt"]
-    assert parse(entry, *flags).context_window == 8192
+    assert parse(entry, *flags).context_window == (8192 if entry is inference else 32768)
     args = parse(entry, *flags, "--context-window", "32768")
     assert decoding.engine_options(args, "model")["max_model_len"] == 32768
     for invalid in ("0", "-1", "32769"):

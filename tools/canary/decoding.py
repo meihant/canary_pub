@@ -8,6 +8,7 @@ import json
 import os
 import sys
 from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 from tools.evaluation import DATA, grade
 from tools.canary.kv_budget import resolve_budget
@@ -22,7 +23,7 @@ CONTEXT = 8192
 PENALTY = 1.15
 
 
-def parser(description):
+def parser(description, *, context_window=CONTEXT):
     p = argparse.ArgumentParser(description=description)
     p.add_argument("--output", required=True, type=Path, help="JSONL predictions")
     p.add_argument("--dataset", choices=tuple(DATA["counts"]), default="gsm8k")
@@ -66,8 +67,8 @@ def parser(description):
         help="Override the default pair budget (90%% of device memory less both BF16 weights, rounded down to GiB)",
     )
     p.add_argument(
-        "--context-window", type=int, default=CONTEXT,
-        help="Maximum tokens per request including the prompt and thinking (default: 8192)",
+        "--context-window", type=int, default=context_window,
+        help=f"Maximum tokens per request including the prompt and thinking (default: {context_window})",
     )
     p.add_argument("--limit", type=int)
     p.add_argument("--num-shards", type=int, default=1, help="Interleave test examples across this many independent jobs")
@@ -103,7 +104,7 @@ def parser(description):
     p.add_argument(
         "--large-batch-stats",
         action="store_true",
-        help="Summarize the private runner's batches after warmup",
+        help="Count LLM forwards and scheduled positions after warmup",
     )
     p.add_argument(
         "--incremental-penalty",
@@ -187,15 +188,15 @@ def engine_options(a, model, *, router_type=None, span=False, overrides=None):
             if getattr(a, name) is not None
         }
         queue.update(overrides or {})
-        missing = queue.keys() - DualModelConfig.__dataclass_fields__.keys()
-        if missing:
-            raise ValueError(f"Unsupported vLLM-Duo options: {sorted(missing)}")
-
         if "auto_split_kv_cache" not in DualModelConfig.__dataclass_fields__:
             raise RuntimeError(
                 "Update --runtime to the latest vLLM-Duo v1.4 checkout "
                 "with automatic KV cache splitting"
             )
+        missing = queue.keys() - DualModelConfig.__dataclass_fields__.keys()
+        if missing:
+            raise ValueError(f"Unsupported vLLM-Duo options: {sorted(missing)}")
+
         dual = DualModelConfig(
             enabled=True,
             large_model=a.large_model,
@@ -304,7 +305,12 @@ def install_penalties(worker, a, fallback, *, dual, use_native=False):
             from vllm_dual.incremental_penalty import IncrementalPenalty
 
             a.incremental_penalty = True
-            penalty = IncrementalPenalty(public, a.max_num_seqs, include_prompt=False)
+            kwargs = {}
+            if isinstance(getattr(worker, "shared_text_vocab", None), int):
+                kwargs["text_vocab"] = worker.shared_text_vocab
+            penalty = IncrementalPenalty(
+                public, a.max_num_seqs, include_prompt=False, **kwargs
+            )
         else:
             from tools.canary.incremental_penalty import IncrementalPenalty
 
@@ -372,13 +378,28 @@ def run(
     for module in (vllm, vllm_dual):
         if not Path(module.__file__).resolve().is_relative_to(a.runtime.resolve()):
             raise RuntimeError(f"Wrong runtime: {module.__file__}")
-    tokenizer = AutoTokenizer.from_pretrained(a.small_model, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(
+        a.large_model if large_only else a.small_model, local_files_only=True
+    )
     warm = prepare(validation[: a.max_num_seqs], tokenizer, 64, context_window=a.context_window)
     budget = resolve_budget(a)
     print("KV budget", budget, flush=True)
     options = engine_options(a)
-    llm = vllm.LLM(**options)
+    # vLLM adds live ModelConfig objects to the nested speculative settings.
+    llm = vllm.LLM(**deepcopy(options))
     counts = install_hooks(llm, a)
+    if "speculative_config" in options:
+        # A loaded drafter alone does not prove the scheduler consumed drafts.
+        verified = Counter()
+
+        def observe(module, args, kwargs):
+            metadata = kwargs["metadata"] if "metadata" in kwargs else args[0]
+            verified["tokens"] += sum(metadata.num_draft_tokens)
+
+        runner = worker_for(llm, dual=False).model_runner
+        runner.rejection_sampler.register_forward_pre_hook(observe, with_kwargs=True)
+        for param in warm[1]:
+            param.extra_args = {"draft_aware_penalty": True}
     warm_outputs = llm.generate(*warm, use_tqdm=False)
     if len(warm_outputs) != len(warm[0]) or not all(
         o.outputs[0].token_ids for o in warm_outputs
@@ -395,9 +416,17 @@ def run(
         sum(counts.values()),
         flush=True,
     )
+    if "speculative_config" in options:
+        print("Warmup verified draft tokens", verified["tokens"], flush=True)
+        if a.smoke and not verified["tokens"]:
+            raise RuntimeError("Speculative smoke did not verify any draft tokens")
+        verified.clear()
     if a.smoke:
         return
     prompts, params = prepare(test, tokenizer, context_window=a.context_window)
+    if "speculative_config" in options:
+        for param in params:
+            param.extra_args = {"draft_aware_penalty": True}
     counts.clear()
     if a.large_batch_stats:
         from tools.canary.large_batch_stats import LargeBatchStats
@@ -405,7 +434,7 @@ def run(
         worker = (
             llm.llm_engine.engine_core.engine_core.model_executor.driver_worker.worker
         )
-        stats = LargeBatchStats(worker.large_model_runner)
+        stats = LargeBatchStats(worker.large_model_runner if dual else worker.model_runner)
     with measure_generation(torch.cuda) as timing:
         results = llm.generate(prompts, params, use_tqdm=True)
     records = []
@@ -433,6 +462,8 @@ def run(
         for record in records:
             print(json.dumps(record, ensure_ascii=False), file=out)
     summary = {
+        "split": getattr(a, "split", "test"),
+        **getattr(a, "validation_info", {}),
         **generation_stats(prompts, results, records, timing),
         "max_num_seqs": a.max_num_seqs,
         "max_num_batched_tokens": a.max_num_batched_tokens,
@@ -445,7 +476,8 @@ def run(
         **{name: getattr(a, name) for name in getattr(a, "duo_switches", ())},
         "dataset": a.dataset,
         "release": DATA["version"],
-        "test_sha256": sha(a.input_jsonl),
+        ("validation_sha256" if getattr(a, "split", "test") == "validation"
+         else "test_sha256"): sha(a.input_jsonl),
         "num_shards": a.num_shards,
         "shard_index": a.shard_index,
         "output_sha256": sha(a.output),
@@ -465,6 +497,10 @@ def run(
         "thinking": True,
         "temperature": 0,
     }
+    if "speculative_config" in options:
+        summary["verified_draft_tokens"] = verified["tokens"]
+        if not verified["tokens"]:
+            raise RuntimeError("No speculative draft tokens verified during measurement")
     if getattr(a, "deciles", None):
         summary["deciles"] = a.decile_info
     if a.large_batch_stats:
@@ -492,6 +528,12 @@ def grade_saved(a, test):
         "questions": len(test),
         "output_sha256": sha(a.output),
     }
+    if summary.get("split", "test") != "test":
+        raise ValueError("Timing runs cannot be graded")
+    if getattr(a, "draft_tokens", None) is not None:
+        spec = summary["engine"]["speculative_config"]
+        if spec["method"] != a.router or spec["num_speculative_tokens"] != a.draft_tokens:
+            raise ValueError("Saved run differs at speculative_config")
     if summary.get("context_window", CONTEXT) != getattr(a, "context_window", CONTEXT):
         raise ValueError("Saved run differs at context_window")
     if summary.get("deciles") != getattr(a, "decile_info", None):

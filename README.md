@@ -17,14 +17,16 @@ and Linux user namespaces.
 
 ```bash
 export CANARY_WORK=/path/to/work/canary
+SWEEP_PAIRS=qwen8 bash download.sh
 bash install_container.sh
-bash download.sh
 ```
 
 [install_container.sh](install_container.sh) pairs `vllm/vllm-openai:v0.12.0`
-with [vLLM-Duo v1.4](https://github.com/meihant/vllm-duo/commit/1b29066699eda5e63bf392a05fec86d7092e8af1).
-[download.sh](download.sh) downloads both models and prepares the four
-[balanced20_v1](train/configs/benchmark_default.json) tasks below.
+with [vLLM-Duo v1.4](https://github.com/meihant/vllm-duo/commit/e3bfb655f9e1291ac7f72611790dbfab0b97399e).
+[download.sh](download.sh) prepares the four [balanced20_v1](train/configs/benchmark_default.json)
+tasks, grading files, timing prompts, model weights, routers and offline wheels.
+The example selects Qwen3 0.6B → 8B. See [SWEEP.md](SWEEP.md) for all three
+pairs, the fixed 32B comparison and the Fox job array.
 
 ### Canary router
 
@@ -42,16 +44,16 @@ args=(
   --queued-flush-positions 256 --queued-wait-rounds 4
 )
 
-bash run.sh inference.py "${args[@]}" --dataset gsm8k \
+bash run.sh baseline/inference.py "${args[@]}" --dataset gsm8k \
   --output "$CANARY_WORK/outputs/canary-gsm8k.jsonl"
 
-bash run.sh inference.py "${args[@]}" --dataset bbh \
+bash run.sh baseline/inference.py "${args[@]}" --dataset bbh \
   --output "$CANARY_WORK/outputs/canary-bbh.jsonl"
 
-bash run.sh inference.py "${args[@]}" --dataset humanevalplus \
+bash run.sh baseline/inference.py "${args[@]}" --dataset humanevalplus \
   --output "$CANARY_WORK/outputs/canary-humanevalplus.jsonl"
 
-bash run.sh inference.py "${args[@]}" --dataset gpqa \
+bash run.sh baseline/inference.py "${args[@]}" --dataset gpqa \
   --output "$CANARY_WORK/outputs/canary-gpqa-diamond.jsonl"
 ```
 

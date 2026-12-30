@@ -44,6 +44,32 @@ def pair_budget(total, small, large):
     return whole_gib * GIB
 
 
+def context_budget(models, context):
+    """Minimum pair budget for a 32K request on the supported local models."""
+    configs = []
+    for model in models:
+        path = Path(model) / "config.json"
+        if not path.is_file():
+            return 0
+        cfg = json.loads(path.read_text())
+        configs.append(cfg.get("text_config", cfg))
+    # The Gemma 27B pool uses 20 times as many bytes per block as the 1B
+    # pool. Equal block counts require over 17 GiB total at 32K context.
+    if [(c.get("model_type"), c.get("num_hidden_layers")) for c in configs] == [
+        ("gemma3_text", 26), ("gemma3_text", 62)
+    ]:
+        return 18 * GIB
+    if any(c.get("model_type") != "qwen3" or c.get("use_sliding_window") for c in configs):
+        return 0
+    # BF16 keys and values, including a reserved block per pool.
+    kv_per_token = sum(
+        4 * c["num_hidden_layers"] * c["num_key_value_heads"] * c["head_dim"]
+        for c in configs
+    )
+    tokens = (math.ceil(context / 16) + 1) * 16
+    return math.ceil(kv_per_token * tokens / GIB) * GIB
+
+
 def resolve_budget(a):
     if a.kv_cache_memory_bytes is not None:
         return {"mode": "explicit", "kv_bytes": a.kv_cache_memory_bytes}
@@ -58,6 +84,13 @@ def resolve_budget(a):
             "Automatic KV budgeting needs both local safetensors checkpoints. Supply --kv-cache-memory-bytes for other formats."
         ) from exc
     a.kv_cache_memory_bytes = pair_budget(total, small, large)
+    # At 32K the Qwen3 0.6B/32B pair needs 12 GiB even on an 80 GB card.
+    # Apply the same budget to pure and routed runs.
+    if getattr(a, "context_window", None) == 32768:
+        minimum = context_budget((a.small_model, a.large_model), a.context_window)
+        if minimum + small + large >= total:
+            raise ValueError("Insufficient memory for one full context on both models")
+        a.kv_cache_memory_bytes = max(a.kv_cache_memory_bytes, minimum)
     return {
         "mode": "pair_bf16",
         "gpu_bytes": total,

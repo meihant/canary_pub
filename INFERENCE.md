@@ -2,21 +2,24 @@
 
 Run the [Canary examples](README.md#canary-router) from the repository root.
 The default [Qwen3-0.6B → 8B checkpoint](checkpoints/native_margin_three_0.6_8B.pt) and [adapter](tools/vllm_duo/) are bundled.
-Use [baseline/inference.py](baseline/README.md) for pure models and other routers. See the
+Use [baseline/inference.py](baseline/inference.py) for Canary, pure models, other routers and speculative decoding. See the
 [router guide](https://github.com/meihant/vllm-duo/blob/v1.4/docs/supported_routers.md)
 for other model pairs and checkpoint requirements.
 
-Both entry points default to an 8,192-token context including the prompt,
-thinking and final answer. For a 32K run on compatible models, pass
+The [sweep entry point](SWEEP.md) defaults to 32,768 tokens including the prompt,
+thinking and final answer. The original Canary entry point defaults to 8,192.
+To set either explicitly, pass
 `--context-window 32768 --max-num-batched-tokens 32768`. The batch budget
 must cover the context window. Use the same window for `--grade-only`.
 
 Use the [container installer](install_container.sh) to pin both `vllm` and `vllm_dual` to the same vLLM-Duo v1.4 checkout.
-The tested revision is [1b29066](https://github.com/meihant/vllm-duo/commit/1b29066699eda5e63bf392a05fec86d7092e8af1).
+The tested revision is [e3bfb65](https://github.com/meihant/vllm-duo/commit/e3bfb655f9e1291ac7f72611790dbfab0b97399e).
 Both entry points default to 16 concurrent requests. For BF16 inference
 they read the local safetensors headers of both models and set the total KV
 budget to 90% of visible GPU memory minus both weights, rounded down to
-whole GiB. Tied input and output weights count once. The pure model runs
+whole GiB. At 32K context on an 80 GiB GPU, the Qwen3 0.6B → 32B pair
+uses at least 12 GiB for both KV pools and their reserved blocks. The Gemma3
+1B → 27B pair needs at least 18 GiB with its hybrid layout. Tied input and output weights count once. The pure model runs
 use the same pair budget. For example, the 0.6B and 8B pair receives 69 GiB
 on a device with 97,871 MiB visible memory.
 
@@ -85,7 +88,9 @@ quality scores. Keep missing measurements empty when combining results.
   accuracy. Length-limit counts, truncation rate and large-model token
   fraction are reported for every task.
 
-For speedup, divide the matching pure LLM duration by the measured duration.
+The sweep and fixed comparison divide output tokens/s by the matching pure LLM
+tokens/s. For a wall-time comparison, divide pure LLM seconds by method seconds.
+These ratios can differ when methods generate different answer lengths.
 Match input and prompt hashes, task, GPU, generation settings, concurrency
 and memory budget before comparing.
 
