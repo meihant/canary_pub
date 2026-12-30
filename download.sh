@@ -24,7 +24,7 @@ source "$env_dir/bin/activate"
 if [[ ! -x "$env_dir/bin/hf" ]] || ! python -c 'import pyarrow' 2>/dev/null; then
     python -m pip install "huggingface-hub==0.36.0" "pyarrow==21.0.0"
 fi
-python baseline/validation200.py --work "$CANARY_WORK/benchmarks/balanced20_v1"
+python baseline/validation.py --work "$CANARY_WORK/benchmarks/balanced20_v1"
 PYTHON=python bash tools/canary/prepare_wheels.sh
 
 # Accept local snapshots, including links into an existing shared model cache.

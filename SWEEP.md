@@ -77,7 +77,7 @@ three tests per setting on GSM8K, BBH, HumanEval+ or GPQA Diamond. Raw router
 thresholds are 0.05, 0.2, 0.4, 0.6, 0.8 and 0.95. Each speculative task first
 times EAGLE-3 lengths 1–5 or Suffix lengths 4, 8, 16 and 24 on separate prompts.
 The highest validation tokens/s wins, with ties going to shorter drafts.
-The timing sets exclude warmup and test prompts and contain 200, 49, 70
+[baseline/validation.py](baseline/validation.py) prepares the timing sets. They exclude warmup and test prompts and contain 200, 49, 70
 and 200 questions respectively in the task order above.
 
 Rerun `run` after unfinished jobs exit. The report writes `summary.csv` and

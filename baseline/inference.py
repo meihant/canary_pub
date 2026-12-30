@@ -203,7 +203,7 @@ def install_hooks(llm, a):
 
 def run(a, validation, test):
     if a.split == "validation":
-        from baseline.validation200 import timing_inputs
+        from baseline.validation import timing_inputs
 
         test = timing_inputs(a, validation, test)
     return decoding.run(

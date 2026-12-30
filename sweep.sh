@@ -75,7 +75,7 @@ require_path() {
 check_inputs() {
     local missing=0 need_validation=0 pair method dataset file
     local -a selected
-    for file in run.sh "$entry" baseline/{validation200,sweep_results}.py inference.py tools/vllm_duo/router.py; do
+    for file in run.sh "$entry" baseline/{validation,sweep_results}.py inference.py tools/vllm_duo/router.py; do
         require_path "$file"
     done
     require_path "$work/vllm-duo/vllm_dual/routers.py"
@@ -107,7 +107,7 @@ check_inputs() {
         [[ -s "$benchmark/tasks/$dataset/validation.jsonl" && -s "$benchmark/tasks/$dataset/test.jsonl" ]] || missing=1
         if (( need_validation )) && [[ ! -s "$data_root/timing_dev/$dataset.jsonl" ]]; then missing=1; fi
     done
-    if (( missing )); then bash run.sh baseline/validation200.py --work "$data_root"; fi
+    if (( missing )); then bash run.sh baseline/validation.py --work "$data_root"; fi
 }
 
 results() {
