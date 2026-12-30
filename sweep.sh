@@ -36,14 +36,14 @@ output="${SWEEP_DIR:-$work/outputs/sweep_32k_shared}"
 # Preserve existing B16 runs. Other sizes have independent validation and test results.
 if (( max_num_seq != 16 )); then output="$output/b$max_num_seq"; fi
 declare -A methods small_models large_models weights router_source
-methods[qwen8]="canary r2r suffix eagle3"
+methods[qwen8]="llm slm canary r2r suffix eagle3"
 small_models[qwen8]="$work/models/Qwen3-0.6B"
 large_models[qwen8]="$work/models/Qwen3-8B"
 weights[qwen8,canary]="checkpoints/native_margin_three_0.6_8B.pt"
 weights[qwen8,r2r]="${BASELINE_ASSETS:-$work/baseline_assets/gsm8k_06b_8b}/r2r/default_router.pt"
 weights[qwen8,eagle3]="$work/models/Qwen3-8B-speculator.eagle3"
 
-methods[qwen32]="canary citer collm r2r suffix eagle3"
+methods[qwen32]="llm slm canary citer collm r2r suffix eagle3"
 small_models[qwen32]="$work/models/Qwen3-0.6B"
 large_models[qwen32]="$work/models/Qwen3-32B"
 assets32="$work/baseline_assets/gsm8k_06b_32b"
@@ -53,7 +53,7 @@ weights[qwen32,collm]="$assets32/collm/CoLLM_Qwen3_0_6B"
 weights[qwen32,r2r]="$assets32/r2r/default_router.pt"
 weights[qwen32,eagle3]="$work/models/Qwen3-32B-speculator.eagle3"
 
-methods[gemma27]="canary suffix"
+methods[gemma27]="llm slm canary suffix"
 small_models[gemma27]="$work/models/gemma-3-1b-it"
 large_models[gemma27]="$work/models/gemma-3-27b-it"
 weights[gemma27,canary]="checkpoints/native_margin_three_gemma3_1b_27b.pt"
@@ -107,7 +107,7 @@ check_inputs() {
         [[ -n "${methods[$pair]}" ]] || continue
         read -ra selected <<< "${methods[$pair]}"
         require_path "${large_models[$pair]}/config.json"
-        for method in llm slm "${selected[@]}"; do
+        for method in "${selected[@]}"; do
             configure_method "$method"
             require_path "$small_model/config.json"
             if [[ -n "${weights[$pair,$method]:-}" ]]; then require_path "${weights[$pair,$method]}"; fi

@@ -160,7 +160,7 @@ def process(mode):
             base = root / pair / task
             llm = runs(base / "llm", "test", "llm", "fixed")
             rate = mean(r["output_tokens_per_second"] for r in llm) if len(llm) == n else None
-            for method in dict.fromkeys(["llm", "slm"] + methods.split()):
+            for method in dict.fromkeys(methods.split()):
                 folder = base / method
                 points = ["fixed"] if method in PURE else thresholds.split()
                 if method in grids:
