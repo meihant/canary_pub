@@ -1129,8 +1129,8 @@
     },
     {
       "path": "tools/canary/decoding.py",
-      "sha256": "16204c73f9bec578e8419b6c81fb739bcc257cf136c22c9f64a0fc85523b3721",
-      "bytes": 20168
+      "sha256": "bf4ddfc3222ab3be80f05318d406dba2f3be97050cae8762da2c81c254d381c4",
+      "bytes": 22737
     },
     {
       "path": "tools/canary/development_prefix.py",

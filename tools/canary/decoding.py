@@ -11,7 +11,7 @@ from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 from tools.evaluation import DATA, grade
-from tools.canary.kv_budget import resolve_budget
+from tools.canary.kv_budget import needs_uniform_kv, resolve_budget
 from tools.canary.data import sha256 as sha
 from tools.canary.inference_metrics import (
     generation_stats,
@@ -177,6 +177,11 @@ def engine_options(a, model, *, router_type=None):
     if router_type:
         from vllm_dual.config import DualModelConfig
 
+        # Hybrid eviction can free small-model pages while the queued large
+        # model still needs its entire history. Account for full blocks on
+        # both sides so the scheduler can preempt before either pool runs out.
+        if needs_uniform_kv(a.small_model, a.large_model):
+            options["disable_hybrid_kv_cache_manager"] = True
         queue = {
             "queued_flush_positions": a.queued_flush_positions,
             "queued_wait_rounds": a.queued_wait_rounds,

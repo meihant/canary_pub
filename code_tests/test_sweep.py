@@ -347,3 +347,40 @@ def test_sweep_container_settings(tmp_path):
     assert invoke() == "1 a b"
     env.update(APPTAINERENV_PYTORCH_CUDA_ALLOC_CONF="c")
     assert invoke() == "1 c b"
+
+
+def test_dual_gemma_kv_accounting(tmp_path):
+    import json
+    from tools.canary.kv_budget import GIB, context_budget
+
+    small, large = tmp_path / "small", tmp_path / "large"
+    small.mkdir()
+    large.mkdir()
+
+    def options(router):
+        args = entry.args([
+            "--router", router, "--runtime", ".", "--output", "out",
+            "--small-model", str(small), "--large-model", str(large),
+            "--kv-cache-memory-bytes", str(32 * GIB),
+        ])
+        return entry.engine_options(args)
+
+    reference = options("canary")
+    assert "disable_hybrid_kv_cache_manager" not in reference
+    assert context_budget((small, large), 32768) == 0
+    for path, layers in ((small, 26), (large, 62)):
+        cfg = {"model_type": "gemma3_text", "num_hidden_layers": layers}
+        if path == large:
+            cfg = {"text_config": cfg}
+        (path / "config.json").write_text(json.dumps(cfg))
+    assert options("canary") == dict(reference, disable_hybrid_kv_cache_manager=True)
+    assert context_budget((small, large), 32768) == 18 * GIB
+    for router in ("slm", "llm", "suffix"):
+        assert "disable_hybrid_kv_cache_manager" not in options(router)
+
+    for path, layers in ((small, 28), (large, 64)):
+        cfg = {"model_type": "qwen3", "num_hidden_layers": layers,
+               "num_key_value_heads": 8, "head_dim": 128}
+        (path / "config.json").write_text(json.dumps(cfg))
+        assert options("canary") == reference
+    assert context_budget((small, large), 32768) == 12 * GIB

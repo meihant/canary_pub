@@ -44,20 +44,36 @@ def pair_budget(total, small, large):
     return whole_gib * GIB
 
 
-def context_budget(models, context):
-    """Minimum pair budget for a 32K request on the supported local models."""
+def _text_configs(models):
     configs = []
     for model in models:
         path = Path(model) / "config.json"
         if not path.is_file():
-            return 0
+            return []
         cfg = json.loads(path.read_text())
         configs.append(cfg.get("text_config", cfg))
+    return configs
+
+
+def _gemma_pair(configs):
+    return [(c.get("model_type"), c.get("num_hidden_layers")) for c in configs] == [
+        ("gemma3_text", 26), ("gemma3_text", 62)
+    ]
+
+
+def needs_uniform_kv(small, large):
+    """The dual Gemma scheduler must account for both full KV histories."""
+    return _gemma_pair(_text_configs((small, large)))
+
+
+def context_budget(models, context):
+    """Minimum pair budget for a 32K request on the supported local models."""
+    configs = _text_configs(models)
+    if not configs:
+        return 0
     # The Gemma 27B pool uses 20 times as many bytes per block as the 1B
     # pool. Equal block counts require over 17 GiB total at 32K context.
-    if [(c.get("model_type"), c.get("num_hidden_layers")) for c in configs] == [
-        ("gemma3_text", 26), ("gemma3_text", 62)
-    ]:
+    if _gemma_pair(configs):
         return 18 * GIB
     if any(c.get("model_type") != "qwen3" or c.get("use_sliding_window") for c in configs):
         return 0
