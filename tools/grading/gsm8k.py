@@ -4,7 +4,7 @@ from fractions import Fraction
 import re
 
 STRICT_POLICY = "gsm8k-strict-completed-final-exact-number-v3"
-POLICY = "gsm8k-explicit-terminal-markers-v5.2"
+POLICY = "gsm8k-explicit-terminal-markers-v5.3"
 NUMBER = r"[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
 
 
@@ -214,6 +214,28 @@ def _terminal_hash(text):
     return predicted
 
 
+def _terminal_box(text):
+    """Read a single labelled, boxed number from a completion without think tags."""
+    prior, _, last = text.rstrip().rpartition("\n")
+    match = re.fullmatch(
+        r"Final Answer:[ \t]*(?:The final answer is[ \t]+)?"
+        r"(\$?)\\boxed\{(" + NUMBER + r")\}\1[.!]?",
+        last.strip(),
+        re.I,
+    )
+    if not match or re.search(r"</?(?:think|answer)>|####|\\boxed\b", prior, re.I):
+        return None
+    prediction = scalar(match[2])
+    for line in prior.splitlines():
+        label = line.strip(" \t*$")
+        if re.search(r"\bfinal\s+(?:numeric(?:al)?\s+)?answer\s*(?:[:=]|\bis\b)", label, re.I):
+            return None
+        if re.match(r"^(?:the )?answer\s*(?:[:=]|\bis\b)", label, re.I):
+            if flexible_scalar(label) != prediction:
+                return None
+    return prediction
+
+
 def _completed_result(result, prediction, origin):
     correct = prediction == result["gold"]
     return dict(result, prediction=prediction, status="correct" if correct else "incorrect",
@@ -236,6 +258,11 @@ def grade(text, reference, finish_reason):
         prediction = scalar(numbers[-1]) if numbers else None
         extraction = "truncated_last_number"
     elif finish_reason == "stop":
+        # Some chat templates have no thinking section. Do not manufacture
+        # a closing tag or scan their reasoning for a plausible last number.
+        terminal = _terminal_box(text)
+        if terminal is not None:
+            return _completed_result(result, terminal, "terminal_box")
         text = _clean_layout(text)
         count = text.count("</think>")
         final = text.rsplit("</think>", 1)[-1].strip()

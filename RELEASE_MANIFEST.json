@@ -1008,6 +1008,11 @@
       "bytes": 1442
     },
     {
+      "path": "code_tests/test_gsm8k_final.py",
+      "sha256": "4a52fd12b82bce77a574e91eeaabf7a0d19d6bbd529dca9abc092640cb837244",
+      "bytes": 4165
+    },
+    {
       "path": "code_tests/test_inference.py",
       "sha256": "20046d0423088187b72c185044c169a97705ec85e10149e069774aaee1282d77",
       "bytes": 5071
@@ -1229,8 +1234,8 @@
     },
     {
       "path": "tools/grading/gsm8k.py",
-      "sha256": "51706cb7e27711460a3c43fd023bbf572c5f66e2d2a76358043e58c2170e4ce3",
-      "bytes": 8814
+      "sha256": "5ff276ea10833407e8b7cf4f14c8c4c8e2165d71fe1c3f2c0a86dca386c0258a",
+      "bytes": 13632
     },
     {
       "path": "tools/grading/mmlu.py",
